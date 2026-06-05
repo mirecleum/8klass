@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Биология 8 класс — Анатомия человека</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Segoe UI',Tahoma,sans-serif;line-height:1.7;color:#222;background:#f5f6fa;}
+:root{
+--c1:#e67e22;--c1l:#fef5e7;--c1d:#bf6516;
+--c2:#e74c3c;--c2l:#fdedec;--c2d:#c0392b;
+--c3:#3498db;--c3l:#ebf5fb;--c3d:#2471a3;
+--c4:#8e44ad;--c4l:#f4ecf7;--c4d:#6c3483;
+--c5:#27ae60;--c5l:#eafaf1;--c5d:#1e8449;
+--shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+/* === SIDEBAR === */
+.sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:#1a252f;color:#ecf0f1;overflow-y:auto;z-index:1000;transition:transform .3s;padding-bottom:30px;}
+.sidebar h2{padding:18px 15px 10px;font-size:1.05rem;border-bottom:1px solid #2c3e50;text-align:center;}
+.sb-progress{padding:8px 15px;font-size:.82rem;color:#aab;}
+.sb-bar{height:6px;background:#2c3e50;border-radius:3px;margin-top:4px;overflow:hidden;}
+.sb-fill{height:100%;background:#2ecc71;width:0%;transition:width .4s;}
+.sidebar nav ul{list-style:none;}
+.sidebar nav a{display:block;padding:7px 15px;color:#8e9eab;text-decoration:none;font-size:.88rem;border-left:3px solid transparent;transition:.2s;}
+.sidebar nav a:hover{color:#fff;background:#2c3e50;border-left-color:#2ecc71;}
+.sidebar nav a.sl{font-weight:700;color:#d5dde5;padding-top:12px;font-size:.92rem;}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.sb-close{display:none;position:absolute;top:8px;right:10px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;}
+.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:1100;background:#1a252f;color:#fff;border:none;padding:10px 14px;border-radius:6px;font-size:1.1rem;cursor:pointer;}
+
+/* === MAIN === */
+.main{margin-left:260px;padding:30px 36px 80px;max-width:960px;}
+.main>h1{text-align:center;font-size:1.9rem;color:#1a252f;margin-bottom:6px;}
+.main>.sub{text-align:center;color:#7f8c8d;margin-bottom:30px;}
+
+/* === SECTIONS === */
+.sec{margin-bottom:50px;padding-top:10px;}
+.sec-head{padding:16px 22px;border-radius:10px;color:#fff;margin-bottom:22px;font-size:1.3rem;font-weight:700;display:flex;align-items:center;gap:10px;}
+.s1 .sec-head{background:linear-gradient(135deg,var(--c1),var(--c1d));}
+.s2 .sec-head{background:linear-gradient(135deg,var(--c2),var(--c2d));}
+.s3 .sec-head{background:linear-gradient(135deg,var(--c3),var(--c3d));}
+.s4 .sec-head{background:linear-gradient(135deg,var(--c4),var(--c4d));}
+.s5 .sec-head{background:linear-gradient(135deg,var(--c5),var(--c5d));}
+
+.sec h3{font-size:1.15rem;color:#1a252f;margin:22px 0 10px;padding-left:10px;border-left:4px solid #bbb;}
+.s1 h3{border-left-color:var(--c1);}
+.s2 h3{border-left-color:var(--c2);}
+.s3 h3{border-left-color:var(--c3);}
+.s4 h3{border-left-color:var(--c4);}
+.s5 h3{border-left-color:var(--c5);}
+.sec h4{font-size:1.02rem;margin:14px 0 6px;color:#2c3e50;}
+p,.sec ul,.sec ol{margin-bottom:10px;}
+.sec ul,.sec ol{padding-left:22px;}
+.sec li{margin-bottom:3px;}
+
+/* === SPECIAL BLOCKS === */
+.note{background:#fef9e7;border:2px dashed #f0c040;border-radius:10px;padding:16px 18px;margin:18px 0;}
+.note .nt{font-weight:700;font-size:1.02rem;margin-bottom:6px;}
+.err{background:#fdedec;border-left:4px solid #e74c3c;border-radius:6px;padding:12px 16px;margin:14px 0;}
+.err strong{color:#c0392b;}
+.fact{background:#ebf5fb;border-left:4px solid #3498db;border-radius:6px;padding:12px 16px;margin:14px 0;}
+.fact strong{color:#2471a3;}
+
+/* === TABLES === */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;}
+th{background:#2c3e50;color:#fff;padding:9px 11px;text-align:left;}
+td{padding:8px 11px;border-bottom:1px solid #ddd;}
+tr:nth-child(even) td{background:#f9f9f9;}
+.s1 th{background:var(--c1d);}
+.s2 th{background:var(--c2d);}
+.s3 th{background:var(--c3d);}
+.s4 th{background:var(--c4d);}
+.s5 th{background:var(--c5d);}
+
+/* === FLOW CHART === */
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;margin:14px 0;}
+.fb{background:#fff;border:2px solid #2c3e50;border-radius:10px;padding:8px 14px;text-align:center;font-size:.88rem;font-weight:600;min-width:90px;box-shadow:var(--shadow);}
+.fa{font-size:1.3rem;color:#888;padding:0 3px;}
+.s1 .fb{border-color:var(--c1);}
+.s2 .fb{border-color:var(--c2);}
+
+/* === DETAILS === */
+details{background:#fff;border:1px solid #ddd;border-radius:8px;margin:10px 0;box-shadow:var(--shadow);}
+summary{padding:11px 15px;cursor:pointer;font-weight:600;color:#2c3e50;}
+details .ans{padding:5px 15px 15px;color:#333;}
+
+/* === CARDS / VIDEOS === */
+.card{background:#fff;border-radius:10px;padding:16px 20px;margin:10px 0;box-shadow:var(--shadow);}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:14px 0;}
+.vcard{background:#fff;border-radius:10px;padding:14px;box-shadow:var(--shadow);}
+.vcard .vt{font-weight:700;font-size:.93rem;margin-bottom:4px;}
+.vcard .vd{font-size:.84rem;color:#555;margin-bottom:8px;}
+.vcard a{display:inline-block;padding:7px 14px;background:#c0392b;color:#fff;border-radius:6px;text-decoration:none;font-size:.88rem;}
+.vcard a:hover{background:#e74c3c;}
+
+/* === TESTS === */
+.tbox{background:#fff;border-radius:12px;padding:22px;box-shadow:var(--shadow);margin:18px 0;}
+.tbox h3{border:none;padding:0;margin-bottom:14px;}
+.qb{margin-bottom:20px;padding:12px;border-radius:8px;border:1px solid #eee;transition:background .3s;}
+.qb.ok{background:#d5f5e3;border-color:#27ae60;}
+.qb.no{background:#fadbd8;border-color:#e74c3c;}
+.qb .qt{font-weight:600;margin-bottom:6px;}
+.qb label{display:block;padding:3px 0;cursor:pointer;}
+.qb select{padding:3px 6px;margin:2px 4px;border-radius:4px;border:1px solid #bbb;}
+.corr{color:#c0392b;font-size:.88rem;margin-top:5px;font-style:italic;}
+.expl{color:#2471a3;font-size:.86rem;margin-top:4px;padding:5px 9px;background:#ebf5fb;border-radius:5px;}
+.tres{font-size:1.15rem;font-weight:700;margin:14px 0;padding:12px;border-radius:8px;text-align:center;}
+.tbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.btn{padding:9px 20px;border:none;border-radius:8px;font-size:.95rem;cursor:pointer;font-weight:600;}
+.bp{background:#1a252f;color:#fff;}.bp:hover{background:#2c3e50;}
+.bs{background:#bdc3c7;color:#1a252f;}.bs:hover{background:#95a5a6;color:#fff;}
+
+/* === PROGRESS CHECKS === */
+.pchk{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 18px;padding:10px;background:#eef0f2;border-radius:8px;}
+.pchk label{font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:4px;}
+.pchk input{width:17px;height:17px;cursor:pointer;}
+
+/* === BACK TO TOP === */
+.btt{position:fixed;bottom:18px;right:18px;background:#1a252f;color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:none;z-index:999;}
+.btt:hover{background:#3498db;}
+
+/* === PRINT === */
+@media print{
+.sidebar,.menu-btn,.btt,.tbox,.vgrid,.pchk,.tbtn,.btn{display:none!important;}
+.main{margin:0!important;padding:10px!important;}
+}
+/* === MOBILE === */
+@media(max-width:900px){
+.sidebar{transform:translateX(-100%);}
+.sidebar.open{transform:translateX(0);}
+.sb-close{display:block;}
+.menu-btn{display:block;}
+.main{margin-left:0;padding:18px 14px 60px;}
+}
+@media(max-width:500px){
+html{font-size:14px;}
+.flow{flex-direction:column;}
+.fa{transform:rotate(90deg);}
+.vgrid{grid-template-columns:1fr;}
+table{font-size:.8rem;}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ Меню</button>
+
+<aside class="sidebar" id="sidebar">
+<button class="sb-close" onclick="this.parentElement.classList.remove('open')">✕</button>
+<h2>📚 Биология 8 класс</h2>
+<div class="sb-progress">
+Прогресс: <span id="pTxt">0 из 5</span>
+<div class="sb-bar"><div class="sb-fill" id="pFill"></div></div>
+</div>
+<nav><ul>
+<li><a href="#s1" class="sl"><span class="dot" style="background:var(--c1)"></span>1. Опорно-двигательная</a></li>
+<li><a href="#s1t">&nbsp;&nbsp;Теория</a></li>
+<li><a href="#s1n">&nbsp;&nbsp;Запиши в тетрадь</a></li>
+<li><a href="#s1q">&nbsp;&nbsp;Вопросы</a></li>
+<li><a href="#s1v">&nbsp;&nbsp;Видео</a></li>
+<li><a href="#s1x">&nbsp;&nbsp;Тест</a></li>
+<li><a href="#s2" class="sl"><span class="dot" style="background:var(--c2)"></span>2. Кровеносная</a></li>
+<li><a href="#s2t">&nbsp;&nbsp;Теория</a></li>
+<li><a href="#s2n">&nbsp;&nbsp;Запиши в тетрадь</a></li>
+<li><a href="#s2q">&nbsp;&nbsp;Вопросы</a></li>
+<li><a href="#s2v">&nbsp;&nbsp;Видео</a></li>
+<li><a href="#s2x">&nbsp;&nbsp;Тест</a></li>
+<li><a href="#s3" class="sl"><span class="dot" style="background:var(--c3)"></span>3. Дыхательная</a></li>
+<li><a href="#s4" class="sl"><span class="dot" style="background:var(--c4)"></span>4. Нервная</a></li>
+<li><a href="#s5" class="sl"><span class="dot" style="background:var(--c5)"></span>5. Пищеварительная</a></li>
+</ul></nav>
+</aside>
+
+<div class="main">
+<h1>🧬 Биология 8 класс — Анатомия человека</h1>
+<p class="sub">Полный учебный курс для самостоятельного изучения</p>
+
+<!-- ============================================ -->
+<!-- РАЗДЕЛ 1: ОПОРНО-ДВИГАТЕЛЬНАЯ СИСТЕМА       -->
+<!-- ============================================ -->
+<div class="sec s1" id="s1">
+<div class="sec-head">🦴 Раздел 1. Опорно-двигательная система</div>
+
+<div class="pchk">
+<label><input type="checkbox" data-key="s1-st" onchange="sChk(this)"> ✓ Изучил тему</label>
+<label><input type="checkbox" data-key="s1-nt" onchange="sChk(this)"> ✓ Записал в тетрадь</label>
+<label><input type="checkbox" data-key="s1-ts" onchange="sChk(this)"> ✓ Прошёл тест</label>
+</div>
+
+<div id="s1t">
+<h3>📖 Теория с объяснением</h3>
+
+<h4>Функции опорно-двигательной системы</h4>
+<p>Представь здание: у него есть <strong>каркас</strong> (стальные балки — наш скелет) и <strong>механизмы</strong> (лифты, двери — мышцы). Без каркаса здание рухнет, без механизмов — в нём нельзя жить.</p>
+
+<p>Опорно-двигательная система выполняет <strong>4 главные функции</strong>:</p>
+<ol>
+<li><strong>Опорная</strong> — скелет поддерживает тело, определяет его форму.</li>
+<li><strong>Двигательная</strong> — мышцы, прикреплённые к костям, обеспечивают движение.</li>
+<li><strong>Защитная</strong> — кости защищают внутренние органы: череп → мозг, рёбра → сердце и лёгкие, позвоночник → спинной мозг.</li>
+<li><strong>Кроветворная</strong> — в красном костном мозге образуются клетки крови.</li>
+</ol>
+
+<div class="fact">
+<strong>💡 Интересный факт:</strong> У новорождённого около 270 костей, а у взрослого — 206. Куда делись? Некоторые кости срастаются в процессе роста (например, кости черепа и крестца).
+</div>
+
+<h4>Скелет человека: отделы</h4>
+<p>Скелет делится на две большие части:</p>
+
+<p><strong>1. Осевой скелет</strong> — «ось» тела:</p>
+<ul>
+<li><strong>Череп</strong> — мозговой отдел (лобная, теменные, височные, затылочная кости) и лицевой отдел (верхняя и нижняя челюсти, скуловые, носовые кости). <em>Нижняя челюсть — единственная подвижная кость черепа.</em></li>
+<li><strong>Позвоночник</strong> — 33–34 позвонка:
+<ul>
+<li>Шейный отдел — <strong>7</strong> позвонков (у жирафа тоже 7!)</li>
+<li>Грудной — <strong>12</strong> позвонков</li>
+<li>Поясничный — <strong>5</strong> позвонков</li>
+<li>Крестцовый — <strong>5</strong> сросшихся</li>
+<li>Копчиковый — <strong>4–5</strong> сросшихся</li>
+</ul>
+</li>
+<li><strong>Грудная клетка</strong> — 12 пар рёбер + грудина. 7 пар «истинных» (крепятся к грудине), 3 пары «ложных», 2 пары «колеблющихся» (свободные).</li>
+</ul>
+
+<p><strong>2. Добавочный скелет</strong> — конечности и пояса:</p>
+<ul>
+<li><strong>Пояс верхних конечностей</strong>: лопатки + ключицы</li>
+<li><strong>Верхняя конечность</strong>: плечевая → локтевая + лучевая → запястье → пясть → фаланги пальцев</li>
+<li><strong>Пояс нижних конечностей (таз)</strong>: тазовые кости (подвздошная + седалищная + лобковая)</li>
+<li><strong>Нижняя конечность</strong>: бедренная → большеберцовая + малоберцовая → предплюсна → плюсна → фаланги пальцев. Надколенник — коленная чашечка.</li>
+</ul>
+
+<div class="err">
+<strong>⚠️ Типичная ошибка:</strong> Путают лучевую и локтевую кости. <em>Лучевая</em> — со стороны большого пальца. <em>Локтевая</em> — со стороны мизинца (образует локтевой отросток — «шишку», на которую опираемся).
+</div>
+
+<h4>Типы костей по форме</h4>
+<table>
+<tr><th>Тип кости</th><th>Особенности</th><th>Примеры</th></tr>
+<tr><td><strong>Трубчатые</strong></td><td>Длинные, с полостью внутри (жёлтый костный мозг)</td><td>Бедренная, плечевая, фаланги</td></tr>
+<tr><td><strong>Губчатые</strong></td><td>Короткие, целиком из губчатого вещества</td><td>Позвонки, кости запястья, надколенник</td></tr>
+<tr><td><strong>Плоские</strong></td><td>Широкие и тонкие, защищают органы</td><td>Лопатка, кости черепа, рёбра, грудина</td></tr>
+<tr><td><strong>Смешанные</strong></td><td>Сочетают элементы разных типов</td><td>Позвонки, височная кость</td></tr>
+</table>
+
+<h4>Состав и строение кости</h4>
+<p>Кость — <strong>живая</strong>, в ней есть клетки, сосуды, нервы. Строение трубчатой кости:</p>
+<ul>
+<li><strong>Надкостница</strong> — тонкая плёнка снаружи с сосудами и нервами. Рост кости в <em>толщину</em>, восстановление при переломах.</li>
+<li><strong>Компактное вещество</strong> — плотный наружный слой. Прочность.</li>
+<li><strong>Губчатое вещество</strong> — на концах кости (эпифизах). Похоже на пористый шоколад. В промежутках — <strong>красный костный мозг</strong> (кроветворение).</li>
+<li><strong>Костномозговая полость</strong> — внутри тела (диафиза). Заполнена <strong>жёлтым костным мозгом</strong> (жир).</li>
+</ul>
+
+<p><strong>Химический состав:</strong></p>
+<ul>
+<li><strong>Органические вещества (оссеин)</strong> — ~30% → <em>гибкость, упругость</em>. У детей больше → кости гибкие.</li>
+<li><strong>Неорганические (соли Ca, P)</strong> — ~70% → <em>твёрдость</em>. У пожилых больше → кости хрупкие.</li>
+</ul>
+
+<div class="fact">
+<strong>💡 Интересный факт:</strong> Прокалённая кость (без органики) — белая, хрупкая, крошится. Кость в кислоте (без минералов) — гибкая, как резина, можно завязать узлом!
+</div>
+
+<h4>Типы соединений костей</h4>
+<table>
+<tr><th>Тип</th><th>Характеристика</th><th>Примеры</th></tr>
+<tr><td><strong>Неподвижные (швы)</strong></td><td>Кости сращены, движения нет</td><td>Кости черепа, кости таза</td></tr>
+<tr><td><strong>Полуподвижные</strong></td><td>Соединены хрящом, небольшая подвижность</td><td>Позвонки (межпозвоночные диски), рёбра с грудиной</td></tr>
+<tr><td><strong>Подвижные (суставы)</strong></td><td>Широкий размах движений</td><td>Плечевой, локтевой, коленный, тазобедренный</td></tr>
+</table>
+
+<h4>Строение сустава</h4>
+<p>Сустав — «шарнир» тела, но сложнее дверной петли:</p>
+<ul>
+<li><strong>Суставные поверхности</strong> — концы костей, которые соприкасаются</li>
+<li><strong>Суставной хрящ</strong> — покрывает поверхности, снижает трение (как тефлон на сковороде)</li>
+<li><strong>Суставная сумка (капсула)</strong> — плотная оболочка вокруг сустава</li>
+<li><strong>Суставная жидкость</strong> — смазка внутри сумки, уменьшает трение, питает хрящ</li>
+<li><strong>Связки</strong> — крепкие тяжи, укрепляют сустав снаружи</li>
+</ul>
+
+<div class="err">
+<strong>⚠️ Типичная ошибка:</strong> Путают <em>связки</em> и <em>сухожилия</em>. Связки: <strong>кость ↔ кость</strong> (укрепляют сустав). Сухожилия: <strong>мышца ↔ кость</strong> (передают усилие мышцы).
+</div>
+
+<h4>Мышцы: типы мышечной ткани</h4>
+<table>
+<tr><th>Тип</th><th>Где</th><th>Управление</th><th>Особенности</th></tr>
+<tr><td><strong>Гладкая</strong></td><td>Стенки внутренних органов</td><td>Непроизвольное</td><td>Медленная, не утомляется</td></tr>
+<tr><td><strong>Поперечно-полосатая скелетная</strong></td><td>Прикреплена к костям</td><td>Произвольное</td><td>Быстрая, сильная, утомляется</td></tr>
+<tr><td><strong>Сердечная</strong></td><td>Только сердце (миокард)</td><td>Непроизвольное (автоматия)</td><td>Ритмичная, не утомляется</td></tr>
+</table>
+
+<p><strong>Свойства мышц:</strong> возбудимость, сократимость, растяжимость, эластичность, утомляемость.</p>
+
+<h4>Основные группы мышц</h4>
+<ul>
+<li><strong>Головы:</strong> мимические (улыбка, моргание) и жевательные</li>
+<li><strong>Туловища:</strong> спины (трапециевидная, широчайшая), груди (большая грудная, межрёберные), живота (прямая, косые), диафрагма</li>
+<li><strong>Верхних конечностей:</strong> дельтовидная, бицепс (сгибает), трицепс (разгибает)</li>
+<li><strong>Нижних конечностей:</strong> четырёхглавая, двуглавая бедра, икроножная, ягодичные</li>
+</ul>
+
+<h4>Антагонисты и синергисты</h4>
+<p>Мышцы могут только <strong>тянуть</strong> (сокращаться), но не толкать. Для движения в двух направлениях нужны парные мышцы:</p>
+<ul>
+<li><strong>Антагонисты</strong> — противоположные действия. Бицепс <strong>сгибает</strong> руку, трицепс <strong>разгибает</strong>.</li>
+<li><strong>Синергисты</strong> — работают вместе. При подтягивании бицепс + широчайшая мышца спины.</li>
+</ul>
+
+<div class="fact">
+<strong>💡 Интересный факт:</strong> Для улыбки нужно ~17 мышц, чтобы нахмуриться — ~43. Улыбаться буквально проще!
+</div>
+
+<h4>Нарушения и гигиена</h4>
+<p><strong>Сколиоз</strong> — боковое искривление позвоночника (неправильная осанка, сумка на одном плече).</p>
+<p><strong>Плоскостопие</strong> — уплощение сводов стопы (своды работают как рессоры — амортизируют удары).</p>
+<p><strong>Переломы</strong> — открытые (кость видна) и закрытые (кожа цела).</p>
+<p><strong>Вывих</strong> — смещение суставных поверхностей.</p>
+
+<p><strong>Гигиена:</strong> ровная осанка, рюкзак на двух лямках, физкультура, кальций + витамин D, удобная обувь.</p>
+
+<h4>Первая помощь при переломах и вывихах</h4>
+<p><strong>При переломе:</strong></p>
+<ol>
+<li>Обездвижить конечность шиной. Шина захватывает <strong>два сустава</strong> — выше и ниже перелома!</li>
+<li>При открытом — сначала остановить кровотечение, стерильная повязка, затем шина.</li>
+<li>Приложить холод.</li>
+<li>Вызвать скорую. <strong>НЕ вправлять кость самостоятельно!</strong></li>
+</ol>
+<p><strong>При вывихе:</strong> зафиксировать как есть, холод, к врачу. <strong>НЕ вправлять!</strong></p>
+
+<div class="err">
+<strong>⚠️ Типичная ошибка:</strong> «Шина только на место перелома» — неправильно! Шина фиксирует <strong>два соседних сустава</strong>, чтобы полностью обездвижить повреждённый участок.
+</div>
+</div><!-- /s1t -->
+
+<!-- ЗАПИШИ В ТЕТРАДЬ -->
+<div class="note" id="s1n">
+<p class="nt">📝 Запиши в тетрадь</p>
+
+<p><strong>Определения:</strong></p>
+<ul>
+<li><strong>Скелет</strong> — совокупность костей и их соединений, образующих опору тела.</li>
+<li><strong>Сустав</strong> — подвижное соединение костей (хрящ + сумка + жидкость + связки).</li>
+<li><strong>Надкостница</strong> — наружная оболочка кости (рост в толщину, восстановление).</li>
+<li><strong>Антагонисты</strong> — мышцы с противоположным действием (бицепс и трицепс).</li>
+<li><strong>Синергисты</strong> — мышцы, совместно выполняющие одно движение.</li>
+<li><strong>Сколиоз</strong> — боковое искривление позвоночника.</li>
+<li><strong>Плоскостопие</strong> — уплощение сводов стопы.</li>
+</ul>
+
+<p><strong>Важные числа:</strong></p>
+<ul>
+<li>Костей у взрослого — <strong>206</strong></li>
+<li>Позвонки: Ш-<strong>7</strong>, Г-<strong>12</strong>, П-<strong>5</strong>, К-<strong>5</strong>, Ко-<strong>4–5</strong></li>
+<li>Рёбер — <strong>12 пар</strong> (7+3+2)</li>
+<li>Органика ~<strong>30%</strong> (гибкость) / Минералы ~<strong>70%</strong> (твёрдость)</li>
+</ul>
+
+<p><strong>Схема строения сустава:</strong></p>
+<div class="flow">
+<div class="fb">Кость 1</div><span class="fa">→</span>
+<div class="fb">Хрящ</div><span class="fa">→</span>
+<div class="fb" style="background:var(--c1l)">Суставная полость<br><small>(жидкость)</small></div><span class="fa">→</span>
+<div class="fb">Хрящ</div><span class="fa">→</span>
+<div class="fb">Кость 2</div>
+</div>
+<p style="text-align:center;font-size:.84rem;color:#888;">Окружено <strong>суставной сумкой</strong> + <strong>связки</strong></p>
+
+<p><strong>Мнемоника отделов позвоночника:</strong> «<strong>Ш</strong>ла <strong>Г</strong>роза — <strong>П</strong>оясницу <strong>К</strong>рестец <strong>Ко</strong>пчиком прикрыл» (7-12-5-5-4/5)</p>
+
+<p><strong>Первая помощь:</strong> Шина = <strong>ДВА сустава</strong>. Никогда не вправляй перелом или вывих сам!</p>
+</div>
+
+<!-- ВОПРОСЫ -->
+<div id="s1q">
+<h3>✏️ Проверь понимание</h3>
+
+<details class="card">
+<summary>1. Объясни, почему при переломе важно обездвижить конечность.</summary>
+<div class="ans">Острые концы сломанной кости могут повредить мышцы, сосуды, нервы. Обездвиживание предотвращает дополнительные травмы, уменьшает боль, создаёт условия для правильного срастания. Шина фиксирует два сустава — выше и ниже перелома.</div>
+</details>
+
+<details class="card">
+<summary>2. Сравни трубчатые и плоские кости по строению и функции.</summary>
+<div class="ans">Трубчатые (бедренная, плечевая) — длинные, с полостью, работают как рычаги (движение). Плоские (лопатка, череп) — широкие, тонкие, без полости, защищают органы. В губчатом веществе плоских костей — красный костный мозг (кроветворение).</div>
+</details>
+
+<details class="card">
+<summary>3. Что будет, если из кости удалить органические вещества? А неорганические?</summary>
+<div class="ans">Без органики (прокаливание): кость сохраняет форму, но становится хрупкой, крошится — остались только минералы. Без минералов (в кислоте): кость гибкая, как резина — можно завязать узлом, остался только оссеин. Прочность = сочетание обоих компонентов.</div>
+</details>
+
+<details class="card">
+<summary>4. Объясни работу мышц-антагонистов на примере сгибания руки в локте.</summary>
+<div class="ans">Сгибание: бицепс сокращается (укорачивается, тянет предплечье вверх), трицепс расслабляется. Разгибание: трицепс сокращается, бицепс расслабляется. Мышца может только тянуть, не толкать — нужна пара антагонистов для движения в обе стороны.</div>
+</details>
+
+<details class="card">
+<summary>5. Приведи примеры подвижных, полуподвижных и неподвижных соединений. Почему кости черепа соединены неподвижно?</summary>
+<div class="ans">Подвижные: коленный, плечевой сустав. Полуподвижные: позвонки (межпозвоночные диски). Неподвижные: кости черепа (швы). Череп неподвижен, чтобы надёжно защищать мозг от ударов и давления.</div>
+</details>
+
+<details class="card">
+<summary>6. Почему у детей переломы заживают быстрее, чем у пожилых?</summary>
+<div class="ans">У детей больше органических веществ, активнее надкостница (деление клеток интенсивнее), лучше кровоснабжение костей. У пожилых — больше минералов (хрупкость), замедленная регенерация, менее активная надкостница.</div>
+</details>
+
+<details class="card">
+<summary>7. Докажи, что опорно-двигательная система выполняет защитную функцию (3+ примера).</summary>
+<div class="ans">1) Череп защищает головной мозг. 2) Грудная клетка — сердце и лёгкие. 3) Позвоночник (канал) — спинной мозг. 4) Тазовые кости — органы малого таза. Кости образуют «бронежилет» для важнейших органов.</div>
+</details>
+</div>
+
+<!-- ВИДЕО -->
+<div id="s1v">
+<h3>🎬 Видеоматериалы</h3>
+<div class="vgrid">
+<div class="vcard">
+<div class="vt">Опорно-двигательная система — обзор</div>
+<div class="vd">Функции скелета и мышц. ~15 мин.</div>
+<a href="https://www.youtube.com/results?search_query=опорно+двигательная+система+8+класс" target="_blank">🔍 Найти на YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">Скелет человека — все отделы</div>
+<div class="vd">Осевой и добавочный скелет. ~20 мин.</div>
+<a href="https://www.youtube.com/results?search_query=скелет+человека+биология+8+класс" target="_blank">🔍 Найти на YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">Строение кости и типы костей</div>
+<div class="vd">Химический состав, микростроение. ~12 мин.</div>
+<a href="https://www.youtube.com/results?search_query=строение+кости+биология+8+класс" target="_blank">🔍 Найти на YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">Мышцы и их работа</div>
+<div class="vd">Типы мышц, антагонисты, синергисты. ~15 мин.</div>
+<a href="https://www.youtube.com/results?search_query=мышцы+человека+биология+8+класс" target="_blank">🔍 Найти на YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">РЭШ — Биология 8 класс</div>
+<div class="vd">Полные видеоуроки с тестами.</div>
+<a href="https://resh.edu.ru/subject/5/8/" target="_blank">📚 Перейти на РЭШ</a>
+</div>
+<div class="vcard">
+<div class="vt">InternetUrok — Биология 8 класс</div>
+<div class="vd">Видеоуроки с конспектами и тестами.</div>
+<a href="https://interneturok.ru/subject/biology/class/8" target="_blank">📚 InternetUrok</a>
+</div>
+</div>
+</div>
+
+<!-- ТЕСТ 1 -->
+<div class="tbox" id="s1x">
+<h3>🧪 Тест: Опорно-двигательная система</h3>
+<form id="f1">
+
+<div class="qb" id="t1q1">
+<p class="qt">1. Какую функцию НЕ выполняет опорно-двигательная система?</p>
+<label><input type="radio" name="t1q1" value="0"> Опорная</label>
+<label><input type="radio" name="t1q1" value="1"> Двигательная</label>
+<label><input type="radio" name="t1q1" value="2"> Выделительная</label>
+<label><input type="radio" name="t1q1" value="3"> Защитная</label>
+</div>
+
+<div class="qb" id="t1q2">
+<p class="qt">2. Сколько шейных позвонков у человека?</p>
+<label><input type="radio" name="t1q2" value="0"> 5</label>
+<label><input type="radio" name="t1q2" value="1"> 7</label>
+<label><input type="radio" name="t1q2" value="2"> 12</label>
+<label><input type="radio" name="t1q2" value="3"> 8</label>
+</div>
+
+<div class="qb" id="t1q3">
+<p class="qt">3. Бедренная кость относится к типу:</p>
+<label><input type="radio" name="t1q3" value="0"> Плоские</label>
+<label><input type="radio" name="t1q3" value="1"> Губчатые</label>
+<label><input type="radio" name="t1q3" value="2"> Трубчатые</label>
+<label><input type="radio" name="t1q3" value="3"> Смешанные</label>
+</div>
+
+<div class="qb" id="t1q4">
+<p class="qt">4. За рост кости в толщину отвечает:</p>
+<label><input type="radio" name="t1q4" value="0"> Компактное вещество</label>
+<label><input type="radio" name="t1q4" value="1"> Губчатое вещество</label>
+<label><input type="radio" name="t1q4" value="2"> Надкостница</label>
+<label><input type="radio" name="t1q4" value="3"> Костный мозг</label>
+</div>
+
+<div class="qb" id="t1q5">
+<p class="qt">5. Если удалить из кости неорганические вещества, она станет:</p>
+<label><input type="radio" name="t1q5" value="0"> Хрупкой и рассыпчатой</label>
+<label><input type="radio" name="t1q5" value="1"> Гибкой и эластичной</label>
+<label><input type="radio" name="t1q5" value="2"> Не изменится</label>
+<label><input type="radio" name="t1q5" value="3"> Полностью растворится</label>
+</div>
+
+<div class="qb" id="t1q6">
+<p class="qt">6. Какой тип мышц управляется произвольно (сознательно)?</p>
+<label><input type="radio" name="t1q6" value="0"> Гладкая</label>
+<label><input type="radio" name="t1q6" value="1"> Сердечная</label>
+<label><input type="radio" name="t1q6" value="2"> Поперечно-полосатая скелетная</label>
+<label><input type="radio" name="t1q6" value="3"> Все типы</label>
+</div>
+
+<div class="qb" id="t1q7">
+<p class="qt">7. Соотнеси тип соединения с примером:</p>
+<p>а) Кости черепа — <select name="t1q7a"><option value="">выбери</option><option value="1">Неподвижное</option><option value="2">Полуподвижное</option><option value="3">Подвижное</option></select></p>
+<p>б) Позвонки — <select name="t1q7b"><option value="">выбери</option><option value="1">Неподвижное</option><option value="2">Полуподвижное</option><option value="3">Подвижное</option></select></p>
+<p>в) Коленный сустав — <select name="t1q7c"><option value="">выбери</option><option value="1">Неподвижное</option><option value="2">Полуподвижное</option><option value="3">Подвижное</option></select></p>
+</div>
+
+<div class="qb" id="t1q8">
+<p class="qt">8. Соотнеси структуру сустава с функцией:</p>
+<p>а) Суставной хрящ — <select name="t1q8a"><option value="">выбери</option><option value="1">Уменьшает трение</option><option value="2">Укрепляет сустав</option><option value="3">Смазка и питание</option></select></p>
+<p>б) Связки — <select name="t1q8b"><option value="">выбери</option><option value="1">Уменьшают трение</option><option value="2">Укрепляют сустав</option><option value="3">Смазка и питание</option></select></p>
+<p>в) Суставная жидкость — <select name="t1q8c"><option value="">выбери</option><option value="1">Уменьшает трение</option><option value="2">Укрепляет сустав</option><option value="3">Смазка и питание</option></select></p>
+</div>
+
+<div class="qb" id="t1q9">
+<p class="qt">9. Расположи отделы позвоночника сверху вниз (1–5):</p>
+<p>Крестцовый — <select name="t1q9a"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p>Шейный — <select name="t1q9b"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p>Поясничный — <select name="t1q9c"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p>Копчиковый — <select name="t1q9d"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p>Грудной — <select name="t1q9e"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+</div>
+
+<div class="qb" id="t1q10">
+<p class="qt">10. При переломе шина должна фиксировать:</p>
+<label><input type="radio" name="t1q10" value="0"> Только место перелома</label>
+<label><input type="radio" name="t1q10" value="1"> Один ближайший сустав</label>
+<label><input type="radio" name="t1q10" value="2"> Два сустава — выше и ниже</label>
+<label><input type="radio" name="t1q10" value="3"> Всю конечность целиком</label>
+</div>
+
+<div class="tbtn">
+<button type="button" class="btn bp" onclick="chk1()">✅ Проверить</button>
+<button type="button" class="btn bs" onclick="rst('f1','r1')">🔄 Сбросить</button>
+</div>
+<div id="r1" class="tres"></div>
+</form>
+</div>
+</div><!-- end s1 -->
+
+
+<!-- ============================================ -->
+<!-- РАЗДЕЛ 2: КРОВЕНОСНАЯ СИСТЕМА               -->
+<!-- ============================================ -->
+<div class="sec s2" id="s2">
+<div class="sec-head">❤️ Раздел 2. Кровеносная система</div>
+
+<div class="pchk">
+<label><input type="checkbox" data-key="s2-st" onchange="sChk(this)"> ✓ Изучил тему</label>
+<label><input type="checkbox" data-key="s2-nt" onchange="sChk(this)"> ✓ Записал в тетрадь</label>
+<label><input type="checkbox" data-key="s2-ts" onchange="sChk(this)"> ✓ Прошёл тест</label>
+</div>
+
+<div id="s2t">
+<h3>📖 Теория с объяснением</h3>
+
+<h4>Внутренняя среда организма</h4>
+<p>Каждая клетка тела «купается» в жидкости. Внутренняя среда — три взаимосвязанные жидкости:</p>
+<ul>
+<li><strong>Кровь</strong> — течёт по сосудам (замкнутая система). Переносит O₂, питание, гормоны, удаляет отходы.</li>
+<li><strong>Тканевая жидкость</strong> — выходит из капилляров, омывает клетки. «Посредник» между кровью и клетками.</li>
+<li><strong>Лимфа</strong> — избыток тканевой жидкости → лимфатические сосуды → лимфоузлы (фильтры) → обратно в кровь.</li>
+</ul>
+<p>Круг: кровь → тканевая жидкость → лимфа → кровь.</p>
+
+<h4>Состав крови</h4>
+<p>Кровь — <strong>жидкая соединительная ткань</strong>. Объём у взрослого — ~<strong>5 литров</strong>.</p>
+
+<p><strong>Плазма (~55%)</strong> — жидкая часть, желтоватая. Состав: ~90% вода, ~7% белки (альбумины, глобулины, фибриноген), глюкоза, соли, гормоны.</p>
+
+<p><strong>Форменные элементы (~45%):</strong></p>
+
+<h4>Эритроциты</h4>
+<ul>
+<li>Форма: двояковогнутый диск (площадь ↑ для газообмена)</li>
+<li><strong>Нет ядра</strong> → больше места для гемоглобина</li>
+<li><strong>Гемоглобин</strong> — белок с железом (Fe). Придаёт крови красный цвет</li>
+<li>Hb + O₂ → <strong>оксигемоглобин</strong> (в лёгких, кровь алая)</li>
+<li>Hb + CO₂ → <strong>карбгемоглобин</strong> (в тканях, кровь тёмная)</li>
+<li>Живут ~<strong>120 дней</strong>. Образуются: красный костный мозг. Разрушаются: печень, селезёнка</li>
+<li>Количество: ~<strong>5 млн / мм³</strong></li>
+</ul>
+
+<div class="err">
+<strong>⚠️ Типичная ошибка:</strong> «Артерии = артериальная кровь, вены = венозная». НЕ всегда! В малом круге: лёгочные <em>артерии</em> несут <strong>венозную</strong> кровь, лёгочные <em>вены</em> — <strong>артериальную</strong>. Запомни: <strong>артерии — ОТ сердца, вены — К сердцу</strong>, независимо от типа крови!
+</div>
+
+<h4>Лейкоциты</h4>
+<ul>
+<li><strong>Есть ядро</strong>, бесцветные, крупнее эритроцитов</li>
+<li>Способны к <strong>амёбоидному движению</strong> — выходят из сосудов в ткани</li>
+<li><strong>Фагоцитоз</strong> (открыл И.И. Мечников): лейкоциты поглощают и переваривают бактерии</li>
+<li>Виды: нейтрофилы, лимфоциты (антитела), моноциты и др.</li>
+<li>Количество: <strong>4000–9000 / мм³</strong>. При инфекции ↑ (лейкоцитоз)</li>
+</ul>
+
+<div class="fact">
+<strong>💡 Интересный факт:</strong> Гной — скопление погибших лейкоцитов, «павших в бою» с бактериями. Гной в ранке = следы сражения твоего иммунитета!
+</div>
+
+<h4>Тромбоциты</h4>
+<ul>
+<li>Мелкие безъядерные пластинки</li>
+<li>Функция — <strong>свёртывание крови</strong>:
+<ol>
+<li>Тромбоциты прилипают к месту повреждения сосуда</li>
+<li>Запускают цепную реакцию</li>
+<li>Фибриноген (в плазме) → нити <strong>фибрина</strong></li>
+<li>Нити фибрина = сеть → в ней застревают клетки → <strong>тромб</strong></li>
+<li>Тромб закрывает рану → кровотечение останавливается</li>
+</ol></li>
+<li>Количество: <strong>180 000–320 000 / мм³</strong></li>
+</ul>
+
+<h4>Группы крови и резус-фактор</h4>
+<p>На эритроцитах — <strong>агглютиногены</strong> (A и/или B). В плазме — <strong>агглютинины</strong> (α и/или β). Одноимённые (A+α или B+β) → <strong>агглютинация</strong> (склеивание) → опасно!</p>
+
+<table>
+<tr><th>Группа</th><th>На эритроцитах</th><th>В плазме</th></tr>
+<tr><td><strong>I (0)</strong></td><td>—</td><td>α, β</td></tr>
+<tr><td><strong>II (A)</strong></td><td>A</td><td>β</td></tr>
+<tr><td><strong>III (B)</strong></td><td>B</td><td>α</td></tr>
+<tr><td><strong>IV (AB)</strong></td><td>A, B</td><td>—</td></tr>
+</table>
+
+<p><strong>Резус-фактор (Rh)</strong> — белок на эритроцитах. Rh+ (~85%), Rh− (~15%). Переливание: только совпадение группы И резуса!</p>
+
+<div class="err">
+<strong>⚠️ Типичная ошибка:</strong> «I группа — универсальный донор». Упрощённая схема! В медицине переливают <strong>только одногруппную кровь</strong> с совпадением Rh.
+</div>
+
+<div class="fact">
+<strong>💡 Интересный факт:</strong> Знай свою группу крови! При аварии или операции это может спасти жизнь. Группа не меняется. Узнай — сдай анализ в поликлинике.
+</div>
+
+<h4>Строение сердца</h4>
+<p>Сердце — мышечный насос, размером с кулак, чуть левее центра груди.</p>
+<p><strong>Стенка:</strong> эпикард (наружная) → <strong>миокард</strong> (мышечная, самая толстая) → эндокард (внутренняя). Снаружи — <strong>перикард</strong> (сумка с жидкостью).</p>
+
+<p><strong>4 камеры:</strong></p>
+<ul>
+<li><strong>Правое предсердие</strong> ← венозная кровь от тела (полые вены)</li>
+<li><strong>Правый желудочек</strong> → венозная кровь в лёгкие (лёгочные артерии)</li>
+<li><strong>Левое предсердие</strong> ← артериальная кровь из лёгких (лёгочные вены)</li>
+<li><strong>Левый желудочек</strong> → артериальная кровь по всему телу (аорта). <em>Стенка самая толстая!</em></li>
+</ul>
+
+<p><strong>Клапаны</strong> — кровь только в одном направлении:</p>
+<ul>
+<li><strong>Створчатые</strong> — между предсердиями и желудочками (митральный слева, трёхстворчатый справа)</li>
+<li><strong>Полулунные</strong> — на выходе из желудочков (в аорте и лёгочном стволе)</li>
+</ul>
+
+<h4>Сердечный цикл</h4>
+<p>Один цикл = <strong>0,8 с</strong>:</p>
+<table>
+<tr><th>Фаза</th><th>Что</th><th>Время</th></tr>
+<tr><td>Систола предсердий</td><td>Предсердия сокращаются → кровь в желудочки</td><td>0,1 с</td></tr>
+<tr><td>Систола желудочков</td><td>Желудочки сокращаются → кровь в артерии</td><td>0,3 с</td></tr>
+<tr><td>Общая диастола</td><td>Всё расслаблено → кровь наполняет предсердия</td><td>0,4 с</td></tr>
+</table>
+<p>Пауза = 0,4 из 0,8 с → <strong>половину времени сердце отдыхает</strong> → не устаёт!</p>
+<p>ЧСС в покое: <strong>60–80 уд/мин</strong>. Ударный объём: ~70 мл. Минутный объём: ~<strong>5 л/мин</strong> (= весь объём крови!).</p>
+
+<h4>Круги кровообращения</h4>
+
+<p><strong>Большой круг:</strong></p>
+<div class="flow">
+<div class="fb" style="background:var(--c2l)">Левый<br>желудочек</div><span class="fa">→</span>
+<div class="fb">Аорта</div><span class="fa">→</span>
+<div class="fb">Артерии</div><span class="fa">→</span>
+<div class="fb">Капилляры<br>тканей<br><small>O₂→ткани</small></div><span class="fa">→</span>
+<div class="fb">Вены</div><span class="fa">→</span>
+<div class="fb">Полые<br>вены</div><span class="fa">→</span>
+<div class="fb" style="background:var(--c2l)">Правое<br>предсердие</div>
+</div>
+
+<p><strong>Малый круг:</strong></p>
+<div class="flow">
+<div class="fb" style="background:var(--c2l)">Правый<br>желудочек</div><span class="fa">→</span>
+<div class="fb">Лёгочные<br>артерии<br><small>(венозная!)</small></div><span class="fa">→</span>
+<div class="fb">Капилляры<br>лёгких<br><small>CO₂↔O₂</small></div><span class="fa">→</span>
+<div class="fb">Лёгочные<br>вены<br><small>(артериальная!)</small></div><span class="fa">→</span>
+<div class="fb" style="background:var(--c2l)">Левое<br>предсердие</div>
+</div>
+
+<h4>Сосуды</h4>
+<table>
+<tr><th>Признак</th><th>Артерии</th><th>Вены</th><th>Капилляры</th></tr>
+<tr><td>Направление</td><td>ОТ сердца</td><td>К сердцу</td><td>Между ними</td></tr>
+<tr><td>Стенки</td><td>Толстые, упругие</td><td>Тонкие</td><td>Один слой клеток</td></tr>
+<tr><td>Клапаны</td><td>Нет</td><td>Есть</td><td>Нет</td></tr>
+<tr><td>Давление</td><td>Высокое</td><td>Низкое</td><td>Самое низкое</td></tr>
+<tr><td>Скорость</td><td>~0,5 м/с</td><td>Средняя</td><td>~0,5 мм/с</td></tr>
+</table>
+
+<div class="fact">
+<strong>💡 Интересный факт:</strong> Все капилляры тела в одну линию = ~100 000 км — 2,5 раза вокруг Земли!
+</div>
+
+<h4>Давление и пульс</h4>
+<ul>
+<li><strong>Систолическое (верхнее)</strong> — при сокращении. Норма: ~120 мм рт. ст.</li>
+<li><strong>Диастолическое (нижнее)</strong> — при расслаблении. Норма: ~80 мм рт. ст.</li>
+<li>Норма: <strong>120/80</strong>. Гипертония: >140/90. Гипотония: <90/60.</li>
+<li><strong>Пульс</strong> — ритмичное расширение артерии. Прощупывают на запястье (лучевая артерия) или шее (сонная).</li>
+</ul>
+
+<h4>Иммунитет</h4>
+<table>
+<tr><th></th><th>Естественный</th><th>Искусственный</th></tr>
+<tr><td><strong>Активный</strong></td><td>Переболел (сам антитела)</td><td><strong>Вакцина</strong> (ослабленный возбудитель → сам антитела)</td></tr>
+<tr><td><strong>Пассивный</strong></td><td>От матери (антитела через плаценту/молоко)</td><td><strong>Сыворотка</strong> (готовые антитела)</td></tr>
+</table>
+
+<p><strong>Мнемоника:</strong> <strong>В</strong>акцина — <strong>В</strong>ырабатываешь сам (активный). <strong>С</strong>ыворотка — <strong>С</strong>одержит готовое (пассивный).</p>
+
+<div class="err">
+<strong>⚠️ Типичная ошибка:</strong> Путают вакцину и сыворотку. Вакцина — заранее, для профилактики, защита долгая. Сыворотка — когда уже заразился, защита быстрая, но кратковременная.
+</div>
+
+<h4>Первая помощь при кровотечениях</h4>
+<table>
+<tr><th>Тип</th><th>Признаки</th><th>Помощь</th></tr>
+<tr><td><strong>Капиллярное</strong></td><td>Сочится медленно, тёмно-красная</td><td>Промыть, антисептик, повязка</td></tr>
+<tr><td><strong>Венозное</strong></td><td><strong>Тёмно-вишнёвая</strong>, ровная струя</td><td><strong>Давящая повязка</strong> на рану, конечность приподнять</td></tr>
+<tr><td><strong>Артериальное</strong></td><td><strong>Ярко-алая</strong>, <strong>пульсирует</strong></td><td><strong>Жгут ВЫШЕ раны!</strong> Записать время! Макс 1–1,5 ч. Скорая!</td></tr>
+</table>
+
+<div class="err">
+<strong>⚠️ Типичная ошибка:</strong> Жгут ВЫШЕ раны (ближе к сердцу) при артериальном! При венозном — давящая повязка НА рану, жгут не нужен! Мнемоника: <strong>А</strong>ртериальное — <strong>А</strong>лая, жгут. <strong>В</strong>енозное — <strong>В</strong>ишнёвая, повязка.
+</div>
+</div><!-- /s2t -->
+
+<!-- ЗАПИШИ В ТЕТРАДЬ -->
+<div class="note" id="s2n">
+<p class="nt">📝 Запиши в тетрадь</p>
+
+<p><strong>Определения:</strong></p>
+<ul>
+<li><strong>Кровь</strong> — жидкая соединительная ткань (плазма + форменные элементы).</li>
+<li><strong>Гемоглобин</strong> — белок эритроцитов с железом; переносит O₂ и CO₂.</li>
+<li><strong>Фагоцитоз</strong> — поглощение лейкоцитами чужеродных частиц (И.И. Мечников).</li>
+<li><strong>Тромб</strong> — сгусток (фибрин + клетки), закрывающий рану.</li>
+<li><strong>Иммунитет</strong> — защита от генетически чужеродных веществ.</li>
+<li><strong>Вакцина</strong> — ослабленный возбудитель → активный искусственный иммунитет.</li>
+<li><strong>Сыворотка</strong> — готовые антитела → пассивный искусственный иммунитет.</li>
+<li><strong>Артерии</strong> — сосуды ОТ сердца. <strong>Вены</strong> — К сердцу. <strong>Капилляры</strong> — обмен веществ.</li>
+</ul>
+
+<p><strong>Числа:</strong></p>
+<ul>
+<li>Крови — ~<strong>5 л</strong></li>
+<li>Эритроцитов — <strong>5 млн/мм³</strong>, живут <strong>120 дней</strong></li>
+<li>Лейкоцитов — <strong>4–9 тыс/мм³</strong></li>
+<li>Тромбоцитов — <strong>180–320 тыс/мм³</strong></li>
+<li>ЧСС — <strong>60–80 уд/мин</strong></li>
+<li>АД — <strong>120/80</strong></li>
+<li>Цикл сердца — <strong>0,8 с</strong> (0,1 + 0,3 + 0,4)</li>
+</ul>
+
+<p><strong>Перерисуй таблицу групп крови</strong> (см. выше).</p>
+<p><strong>Перерисуй схемы кругов кровообращения</strong> (см. выше).</p>
+</div>
+
+<!-- ВОПРОСЫ -->
+<div id="s2q">
+<h3>✏️ Проверь понимание</h3>
+
+<details class="card">
+<summary>1. Почему эритроциты имеют форму диска и не имеют ядра?</summary>
+<div class="ans">Двояковогнутая форма ↑ площадь для газообмена. Без ядра — больше места для гемоглобина → больше O₂. Но без ядра эритроцит не делится и живёт ~120 дней.</div>
+</details>
+
+<details class="card">
+<summary>2. Сравни артериальное и венозное кровотечение. Первая помощь?</summary>
+<div class="ans"><strong>Артериальное:</strong> ярко-алая, пульсирует. Жгут ВЫШЕ раны, время записать, скорая. <strong>Венозное:</strong> тёмно-вишнёвая, ровная струя. Давящая повязка на рану, конечность приподнять.</div>
+</details>
+
+<details class="card">
+<summary>3. Почему левый желудочек толще правого?</summary>
+<div class="ans">Левый качает кровь в большой круг (по всему телу) — нужно высокое давление. Правый — только в малый круг (в лёгкие) — путь короче, давление меньше.</div>
+</details>
+
+<details class="card">
+<summary>4. Что будет, если человеку со II группой перелить III группу?</summary>
+<div class="ans">У II группы — антитело β в плазме. У III группы — антиген B на эритроцитах. β встретит B → агглютинация (склеивание) → закупорка сосудов, гемолиз — опасно для жизни!</div>
+</details>
+
+<details class="card">
+<summary>5. Чем вакцина отличается от сыворотки?</summary>
+<div class="ans"><strong>Вакцина</strong> — ослабленный возбудитель, вводят заранее, организм сам вырабатывает антитела, защита долгая. <strong>Сыворотка</strong> — готовые антитела, вводят когда уже заразился, защита быстрая, но кратковременная.</div>
+</details>
+
+<details class="card">
+<summary>6. Проследи путь эритроцита от левого желудочка до правого предсердия.</summary>
+<div class="ans">Большой круг: левый желудочек → аорта → артерии → капилляры тканей (отдаёт O₂, забирает CO₂) → вены → полые вены → правое предсердие. Кровь: артериальная → венозная.</div>
+</details>
+
+<details class="card">
+<summary>7. Почему сердце не устаёт?</summary>
+<div class="ans">1) Автоматия сердечной мышцы. 2) Пауза = 0,4 с из 0,8 с цикла (половину времени отдыхает). 3) Отличное кровоснабжение через коронарные сосуды.</div>
+</details>
+</div>
+
+<!-- ВИДЕО -->
+<div id="s2v">
+<h3>🎬 Видеоматериалы</h3>
+<div class="vgrid">
+<div class="vcard">
+<div class="vt">Кровеносная система — обзор</div>
+<div class="vd">Кровь, сосуды, сердце. ~15 мин.</div>
+<a href="https://www.youtube.com/results?search_query=кровеносная+система+8+класс" target="_blank">🔍 YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">Строение сердца</div>
+<div class="vd">Камеры, клапаны, 3D-модели. ~12 мин.</div>
+<a href="https://www.youtube.com/results?search_query=строение+сердца+8+класс" target="_blank">🔍 YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">Группы крови</div>
+<div class="vd">ABO, резус-фактор, совместимость. ~10 мин.</div>
+<a href="https://www.youtube.com/results?search_query=группы+крови+биология" target="_blank">🔍 YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">Круги кровообращения</div>
+<div class="vd">Большой и малый круг с анимацией. ~12 мин.</div>
+<a href="https://www.youtube.com/results?search_query=круги+кровообращения+биология+8+класс" target="_blank">🔍 YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">Иммунитет</div>
+<div class="vd">Виды, вакцины и сыворотки. ~14 мин.</div>
+<a href="https://www.youtube.com/results?search_query=иммунитет+биология+8+класс" target="_blank">🔍 YouTube</a>
+</div>
+<div class="vcard">
+<div class="vt">РЭШ — Биология 8 класс</div>
+<div class="vd">Полные видеоуроки.</div>
+<a href="https://resh.edu.ru/subject/5/8/" target="_blank">📚 РЭШ</a>
+</div>
+</div>
+</div>
+
+<!-- ТЕСТ 2 -->
+<div class="tbox" id="s2x">
+<h3>🧪 Тест: Кровеносная система</h3>
+<form id="f2">
+
+<div class="qb" id="t2q1">
+<p class="qt">1. Перенос кислорода — функция:</p>
+<label><input type="radio" name="t2q1" value="0"> Лейкоцитов</label>
+<label><input type="radio" name="t2q1" value="1"> Тромбоцитов</label>
+<label><input type="radio" name="t2q1" value="2"> Эритроцитов</label>
+<label><input type="radio" name="t2q1" value="3"> Плазмы</label>
+</div>
+
+<div class="qb" id="t2q2">
+<p class="qt">2. Фагоцитоз открыл:</p>
+<label><input type="radio" name="t2q2" value="0"> Павлов</label>
+<label><input type="radio" name="t2q2" value="1"> Мечников</label>
+<label><input type="radio" name="t2q2" value="2"> Пастер</label>
+<label><input type="radio" name="t2q2" value="3"> Кох</label>
+</div>
+
+<div class="qb" id="t2q3">
+<p class="qt">3. Из левого желудочка кровь идёт в:</p>
+<label><input type="radio" name="t2q3" value="0"> Лёгочную артерию</label>
+<label><input type="radio" name="t2q3" value="1"> Аорту</label>
+<label><input type="radio" name="t2q3" value="2"> Лёгочную вену</label>
+<label><input type="radio" name="t2q3" value="3"> Правое предсердие</label>
+</div>
+
+<div class="qb" id="t2q4">
+<p class="qt">4. Нормальное АД:</p>
+<label><input type="radio" name="t2q4" value="0"> 90/60</label>
+<label><input type="radio" name="t2q4" value="1"> 120/80</label>
+<label><input type="radio" name="t2q4" value="2"> 150/100</label>
+<label><input type="radio" name="t2q4" value="3"> 180/120</label>
+</div>
+
+<div class="qb" id="t2q5">
+<p class="qt">5. Жгут при артериальном кровотечении:</p>
+<label><input type="radio" name="t2q5" value="0"> Ниже раны</label>
+<label><input type="radio" name="t2q5" value="1"> На рану</label>
+<label><input type="radio" name="t2q5" value="2"> Выше раны</label>
+<label><input type="radio" name="t2q5" value="3"> Не нужен</label>
+</div>
+
+<div class="qb" id="t2q6">
+<p class="qt">6. Искусственный активный иммунитет — это:</p>
+<label><input type="radio" name="t2q6" value="0"> Переболел</label>
+<label><input type="radio" name="t2q6" value="1"> Сыворотка</label>
+<label><input type="radio" name="t2q6" value="2"> Вакцинация</label>
+<label><input type="radio" name="t2q6" value="3"> От матери</label>
+</div>
+
+<div class="qb" id="t2q7">
+<p class="qt">7. Соотнеси элемент крови с функцией:</p>
+<p>Эритроциты — <select name="t2q7a"><option value="">—</option><option value="1">Перенос O₂</option><option value="2">Фагоцитоз</option><option value="3">Свёртывание</option></select></p>
+<p>Лейкоциты — <select name="t2q7b"><option value="">—</option><option value="1">Перенос O₂</option><option value="2">Фагоцитоз</option><option value="3">Свёртывание</option></select></p>
+<p>Тромбоциты — <select name="t2q7c"><option value="">—</option><option value="1">Перенос O₂</option><option value="2">Фагоцитоз</option><option value="3">Свёртывание</option></select></p>
+</div>
+
+<div class="qb" id="t2q8">
+<p class="qt">8. Соотнеси камеру сердца с сосудом:</p>
+<p>Левый желудочек → <select name="t2q8a"><option value="">—</option><option value="1">Аорта</option><option value="2">Лёг. ствол</option><option value="3">Полые вены</option><option value="4">Лёг. вены</option></select></p>
+<p>Правый желудочек → <select name="t2q8b"><option value="">—</option><option value="1">Аорта</option><option value="2">Лёг. ствол</option><option value="3">Полые вены</option><option value="4">Лёг. вены</option></select></p>
+<p>Правое предсердие ← <select name="t2q8c"><option value="">—</option><option value="1">Аорта</option><option value="2">Лёг. ствол</option><option value="3">Полые вены</option><option value="4">Лёг. вены</option></select></p>
+<p>Левое предсердие ← <select name="t2q8d"><option value="">—</option><option value="1">Аорта</option><option value="2">Лёг. ствол</option><option value="3">Полые вены</option><option value="4">Лёг. вены</option></select></p>
+</div>
+
+<div class="qb" id="t2q9">
+<p class="qt">9. Этапы свёртывания крови (1–4):</p>
+<p>Образование тромба — <select name="t2q9a"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option></select></p>
+<p>Повреждение сосуда — <select name="t2q9b"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option></select></p>
+<p>Фибриноген → фибрин — <select name="t2q9c"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option></select></p>
+<p>Тромбоциты прилипают — <select name="t2q9d"><option value="">№</option><option>1</option><option>2</option><option>3</option><option>4</option></select></p>
+</div>
+
+<div class="qb" id="t2q10">
+<p class="qt">10. Лёгочные артерии (малый круг) несут:</p>
+<label><input type="radio" name="t2q10" value="0"> Артериальную к лёгким</label>
+<label><input type="radio" name="t2q10" value="1"> Венозную к лёгким</label>
+<label><input type="radio" name="t2q10" value="2"> Артериальную от лёгких</label>
+<label><input type="radio" name="t2q10" value="3"> Венозную от лёгких</label>
+</div>
+
+<div class="tbtn">
+<button type="button" class="btn bp" onclick="chk2()">✅ Проверить</button>
+<button type="button" class="btn bs" onclick="rst('f2','r2')">🔄 Сбросить</button>
+</div>
+<div id="r2" class="tres"></div>
+</form>
+</div>
+</div><!-- end s2 -->
+
+
+<!-- ЗАГЛУШКИ 3-5 -->
+<div class="sec s3" id="s3">
+<div class="sec-head">🫁 Раздел 3. Дыхательная система</div>
+<p style="padding:40px;text-align:center;color:#7f8c8d;font-size:1.15rem;">⏳ Напишите <strong>«продолжай»</strong> для получения разделов 3–5 и дополнительных блоков.</p>
+</div>
+<div class="sec s4" id="s4">
+<div class="sec-head">🧠 Раздел 4. Нервная система</div>
+<p style="padding:40px;text-align:center;color:#7f8c8d;font-size:1.15rem;">⏳ Напишите <strong>«продолжай»</strong></p>
+</div>
+<div class="sec s5" id="s5">
+<div class="sec-head">🍽️ Раздел 5. Пищеварительная система</div>
+<p style="padding:40px;text-align:center;color:#7f8c8d;font-size:1.15rem;">⏳ Напишите <strong>«продолжай»</strong></p>
+</div>
+
+</div><!-- end main -->
+
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// Back to top
+window.addEventListener('scroll',function(){
+  document.getElementById('btt').style.display=window.scrollY>400?'block':'none';
+});
+
+// Checkboxes (localStorage)
+function sChk(cb){localStorage.setItem(cb.dataset.key,cb.checked);uProg();}
+function lChk(){
+  document.querySelectorAll('.pchk input').forEach(function(cb){
+    if(localStorage.getItem(cb.dataset.key)==='true')cb.checked=true;
+  });
+  uProg();
+}
+function uProg(){
+  var d=0;
+  ['s1','s2','s3','s4','s5'].forEach(function(s){
+    if(localStorage.getItem(s+'-st')==='true')d++;
+  });
+  document.getElementById('pTxt').textContent=d+' из 5';
+  document.getElementById('pFill').style.width=(d/5*100)+'%';
+}
+lChk();
+
+// Reset test
+function rst(fid,rid){
+  var f=document.getElementById(fid);f.reset();
+  f.querySelectorAll('.qb').forEach(function(q){
+    q.classList.remove('ok','no');
+    var c=q.querySelector('.corr');if(c)c.remove();
+    var e=q.querySelector('.expl');if(e)e.remove();
+  });
+  document.getElementById(rid).innerHTML='';
+}
+
+// Helpers
+function addC(id,t){
+  var b=document.getElementById(id);
+  if(!b.querySelector('.corr')){var d=document.createElement('div');d.className='corr';d.innerHTML='✅ '+t;b.appendChild(d);}
+}
+function addE(id,t){
+  var b=document.getElementById(id);
+  if(!b.querySelector('.expl')){var d=document.createElement('div');d.className='expl';d.innerHTML=t;b.appendChild(d);}
+}
+function sRes(rid,s,t){
+  var m='';
+  if(s<=3)m='📖 Повтори материал!';
+  else if(s<=6)m='👍 Хорошо, но есть над чем работать.';
+  else if(s<=8)m='🎉 Отлично!';
+  else m='🏆 Превосходно! Готов к контрольной!';
+  var el=document.getElementById(rid);
+  el.innerHTML='Правильно: <strong>'+s+' из '+t+'</strong><br>'+m;
+  el.style.background=s<=3?'#fadbd8':s<=6?'#fef9e7':'#d5f5e3';
+}
+
+// Radio helper
+function rv(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
+function sv(n){return document.querySelector('[name="'+n+'"]').value;}
+
+// TEST 1
+function chk1(){
+  var s=0,t=10;
+  // 1: correct=2
+  var b,v;
+  b='t1q1';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Выделительная');}
+  addE(b,'Опорная, двигательная, защитная, кроветворная — да. Выделительная — нет (это почки).');
+
+  b='t1q2';v=rv(b);if(v==='1'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'7');}
+  addE(b,'У всех млекопитающих 7 шейных позвонков.');
+
+  b='t1q3';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Трубчатые');}
+  addE(b,'Бедренная — длинная трубчатая кость с полостью.');
+
+  b='t1q4';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Надкостница');}
+  addE(b,'Надкостница содержит остеобласты → рост в толщину, восстановление.');
+
+  b='t1q5';v=rv(b);if(v==='1'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Гибкой и эластичной');}
+  addE(b,'Без минералов (Ca, P) остаётся оссеин — гибкая «резиновая» кость.');
+
+  b='t1q6';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Поперечно-полосатая скелетная');}
+  addE(b,'Только скелетные мышцы управляются сознательно.');
+
+  // 7 matching
+  b='t1q7';
+  if(sv('t1q7a')==='1'&&sv('t1q7b')==='2'&&sv('t1q7c')==='3'){document.getElementById(b).classList.add('ok');s++;}
+  else{document.getElementById(b).classList.add('no');addC(b,'Череп→неподвижное, Позвонки→полуподвижное, Колено→подвижное');}
+  addE(b,'Швы черепа неподвижны, диски позвонков полуподвижны, сустав подвижен.');
+
+  // 8 matching
+  b='t1q8';
+  if(sv('t1q8a')==='1'&&sv('t1q8b')==='2'&&sv('t1q8c')==='3'){document.getElementById(b).classList.add('ok');s++;}
+  else{document.getElementById(b).classList.add('no');addC(b,'Хрящ→трение↓, Связки→укрепление, Жидкость→смазка');}
+  addE(b,'Хрящ снижает трение, связки держат кости, жидкость — смазка и питание.');
+
+  // 9 order
+  b='t1q9';
+  if(sv('t1q9a')==='4'&&sv('t1q9b')==='1'&&sv('t1q9c')==='3'&&sv('t1q9d')==='5'&&sv('t1q9e')==='2'){document.getElementById(b).classList.add('ok');s++;}
+  else{document.getElementById(b).classList.add('no');addC(b,'Шейный(1)→Грудной(2)→Поясничный(3)→Крестцовый(4)→Копчиковый(5)');}
+  addE(b,'Сверху вниз: Ш(7) → Г(12) → П(5) → К(5) → Ко(4-5).');
+
+  // 10
+  b='t1q10';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Два сустава — выше и ниже');}
+  addE(b,'Шина обездвиживает кость вместе с двумя соседними суставами.');
+
+  sRes('r1',s,t);
+}
+
+// TEST 2
+function chk2(){
+  var s=0,t=10,b,v;
+
+  b='t2q1';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Эритроциты');}
+  addE(b,'Эритроциты содержат гемоглобин → переносят O₂.');
+
+  b='t2q2';v=rv(b);if(v==='1'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Мечников');}
+  addE(b,'И.И. Мечников — Нобелевская премия 1908 за открытие фагоцитоза.');
+
+  b='t2q3';v=rv(b);if(v==='1'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Аорту');}
+  addE(b,'Левый желудочек → аорта = начало большого круга.');
+
+  b='t2q4';v=rv(b);if(v==='1'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'120/80');}
+  addE(b,'120 — систолическое, 80 — диастолическое. Норма для взрослого.');
+
+  b='t2q5';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Выше раны');}
+  addE(b,'Артериальная кровь идёт от сердца → жгут между раной и сердцем.');
+
+  b='t2q6';v=rv(b);if(v==='2'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Вакцинация');}
+  addE(b,'Вакцина = искусственный + активный (организм сам вырабатывает антитела).');
+
+  b='t2q7';
+  if(sv('t2q7a')==='1'&&sv('t2q7b')==='2'&&sv('t2q7c')==='3'){document.getElementById(b).classList.add('ok');s++;}
+  else{document.getElementById(b).classList.add('no');addC(b,'Эритроциты→O₂, Лейкоциты→фагоцитоз, Тромбоциты→свёртывание');}
+  addE(b,'Каждый элемент — своя функция.');
+
+  b='t2q8';
+  if(sv('t2q8a')==='1'&&sv('t2q8b')==='2'&&sv('t2q8c')==='3'&&sv('t2q8d')==='4'){document.getElementById(b).classList.add('ok');s++;}
+  else{document.getElementById(b).classList.add('no');addC(b,'ЛЖ→Аорта, ПЖ→Лёг.ствол, ПП←Полые вены, ЛП←Лёг.вены');}
+  addE(b,'Левая половина — большой круг (аорта, лёг.вены). Правая — малый (лёг.ствол, полые вены).');
+
+  b='t2q9';
+  if(sv('t2q9a')==='4'&&sv('t2q9b')==='1'&&sv('t2q9c')==='3'&&sv('t2q9d')==='2'){document.getElementById(b).classList.add('ok');s++;}
+  else{document.getElementById(b).classList.add('no');addC(b,'1)Повреждение → 2)Тромбоциты → 3)Фибрин → 4)Тромб');}
+  addE(b,'Каскад: повреждение → тромбоциты прилипают → фибриноген→фибрин → тромб.');
+
+  b='t2q10';v=rv(b);if(v==='1'){document.getElementById(b).classList.add('ok');s++;}else{document.getElementById(b).classList.add('no');addC(b,'Венозную к лёгким');}
+  addE(b,'Лёгочные артерии — ОТ сердца, но несут венозную кровь! Типичный вопрос на экзамене.');
+
+  sRes('r2',s,t);
+}
+
+// Mobile sidebar close on link
+document.querySelectorAll('.sidebar nav a').forEach(function(a){
+  a.addEventListener('click',function(){
+    if(window.innerWidth<=900)document.querySelector('.sidebar').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>

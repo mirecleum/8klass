@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Учебный план — Аттестация 8 класс</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2235;
+            --bg-card-hover: #1f2a40;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-pink: #ec4899;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --border-light: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+            animation: headerGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes headerGlow {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10%, 10%); }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        /* Progress bar */
+        .progress-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-section h3 {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-container {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            height: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            border-radius: 12px;
+            width: 0%;
+            transition: width 1.5s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.85em;
+            color: var(--text-muted);
+        }
+
+        /* Day structure */
+        .day-structure {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+        }
+
+        .day-structure h2 {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .day-structure h2 .emoji {
+            font-size: 1.3em;
+        }
+
+        .structure-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+
+        .structure-table th {
+            text-align: left;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .structure-table td {
+            padding: 12px 16px;
+            background: var(--bg-primary);
+            font-size: 0.95em;
+        }
+
+        .structure-table tr td:first-child {
+            border-radius: 8px 0 0 8px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            white-space: nowrap;
+        }
+
+        .structure-table tr td:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .structure-table .block-name {
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        /* Subjects grid */
+        .subjects-section {
+            margin-bottom: 40px;
+        }
+
+        .subjects-section h2 {
+            font-size: 1.6em;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .subject-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--card-accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--card-accent);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px var(--card-glow);
+        }
+
+        .subject-card:hover::before {
+            opacity: 1;
+        }
+
+        .subject-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+            background: var(--icon-bg);
+        }
+
+        .subject-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .subject-name {
+            font-weight: 700;
+            font-size: 1.05em;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .subject-files {
+            font-size: 0.82em;
+            color: var(--text-muted);
+        }
+
+        .subject-arrow {
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+        }
+
+        .subject-card:hover .subject-arrow {
+            color: var(--card-accent);
+            transform: translateX(4px);
+        }
+
+        /* Color themes for subjects */
+        .subject-card[data-subject="math"] {
+            --card-accent: #3b82f6;
+            --card-glow: rgba(59, 130, 246, 0.15);
+            --icon-bg: rgba(59, 130, 246, 0.15);
+        }
+        .subject-card[data-subject="russian"] {
+            --card-accent: #ef4444;
+            --card-glow: rgba(239, 68, 68, 0.15);
+            --icon-bg: rgba(239, 68, 68, 0.15);
+        }
+        .subject-card[data-subject="chemistry"] {
+            --card-accent: #10b981;
+            --card-glow: rgba(16, 185, 129, 0.15);
+            --icon-bg: rgba(16, 185, 129, 0.15);
+        }
+        .subject-card[data-subject="physics"] {
+            --card-accent: #f59e0b;
+            --card-glow: rgba(245, 158, 11, 0.15);
+            --icon-bg: rgba(245, 158, 11, 0.15);
+        }
+        .subject-card[data-subject="biology"] {
+            --card-accent: #22c55e;
+            --card-glow: rgba(34, 197, 94, 0.15);
+            --icon-bg: rgba(34, 197, 94, 0.15);
+        }
+        .subject-card[data-subject="history"] {
+            --card-accent: #a855f7;
+            --card-glow: rgba(168, 85, 247, 0.15);
+            --icon-bg: rgba(168, 85, 247, 0.15);
+        }
+        .subject-card[data-subject="geography"] {
+            --card-accent: #06b6d4;
+            --card-glow: rgba(6, 182, 212, 0.15);
+            --icon-bg: rgba(6, 182, 212, 0.15);
+        }
+        .subject-card[data-subject="english"] {
+            --card-accent: #ec4899;
+            --card-glow: rgba(236, 72, 153, 0.15);
+            --icon-bg: rgba(236, 72, 153, 0.15);
+        }
+        .subject-card[data-subject="info"] {
+            --card-accent: #6366f1;
+            --card-glow: rgba(99, 102, 241, 0.15);
+            --icon-bg: rgba(99, 102, 241, 0.15);
+        }
+        .subject-card[data-subject="literature"] {
+            --card-accent: #f97316;
+            --card-glow: rgba(249, 115, 22, 0.15);
+            --icon-bg: rgba(249, 115, 22, 0.15);
+        }
+        .subject-card[data-subject="social"] {
+            --card-accent: #14b8a6;
+            --card-glow: rgba(20, 184, 166, 0.15);
+            --icon-bg: rgba(20, 184, 166, 0.15);
+        }
+        .subject-card[data-subject="geometry"] {
+            --card-accent: #0ea5e9;
+            --card-glow: rgba(14, 165, 233, 0.15);
+            --icon-bg: rgba(14, 165, 233, 0.15);
+        }
+        .subject-card[data-subject="obzh"] {
+            --card-accent: #64748b;
+            --card-glow: rgba(100, 116, 139, 0.15);
+            --icon-bg: rgba(100, 116, 139, 0.15);
+        }
+
+        /* Week schedule */
+        .week-section {
+            margin-bottom: 32px;
+        }
+
+        .week-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .week-header h2 {
+            font-size: 1.4em;
+            margin: 0;
+        }
+
+        .week-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .week-1 .week-badge { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .week-2 .week-badge { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .week-3 .week-badge { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .week-4 .week-badge { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+        .week-toggle {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        .week-toggle.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .week-content {
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .schedule-table th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.8em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .schedule-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92em;
+            transition: background 0.2s ease;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-table tr:hover td {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .schedule-table .day-cell {
+            font-weight: 700;
+            color: var(--accent-blue);
+            white-space: nowrap;
+        }
+
+        .schedule-table .control-row {
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .schedule-table .control-row .day-cell {
+            color: var(--accent-orange);
+        }
+
+        .schedule-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .tag-theory { background: rgba(59, 130, 246, 0.1); color: #60a5fa; }
+        .tag-practice { background: rgba(16, 185, 129, 0.1); color: #34d399; }
+        .tag-test { background: rgba(245, 158, 11, 0.1); color: #fbbf24; }
+        .tag-review { background: rgba(168, 85, 247, 0.1); color: #c084fc; }
+
+        /* Checklist */
+        .checklist-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+        }
+
+        .checklist-section h2 {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            border: 2px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            margin-top: 1px;
+        }
+
+        .checklist-item input:checked + .checkmark {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .checklist-item input:checked + .checkmark::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .checklist-item input:checked ~ .checklist-text {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .checklist-text {
+            font-size: 0.95em;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Current time indicator */
+        .current-time {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-table {
+                font-size: 0.85em;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 10px 8px;
+            }
+
+            .current-time {
+                display: none;
+            }
+
+            .day-structure {
+                padding: 16px;
+                overflow-x: auto;
+            }
+        }
+
+        /* Subject link within schedule */
+        .schedule-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .schedule-link:hover {
+            color: var(--accent-blue);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+            margin: 40px 0;
+        }
+
+        /* Quick nav */
+        .quick-nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .quick-nav a {
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .quick-nav a:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+            border-color: var(--accent-blue);
+        }
+
+        /* Multi-page subject */
+        .subject-pages {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .page-link {
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75em;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .page-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-primary);
+            border-color: var(--border-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="current-time" id="currentTime">
+        <span class="time-dot"></span>
+        <span id="timeDisplay">--:--</span>
+    </div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 Учебный план подготовки к аттестации</h1>
+            <p>8 класс · 4 недели · 16 предметов</p>
+        </header>
+
+        <!-- Quick Navigation -->
+        <nav class="quick-nav">
+            <a href="#subjects">📖 Предметы</a>
+            <a href="#structure">🕐 Структура дня</a>
+            <a href="#week1">Неделя 1</a>
+            <a href="#week2">Неделя 2</a>
+            <a href="#week3">Неделя 3</a>
+            <a href="#week4">Неделя 4</a>
+            <a href="#checklist">✅ Чеклист</a>
+        </nav>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <h3>📊 Общий прогресс подготовки</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressLabel">Неделя 1 из 4</span>
+                <span id="progressPercent">0%</span>
+            </div>
+        </div>
+
+        <!-- Subjects -->
+        <section class="subjects-section" id="subjects">
+            <h2>📖 Учебные материалы по дисциплинам</h2>
+            <div class="subjects-grid">
+
+                <!-- Алгебра -->
+                <a href="algebra_8.html" class="subject-card" data-subject="math">
+                    <div class="subject-icon">🔢</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Алгебра</div>
+                        <div class="subject-files">algebra_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- Геометрия -->
+                <a href="geometry_8.html" class="subject-card" data-subject="geometry">
+                    <div class="subject-icon">📐</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Геометрия</div>
+                        <div class="subject-files">geometry_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- Русский язык -->
+                <a href="russian_8.html" class="subject-card" data-subject="russian">
+                    <div class="subject-icon">✍️</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Русский язык</div>
+                        <div class="subject-files">russian_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- Литература -->
+                <a href="literatura_8.html" class="subject-card" data-subject="literature">
+                    <div class="subject-icon">📖</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Литература</div>
+                        <div class="subject-files">literatura_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- Физика -->
+                <a href="fizika_8.html" class="subject-card" data-subject="physics">
+                    <div class="subject-icon">⚡</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Физика</div>
+                        <div class="subject-files">fizika_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- Химия -->
+                <a href="himia_8.html" class="subject-card" data-subject="chemistry">
+                    <div class="subject-icon">🧪</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Химия</div>
+                        <div class="subject-files">himia_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- Биология -->
+                <a href="biologia_8.html" class="subject-card" data-subject="biology">
+                    <div class="subject-icon">🧬</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Биология</div>
+                        <div class="subject-files">biologia_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- История -->
+                <a href="history_8.html" class="subject-card" data-subject="history">
+                    <div class="subject-icon">🏛️</div>
+                    <div class="subject-info">
+                        <div class="subject-name">История</div>
+                        <div class="subject-files">history_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- География -->
+                <a href="geografia_8.html" class="subject-card" data-subject="geography">
+                    <div class="subject-icon">🌍</div>
+                    <div class="subject-info">
+                        <div class="subject-name">География</div>
+                        <div class="subject-files">geografia_8.html</div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </a>
+
+                <!-- Английский язык -->
+                <div class="subject-card" data-subject="english" style="cursor: default;">
+                    <div class="subject-icon">🇬🇧</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Английский язык</div>
+                        <div class="subject-files">3 раздела</div>
+                        <div class="subject-pages">
+                            <a href="english_8.html" class="page-link">Часть 1</a>
+                            <a href="english_8_2.html" class="page-link">Часть 2</a>
+                            <a href="english_8_3.html" class="page-link">Часть 3</a>
+                        </div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </div>
+
+                <!-- Обществознание -->
+                <div class="subject-card" data-subject="social" style="cursor: default;">
+                    <div class="subject-icon">⚖️</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Обществознание</div>
+                        <div class="subject-files">4 раздела</div>
+                        <div class="subject-pages">
+                            <a href="obshestvo_8.html" class="page-link">Часть 1</a>
+                            <a href="obshestvo_8_2.html" class="page-link">Часть 2</a>
+                            <a href="obshestvo_8_3.html" class="page-link">Часть 3</a>
+                            <a href="obshestvo_8_4.html" class="page-link">Часть 4</a>
+                        </div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </div>
+
+                <!-- Информатика -->
+                <div class="subject-card" data-subject="info" style="cursor: default;">
+                    <div class="subject-icon">💻</div>
+                    <div class="subject-info">
+                        <div class="subject-name">Информатика</div>
+                        <div class="subject-files">4 раздела</div>
+                        <div class="subject-pages">
+                            <a href="info_8.html" class="page-link">Часть 1</a>
+                            <a href="info_8_2.html" class="page-link">Часть 2</a>
+                            <a href="info_8_3.html" class="page-link">Часть 3</a>
+                            <a href="info_8_4.html" class="page-link">Часть 4</a>
+                        </div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </div>
+
+                <!-- ОБЖ -->
+                <div class="subject-card" data-subject="obzh" style="cursor: default;">
+                    <div class="subject-icon">🛡️</div>
+                    <div class="subject-info">
+                        <div class="subject-name">ОБЖ</div>
+                        <div class="subject-files">2 раздела</div>
+                        <div class="subject-pages">
+                            <a href="obzh_8.html" class="page-link">Часть 1</a>
+                            <a href="obzh_8_2.html" class="page-link">Часть 2</a>
+                        </div>
+                    </div>
+                    <span class="subject-arrow">→</span>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Day Structure -->
+        <section class="day-structure" id="structure">
+            <h2><span class="emoji">🕐</span> Структура учебного дня</h2>
+            <table class="structure-table">
+                <thead>
+                    <tr>
+                        <th>Время</th>
+                        <th>Блок</th>
+                        <th>Содержание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>9:00–9:15</td>
+                        <td><span class="block-name">🧠 Разминка</span></td>
+                        <td>Повторение вчерашнего (карточки, тест 10 вопросов)</td>
+                    </tr>
+                    <tr>
+                        <td>9:15–11:15</td>
+                        <td><span class="block-name">📘 Блок 1</span></td>
+                        <td>Основной предмет №1 (теория + практика)</td>
+                    </tr>
+                    <tr>
+                        <td>11:15–11:45</td>
+                        <td><span class="block-name">☕ Перерыв</span></td>
+                        <td>Прогулка, перекус</td>
+                    </tr>
+                    <tr>
+                        <td>11:45–13:45</td>
+                        <td><span class="block-name">📗 Блок 2</span></td>
+                        <td>Основной предмет №2 (теория + практика)</td>
+                    </tr>
+                    <tr>
+                        <td>13:45–14:30</td>
+                        <td><span class="block-name">🍽️ Обед</span></td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>14:30–16:00</td>
+                        <td><span class="block-name">📙 Блок 3</span></td>
+                        <td>Лёгкий/дополнительный предмет или практика</td>
+                    </tr>
+                    <tr>
+                        <td>16:00–16:15</td>
+                        <td><span class="block-name">📊 Итог дня</span></td>
+                        <td>Мини-тест, фиксация непонятого</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- WEEK 1 -->
+        <section class="week-section week-1" id="week1">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <span class="week-toggle">▼</span>
+                <h2>Неделя 1</h2>
+                <span class="week-badge">Ядро — точные науки + русский язык</span>
+            </div>
+            <div class="week-content">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>День</th>
+                            <th>Блок 1 (9:15–11:15)</th>
+                            <th>Блок 2 (11:45–13:45)</th>
+                            <th>Блок 3 (14:30–16:00)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="day-cell">Пн</td>
+                            <td><a href="algebra_8.html" class="schedule-link">Алгебра</a></td>
+                            <td><a href="himia_8.html" class="schedule-link">Химия</a></td>
+                            <td><a href="info_8.html" class="schedule-link">Информатика</a></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Вт</td>
+                            <td><a href="russian_8.html" class="schedule-link">Русский язык</a></td>
+                            <td><a href="geometry_8.html" class="schedule-link">Геометрия</a></td>
+                            <td><a href="literatura_8.html" class="schedule-link">Литература</a> <span class="schedule-tag tag-theory">чтение</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Ср</td>
+                            <td><a href="fizika_8.html" class="schedule-link">Физика</a></td>
+                            <td><a href="algebra_8.html" class="schedule-link">Алгебра</a></td>
+                            <td><a href="himia_8.html" class="schedule-link">Химия</a> <span class="schedule-tag tag-practice">задачи</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Чт</td>
+                            <td><a href="himia_8.html" class="schedule-link">Химия</a></td>
+                            <td><a href="russian_8.html" class="schedule-link">Русский язык</a></td>
+                            <td><a href="geometry_8.html" class="schedule-link">Геометрия</a> <span class="schedule-tag tag-practice">задачи</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Пт</td>
+                            <td><a href="algebra_8.html" class="schedule-link">Алгебра</a></td>
+                            <td><a href="fizika_8.html" class="schedule-link">Физика</a></td>
+                            <td><a href="russian_8.html" class="schedule-link">Русский язык</a> <span class="schedule-tag tag-test">тесты</span></td>
+                        </tr>
+                        <tr class="control-row">
+                            <td class="day-cell">Сб</td>
+                            <td>📝 <strong>КОНТРОЛЬНЫЙ СРЕЗ №1</strong><br><small>алгебра, химия, русский</small></td>
+                            <td><a href="geometry_8.html" class="schedule-link">Геометрия</a> <span class="schedule-tag tag-practice">задачи</span></td>
+                            <td><span class="schedule-tag tag-review">Разбор ошибок</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- WEEK 2 -->
+        <section class="week-section week-2" id="week2">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <span class="week-toggle">▼</span>
+                <h2>Неделя 2</h2>
+                <span class="week-badge">Естественные + гуманитарные науки</span>
+            </div>
+            <div class="week-content">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>День</th>
+                            <th>Блок 1 (9:15–11:15)</th>
+                            <th>Блок 2 (11:45–13:45)</th>
+                            <th>Блок 3 (14:30–16:00)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="day-cell">Пн</td>
+                            <td><a href="biologia_8.html" class="schedule-link">Биология</a> <small>(анатомия)</small></td>
+                            <td><a href="history_8.html" class="schedule-link">История России</a></td>
+                            <td><a href="geografia_8.html" class="schedule-link">География</a></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Вт</td>
+                            <td><a href="fizika_8.html" class="schedule-link">Физика</a> <span class="schedule-tag tag-review">закрепление</span></td>
+                            <td><a href="english_8.html" class="schedule-link">Английский язык</a></td>
+                            <td><a href="obshestvo_8.html" class="schedule-link">Обществознание</a></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Ср</td>
+                            <td><a href="biologia_8.html" class="schedule-link">Биология</a></td>
+                            <td><a href="geografia_8.html" class="schedule-link">География</a></td>
+                            <td><a href="history_8.html" class="schedule-link">История</a> <small>(Всеобщая)</small></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Чт</td>
+                            <td><a href="english_8.html" class="schedule-link">Английский язык</a></td>
+                            <td><a href="obshestvo_8.html" class="schedule-link">Обществознание</a></td>
+                            <td><a href="literatura_8.html" class="schedule-link">Литература</a></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Пт</td>
+                            <td><a href="history_8.html" class="schedule-link">История</a></td>
+                            <td><a href="biologia_8.html" class="schedule-link">Биология</a></td>
+                            <td><a href="english_8.html" class="schedule-link">Английский</a> <span class="schedule-tag tag-test">тесты</span></td>
+                        </tr>
+                        <tr class="control-row">
+                            <td class="day-cell">Сб</td>
+                            <td>📝 <strong>КОНТРОЛЬНЫЙ СРЕЗ №2</strong><br><small>биология, история, география, англ.</small></td>
+                            <td><span class="schedule-tag tag-review">Разбор ошибок</span></td>
+                            <td><a href="literatura_8.html" class="schedule-link">Литература</a> <span class="schedule-tag tag-theory">чтение</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- WEEK 3 -->
+        <section class="week-section week-3" id="week3">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <span class="week-toggle">▼</span>
+                <h2>Неделя 3</h2>
+                <span class="week-badge">Второй проход + добивка лёгких</span>
+            </div>
+            <div class="week-content">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>День</th>
+                            <th>Блок 1 (9:15–11:15)</th>
+                            <th>Блок 2 (11:45–13:45)</th>
+                            <th>Блок 3 (14:30–16:00)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="day-cell">Пн</td>
+                            <td><a href="algebra_8.html" class="schedule-link">Алгебра</a> <small>(слабые темы)</small></td>
+                            <td><a href="himia_8.html" class="schedule-link">Химия</a> <small>(слабые темы)</small></td>
+                            <td><a href="obzh_8.html" class="schedule-link">ОБЖ</a> <small>(весь курс)</small></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Вт</td>
+                            <td><a href="fizika_8.html" class="schedule-link">Физика</a> <small>(слабые темы)</small></td>
+                            <td><a href="russian_8.html" class="schedule-link">Русский язык</a> <small>(слабые темы)</small></td>
+                            <td>Технология + Физкультура <small>(теория)</small></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Ср</td>
+                            <td><a href="geometry_8.html" class="schedule-link">Геометрия</a> <small>(слабые темы)</small></td>
+                            <td><a href="biologia_8.html" class="schedule-link">Биология</a> <span class="schedule-tag tag-review">повторение</span></td>
+                            <td>Музыка / ИЗО <small>(весь курс)</small></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Чт</td>
+                            <td><a href="info_8.html" class="schedule-link">Информатика</a> <small>(углублённо)</small></td>
+                            <td><a href="english_8.html" class="schedule-link">Английский язык</a></td>
+                            <td><a href="geografia_8.html" class="schedule-link">География</a> <span class="schedule-tag tag-review">повторение</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Пт</td>
+                            <td><a href="history_8.html" class="schedule-link">История</a> <span class="schedule-tag tag-review">повторение</span></td>
+                            <td><a href="obshestvo_8.html" class="schedule-link">Обществознание</a> <span class="schedule-tag tag-review">повторение</span></td>
+                            <td><a href="literatura_8.html" class="schedule-link">Литература</a> <small>(финальная подготовка)</small></td>
+                        </tr>
+                        <tr class="control-row">
+                            <td class="day-cell">Сб</td>
+                            <td>📝 <strong>КОНТРОЛЬНЫЙ СРЕЗ №3</strong><br><small>полная имитация аттестации по ВСЕМ предметам</small></td>
+                            <td>—</td>
+                            <td><span class="schedule-tag tag-review">Разбор ошибок</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- WEEK 4 -->
+        <section class="week-section week-4" id="week4">
+            <div class="week-header" onclick="toggleWeek(this)">
+                <span class="week-toggle">▼</span>
+                <h2>Неделя 4</h2>
+                <span class="week-badge">Финальная шлифовка и сдача</span>
+            </div>
+            <div class="week-content">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>День</th>
+                            <th>Блок 1 (9:15–11:15)</th>
+                            <th>Блок 2 (11:45–13:45)</th>
+                            <th>Блок 3 (14:30–16:00)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="day-cell">Пн</td>
+                            <td>Разбор слабых мест<br><small>алгебра, химия, физика</small></td>
+                            <td><a href="russian_8.html" class="schedule-link">Русский</a> + <a href="literatura_8.html" class="schedule-link">литература</a> <small>(финал)</small></td>
+                            <td>🃏 Карточки повторения по всем предметам</td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Вт</td>
+                            <td><a href="biologia_8.html" class="schedule-link">Биология</a> + <a href="geografia_8.html" class="schedule-link">география</a> <small>(финал)</small></td>
+                            <td><a href="history_8.html" class="schedule-link">История</a> + <a href="obshestvo_8.html" class="schedule-link">обществознание</a> <small>(финал)</small></td>
+                            <td><a href="english_8.html" class="schedule-link">Английский</a> + <a href="info_8.html" class="schedule-link">информатика</a> <small>(финал)</small></td>
+                        </tr>
+                        <tr class="control-row">
+                            <td class="day-cell">Ср</td>
+                            <td>📝 <strong>ГЕНЕРАЛЬНАЯ РЕПЕТИЦИЯ</strong><br><small>полный пробный тест по формату аттестации</small></td>
+                            <td>—</td>
+                            <td><span class="schedule-tag tag-review">Разбор ошибок</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day-cell">Чт</td>
+                            <td>Точечная доработка по результатам репетиции</td>
+                            <td>Отдых / лёгкое повторение</td>
+                            <td>—</td>
+                        </tr>
+                        <tr class="control-row">
+                            <td class="day-cell">Пт–Сб</td>
+                            <td colspan="3" style="text-align: center; font-size: 1.1em;">
+                                🎯 <strong>СДАЧА АТТЕСТАЦИИ</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Checklist -->
+        <section class="checklist-section" id="checklist">
+            <h2>✅ Итоговый чеклист «Готовность к аттестации»</h2>
+
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span class="checkmark"></span>
+                <span class="checklist-text">Пройдены ключевые темы по всем 16 предметам</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span class="checkmark"></span>
+                <span class="checklist-text">Проведены 3 контрольных среза + 1 генеральная репетиция</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span class="checkmark"></span>
+                <span class="checklist-text">По всем предметам результат пробных тестов ≥ 70%</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span class="checkmark"></span>
+                <span class="checklist-text">Зарегистрирован аккаунт на платформе аттестации, проверен доступ, интернет, оборудование</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span class="checkmark"></span>
+                <span class="checklist-text">Ученик знает формат (количество вопросов, время, можно ли вернуться к вопросу)</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span class="checkmark"></span>
+                <span class="checklist-text">Заготовлены черновики, ручка, калькулятор (если разрешён), таблица Менделеева (если разрешена)</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" onchange="updateProgress()">
+                <span class="checkmark"></span>
+                <span class="checklist-text">Последний день перед экзаменом — лёгкое повторение (карточки), ранний отсыпной вечер</span>
+            </label>
+        </section>
+
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+    <script>
+        // Update clock
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('timeDisplay').textContent = `${h}:${m}`;
+        }
+        updateTime();
+        setInterval(updateTime, 30000);
+
+        // Toggle week sections
+        function toggleWeek(header) {
+            const content = header.nextElementSibling;
+            const toggle = header.querySelector('.week-toggle');
+
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                toggle.classList.add('collapsed');
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                toggle.classList.remove('collapsed');
+            }
+        }
+
+        // Initialize all weeks as open
+        document.querySelectorAll('.week-content').forEach(el => {
+            el.style.maxHeight = el.scrollHeight + 'px';
+        });
+
+        // Scroll to top button
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTop');
+            if (window.scrollY > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        // Progress bar based on checklist
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            const total = checkboxes.length;
+            let checked = 0;
+            checkboxes.forEach(cb => { if (cb.checked) checked++; });
+            const pct = Math.round((checked / total) * 100);
+
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressPercent').textContent = pct + '%';
+
+            if (pct === 100) {
+                document.getElementById('progressLabel').textContent = '🎉 Всё готово к аттестации!';
+            } else if (pct >= 70) {
+                document.getElementById('progressLabel').textContent = 'Почти готово! Осталось немного';
+            } else if (pct >= 40) {
+                document.getElementById('progressLabel').textContent = 'Хороший прогресс, продолжаем';
+            } else {
+                document.getElementById('progressLabel').textContent = 'Неделя 1 из 4';
+            }
+
+            // Save to localStorage
+            const state = [];
+            checkboxes.forEach(cb => state.push(cb.checked));
+            localStorage.setItem('checklist_state', JSON.stringify(state));
+        }
+
+        // Load checklist state from localStorage
+        function loadChecklistState() {
+            const saved = localStorage.getItem('checklist_state');
+            if (saved) {
+                const state = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+                state.forEach((checked, i) => {
+                    if (checkboxes[i]) checkboxes[i].checked = checked;
+                });
+                updateProgress();
+            }
+        }
+        loadChecklistState();
+
+        // Highlight current time block
+        function highlightCurrentBlock() {
+            const now = new Date();
+            const minutes = now.getHours() * 60 + now.getMinutes();
+
+            const blocks = [
+                { start: 540, end: 555, name: 'Разминка' },
+                { start: 555, end: 675, name: 'Блок 1' },
+                { start: 675, end: 705, name: 'Перерыв' },
+                { start: 705, end: 825, name: 'Блок 2' },
+                { start: 825, end: 870, name: 'Обед' },
+                { start: 870, end: 960, name: 'Блок 3' },
+                { start: 960, end: 975, name: 'Итог дня' },
+            ];
+
+            const current = blocks.find(b => minutes >= b.start && minutes < b.end);
+            if (current) {
+                const timeEl = document.getElementById('currentTime');
+                timeEl.title = `Сейчас: ${current.name}`;
+            }
+        }
+        highlightCurrentBlock();
+    </script>
+
+</body>
+</html>

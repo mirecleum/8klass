@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский язык — Часть 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* HEADER */
+        .main-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .main-header p { color: #a0a0b0; font-size: 1.1em; }
+
+        .part-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #7b2ff7, #00d4ff);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* NAVIGATION */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #a0a0b0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(135deg, rgba(123,47,247,0.3), rgba(0,212,255,0.3));
+            border-color: #7b2ff7;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS */
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4em;
+            flex-shrink: 0;
+        }
+
+        .icon-blue { background: linear-gradient(135deg, #00d4ff, #0099bb); }
+        .icon-purple { background: linear-gradient(135deg, #7b2ff7, #5b1fd4); }
+        .icon-green { background: linear-gradient(135deg, #00e676, #00a854); }
+        .icon-orange { background: linear-gradient(135deg, #ff9800, #e65100); }
+        .icon-red { background: linear-gradient(135deg, #ff5252, #c50e29); }
+        .icon-pink { background: linear-gradient(135deg, #ff6b9d, #cc1460); }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .card-subtitle { color: #a0a0b0; font-size: 0.9em; margin-top: 3px; }
+
+        /* NOTEBOOK BLOCK */
+        .notebook {
+            background: linear-gradient(135deg, rgba(255,235,59,0.08), rgba(255,193,7,0.05));
+            border: 2px dashed rgba(255,193,7,0.4);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '📓 Записать в тетрадь';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            color: #000;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* GRAMMAR TABLE */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .grammar-table th {
+            background: linear-gradient(135deg, #7b2ff7, #5b1fd4);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 0.9em;
+        }
+
+        .grammar-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.9em;
+            color: #d0d0d0;
+        }
+
+        .grammar-table tr:nth-child(even) td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .grammar-table tr:hover td {
+            background: rgba(123,47,247,0.1);
+            color: white;
+        }
+
+        /* FORMULA BOX */
+        .formula {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,47,247,0.1));
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            color: #00d4ff;
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* EXAMPLE BOX */
+        .example-box {
+            background: rgba(0,230,118,0.08);
+            border-left: 4px solid #00e676;
+            border-radius: 0 8px 8px 0;
+            padding: 12px 15px;
+            margin: 8px 0;
+        }
+
+        .example-en { color: #00e676; font-weight: 600; font-size: 1em; }
+        .example-ru { color: #80cbc4; font-size: 0.9em; margin-top: 4px; }
+
+        /* SIGNAL WORDS */
+        .signal-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .signal-word {
+            background: rgba(255,152,0,0.15);
+            border: 1px solid rgba(255,152,0,0.4);
+            color: #ffb74d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        /* COMPARISON TABLE */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .comparison-item {
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .comparison-item h4 {
+            color: #00d4ff;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0,212,255,0.2);
+        }
+
+        .comparison-item p {
+            color: #b0b0c0;
+            font-size: 0.85em;
+            line-height: 1.6;
+        }
+
+        /* RULE LIST */
+        .rule-list { list-style: none; margin: 10px 0; }
+
+        .rule-list li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+            color: #c0c0d0;
+            font-size: 0.95em;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .rule-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 8px;
+            color: #7b2ff7;
+            font-size: 1.1em;
+        }
+
+        .rule-list li:last-child { border-bottom: none; }
+
+        /* VIDEO SECTION */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .video-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .video-thumb {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumb::after {
+            content: '▶';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,0,0,0.85);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.5em;
+            padding-left: 4px;
+        }
+
+        .video-info { padding: 15px; }
+        .video-title { font-weight: 600; color: #e0e0e0; font-size: 0.9em; margin-bottom: 5px; }
+        .video-desc { color: #808090; font-size: 0.8em; margin-bottom: 10px; }
+
+        .video-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .video-btn:hover {
+            background: linear-gradient(135deg, #cc0000, #990000);
+            transform: scale(1.05);
+        }
+
+        /* INTERACTIVE TEST */
+        .test-section {
+            background: linear-gradient(135deg, rgba(123,47,247,0.1), rgba(0,212,255,0.05));
+            border: 1px solid rgba(123,47,247,0.3);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .test-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .question-block {
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .question-text {
+            color: #e0e0e0;
+            font-size: 1em;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .question-num {
+            color: #7b2ff7;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 8px; }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.04);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #c0c0d0;
+            font-size: 0.95em;
+        }
+
+        .option:hover {
+            background: rgba(123,47,247,0.15);
+            border-color: rgba(123,47,247,0.4);
+            color: white;
+        }
+
+        .option.correct {
+            background: rgba(0,230,118,0.15) !important;
+            border-color: #00e676 !important;
+            color: #00e676 !important;
+        }
+
+        .option.wrong {
+            background: rgba(255,82,82,0.15) !important;
+            border-color: #ff5252 !important;
+            color: #ff5252 !important;
+        }
+
+        .option.disabled { pointer-events: none; }
+
+        .option-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85em;
+            font-weight: bold;
+            flex-shrink: 0;
+            color: #a0a0b0;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .feedback.correct-fb {
+            background: rgba(0,230,118,0.1);
+            border: 1px solid rgba(0,230,118,0.3);
+            color: #00e676;
+        }
+
+        .feedback.wrong-fb {
+            background: rgba(255,82,82,0.1);
+            border: 1px solid rgba(255,82,82,0.3);
+            color: #ff5252;
+        }
+
+        /* EXERCISE SECTION */
+        .exercise-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-badge {
+            background: linear-gradient(135deg, #00e676, #00a854);
+            color: #000;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .exercise-title { font-size: 1.1em; font-weight: 600; color: #e0e0e0; }
+
+        .fill-blank {
+            background: rgba(255,255,255,0.04);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 8px 0;
+        }
+
+        .fill-sentence { color: #d0d0d0; font-size: 0.95em; margin-bottom: 8px; }
+
+        .fill-input {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            color: white;
+            padding: 8px 14px;
+            font-size: 0.9em;
+            width: 200px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .fill-input:focus {
+            border-color: #7b2ff7;
+            background: rgba(123,47,247,0.1);
+        }
+
+        .fill-input.correct { border-color: #00e676; background: rgba(0,230,118,0.1); }
+        .fill-input.wrong { border-color: #ff5252; background: rgba(255,82,82,0.1); }
+
+        .check-btn {
+            background: linear-gradient(135deg, #7b2ff7, #5b1fd4);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .check-btn:hover {
+            background: linear-gradient(135deg, #9b4fff, #7b2ff7);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(123,47,247,0.4);
+        }
+
+        .show-answers-btn {
+            background: rgba(255,255,255,0.08);
+            color: #a0a0b0;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .show-answers-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+
+        .answers-reveal {
+            display: none;
+            background: rgba(0,212,255,0.05);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .answers-reveal.visible { display: block; }
+        .answer-item { color: #80cbc4; font-size: 0.9em; padding: 4px 0; }
+        .answer-key { color: #00d4ff; font-weight: bold; }
+
+        /* SCORE DISPLAY */
+        .score-display {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-text { color: #a0a0b0; font-size: 0.95em; margin-top: 5px; }
+
+        /* HIGHLIGHT */
+        .highlight { color: #00d4ff; font-weight: bold; }
+        .highlight-purple { color: #b39ddb; font-weight: bold; }
+        .highlight-green { color: #80cbc4; font-weight: bold; }
+        .highlight-orange { color: #ffb74d; font-weight: bold; }
+
+        /* SECTION DIVIDER */
+        .section-divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(123,47,247,0.5), transparent);
+        }
+
+        .section-divider span {
+            background: #16213e;
+            padding: 0 15px;
+            color: #7b2ff7;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            height: 8px;
+            margin: 10px 0 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #7b2ff7, #00d4ff);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+            .video-grid { grid-template-columns: 1fr; }
+            .main-header h1 { font-size: 1.8em; }
+            .nav-tab { padding: 10px 14px; font-size: 0.8em; }
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 15px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #7b2ff7, #00d4ff);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 15px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #7b2ff7;
+            border: 2px solid #00d4ff;
+        }
+
+        .timeline-title { color: #00d4ff; font-weight: 600; font-size: 0.95em; }
+        .timeline-desc { color: #b0b0c0; font-size: 0.85em; margin-top: 4px; }
+
+        /* FOOTER NAV */
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 15px;
+        }
+
+        .footer-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .footer-btn-next {
+            background: linear-gradient(135deg, #7b2ff7, #00d4ff);
+            color: white;
+        }
+
+        .footer-btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(123,47,247,0.4);
+        }
+
+        .footer-btn-prev {
+            background: rgba(255,255,255,0.08);
+            color: #a0a0b0;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .footer-btn-prev:hover { background: rgba(255,255,255,0.15); color: white; }
+
+        .passive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .passive-table th {
+            background: linear-gradient(135deg, #00a854, #007a3d);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .passive-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.9em;
+            color: #d0d0d0;
+        }
+
+        .passive-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+        .passive-table tr:hover td { background: rgba(0,230,118,0.08); }
+
+        .info-box {
+            background: rgba(0,212,255,0.05);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 12px 0;
+            color: #b0d4e0;
+            font-size: 0.9em;
+            line-height: 1.7;
+        }
+
+        .info-box strong { color: #00d4ff; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="main-header">
+        <div class="part-badge">📚 ЧАСТЬ 1 из 3</div>
+        <h1>🇬🇧 Английский язык</h1>
+        <p>Времена группы Past · Страдательный залог · Интерактивные тесты</p>
+        <div style="margin-top:15px; color:#606080; font-size:0.85em;">
+            Уровень: Pre-Intermediate / Intermediate
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" onclick="showSection('past-simple')">Past Simple</div>
+        <div class="nav-tab" onclick="showSection('past-continuous')">Past Continuous</div>
+        <div class="nav-tab" onclick="showSection('past-perfect')">Past Perfect</div>
+        <div class="nav-tab" onclick="showSection('comparison')">⚖️ Сравнение</div>
+        <div class="nav-tab" onclick="showSection('passive')">🔄 Passive Voice</div>
+        <div class="nav-tab" onclick="showSection('test1')">✏️ Тест 1</div>
+        <div class="nav-tab" onclick="showSection('videos1')">🎬 Видео</div>
+    </div>
+
+    <!-- ==================== PAST SIMPLE ==================== -->
+    <div id="past-simple" class="section active">
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-blue">⏰</div>
+                <div>
+                    <div class="card-title">Past Simple — Простое прошедшее время</div>
+                    <div class="card-subtitle">Действие завершилось в прошлом</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#ffc107; font-size:1.05em;">ОБРАЗОВАНИЕ Past Simple</strong>
+                
+                <div class="formula">
+                    ✅ Утверждение: Subject + V₂ (или V + -ed)
+                </div>
+                <div class="formula">
+                    ❌ Отрицание: Subject + did not (didn't) + V₁
+                </div>
+                <div class="formula">
+                    ❓ Вопрос: Did + Subject + V₁ + ?
+                </div>
+
+                <table class="grammar-table" style="margin-top:15px;">
+                    <tr>
+                        <th>Тип</th>
+                        <th>Формула</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td>Правильные глаголы</td>
+                        <td>V + <strong style="color:#00d4ff;">-ed</strong></td>
+                        <td>work → work<strong style="color:#00d4ff;">ed</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Неправильные глаголы</td>
+                        <td>2-я форма (II column)</td>
+                        <td>go → <strong style="color:#00e676;">went</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Verb "to be"</td>
+                        <td>was / were</td>
+                        <td>I was, they were</td>
+                    </tr>
+                </table>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 СИГНАЛЬНЫЕ СЛОВА:</strong>
+                <div class="signal-words" style="margin-top:10px;">
+                    <span class="signal-word">yesterday</span>
+                    <span class="signal-word">last week/month/year</span>
+                    <span class="signal-word">ago (2 days ago)</span>
+                    <span class="signal-word">in 2020</span>
+                    <span class="signal-word">in the morning</span>
+                    <span class="signal-word">once / twice</span>
+                </div>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 УПОТРЕБЛЕНИЕ:</strong>
+                <ul class="rule-list" style="margin-top:8px;">
+                    <li>Однократное/повторяющееся действие в прошлом</li>
+                    <li>Последовательность действий в прошлом</li>
+                    <li>Факты и состояния в прошлом</li>
+                    <li>Действие произошло в конкретный момент</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <div class="example-en">She <strong>visited</strong> London last summer.</div>
+                <div class="example-ru">Она посетила Лондон прошлым летом.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">He <strong>didn't watch</strong> TV yesterday.</div>
+                <div class="example-ru">Он не смотрел телевизор вчера.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en"><strong>Did</strong> they <strong>travel</strong> to Spain? — Yes, they did.</div>
+                <div class="example-ru">Они путешествовали в Испанию? — Да.</div>
+            </div>
+
+            <div class="section-divider"><span>Правописание</span></div>
+
+            <table class="grammar-table">
+                <tr>
+                    <th>Правило</th>
+                    <th>Пример</th>
+                    <th>Результат</th>
+                </tr>
+                <tr>
+                    <td>Обычно + ed</td>
+                    <td>work, play</td>
+                    <td>work<span class="highlight">ed</span>, play<span class="highlight">ed</span></td>
+                </tr>
+                <tr>
+                    <td>На -e → + d</td>
+                    <td>live, like</td>
+                    <td>live<span class="highlight">d</span>, like<span class="highlight">d</span></td>
+                </tr>
+                <tr>
+                    <td>Согл.+y → ied</td>
+                    <td>study, cry</td>
+                    <td>stud<span class="highlight">ied</span>, cr<span class="highlight">ied</span></td>
+                </tr>
+                <tr>
+                    <td>CVC → удвоение</td>
+                    <td>stop, plan</td>
+                    <td>sto<span class="highlight">pped</span>, pla<span class="highlight">nned</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- EXERCISE Past Simple -->
+        <div class="exercise-section">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Упражнение 1</span>
+                <span class="exercise-title">Поставьте глагол в Past Simple</span>
+            </div>
+            <p style="color:#808090; font-size:0.85em; margin-bottom:15px;">Введите правильную форму глагола и нажмите «Проверить»</p>
+
+            <div class="fill-blank">
+                <div class="fill-sentence">1. She ________ (visit) her grandmother last Sunday.</div>
+                <input type="text" class="fill-input" id="ps1" placeholder="введите форму">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">2. They ________ (not / go) to school yesterday.</div>
+                <input type="text" class="fill-input" id="ps2" placeholder="введите форму">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">3. He ________ (buy) a new phone two days ago.</div>
+                <input type="text" class="fill-input" id="ps3" placeholder="введите форму">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">4. ________ you ________ (see) that movie? (вопрос)</div>
+                <input type="text" class="fill-input" id="ps4" placeholder="Did / see">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">5. The scientists ________ (discover) a new planet in 2019.</div>
+                <input type="text" class="fill-input" id="ps5" placeholder="введите форму">
+            </div>
+
+            <br>
+            <button class="check-btn" onclick="checkPastSimple()">✅ Проверить</button>
+            <button class="show-answers-btn" onclick="toggleAnswers('ps-answers')">👁 Показать ответы</button>
+
+            <div id="ps-answers" class="answers-reveal">
+                <div class="answer-item">1. <span class="answer-key">visited</span></div>
+                <div class="answer-item">2. <span class="answer-key">didn't go</span></div>
+                <div class="answer-item">3. <span class="answer-key">bought</span></div>
+                <div class="answer-item">4. <span class="answer-key">Did / see</span></div>
+                <div class="answer-item">5. <span class="answer-key">discovered</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAST CONTINUOUS ==================== -->
+    <div id="past-continuous" class="section">
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-purple">🔄</div>
+                <div>
+                    <div class="card-title">Past Continuous — Прошедшее длительное время</div>
+                    <div class="card-subtitle">Действие было в процессе в определённый момент прошлого</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#ffc107; font-size:1.05em;">ОБРАЗОВАНИЕ Past Continuous</strong>
+
+                <div class="formula">
+                    ✅ Утверждение: Subject + was/were + V-ing
+                </div>
+                <div class="formula">
+                    ❌ Отрицание: Subject + was/were + not + V-ing
+                </div>
+                <div class="formula">
+                    ❓ Вопрос: Was/Were + Subject + V-ing + ?
+                </div>
+
+                <table class="grammar-table" style="margin-top:15px;">
+                    <tr>
+                        <th>Местоимение</th>
+                        <th>Утверждение</th>
+                        <th>Отрицание</th>
+                    </tr>
+                    <tr>
+                        <td>I / He / She / It</td>
+                        <td>I <strong style="color:#b39ddb;">was</strong> reading</td>
+                        <td>I <strong style="color:#ff5252;">wasn't</strong> reading</td>
+                    </tr>
+                    <tr>
+                        <td>You / We / They</td>
+                        <td>They <strong style="color:#b39ddb;">were</strong> playing</td>
+                        <td>They <strong style="color:#ff5252;">weren't</strong> playing</td>
+                    </tr>
+                </table>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 СИГНАЛЬНЫЕ СЛОВА:</strong>
+                <div class="signal-words" style="margin-top:10px;">
+                    <span class="signal-word">at 5 o'clock yesterday</span>
+                    <span class="signal-word">all day long</span>
+                    <span class="signal-word">at that moment</span>
+                    <span class="signal-word">while</span>
+                    <span class="signal-word">when (фон)</span>
+                </div>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 УПОТРЕБЛЕНИЕ:</strong>
+                <ul class="rule-list" style="margin-top:8px;">
+                    <li>Длительное действие в конкретный момент прошлого</li>
+                    <li>Фоновое действие (while + Past Cont.) + прерывающее (Past Simple)</li>
+                    <li>Два параллельных действия (while)</li>
+                    <li>Описание обстановки в рассказе</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <div class="example-en">I <strong>was reading</strong> a book at 8 pm yesterday.</div>
+                <div class="example-ru">Я читал книгу вчера в 8 вечера.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en"><strong>While</strong> she <strong>was cooking</strong>, the phone <strong>rang</strong>.</div>
+                <div class="example-ru">Пока она готовила, позвонил телефон.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">They <strong>were playing</strong> football when it started to rain.</div>
+                <div class="example-ru">Они играли в футбол, когда начался дождь.</div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Важно!</strong> Past Continuous часто используется вместе с Past Simple:
+                <br>• Past Continuous = длинное фоновое действие (was/were + ing)
+                <br>• Past Simple = короткое прерывающее действие (V₂)
+                <br>• <span style="color:#00e676;">While</span> I <strong>was walking</strong> home, I <strong>met</strong> John.
+            </div>
+        </div>
+
+        <!-- EXERCISE Past Continuous -->
+        <div class="exercise-section">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Упражнение 2</span>
+                <span class="exercise-title">Past Simple или Past Continuous?</span>
+            </div>
+
+            <div class="fill-blank">
+                <div class="fill-sentence">1. At midnight, she ________ (sleep) deeply.</div>
+                <input type="text" class="fill-input" id="pc1" placeholder="was/were + ing">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">2. While I ________ (cook), my sister ________ (call) me.</div>
+                <input type="text" class="fill-input" id="pc2" placeholder="was cooking" style="width:160px;">
+                &nbsp;
+                <input type="text" class="fill-input" id="pc2b" placeholder="called" style="width:120px;">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">3. We ________ (watch) a film when the lights ________ (go) out.</div>
+                <input type="text" class="fill-input" id="pc3" placeholder="were watching" style="width:160px;">
+                &nbsp;
+                <input type="text" class="fill-input" id="pc3b" placeholder="went" style="width:100px;">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">4. ________ he ________ (study) at 10 am? — Yes, he was.</div>
+                <input type="text" class="fill-input" id="pc4" placeholder="Was / studying">
+            </div>
+
+            <br>
+            <button class="check-btn" onclick="checkPastCont()">✅ Проверить</button>
+            <button class="show-answers-btn" onclick="toggleAnswers('pc-answers')">👁 Показать ответы</button>
+
+            <div id="pc-answers" class="answers-reveal">
+                <div class="answer-item">1. <span class="answer-key">was sleeping</span></div>
+                <div class="answer-item">2. <span class="answer-key">was cooking / called</span></div>
+                <div class="answer-item">3. <span class="answer-key">were watching / went</span></div>
+                <div class="answer-item">4. <span class="answer-key">Was / studying</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAST PERFECT ==================== -->
+    <div id="past-perfect" class="section">
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-green">✔️</div>
+                <div>
+                    <div class="card-title">Past Perfect — Прошедшее совершенное время</div>
+                    <div class="card-subtitle">Действие завершилось ДО другого действия в прошлом</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#ffc107; font-size:1.05em;">ОБРАЗОВАНИЕ Past Perfect</strong>
+
+                <div class="formula">
+                    ✅ Утверждение: Subject + had + V₃ (Past Participle)
+                </div>
+                <div class="formula">
+                    ❌ Отрицание: Subject + had not (hadn't) + V₃
+                </div>
+                <div class="formula">
+                    ❓ Вопрос: Had + Subject + V₃ + ?
+                </div>
+
+                <div class="info-box" style="margin-top:15px;">
+                    <strong>🔑 Ключевая идея:</strong> Past Perfect используется, когда нужно показать, что одно действие произошло <strong>РАНЬШЕ</strong> другого действия в прошлом.
+                </div>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 СИГНАЛЬНЫЕ СЛОВА:</strong>
+                <div class="signal-words" style="margin-top:10px;">
+                    <span class="signal-word">before</span>
+                    <span class="signal-word">after</span>
+                    <span class="signal-word">when (уже)</span>
+                    <span class="signal-word">by the time</span>
+                    <span class="signal-word">already</span>
+                    <span class="signal-word">just</span>
+                    <span class="signal-word">never (до этого)</span>
+                    <span class="signal-word">by 2020</span>
+                </div>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 УПОТРЕБЛЕНИЕ:</strong>
+                <ul class="rule-list" style="margin-top:8px;">
+                    <li>Действие завершилось до определённого момента или другого действия в прошлом</li>
+                    <li>Причина, которая предшествовала следствию</li>
+                    <li>В косвенной речи (согласование времён)</li>
+                    <li>После before, after, when, by the time</li>
+                </ul>
+            </div>
+
+            <!-- TIMELINE -->
+            <div class="timeline" style="margin:20px 0;">
+                <div class="timeline-item">
+                    <div class="timeline-title">Сначала: Past Perfect</div>
+                    <div class="timeline-desc">She had eaten dinner (она уже поела) — это произошло РАНЬШЕ</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Потом: Past Simple</div>
+                    <div class="timeline-desc">...before he arrived (до его прихода) — это произошло ПОЗЖЕ</div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-en">By the time I arrived, she <strong>had already left</strong>.</div>
+                <div class="example-ru">К тому времени, как я приехал, она уже ушла.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">He <strong>had never seen</strong> snow before he moved to Russia.</div>
+                <div class="example-ru">Он никогда не видел снег, прежде чем переехал в Россию.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">After they <strong>had finished</strong> lunch, they went for a walk.</div>
+                <div class="example-ru">После того как они пообедали, они пошли гулять.</div>
+            </div>
+
+            <div class="section-divider"><span>V₃ — Таблица неправильных глаголов</span></div>
+
+            <table class="grammar-table">
+                <tr>
+                    <th>Инфинитив</th>
+                    <th>Past Simple (V₂)</th>
+                    <th>Past Participle (V₃)</th>
+                    <th>Перевод</th>
+                </tr>
+                <tr>
+                    <td>go</td>
+                    <td style="color:#ffb74d;">went</td>
+                    <td style="color:#80cbc4;">gone</td>
+                    <td>идти</td>
+                </tr>
+                <tr>
+                    <td>see</td>
+                    <td style="color:#ffb74d;">saw</td>
+                    <td style="color:#80cbc4;">seen</td>
+                    <td>видеть</td>
+                </tr>
+                <tr>
+                    <td>write</td>
+                    <td style="color:#ffb74d;">wrote</td>
+                    <td style="color:#80cbc4;">written</td>
+                    <td>писать</td>
+                </tr>
+                <tr>
+                    <td>take</td>
+                    <td style="color:#ffb74d;">took</td>
+                    <td style="color:#80cbc4;">taken</td>
+                    <td>брать</td>
+                </tr>
+                <tr>
+                    <td>speak</td>
+                    <td style="color:#ffb74d;">spoke</td>
+                    <td style="color:#80cbc4;">spoken</td>
+                    <td>говорить</td>
+                </tr>
+                <tr>
+                    <td>do</td>
+                    <td style="color:#ffb74d;">did</td>
+                    <td style="color:#80cbc4;">done</td>
+                    <td>делать</td>
+                </tr>
+                <tr>
+                    <td>have</td>
+                    <td style="color:#ffb74d;">had</td>
+                    <td style="color:#80cbc4;">had</td>
+                    <td>иметь</td>
+                </tr>
+                <tr>
+                    <td>eat</td>
+                    <td style="color:#ffb74d;">ate</td>
+                    <td style="color:#80cbc4;">eaten</td>
+                    <td>есть</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="exercise-section">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Упражнение 3</span>
+                <span class="exercise-title">Используйте Past Perfect</span>
+            </div>
+
+            <div class="fill-blank">
+                <div class="fill-sentence">1. When I arrived, the film ________ (start) already.</div>
+                <input type="text" class="fill-input" id="pp1" placeholder="had started">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">2. She ________ (never / travel) abroad before 2018.</div>
+                <input type="text" class="fill-input" id="pp2" placeholder="had never travelled">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">3. By the time he called, I ________ (finish) my homework.</div>
+                <input type="text" class="fill-input" id="pp3" placeholder="had finished">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">4. They ________ (not eat) breakfast before they left.</div>
+                <input type="text" class="fill-input" id="pp4" placeholder="hadn't eaten">
+            </div>
+
+            <br>
+            <button class="check-btn" onclick="checkPastPerfect()">✅ Проверить</button>
+            <button class="show-answers-btn" onclick="toggleAnswers('pp-answers')">👁 Показать ответы</button>
+
+            <div id="pp-answers" class="answers-reveal">
+                <div class="answer-item">1. <span class="answer-key">had already started</span></div>
+                <div class="answer-item">2. <span class="answer-key">had never travelled</span></div>
+                <div class="answer-item">3. <span class="answer-key">had finished</span></div>
+                <div class="answer-item">4. <span class="answer-key">hadn't eaten</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COMPARISON ==================== -->
+    <div id="comparison" class="section">
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-orange">⚖️</div>
+                <div>
+                    <div class="card-title">Сравнение времён Past</div>
+                    <div class="card-subtitle">Когда и что использовать</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#ffc107; font-size:1.05em;">СВОДНАЯ ТАБЛИЦА — ЗАПИСАТЬ!</strong>
+
+                <table class="grammar-table" style="margin-top:15px;">
+                    <tr>
+                        <th>Время</th>
+                        <th>Формула</th>
+                        <th>Когда использовать</th>
+                        <th>Маркеры</th>
+                    </tr>
+                    <tr>
+                        <td style="color:#00d4ff; font-weight:bold;">Past Simple</td>
+                        <td>V₂ / did + V</td>
+                        <td>Завершённое действие в прошлом</td>
+                        <td>yesterday, ago, last...</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#b39ddb; font-weight:bold;">Past Continuous</td>
+                        <td>was/were + V-ing</td>
+                        <td>Процесс в момент прошлого</td>
+                        <td>at that moment, while</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#80cbc4; font-weight:bold;">Past Perfect</td>
+                        <td>had + V₃</td>
+                        <td>Раньше другого действия в прошлом</td>
+                        <td>before, after, by the time</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="comparison-grid" style="margin-top:20px;">
+                <div class="comparison-item">
+                    <h4>📌 Past Simple</h4>
+                    <p>She <strong>went</strong> to the shop.<br><br>
+                    ➡ Простое факт: <em>она пошла</em>. Когда? Вчера, в 5 часов.</p>
+                </div>
+                <div class="comparison-item">
+                    <h4>📌 Past Continuous</h4>
+                    <p>She <strong>was going</strong> to the shop when it rained.<br><br>
+                    ➡ В процессе шла, когда произошло что-то ещё.</p>
+                </div>
+                <div class="comparison-item">
+                    <h4>📌 Past Perfect</h4>
+                    <p>She <strong>had gone</strong> to the shop before he arrived.<br><br>
+                    ➡ Ушла ДО того, как он пришёл.</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top:20px;">
+                <strong>🔑 Правило «когда» (when):</strong><br>
+                • When + Past Simple → Past Simple (два последовательных действия)<br>
+                &nbsp;&nbsp;<em>When she arrived, he left.</em> (сначала она пришла, потом он ушёл)<br><br>
+                • When + Past Simple → Past Continuous (прерванное действие)<br>
+                &nbsp;&nbsp;<em>When she arrived, he was sleeping.</em> (он спал, она пришла)<br><br>
+                • When + Past Simple → Past Perfect (уже случилось до)<br>
+                &nbsp;&nbsp;<em>When she arrived, he had already left.</em> (он ушёл раньше неё)
+            </div>
+
+            <!-- Mixed Exercise -->
+            <div class="exercise-section" style="margin-top:20px;">
+                <div class="exercise-header">
+                    <span class="exercise-badge">✏️ Упражнение 4</span>
+                    <span class="exercise-title">Выберите правильное время (смешанное)</span>
+                </div>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. I ________ (read) a book when my friend ________ (call).</div>
+                    <input type="text" class="fill-input" id="mix1a" placeholder="was reading" style="width:150px;">
+                    &nbsp;
+                    <input type="text" class="fill-input" id="mix1b" placeholder="called" style="width:100px;">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. By the time we ________ (get) there, the concert ________ (end).</div>
+                    <input type="text" class="fill-input" id="mix2a" placeholder="got" style="width:100px;">
+                    &nbsp;
+                    <input type="text" class="fill-input" id="mix2b" placeholder="had ended" style="width:130px;">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. She ________ (never / meet) him before that party.</div>
+                    <input type="text" class="fill-input" id="mix3" placeholder="had never met">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. What ________ you ________ (do) at 7 pm yesterday?</div>
+                    <input type="text" class="fill-input" id="mix4" placeholder="were / doing">
+                </div>
+
+                <br>
+                <button class="show-answers-btn" style="background:linear-gradient(135deg,#7b2ff7,#00d4ff);color:white;border:none;padding:10px 25px;" onclick="toggleAnswers('mix-answers')">👁 Показать ответы</button>
+
+                <div id="mix-answers" class="answers-reveal">
+                    <div class="answer-item">1. <span class="answer-key">was reading / called</span></div>
+                    <div class="answer-item">2. <span class="answer-key">got / had ended</span></div>
+                    <div class="answer-item">3. <span class="answer-key">had never met</span></div>
+                    <div class="answer-item">4. <span class="answer-key">were / doing</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PASSIVE VOICE ==================== -->
+    <div id="passive" class="section">
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-green">🔄</div>
+                <div>
+                    <div class="card-title">Passive Voice — Страдательный залог</div>
+                    <div class="card-subtitle">Действие направлено на подлежащее</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#ffc107; font-size:1.05em;">ОБРАЗОВАНИЕ Passive Voice</strong>
+
+                <div class="formula">
+                    Subject + am/is/are/was/were/will be/has been + V₃ (+ by + agent)
+                </div>
+
+                <div class="info-box" style="margin-top:15px;">
+                    <strong>💡 Активный vs Пассивный:</strong><br>
+                    🟢 Active: <em>The teacher <strong>explains</strong> the rule.</em> (учитель объясняет)<br>
+                    🔵 Passive: <em>The rule <strong>is explained</strong> by the teacher.</em> (правило объясняется)
+                </div>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 ТАБЛИЦА ФОРМ PASSIVE:</strong>
+
+                <table class="passive-table" style="margin-top:10px;">
+                    <tr>
+                        <th>Время</th>
+                        <th>Формула</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td>Present Simple</td>
+                        <td>am/is/are + V₃</td>
+                        <td>It <em>is made</em> in China.</td>
+                    </tr>
+                    <tr>
+                        <td>Past Simple</td>
+                        <td>was/were + V₃</td>
+                        <td>The book <em>was written</em> in 1900.</td>
+                    </tr>
+                    <tr>
+                        <td>Future Simple</td>
+                        <td>will be + V₃</td>
+                        <td>The report <em>will be sent</em> tomorrow.</td>
+                    </tr>
+                    <tr>
+                        <td>Present Perfect</td>
+                        <td>has/have been + V₃</td>
+                        <td>The car <em>has been repaired</em>.</td>
+                    </tr>
+                    <tr>
+                        <td>Present Continuous</td>
+                        <td>am/is/are being + V₃</td>
+                        <td>The road <em>is being built</em>.</td>
+                    </tr>
+                    <tr>
+                        <td>Modal verbs</td>
+                        <td>modal + be + V₃</td>
+                        <td>It <em>must be done</em> now.</td>
+                    </tr>
+                </table>
+
+                <strong style="color:#ffc107; display:block; margin-top:15px;">📌 КОГДА ИСПОЛЬЗОВАТЬ:</strong>
+                <ul class="rule-list" style="margin-top:8px;">
+                    <li>Когда исполнитель неизвестен или неважен</li>
+                    <li>В официальных текстах, новостях, научных статьях</li>
+                    <li>Когда хотим сделать акцент на объекте, а не на исполнителе</li>
+                    <li>Если исполнитель очевиден из контекста</li>
+                </ul>
+            </div>
+
+            <!-- ACTIVE TO PASSIVE TRANSFORMATION -->
+            <div class="card" style="background:rgba(0,230,118,0.05); border-color:rgba(0,230,118,0.2);">
+                <h3 style="color:#00e676; margin-bottom:15px;">🔄 Как преобразовать Active → Passive?</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Шаг 1: Найдите дополнение Active</div>
+                        <div class="timeline-desc">People <em>speak</em> English → <strong>English</strong> (это станет подлежащим)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Шаг 2: Определите время и поставьте be</div>
+                        <div class="timeline-desc">Present Simple → <strong>is/are</strong></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Шаг 3: Поставьте глагол в V₃</div>
+                        <div class="timeline-desc">speak → <strong>spoken</strong></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Шаг 4: Добавьте by + исполнитель (если нужно)</div>
+                        <div class="timeline-desc">English <strong>is spoken</strong> by people all over the world.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-en">🌿 <strong>Ecology:</strong> Millions of trees <strong>are cut down</strong> every year.</div>
+                <div class="example-ru">Каждый год вырубаются миллионы деревьев.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">💻 <strong>Technology:</strong> The app <strong>was developed</strong> by a team of engineers.</div>
+                <div class="example-ru">Приложение было разработано командой инженеров.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">✈️ <strong>Travel:</strong> The tickets <strong>will be booked</strong> online.</div>
+                <div class="example-ru">Билеты будут забронированы онлайн.</div>
+            </div>
+        </div>
+
+        <!-- PASSIVE EXERCISE -->
+        <div class="exercise-section">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Упражнение 5</span>
+                <span class="exercise-title">Преобразуйте в страдательный залог</span>
+            </div>
+
+            <div class="fill-blank">
+                <div class="fill-sentence">1. They <strong>build</strong> new roads every year.<br>→ New roads ________ every year.</div>
+                <input type="text" class="fill-input" id="pv1" placeholder="are built">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">2. Scientists <strong>discovered</strong> this virus in 2019.<br>→ This virus ________ by scientists in 2019.</div>
+                <input type="text" class="fill-input" id="pv2" placeholder="was discovered">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">3. They <strong>will announce</strong> the results tomorrow.<br>→ The results ________ tomorrow.</div>
+                <input type="text" class="fill-input" id="pv3" placeholder="will be announced">
+            </div>
+            <div class="fill-blank">
+                <div class="fill-sentence">4. The government <strong>has introduced</strong> new laws.<br>→ New laws ________ by the government.</div>
+                <input type="text" class="fill-input" id="pv4" placeholder="have been introduced">
+            </div>
+
+            <br>
+            <button class="check-btn" onclick="checkPassive()">✅ Проверить</button>
+            <button class="show-answers-btn" onclick="toggleAnswers('pv-answers')">👁 Показать ответы</button>
+
+            <div id="pv-answers" class="answers-reveal">
+                <div class="answer-item">1. <span class="answer-key">are built</span></div>
+                <div class="answer-item">2. <span class="answer-key">was discovered</span></div>
+                <div class="answer-item">3. <span class="answer-key">will be announced</span></div>
+                <div class="answer-item">4. <span class="answer-key">have been introduced</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TEST 1 ==================== -->
+    <div id="test1" class="section">
+        
+        <div class="test-section">
+            <div class="test-header">
+                <div class="card-icon icon-purple">🧠</div>
+                <div>
+                    <div class="test-title">Интерактивный тест №1 — Времена Past + Passive Voice</div>
+                    <div style="color:#808090; font-size:0.85em;">15 вопросов · Выберите правильный ответ</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width:0%"></div>
+            </div>
+
+            <!-- Q1 -->
+            <div class="question-block" id="q1">
+                <div class="question-text"><span class="question-num">1.</span> She _____ her keys when she was cleaning the house.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q1', false)"><span class="option-circle">A</span> has found</div>
+                    <div class="option" onclick="selectAnswer(this, 'q1', true)"><span class="option-circle">B</span> found</div>
+                    <div class="option" onclick="selectAnswer(this, 'q1', false)"><span class="option-circle">C</span> was finding</div>
+                    <div class="option" onclick="selectAnswer(this, 'q1', false)"><span class="option-circle">D</span> had finding</div>
+                </div>
+                <div class="feedback" id="fb1"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-block" id="q2">
+                <div class="question-text"><span class="question-num">2.</span> When I arrived at the cinema, the film _____ already.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q2', false)"><span class="option-circle">A</span> started</div>
+                    <div class="option" onclick="selectAnswer(this, 'q2', false)"><span class="option-circle">B</span> was starting</div>
+                    <div class="option" onclick="selectAnswer(this, 'q2', true)"><span class="option-circle">C</span> had started</div>
+                    <div class="option" onclick="selectAnswer(this, 'q2', false)"><span class="option-circle">D</span> has started</div>
+                </div>
+                <div class="feedback" id="fb2"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-block" id="q3">
+                <div class="question-text"><span class="question-num">3.</span> What _____ you doing at 6 o'clock last night?</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q3', false)"><span class="option-circle">A</span> did</div>
+                    <div class="option" onclick="selectAnswer(this, 'q3', true)"><span class="option-circle">B</span> were</div>
+                    <div class="option" onclick="selectAnswer(this, 'q3', false)"><span class="option-circle">C</span> have</div>
+                    <div class="option" onclick="selectAnswer(this, 'q3', false)"><span class="option-circle">D</span> had</div>
+                </div>
+                <div class="feedback" id="fb3"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-block" id="q4">
+                <div class="question-text"><span class="question-num">4.</span> The Eiffel Tower _____ in 1889.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q4', false)"><span class="option-circle">A</span> builds</div>
+                    <div class="option" onclick="selectAnswer(this, 'q4', false)"><span class="option-circle">B</span> was building</div>
+                    <div class="option" onclick="selectAnswer(this, 'q4', true)"><span class="option-circle">C</span> was built</div>
+                    <div class="option" onclick="selectAnswer(this, 'q4', false)"><span class="option-circle">D</span> built</div>
+                </div>
+                <div class="feedback" id="fb4"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-block" id="q5">
+                <div class="question-text"><span class="question-num">5.</span> While Tom _____ his homework, his sister _____ TV.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q5', false)"><span class="option-circle">A</span> did / watched</div>
+                    <div class="option" onclick="selectAnswer(this, 'q5', true)"><span class="option-circle">B</span> was doing / was watching</div>
+                    <div class="option" onclick="selectAnswer(this, 'q5', false)"><span class="option-circle">C</span> had done / watched</div>
+                    <div class="option" onclick="selectAnswer(this, 'q5', false)"><span class="option-circle">D</span> did / was watching</div>
+                </div>
+                <div class="feedback" id="fb5"></div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question-block" id="q6">
+                <div class="question-text"><span class="question-num">6.</span> The report _____ by the manager before the meeting.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q6', false)"><span class="option-circle">A</span> prepared</div>
+                    <div class="option" onclick="selectAnswer(this, 'q6', true)"><span class="option-circle">B</span> had been prepared</div>
+                    <div class="option" onclick="selectAnswer(this, 'q6', false)"><span class="option-circle">C</span> was preparing</div>
+                    <div class="option" onclick="selectAnswer(this, 'q6', false)"><span class="option-circle">D</span> has prepared</div>
+                </div>
+                <div class="feedback" id="fb6"></div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-block" id="q7">
+                <div class="question-text"><span class="question-num">7.</span> English _____ all over the world.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q7', false)"><span class="option-circle">A</span> speaks</div>
+                    <div class="option" onclick="selectAnswer(this, 'q7', true)"><span class="option-circle">B</span> is spoken</div>
+                    <div class="option" onclick="selectAnswer(this, 'q7', false)"><span class="option-circle">C</span> was speaking</div>
+                    <div class="option" onclick="selectAnswer(this, 'q7', false)"><span class="option-circle">D</span> spoke</div>
+                </div>
+                <div class="feedback" id="fb7"></div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-block" id="q8">
+                <div class="question-text"><span class="question-num">8.</span> By 2022, scientists _____ a cure for this disease.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q8', false)"><span class="option-circle">A</span> found</div>
+                    <div class="option" onclick="selectAnswer(this, 'q8', false)"><span class="option-circle">B</span> were finding</div>
+                    <div class="option" onclick="selectAnswer(this, 'q8', true)"><span class="option-circle">C</span> had found</div>
+                    <div class="option" onclick="selectAnswer(this, 'q8', false)"><span class="option-circle">D</span> will find</div>
+                </div>
+                <div class="feedback" id="fb8"></div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-block" id="q9">
+                <div class="question-text"><span class="question-num">9.</span> The letter _____ tomorrow morning. (Future Passive)</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q9', false)"><span class="option-circle">A</span> sends</div>
+                    <div class="option" onclick="selectAnswer(this, 'q9', false)"><span class="option-circle">B</span> was sent</div>
+                    <div class="option" onclick="selectAnswer(this, 'q9', true)"><span class="option-circle">C</span> will be sent</div>
+                    <div class="option" onclick="selectAnswer(this, 'q9', false)"><span class="option-circle">D</span> is sending</div>
+                </div>
+                <div class="feedback" id="fb9"></div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-block" id="q10">
+                <div class="question-text"><span class="question-num">10.</span> I _____ dinner when the guests arrived.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q10', false)"><span class="option-circle">A</span> cooked</div>
+                    <div class="option" onclick="selectAnswer(this, 'q10', true)"><span class="option-circle">B</span> was cooking</div>
+                    <div class="option" onclick="selectAnswer(this, 'q10', false)"><span class="option-circle">C</span> had cooked</div>
+                    <div class="option" onclick="selectAnswer(this, 'q10', false)"><span class="option-circle">D</span> have cooked</div>
+                </div>
+                <div class="feedback" id="fb10"></div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="question-block" id="q11">
+                <div class="question-text"><span class="question-num">11.</span> The new law _____ last month.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q11', true)"><span class="option-circle">A</span> was introduced</div>
+                    <div class="option" onclick="selectAnswer(this, 'q11', false)"><span class="option-circle">B</span> introduced</div>
+                    <div class="option" onclick="selectAnswer(this, 'q11', false)"><span class="option-circle">C</span> is introduced</div>
+                    <div class="option" onclick="selectAnswer(this, 'q11', false)"><span class="option-circle">D</span> introduces</div>
+                </div>
+                <div class="feedback" id="fb11"></div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question-block" id="q12">
+                <div class="question-text"><span class="question-num">12.</span> She _____ to the party because she _____ her invitation.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q12', false)"><span class="option-circle">A</span> didn't go / lost</div>
+                    <div class="option" onclick="selectAnswer(this, 'q12', true)"><span class="option-circle">B</span> didn't go / had lost</div>
+                    <div class="option" onclick="selectAnswer(this, 'q12', false)"><span class="option-circle">C</span> hadn't gone / lost</div>
+                    <div class="option" onclick="selectAnswer(this, 'q12', false)"><span class="option-circle">D</span> wasn't going / lost</div>
+                </div>
+                <div class="feedback" id="fb12"></div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question-block" id="q13">
+                <div class="question-text"><span class="question-num">13.</span> _____ the homework done before the lesson?</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q13', false)"><span class="option-circle">A</span> Did</div>
+                    <div class="option" onclick="selectAnswer(this, 'q13', true)"><span class="option-circle">B</span> Was</div>
+                    <div class="option" onclick="selectAnswer(this, 'q13', false)"><span class="option-circle">C</span> Has</div>
+                    <div class="option" onclick="selectAnswer(this, 'q13', false)"><span class="option-circle">D</span> Had</div>
+                </div>
+                <div class="feedback" id="fb13"></div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="question-block" id="q14">
+                <div class="question-text"><span class="question-num">14.</span> The package _____ while I _____ out. (Passive + Past Cont.)</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q14', false)"><span class="option-circle">A</span> delivered / am</div>
+                    <div class="option" onclick="selectAnswer(this, 'q14', true)"><span class="option-circle">B</span> was delivered / was</div>
+                    <div class="option" onclick="selectAnswer(this, 'q14', false)"><span class="option-circle">C</span> is delivered / was</div>
+                    <div class="option" onclick="selectAnswer(this, 'q14', false)"><span class="option-circle">D</span> has been delivered / am</div>
+                </div>
+                <div class="feedback" id="fb14"></div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question-block" id="q15">
+                <div class="question-text"><span class="question-num">15.</span> He realised he _____ his wallet at home.</div>
+                <div class="options">
+                    <div class="option" onclick="selectAnswer(this, 'q15', false)"><span class="option-circle">A</span> left</div>
+                    <div class="option" onclick="selectAnswer(this, 'q15', false)"><span class="option-circle">B</span> was leaving</div>
+                    <div class="option" onclick="selectAnswer(this, 'q15', true)"><span class="option-circle">C</span> had left</div>
+                    <div class="option" onclick="selectAnswer(this, 'q15', false)"><span class="option-circle">D</span> has left</div>
+                </div>
+                <div class="feedback" id="fb15"></div>
+            </div>
+
+            <!-- SCORE -->
+            <div class="score-display" id="scoreDisplay">
+                <div class="score-number" id="scoreNum">0/15</div>
+                <div class="score-text" id="scoreText">Завершите тест</div>
+                <button onclick="resetTest()" style="margin-top:15px; background:linear-gradient(135deg,#7b2ff7,#00d4ff); color:white; border:none; padding:10px 25px; border-radius:10px; cursor:pointer; font-size:0.9em;">🔄 Начать заново</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIDEOS ==================== -->
+    <div id="videos1" class="section">
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-red">🎬</div>
+                <div>
+                    <div class="card-title">Видеоматериалы — Часть 1</div>
+                    <div class="card-subtitle">YouTube ресурсы по временам Past и Passive Voice</div>
+                </div>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumb">⏰</div>
+                    <div class="video-info">
+                        <div class="video-title">Past Simple — полный урок (на русском)</div>
+                        <div class="video-desc">Englex — объяснение с примерами, правила образования</div>
+                        <a href="https://www.youtube.com/results?search_query=past+simple+урок+английский+для+начинающих" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb">🔄</div>
+                    <div class="video-info">
+                        <div class="video-title">Past Continuous vs Past Simple</div>
+                        <div class="video-desc">Разница между временами, ситуации применения</div>
+                        <a href="https://www.youtube.com/results?search_query=past+continuous+past+simple+разница+урок" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb">✔️</div>
+                    <div class="video-info">
+                        <div class="video-title">Past Perfect — когда использовать</div>
+                        <div class="video-desc">Примеры, упражнения, сравнение с Past Simple</div>
+                        <a href="https://www.youtube.com/results?search_query=past+perfect+английский+урок+объяснение" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb">🛡</div>
+                    <div class="video-info">
+                        <div class="video-title">Passive Voice — страдательный залог</div>
+                        <div class="video-desc">Все времена в пассиве, образование и использование</div>
+                        <a href="https://www.youtube.com/results?search_query=passive+voice+страдательный+залог+английский" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb">🇬🇧</div>
+                    <div class="video-info">
+                        <div class="video-title">BBC Learning English — Past Tenses</div>
+                        <div class="video-desc">Официальный канал BBC — уроки на английском</div>
+                        <a href="https://www.youtube.com/@BBCLearningEnglish" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb">🎯</div>
+                    <div class="video-info">
+                        <div class="video-title">engVid — Passive Voice (Advanced)</div>
+                        <div class="video-desc">Профессиональные уроки грамматики на английском</div>
+                        <a href="https://www.youtube.com/results?search_query=engvid+passive+voice+grammar" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top:20px;">
+                <strong>📺 Рекомендуемые YouTube-каналы:</strong><br>
+                • <strong>BBC Learning English</strong> — @BBCLearningEnglish<br>
+                • <strong>English with Lucy</strong> — @EnglishwithLucy<br>
+                • <strong>engVid</strong> — @engVid<br>
+                • <strong>мистер Ван</strong> — русскоязычный канал об английской грамматике<br>
+                • <strong>Puzzle English</strong> — @PuzzleEnglish<br>
+                • <strong>Ирина Шипилова</strong> — для начинающих и Pre-Intermediate
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER NAV -->
+    <div class="footer-nav">
+        <div></div>
+        <button class="footer-btn footer-btn-next" onclick="alert('Перейдите к Части 2 — Conditionals + Reported Speech + Лексика')">
+            Часть 2 → Conditionals
+        </button>
+    </div>
+
+</div>
+
+<script>
+    // NAVIGATION
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        const tabs = document.querySelectorAll('.nav-tab');
+        const sectionMap = {
+            'past-simple': 0, 'past-continuous': 1, 'past-perfect': 2,
+            'comparison': 3, 'passive': 4, 'test1': 5, 'videos1': 6
+        };
+        if (sectionMap[id] !== undefined) {
+            tabs[sectionMap[id]].classList.add('active');
+        }
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // TOGGLE ANSWERS
+    function toggleAnswers(id) {
+        const el = document.getElementById(id);
+        el.classList.toggle('visible');
+    }
+
+    // CHECK Past Simple
+    function checkPastSimple() {
+        const answers = [
+            {id: 'ps1', correct: 'visited'},
+            {id: 'ps2', correct: "didn't go"},
+            {id: 'ps3', correct: 'bought'},
+            {id: 'ps4', correct: 'did see'},
+            {id: 'ps5', correct: 'discovered'}
+        ];
+        answers.forEach(a => {
+            const input = document.getElementById(a.id);
+            const val = input.value.toLowerCase().trim();
+            const correct = a.correct.toLowerCase();
+            input.classList.remove('correct', 'wrong');
+            if (val === correct || (a.id === 'ps4' && (val.includes('did') && val.includes('see')))) {
+                input.classList.add('correct');
+            } else {
+                input.classList.add('wrong');
+            }
+        });
+    }
+
+    // CHECK Past Continuous
+    function checkPastCont() {
+        const checks = [
+            {id: 'pc1', correct: 'was sleeping'},
+            {id: 'pc2', correct: 'was cooking'},
+            {id: 'pc2b', correct: 'called'},
+            {id: 'pc3', correct: 'were watching'},
+            {id: 'pc3b', correct: 'went'},
+            {id: 'pc4', correct: 'was studying'}
+        ];
+        checks.forEach(a => {
+            const input = document.getElementById(a.id);
+            if (!input) return;
+            const val = input.value.toLowerCase().trim();
+            input.classList.remove('correct', 'wrong');
+            if (val === a.correct.toLowerCase()) {
+                input.classList.add('correct');
+            } else {
+                input.classList.add('wrong');
+            }
+        });
+    }
+
+    // CHECK Past Perfect
+    function checkPastPerfect() {
+        const checks = [
+            {id: 'pp1', correct: 'had already started', alt: 'had started'},
+            {id: 'pp2', correct: 'had never travelled', alt: 'had never traveled'},
+            {id: 'pp3', correct: 'had finished'},
+            {id: 'pp4', correct: "hadn't eaten", alt: 'had not eaten'}
+        ];
+        checks.forEach(a => {
+            const input = document.getElementById(a.id);
+            const val = input.value.toLowerCase().trim();
+            input.classList.remove('correct', 'wrong');
+            if (val === a.correct.toLowerCase() || (a.alt && val === a.alt.toLowerCase())) {
+                input.classList.add('correct');
+            } else {
+                input.classList.add('wrong');
+            }
+        });
+    }
+
+    // CHECK Passive
+    function checkPassive() {
+        const checks = [
+            {id: 'pv1', correct: 'are built'},
+            {id: 'pv2', correct: 'was discovered'},
+            {id: 'pv3', correct: 'will be announced'},
+            {id: 'pv4', correct: 'have been introduced'}
+        ];
+        checks.forEach(a => {
+            const input = document.getElementById(a.id);
+            const val = input.value.toLowerCase().trim();
+            input.classList.remove('correct', 'wrong');
+            if (val === a.correct.toLowerCase()) {
+                input.classList.add('correct');
+            } else {
+                input.classList.add('wrong');
+            }
+        });
+    }
+
+    // INTERACTIVE TEST
+    let testScore = 0;
+    let answeredQuestions = 0;
+    const totalQuestions = 15;
+    const feedbacks = {
+        'q1': 'Правильно! Past Simple — завершённое действие в прошлом (found = нашла).',
+        'q2': 'Правильно! Past Perfect — фильм начался ДО того, как я приехал.',
+        'q3': 'Правильно! Were + doing → Past Continuous.',
+        'q4': 'Правильно! Was built = был построен (Passive Voice, Past Simple).',
+        'q5': 'Правильно! Two parallel actions → Past Continuous + Past Continuous.',
+        'q6': 'Правильно! Отчёт был подготовлен ДО совещания → Past Perfect Passive.',
+        'q7': 'Правильно! English is spoken = на английском говорят (Present Passive).',
+        'q8': 'Правильно! By 2022 + Past Perfect → had found.',
+        'q9': 'Правильно! Future Passive = will be + V₃.',
+        'q10': 'Правильно! Was cooking = процесс прерван приходом гостей.',
+        'q11': 'Правильно! Last month + Passive → was introduced.',
+        'q12': 'Правильно! Причина (потеряла) произошла раньше → had lost.',
+        'q13': 'Правильно! Was the homework done? → Past Simple Passive вопрос.',
+        'q14': 'Правильно! Was delivered (Past Passive) while was out.',
+        'q15': 'Правильно! Realised (PS) → had left (PP) — кошелёк забыл раньше.'
+    };
+
+    function selectAnswer(element, questionId, isCorrect) {
+        const qBlock = document.getElementById(questionId);
+        if (qBlock.querySelector('.option.correct') || qBlock.querySelector('.option.wrong.disabled')) return;
+
+        const allOptions = qBlock.querySelectorAll('.option');
+        allOptions.forEach(opt => { opt.classList.add('disabled'); });
+
+        const feedback = document.getElementById('fb' + questionId.replace('q', ''));
+
+        if (isCorrect) {
+            element.classList.add('correct');
+            testScore++;
+            feedback.className = 'feedback correct-fb';
+            feedback.innerHTML = '✅ ' + (feedbacks[questionId] || 'Правильно!');
+        } else {
+            element.classList.add('wrong');
+            feedback.className = 'feedback wrong-fb';
+            feedback.innerHTML = '❌ Неправильно. ' + (feedbacks[questionId] || 'Попробуйте ещё раз.');
+            allOptions.forEach(opt => {
+                if (opt.onclick && opt.onclick.toString().includes('true')) {
+                    opt.classList.add('correct');
+                }
+            });
+        }
+        feedback.style.display = 'block';
+
+        answeredQuestions++;
+        updateProgress();
+
+        if (answeredQuestions === totalQuestions) {
+            showFinalScore();
+        }
+    }
+
+    function updateProgress() {
+        const pct = (answeredQuestions / totalQuestions) * 100;
+        document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function showFinalScore() {
+        const display = document.getElementById('scoreDisplay');
+        const numEl = document.getElementById('scoreNum');
+        const textEl = document.getElementById('scoreText');
+        display.style.display = 'block';
+        numEl.textContent = testScore + '/' + totalQuestions;
+
+        if (testScore >= 13) {
+            textEl.textContent = '🏆 Отлично! Вы отлично знаете темы!';
+        } else if (testScore >= 10) {
+            textEl.textContent = '👍 Хорошо! Повторите проблемные темы.';
+        } else if (testScore >= 7) {
+            textEl.textContent = '📚 Неплохо, но нужно больше практики.';
+        } else {
+            textEl.textContent = '💪 Не сдавайтесь! Повторите материал.';
+        }
+
+        display.scrollIntoView({behavior: 'smooth'});
+    }
+
+    function resetTest() {
+        testScore = 0;
+        answeredQuestions = 0;
+        document.getElementById('progressBar').style.width = '0%';
+        document.getElementById('scoreDisplay').style.display = 'none';
+
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.classList.remove('correct', 'wrong', 'disabled');
+        });
+        document.querySelectorAll('.feedback').forEach(fb => {
+            fb.style.display = 'none';
+        });
+    }
+</script>
+
+</body>
+</html>

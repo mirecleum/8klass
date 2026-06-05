@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский язык — Часть 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #12121e 50%, #0a0a0f 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* HEADER */
+        .main-header {
+            text-align: center;
+            padding: 45px 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.07);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .main-header h1 {
+            font-size: 2.4em;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .part-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 0.88em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* NAV */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 11px 17px;
+            background: rgba(255,255,255,0.04);
+            border: 2px solid rgba(255,255,255,0.07);
+            border-radius: 12px;
+            color: #707080;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.83em;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(139,92,246,0.2));
+            border-color: #6366f1;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.2);
+        }
+
+        /* SECTIONS */
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS */
+        .card {
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .card-icon {
+            width: 50px; height: 50px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4em; flex-shrink: 0;
+        }
+
+        .ic-indigo  { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .ic-violet  { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .ic-cyan    { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .ic-emerald { background: linear-gradient(135deg, #10b981, #059669); }
+        .ic-amber   { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .ic-rose    { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+        .ic-sky     { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+
+        .card-title    { font-size: 1.25em; font-weight: 700; color: #fff; }
+        .card-subtitle { color: #606070; font-size: 0.87em; margin-top: 3px; }
+
+        /* NOTEBOOK */
+        .notebook {
+            background: linear-gradient(135deg, rgba(251,191,36,0.07), rgba(245,158,11,0.04));
+            border: 2px dashed rgba(251,191,36,0.3);
+            border-radius: 13px;
+            padding: 22px 20px 18px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '📓 Записать в тетрадь';
+            position: absolute;
+            top: -13px; left: 20px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.77em;
+            font-weight: bold;
+        }
+
+        /* FORMULA */
+        .formula {
+            background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08));
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 10px;
+            padding: 13px 18px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.96em;
+            color: #a78bfa;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* EXAMPLE */
+        .example-box {
+            background: rgba(16,185,129,0.07);
+            border-left: 4px solid #10b981;
+            border-radius: 0 9px 9px 0;
+            padding: 11px 15px;
+            margin: 8px 0;
+        }
+
+        .example-en   { color: #6ee7b7; font-weight: 600; font-size: 0.96em; }
+        .example-ru   { color: #67e8f9; font-size: 0.86em; margin-top: 4px; }
+        .example-note { color: #818cf8; font-size: 0.80em; margin-top: 3px; font-style: italic; }
+
+        /* INFO / WARN */
+        .info-box {
+            background: rgba(6,182,212,0.07);
+            border: 1px solid rgba(6,182,212,0.22);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 12px 0;
+            color: #a5f3fc;
+            font-size: 0.89em;
+            line-height: 1.75;
+        }
+
+        .info-box strong { color: #38bdf8; }
+
+        .success-box {
+            background: rgba(16,185,129,0.07);
+            border: 1px solid rgba(16,185,129,0.22);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 12px 0;
+            color: #a7f3d0;
+            font-size: 0.89em;
+            line-height: 1.75;
+        }
+
+        .success-box strong { color: #34d399; }
+
+        /* GRAMMAR TABLE */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .grammar-table th {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            padding: 11px 14px;
+            text-align: left;
+            font-size: 0.87em;
+        }
+
+        .grammar-table td {
+            padding: 9px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.87em;
+            color: #ccc;
+        }
+
+        .grammar-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+        .grammar-table tr:hover td { background: rgba(99,102,241,0.1); color: #fff; }
+
+        /* RULE LIST */
+        .rule-list { list-style: none; margin: 10px 0; }
+
+        .rule-list li {
+            padding: 7px 0 7px 28px;
+            position: relative;
+            color: #a0a0b8;
+            font-size: 0.92em;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .rule-list li::before { content: '▸'; position: absolute; left: 8px; color: #6366f1; }
+        .rule-list li:last-child { border-bottom: none; }
+
+        /* SIGNAL */
+        .signal-words { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+
+        .signal-word {
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.3);
+            color: #a78bfa;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.82em;
+            font-weight: 600;
+        }
+
+        /* SECTION DIVIDER */
+        .divider { text-align: center; margin: 22px 0; position: relative; }
+        .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(99,102,241,0.4), transparent); }
+        .divider span { background: #12121e; padding: 0 14px; color: #6366f1; font-size: 0.86em; position: relative; }
+
+        /* PROGRESS */
+        .progress-container { background: rgba(255,255,255,0.05); border-radius: 10px; height: 8px; margin: 10px 0 20px; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4); border-radius: 10px; transition: width 0.5s ease; }
+
+        /* INTERACTIVE TEST */
+        .test-section {
+            background: linear-gradient(135deg, rgba(99,102,241,0.07), rgba(139,92,246,0.05));
+            border: 1px solid rgba(99,102,241,0.22);
+            border-radius: 18px;
+            padding: 26px;
+            margin: 20px 0;
+        }
+
+        .question-block {
+            background: rgba(255,255,255,0.025);
+            border-radius: 13px;
+            padding: 18px;
+            margin-bottom: 13px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: border-color 0.3s;
+        }
+
+        .question-block:hover { border-color: rgba(99,102,241,0.2); }
+
+        .question-text {
+            color: #e0e0f0;
+            font-size: 0.96em;
+            margin-bottom: 14px;
+            font-weight: 500;
+            line-height: 1.55;
+        }
+
+        .question-num { color: #818cf8; font-weight: bold; margin-right: 7px; }
+
+        .options { display: flex; flex-direction: column; gap: 7px; }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.07);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #a0a0b8;
+            font-size: 0.91em;
+        }
+
+        .option:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.35); color: #fff; }
+        .option.correct  { background: rgba(16,185,129,0.14) !important; border-color: #10b981 !important; color: #6ee7b7 !important; }
+        .option.wrong    { background: rgba(244,63,94,0.14)  !important; border-color: #f43f5e !important; color: #fda4af !important; }
+        .option.disabled { pointer-events: none; }
+
+        .option-circle {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.80em; font-weight: bold;
+            flex-shrink: 0; color: #777;
+        }
+
+        .feedback {
+            margin-top: 9px; padding: 9px 14px;
+            border-radius: 8px; font-size: 0.86em;
+            display: none; line-height: 1.5;
+        }
+
+        .feedback.correct-fb { background: rgba(16,185,129,0.09); border: 1px solid rgba(16,185,129,0.25); color: #6ee7b7; }
+        .feedback.wrong-fb   { background: rgba(244,63,94,0.09);  border: 1px solid rgba(244,63,94,0.25);  color: #fda4af; }
+
+        /* EXERCISE */
+        .exercise-section {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .exercise-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff; padding: 4px 13px;
+            border-radius: 20px; font-size: 0.77em; font-weight: bold;
+        }
+
+        .fill-blank { background: rgba(255,255,255,0.025); border-radius: 10px; padding: 13px; margin: 7px 0; }
+        .fill-sentence { color: #c8c8d8; font-size: 0.92em; margin-bottom: 7px; line-height: 1.55; }
+
+        .fill-input {
+            background: rgba(255,255,255,0.07);
+            border: 2px solid rgba(255,255,255,0.11);
+            border-radius: 8px; color: #fff;
+            padding: 7px 12px; font-size: 0.87em;
+            width: 200px; outline: none;
+            transition: all 0.3s;
+        }
+
+        .fill-input:focus { border-color: #6366f1; background: rgba(99,102,241,0.09); }
+        .fill-input.correct { border-color: #10b981; background: rgba(16,185,129,0.08); }
+        .fill-input.wrong   { border-color: #f43f5e; background: rgba(244,63,94,0.08); }
+
+        .check-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; border: none;
+            padding: 10px 24px; border-radius: 10px;
+            cursor: pointer; font-size: 0.87em;
+            font-weight: 600; margin-top: 14px;
+            transition: all 0.3s;
+        }
+
+        .check-btn:hover { filter: brightness(1.15); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99,102,241,0.35); }
+
+        .show-btn {
+            background: rgba(255,255,255,0.05);
+            color: #777; border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 17px; border-radius: 10px;
+            cursor: pointer; font-size: 0.81em;
+            margin-left: 8px; transition: all 0.3s;
+        }
+
+        .show-btn:hover { background: rgba(255,255,255,0.11); color: #fff; }
+
+        .answers-reveal {
+            display: none;
+            background: rgba(6,182,212,0.05);
+            border: 1px solid rgba(6,182,212,0.18);
+            border-radius: 10px; padding: 14px;
+            margin-top: 13px;
+        }
+
+        .answers-reveal.visible { display: block; }
+        .answer-item { color: #7dd3fc; font-size: 0.87em; padding: 3px 0; }
+        .answer-key  { color: #38bdf8; font-weight: bold; }
+
+        /* SCORE */
+        .score-display {
+            text-align: center; padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px; margin-top: 20px;
+            display: none; border: 1px solid rgba(99,102,241,0.2);
+        }
+
+        .score-number {
+            font-size: 4em; font-weight: bold;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-label { color: #606070; font-size: 0.85em; margin-top: 4px; }
+        .score-msg   { color: #a0a0b8; font-size: 1em; margin-top: 12px; font-weight: 500; }
+
+        .score-bars { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+        .score-bar-item { text-align: center; }
+
+        .mini-bar-wrap {
+            width: 60px; height: 80px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            display: flex; align-items: flex-end;
+            overflow: hidden; margin: 0 auto 6px;
+        }
+
+        .mini-bar {
+            width: 100%;
+            background: linear-gradient(to top, #6366f1, #8b5cf6);
+            border-radius: 6px;
+            transition: height 1s ease;
+        }
+
+        .mini-label { font-size: 0.7em; color: #606070; }
+
+        .reset-btn {
+            margin-top: 16px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; border: none;
+            padding: 11px 26px; border-radius: 10px;
+            cursor: pointer; font-size: 0.88em; font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
+
+        /* VOCAB TRAINER */
+        .trainer-card {
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.07));
+            border: 2px solid rgba(99,102,241,0.25);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 20px 0;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .trainer-card:hover { border-color: rgba(99,102,241,0.5); box-shadow: 0 10px 30px rgba(99,102,241,0.15); }
+
+        .trainer-word {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .trainer-transcr { font-size: 0.9em; color: #606070; margin-bottom: 15px; font-style: italic; }
+
+        .trainer-translation {
+            font-size: 1.3em;
+            color: #34d399;
+            font-weight: 600;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .trainer-translation.visible { display: block; }
+
+        .trainer-topic {
+            position: absolute;
+            top: 14px; right: 14px;
+            font-size: 0.75em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .trainer-hint { color: #404055; font-size: 0.82em; margin-top: 15px; }
+
+        .trainer-controls { display: flex; gap: 12px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+
+        .trainer-btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.88em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-show   { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; }
+        .btn-next   { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+        .btn-prev   { background: rgba(255,255,255,0.07); color: #aaa; border: 1px solid rgba(255,255,255,0.12); }
+        .btn-know   { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+        .btn-repeat { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; }
+
+        .trainer-btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
+
+        .trainer-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .trainer-counter { color: #606070; font-size: 0.87em; }
+
+        .known-badge {
+            background: rgba(16,185,129,0.15);
+            border: 1px solid rgba(16,185,129,0.3);
+            color: #6ee7b7;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: bold;
+        }
+
+        /* REVIEW TABLE */
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: 18px;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover { border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.05); }
+
+        .review-topic {
+            font-size: 0.75em;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .rv-past     { background: rgba(6,182,212,0.15);   color: #67e8f9; }
+        .rv-passive  { background: rgba(16,185,129,0.15);  color: #6ee7b7; }
+        .rv-cond     { background: rgba(245,158,11,0.15);  color: #fcd34d; }
+        .rv-rs       { background: rgba(139,92,246,0.15);  color: #c4b5fd; }
+
+        .review-title { font-size: 1em; font-weight: 700; color: #fff; margin-bottom: 8px; }
+        .review-formula {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82em;
+            color: #a78bfa;
+            background: rgba(99,102,241,0.08);
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .review-example { color: #6ee7b7; font-size: 0.84em; margin-bottom: 4px; font-style: italic; }
+        .review-transl  { color: #67e8f9; font-size: 0.80em; }
+
+        /* CHECKLIST */
+        .checklist { list-style: none; }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.9em;
+            color: #a0a0b8;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .checklist li:last-child { border-bottom: none; }
+        .checklist li:hover { color: #fff; }
+
+        .check-box {
+            width: 22px; height: 22px;
+            border: 2px solid rgba(99,102,241,0.4);
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+            background: rgba(99,102,241,0.05);
+        }
+
+        .check-box.checked {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-color: #6366f1;
+        }
+
+        .check-box.checked::after { content: '✓'; color: #fff; font-size: 0.85em; font-weight: bold; }
+
+        .checklist li.done .check-text { text-decoration: line-through; color: #404050; }
+
+        /* MATCHING GAME */
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        .match-col { display: flex; flex-direction: column; gap: 8px; }
+        .match-col-title { color: #6366f1; font-size: 0.82em; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+
+        .match-item {
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.04);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.88em;
+            color: #c0c0d0;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .match-item:hover { border-color: rgba(99,102,241,0.4); background: rgba(99,102,241,0.08); color: #fff; }
+        .match-item.selected { border-color: #6366f1; background: rgba(99,102,241,0.18); color: #a78bfa; }
+        .match-item.matched  { border-color: #10b981; background: rgba(16,185,129,0.12); color: #6ee7b7; pointer-events: none; }
+        .match-item.wrong-match { border-color: #f43f5e; background: rgba(244,63,94,0.12); animation: shake 0.4s ease; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%  { transform: translateX(-5px); }
+            75%  { transform: translateX(5px); }
+        }
+
+        .match-score-line { text-align:center; margin:12px 0; color:#606070; font-size:0.87em; }
+        .match-score-line span { color:#a78bfa; font-weight:bold; }
+
+        /* VIDEO */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 15px 0; }
+
+        .video-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+        .video-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.4); }
+
+        .video-thumb { height: 105px; display: flex; align-items: center; justify-content: center; font-size: 2.8em; position: relative; }
+        .video-thumb::after { content: '▶'; position: absolute; width: 44px; height: 44px; background: rgba(255,0,0,0.88); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.44em; padding-left: 4px; }
+
+        .video-info { padding: 14px; }
+        .video-title { font-weight: 600; color: #ddd; font-size: 0.86em; margin-bottom: 5px; }
+        .video-desc  { color: #505060; font-size: 0.77em; margin-bottom: 10px; }
+
+        .video-btn { display: inline-block; background: linear-gradient(135deg, #ff0000, #cc0000); color: #fff; padding: 7px 15px; border-radius: 8px; text-decoration: none; font-size: 0.80em; font-weight: 600; transition: all 0.3s; }
+        .video-btn:hover { filter: brightness(1.2); }
+
+        /* HIGHLIGHTS */
+        .hl-v  { color: #a78bfa; font-weight: bold; }
+        .hl-c  { color: #67e8f9; font-weight: bold; }
+        .hl-g  { color: #6ee7b7; font-weight: bold; }
+        .hl-y  { color: #fcd34d; font-weight: bold; }
+        .hl-r  { color: #fda4af; font-weight: bold; }
+
+        /* FOOTER */
+        .footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; gap: 14px; flex-wrap: wrap; }
+
+        .footer-btn { padding: 13px 26px; border-radius: 12px; cursor: pointer; font-size: 0.92em; font-weight: 600; transition: all 0.3s; border: none; }
+        .btn-prev { background: rgba(255,255,255,0.06); color: #777; border: 1px solid rgba(255,255,255,0.1); }
+        .btn-prev:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .btn-complete { background: linear-gradient(135deg, #10b981, #6366f1); color: #fff; }
+        .btn-complete:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(99,102,241,0.3); }
+
+        /* COMPLETION BANNER */
+        .completion-banner {
+            background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(99,102,241,0.12));
+            border: 1px solid rgba(16,185,129,0.25);
+            border-radius: 18px;
+            padding: 35px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .completion-banner h2 {
+            font-size: 1.8em;
+            background: linear-gradient(90deg, #34d399, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .completion-banner p { color: #a0a0b8; font-size: 0.95em; line-height: 1.7; }
+
+        .topic-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+
+        .topic-pill {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.82em;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        .pill-done { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.3); color: #34d399; }
+
+        @media (max-width: 700px) {
+            .main-header h1 { font-size: 1.65em; }
+            .review-grid { grid-template-columns: 1fr; }
+            .match-grid { grid-template-columns: 1fr; }
+            .fill-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="main-header">
+        <div class="part-badge">🏁 ЧАСТЬ 3 из 3 — ФИНАЛЬНАЯ</div>
+        <h1>🇬🇧 Повторение · Тренажёр · Итоговый тест</h1>
+        <p style="color:#404055; margin-top:8px; font-size:0.92em;">Всё в одном месте — повтори, потренируйся, проверь себя</p>
+    </div>
+
+    <!-- NAV -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" onclick="show('review')">📋 Повторение</div>
+        <div class="nav-tab" onclick="show('trainer')">🃏 Тренажёр слов</div>
+        <div class="nav-tab" onclick="show('matching')">🎯 Сопоставление</div>
+        <div class="nav-tab" onclick="show('mixed-ex')">✍️ Упражнения</div>
+        <div class="nav-tab" onclick="show('final-test')">🏆 Итоговый тест</div>
+        <div class="nav-tab" onclick="show('checklist')">☑️ Чек-лист</div>
+        <div class="nav-tab" onclick="show('videos3')">🎬 Видео</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         REVIEW — ШПАРГАЛКА
+    ═══════════════════════════════════════════ -->
+    <div id="review" class="section active">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon ic-indigo">📋</div>
+                <div>
+                    <div class="card-title">Шпаргалка — все темы курса</div>
+                    <div class="card-subtitle">Быстрое повторение перед тестом</div>
+                </div>
+            </div>
+
+            <div class="review-grid">
+
+                <!-- Past Simple -->
+                <div class="review-card">
+                    <span class="review-topic rv-past">Past Simple</span>
+                    <div class="review-title">⏰ Простое прошедшее</div>
+                    <div class="review-formula">+ Subject + V₂ / did + V<br>– Subject + didn't + V<br>? Did + Subject + V?</div>
+                    <div class="review-example">She visited Paris last year.</div>
+                    <div class="review-transl">→ Она посетила Париж в прошлом году.</div>
+                    <div style="margin-top:8px;"><span class="signal-word" style="font-size:0.75em;">yesterday</span> <span class="signal-word" style="font-size:0.75em;">ago</span> <span class="signal-word" style="font-size:0.75em;">last...</span></div>
+                </div>
+
+                <!-- Past Continuous -->
+                <div class="review-card">
+                    <span class="review-topic rv-past">Past Continuous</span>
+                    <div class="review-title">🔄 Прошедшее длительное</div>
+                    <div class="review-formula">+ was/were + V-ing<br>– wasn't/weren't + V-ing<br>? Was/Were + Subject + V-ing?</div>
+                    <div class="review-example">I was reading at 8 pm.</div>
+                    <div class="review-transl">→ Я читал в 8 вечера.</div>
+                    <div style="margin-top:8px;"><span class="signal-word" style="font-size:0.75em;">while</span> <span class="signal-word" style="font-size:0.75em;">at that moment</span></div>
+                </div>
+
+                <!-- Past Perfect -->
+                <div class="review-card">
+                    <span class="review-topic rv-past">Past Perfect</span>
+                    <div class="review-title">✔️ Прошедшее совершенное</div>
+                    <div class="review-formula">+ had + V₃<br>– hadn't + V₃<br>? Had + Subject + V₃?</div>
+                    <div class="review-example">She had left before I arrived.</div>
+                    <div class="review-transl">→ Она ушла до того, как я пришёл.</div>
+                    <div style="margin-top:8px;"><span class="signal-word" style="font-size:0.75em;">before</span> <span class="signal-word" style="font-size:0.75em;">after</span> <span class="signal-word" style="font-size:0.75em;">by the time</span></div>
+                </div>
+
+                <!-- Passive Voice -->
+                <div class="review-card">
+                    <span class="review-topic rv-passive">Passive Voice</span>
+                    <div class="review-title">🛡️ Страдательный залог</div>
+                    <div class="review-formula">be (в нужном времени) + V₃<br>Present: am/is/are + V₃<br>Past: was/were + V₃<br>Future: will be + V₃</div>
+                    <div class="review-example">The report was written by John.</div>
+                    <div class="review-transl">→ Отчёт был написан Джоном.</div>
+                </div>
+
+                <!-- Conditional I -->
+                <div class="review-card">
+                    <span class="review-topic rv-cond">Conditional I</span>
+                    <div class="review-title">🔵 Первое условное</div>
+                    <div class="review-formula">If + Present Simple, will + V<br>Реальное условие</div>
+                    <div class="review-example">If it rains, I will stay home.</div>
+                    <div class="review-transl">→ Если будет дождь, я останусь дома.</div>
+                </div>
+
+                <!-- Conditional II -->
+                <div class="review-card">
+                    <span class="review-topic rv-cond">Conditional II</span>
+                    <div class="review-title">🟠 Второе условное</div>
+                    <div class="review-formula">If + Past Simple, would + V<br>Нереальное условие<br>To be → WERE для всех лиц</div>
+                    <div class="review-example">If I were rich, I would travel.</div>
+                    <div class="review-transl">→ Если бы я был богат, я бы путешествовал.</div>
+                </div>
+
+                <!-- Reported Speech -->
+                <div class="review-card">
+                    <span class="review-topic rv-rs">Reported Speech</span>
+                    <div class="review-title">💬 Косвенная речь</div>
+                    <div class="review-formula">Pres.Simple → Past Simple<br>Pres.Perf → Past Perfect<br>will → would · can → could<br>must → had to</div>
+                    <div class="review-example">"I am tired" → She said she was tired.</div>
+                    <div class="review-transl">→ Она сказала, что устала.</div>
+                </div>
+
+                <!-- Key Vocabulary -->
+                <div class="review-card">
+                    <span class="review-topic" style="background:rgba(251,191,36,0.15);color:#fcd34d;">Vocabulary</span>
+                    <div class="review-title">📖 Ключевые слова</div>
+                    <div style="display:flex; flex-direction:column; gap:4px; margin-top:8px; font-size:0.82em;">
+                        <div><span class="hl-g">🌿</span> pollution · deforestation · recycle</div>
+                        <div><span class="hl-c">💻</span> AI · software · cybersecurity</div>
+                        <div><span class="hl-y">✈️</span> destination · itinerary · customs</div>
+                        <div><span class="hl-r">🏥</span> symptom · vaccination · well-being</div>
+                        <div><span class="hl-v">🎭</span> heritage · tradition · diversity</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK REFERENCE TABLE -->
+            <div class="divider"><span>Сводная таблица времён Past</span></div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#fbbf24; font-size:1.05em;">🔑 Главная таблица — Past Tenses + Passive + Conditionals</strong>
+                <table class="grammar-table" style="margin-top:14px;">
+                    <tr>
+                        <th>Структура</th>
+                        <th>Формула</th>
+                        <th>Маркеры / Когда</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td class="hl-c">Past Simple</td>
+                        <td>V₂ / did+V</td>
+                        <td>yesterday, ago, last</td>
+                        <td>She <em>went</em> home.</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-v">Past Continuous</td>
+                        <td>was/were+Ving</td>
+                        <td>while, at that moment</td>
+                        <td>He <em>was sleeping</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-g">Past Perfect</td>
+                        <td>had+V₃</td>
+                        <td>before, after, by the time</td>
+                        <td>She <em>had left</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-y">Passive (Past)</td>
+                        <td>was/were+V₃</td>
+                        <td>неважно кто сделал</td>
+                        <td>It <em>was built</em> in 1900.</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-c">Cond. I</td>
+                        <td>if+Pres.S → will+V</td>
+                        <td>реальная ситуация</td>
+                        <td>If it <em>rains</em>, I <em>will stay</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-y">Cond. II</td>
+                        <td>if+Past.S → would+V</td>
+                        <td>нереальная ситуация</td>
+                        <td>If I <em>were</em> rich, I <em>would travel</em>.</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-v">Reported</td>
+                        <td>said/told (that) + сдвиг</td>
+                        <td>передача чужих слов</td>
+                        <td>She said she <em>was</em> tired.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         VOCABULARY TRAINER
+    ═══════════════════════════════════════════ -->
+    <div id="trainer" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon ic-violet">🃏</div>
+                <div>
+                    <div class="card-title">Словарный тренажёр — Flashcards</div>
+                    <div class="card-subtitle">Нажми «Показать», узнай слово, отметь «Знаю» или «Повторить»</div>
+                </div>
+            </div>
+
+            <div class="trainer-progress">
+                <div class="trainer-counter">Карточка: <span id="trn-idx">1</span> / <span id="trn-total">30</span></div>
+                <div class="known-badge" id="known-count">✓ Знаю: 0</div>
+                <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px; height:6px; overflow:hidden; margin-left:10px;">
+                    <div id="trn-bar" style="height:100%; background:linear-gradient(90deg,#6366f1,#10b981); border-radius:6px; width:0%; transition:width 0.4s;"></div>
+                </div>
+            </div>
+
+            <div class="trainer-card" id="trainer-card" onclick="showTranslation()">
+                <span class="trainer-topic" id="trn-topic">ECO</span>
+                <div class="trainer-word" id="trn-word">pollution</div>
+                <div class="trainer-transcr" id="trn-transcr">[pəˈluːʃn]</div>
+                <div class="trainer-translation" id="trn-trans">загрязнение</div>
+                <div class="trainer-hint" id="trn-hint-txt">👆 Нажми, чтобы увидеть перевод</div>
+            </div>
+
+            <div class="trainer-controls">
+                <button class="trainer-btn btn-prev" onclick="trnPrev()">← Назад</button>
+                <button class="trainer-btn btn-show" onclick="showTranslation()">👁 Показать</button>
+                <button class="trainer-btn btn-repeat" id="btn-repeat" onclick="markRepeat()" disabled>🔄 Повторить</button>
+                <button class="trainer-btn btn-know" id="btn-know" onclick="markKnow()" disabled>✓ Знаю</button>
+                <button class="trainer-btn btn-next" onclick="trnNext()">Далее →</button>
+            </div>
+
+            <div class="success-box" style="margin-top:18px;">
+                <strong>💡 Как работать с тренажёром:</strong><br>
+                1. Прочитайте слово и попробуйте вспомнить перевод<br>
+                2. Нажмите «Показать» — проверьте себя<br>
+                3. «✓ Знаю» — слово хорошо запомнено | «🔄 Повторить» — нужно закрепить<br>
+                4. Пройдите все 30 карточек 2–3 раза для лучшего запоминания
+            </div>
+
+            <div id="trainer-complete" style="display:none;" class="completion-banner">
+                <h2>🎉 Все карточки пройдены!</h2>
+                <p id="trainer-result-text"></p>
+                <div style="margin-top:16px;">
+                    <button class="trainer-btn btn-next" onclick="restartTrainer()" style="font-size:0.92em;">🔄 Начать сначала</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         MATCHING GAME
+    ═══════════════════════════════════════════ -->
+    <div id="matching" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon ic-cyan">🎯</div>
+                <div>
+                    <div class="card-title">Игра «Сопоставление»</div>
+                    <div class="card-subtitle">Соедини английское слово с русским переводом</div>
+                </div>
+            </div>
+
+            <div class="match-score-line">Совпадений: <span id="match-score">0</span> / <span id="match-total">10</span> &nbsp;|&nbsp; Попыток: <span id="match-attempts">0</span></div>
+
+            <div class="match-grid">
+                <div class="match-col">
+                    <div class="match-col-title">🇬🇧 English</div>
+                    <div id="match-en-col"></div>
+                </div>
+                <div class="match-col">
+                    <div class="match-col-title">🇷🇺 Русский</div>
+                    <div id="match-ru-col"></div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button class="check-btn" onclick="resetMatch()">🔄 Новая игра</button>
+                <button class="show-btn" onclick="revealAll()">👁 Показать все</button>
+            </div>
+
+            <div id="match-done" style="display:none;" class="success-box" style="margin-top:14px; text-align:center;">
+                <strong>🏆 Отлично! Все слова сопоставлены верно!</strong>
+            </div>
+        </div>
+
+        <!-- MATCHING ROUND 2 - Grammar -->
+        <div class="card" style="margin-top:20px;">
+            <div class="card-header">
+                <div class="card-icon ic-emerald">🔗</div>
+                <div>
+                    <div class="card-title">Сопоставление: Структура → Время</div>
+                    <div class="card-subtitle">Соедини формулу с названием грамматической структуры</div>
+                </div>
+            </div>
+
+            <div class="match-score-line">Совпадений: <span id="gmatch-score">0</span> / 8 &nbsp;|&nbsp; Попыток: <span id="gmatch-attempts">0</span></div>
+
+            <div class="match-grid">
+                <div class="match-col">
+                    <div class="match-col-title">📝 Формула</div>
+                    <div id="gmatch-left-col"></div>
+                </div>
+                <div class="match-col">
+                    <div class="match-col-title">📚 Название</div>
+                    <div id="gmatch-right-col"></div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:16px;">
+                <button class="check-btn" onclick="resetGMatch()">🔄 Перемешать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         MIXED EXERCISES
+    ═══════════════════════════════════════════ -->
+    <div id="mixed-ex" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon ic-amber">✍️</div>
+                <div>
+                    <div class="card-title">Комплексные упражнения</div>
+                    <div class="card-subtitle">Все темы вместе — проверь знания</div>
+                </div>
+            </div>
+
+            <!-- EX A: ALL PAST TENSES -->
+            <div class="exercise-section">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <span class="exercise-badge">✏️ Упражнение A</span>
+                    <span style="color:#ddd; font-size:1.05em; font-weight:600;">Все времена Past — выберите правильную форму</span>
+                </div>
+                <p style="color:#606070; font-size:0.83em; margin-bottom:14px;">Вставьте глагол в нужном времени (Past Simple / Continuous / Perfect)</p>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. By the time the ambulance arrived, the patient ________ (lose) consciousness.</div>
+                    <input class="fill-input" id="ea1" placeholder="had lost">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. I ________ (walk) to work when I suddenly ________ (see) a car accident.</div>
+                    <input class="fill-input" id="ea2a" placeholder="was walking" style="width:160px">
+                    &nbsp;
+                    <input class="fill-input" id="ea2b" placeholder="saw" style="width:100px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. Scientists ________ (discover) that the ozone layer ________ (thin) for decades.</div>
+                    <input class="fill-input" id="ea3a" placeholder="discovered" style="width:140px">
+                    &nbsp;
+                    <input class="fill-input" id="ea3b" placeholder="had been thinning" style="width:200px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. The tourists ________ (not visit) the museum because it ________ (close) for renovation.</div>
+                    <input class="fill-input" id="ea4a" placeholder="didn't visit" style="width:145px">
+                    &nbsp;
+                    <input class="fill-input" id="ea4b" placeholder="had closed" style="width:140px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">5. While the engineers ________ (test) the new AI system, it ________ (crash) unexpectedly.</div>
+                    <input class="fill-input" id="ea5a" placeholder="were testing" style="width:155px">
+                    &nbsp;
+                    <input class="fill-input" id="ea5b" placeholder="crashed" style="width:115px">
+                </div>
+
+                <br>
+                <button class="check-btn" onclick="checkExA()">✅ Проверить</button>
+                <button class="show-btn" onclick="toggle('ea-ans')">👁 Ответы</button>
+                <div id="ea-ans" class="answers-reveal">
+                    <div class="answer-item">1. <span class="answer-key">had lost</span></div>
+                    <div class="answer-item">2. <span class="answer-key">was walking / saw</span></div>
+                    <div class="answer-item">3. <span class="answer-key">discovered / had been thinning</span> (или had thinned)</div>
+                    <div class="answer-item">4. <span class="answer-key">didn't visit / had closed</span></div>
+                    <div class="answer-item">5. <span class="answer-key">were testing / crashed</span></div>
+                </div>
+            </div>
+
+            <!-- EX B: PASSIVE + CONDITIONALS -->
+            <div class="exercise-section">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <span class="exercise-badge">✏️ Упражнение B</span>
+                    <span style="color:#ddd; font-size:1.05em; font-weight:600;">Passive Voice + Conditionals — смешанный тест</span>
+                </div>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. (Passive) Many endangered species ________ (protect) by international law.</div>
+                    <input class="fill-input" id="eb1" placeholder="are protected">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. (Cond I) If you ________ (not wear) sunscreen, you ________ (get) sunburned.</div>
+                    <input class="fill-input" id="eb2a" placeholder="don't wear" style="width:145px">
+                    &nbsp;
+                    <input class="fill-input" id="eb2b" placeholder="will get" style="width:115px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. (Cond II) If humans ________ (not pollute) oceans, marine life ________ (thrive).</div>
+                    <input class="fill-input" id="eb3a" placeholder="didn't pollute" style="width:155px">
+                    &nbsp;
+                    <input class="fill-input" id="eb3b" placeholder="would thrive" style="width:150px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. (Passive) The new vaccine ________ (develop) by a team of researchers last year.</div>
+                    <input class="fill-input" id="eb4" placeholder="was developed">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">5. (Cond I/II) If renewable energy ________ (be) cheaper, more countries ________ (use) it.</div>
+                    <input class="fill-input" id="eb5a" placeholder="were" style="width:100px">
+                    &nbsp;
+                    <input class="fill-input" id="eb5b" placeholder="would use" style="width:135px">
+                </div>
+
+                <br>
+                <button class="check-btn" onclick="checkExB()">✅ Проверить</button>
+                <button class="show-btn" onclick="toggle('eb-ans')">👁 Ответы</button>
+                <div id="eb-ans" class="answers-reveal">
+                    <div class="answer-item">1. <span class="answer-key">are protected</span></div>
+                    <div class="answer-item">2. <span class="answer-key">don't wear / will get</span></div>
+                    <div class="answer-item">3. <span class="answer-key">didn't pollute / would thrive</span></div>
+                    <div class="answer-item">4. <span class="answer-key">was developed</span></div>
+                    <div class="answer-item">5. <span class="answer-key">were / would use</span> (Cond. II)</div>
+                </div>
+            </div>
+
+            <!-- EX C: REPORTED SPEECH -->
+            <div class="exercise-section">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <span class="exercise-badge">✏️ Упражнение C</span>
+                    <span style="color:#ddd; font-size:1.05em; font-weight:600;">Reported Speech — трансформация</span>
+                </div>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. "I can speak three languages," the diplomat said.<br>→ The diplomat said that he ________ three languages.</div>
+                    <input class="fill-input" id="ec1" placeholder="could speak">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. "We are working on a solution," the scientists announced.<br>→ The scientists announced that they ________ on a solution.</div>
+                    <input class="fill-input" id="ec2" placeholder="were working">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. "Don't use your phone during the flight," the steward said.<br>→ The steward told us ________ our phones during the flight.</div>
+                    <input class="fill-input" id="ec3" placeholder="not to use">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. "Where did you travel last summer?" she asked me.<br>→ She asked me where I ________ the previous summer.</div>
+                    <input class="fill-input" id="ec4" placeholder="had travelled">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">5. "The results will be published tomorrow," the editor said.<br>→ The editor said the results ________ the next day.</div>
+                    <input class="fill-input" id="ec5" placeholder="would be published">
+                </div>
+
+                <br>
+                <button class="check-btn" onclick="checkExC()">✅ Проверить</button>
+                <button class="show-btn" onclick="toggle('ec-ans')">👁 Ответы</button>
+                <div id="ec-ans" class="answers-reveal">
+                    <div class="answer-item">1. <span class="answer-key">could speak</span></div>
+                    <div class="answer-item">2. <span class="answer-key">were working</span></div>
+                    <div class="answer-item">3. <span class="answer-key">not to use</span></div>
+                    <div class="answer-item">4. <span class="answer-key">had travelled / had traveled</span></div>
+                    <div class="answer-item">5. <span class="answer-key">would be published</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         FINAL TEST
+    ═══════════════════════════════════════════ -->
+    <div id="final-test" class="section">
+
+        <div class="test-section">
+            <div style="display:flex; align-items:center; gap:13px; margin-bottom:22px;">
+                <div class="card-icon ic-rose">🏆</div>
+                <div>
+                    <div style="font-size:1.25em; font-weight:700; color:#fff;">🏁 Итоговый тест — все темы</div>
+                    <div style="color:#505060; font-size:0.84em;">20 вопросов · Past Tenses · Passive · Conditionals · Reported Speech · Vocabulary</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="fpb" style="width:0%"></div>
+            </div>
+            <div style="text-align:right; color:#404050; font-size:0.78em; margin-top:-14px; margin-bottom:16px;">
+                Отвечено: <span id="fanswered">0</span>/20
+            </div>
+
+            <!-- Q1 -->
+            <div class="question-block" id="fq1">
+                <div class="question-text"><span class="question-num">1.</span> By the time she _____ home, her family had already eaten dinner.</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq1',true,'✅ Правильно! arrived (Past Simple) + had eaten (Past Perfect) — правильная связка.')"><span class="option-circle">A</span> arrived</div>
+                    <div class="option" onclick="fanswer(this,'fq1',false,'❌ By the time требует Past Simple в придаточном.')"><span class="option-circle">B</span> had arrived</div>
+                    <div class="option" onclick="fanswer(this,'fq1',false,'❌ By the time требует Past Simple, не Continuous.')"><span class="option-circle">C</span> was arriving</div>
+                    <div class="option" onclick="fanswer(this,'fq1',false,'❌ By the time требует Past Simple в придаточном.')"><span class="option-circle">D</span> arrives</div>
+                </div>
+                <div class="feedback" id="ffb1"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-block" id="fq2">
+                <div class="question-text"><span class="question-num">2.</span> The Amazon rainforest _____ at an alarming rate every year.</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq2',false,'❌ Это факт настоящего времени → Present Passive: is being destroyed.')"><span class="option-circle">A</span> destroyed</div>
+                    <div class="option" onclick="fanswer(this,'fq2',false,'❌ Нужен пассивный залог — действие направлено на лес.')"><span class="option-circle">B</span> destroys</div>
+                    <div class="option" onclick="fanswer(this,'fq2',true,'✅ Правильно! is being destroyed — Present Continuous Passive.')"><span class="option-circle">C</span> is being destroyed</div>
+                    <div class="option" onclick="fanswer(this,'fq2',false,'❌ Was destroyed — прошедшее, но нужно настоящее.')"><span class="option-circle">D</span> was destroyed</div>
+                </div>
+                <div class="feedback" id="ffb2"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-block" id="fq3">
+                <div class="question-text"><span class="question-num">3.</span> If more governments _____ renewable energy, climate change would slow down. (Cond. II)</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq3',false,'❌ Conditional II требует Past Simple в if-части.')"><span class="option-circle">A</span> will support</div>
+                    <div class="option" onclick="fanswer(this,'fq3',true,'✅ Правильно! Conditional II: if + Past Simple (supported).')"><span class="option-circle">B</span> supported</div>
+                    <div class="option" onclick="fanswer(this,'fq3',false,'❌ Conditional II требует Past Simple, не would.')"><span class="option-circle">C</span> would support</div>
+                    <div class="option" onclick="fanswer(this,'fq3',false,'❌ Conditional II требует Past Simple в if-части.')"><span class="option-circle">D</span> support</div>
+                </div>
+                <div class="feedback" id="ffb3"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-block" id="fq4">
+                <div class="question-text"><span class="question-num">4.</span> "We have discovered a new treatment," the doctors said.<br>→ The doctors said that they _____ a new treatment.</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq4',false,'❌ Present Perfect → Past Perfect в Reported Speech.')"><span class="option-circle">A</span> have discovered</div>
+                    <div class="option" onclick="fanswer(this,'fq4',false,'❌ Present Perfect → Past Perfect (not Past Simple).')"><span class="option-circle">B</span> discovered</div>
+                    <div class="option" onclick="fanswer(this,'fq4',true,'✅ Правильно! have discovered → had discovered.')"><span class="option-circle">C</span> had discovered</div>
+                    <div class="option" onclick="fanswer(this,'fq4',false,'❌ would discover — это для will в RS.')"><span class="option-circle">D</span> would discover</div>
+                </div>
+                <div class="feedback" id="ffb4"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-block" id="fq5">
+                <div class="question-text"><span class="question-num">5.</span> While the surgeon _____ the operation, the electricity went out.</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq5',false,'❌ Нужно Past Continuous — длительный фон для прерывающего действия.')"><span class="option-circle">A</span> performed</div>
+                    <div class="option" onclick="fanswer(this,'fq5',true,'✅ Правильно! While + Past Continuous = длительное фоновое действие.')"><span class="option-circle">B</span> was performing</div>
+                    <div class="option" onclick="fanswer(this,'fq5',false,'❌ Past Perfect используется для более раннего действия, а не фона.')"><span class="option-circle">C</span> had performed</div>
+                    <div class="option" onclick="fanswer(this,'fq5',false,'❌ Нужно Past Continuous — длительный фон.')"><span class="option-circle">D</span> has performed</div>
+                </div>
+                <div class="feedback" id="ffb5"></div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question-block" id="fq6">
+                <div class="question-text"><span class="question-num">6.</span> What does "carbon footprint" mean?</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq6',false,'❌ Это значение «угольная шахта».')"><span class="option-circle">A</span> a coal mine</div>
+                    <div class="option" onclick="fanswer(this,'fq6',true,'✅ Правильно! Carbon footprint = углеродный след (количество CO₂).')"><span class="option-circle">B</span> the amount of CO₂ produced by a person or activity</div>
+                    <div class="option" onclick="fanswer(this,'fq6',false,'❌ Это описание парникового эффекта, не углеродного следа.')"><span class="option-circle">C</span> the warming of the Earth</div>
+                    <div class="option" onclick="fanswer(this,'fq6',false,'❌ Это описание возобновляемой энергии.')"><span class="option-circle">D</span> a type of renewable energy</div>
+                </div>
+                <div class="feedback" id="ffb6"></div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-block" id="fq7">
+                <div class="question-text"><span class="question-num">7.</span> If you _____ this button, the alarm will ring. (Cond. I)</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq7',true,'✅ Правильно! Conditional I: if + Present Simple (press).')"><span class="option-circle">A</span> press</div>
+                    <div class="option" onclick="fanswer(this,'fq7',false,'❌ Conditional I использует Present Simple, не Past.')"><span class="option-circle">B</span> pressed</div>
+                    <div class="option" onclick="fanswer(this,'fq7',false,'❌ В if-части Conditional I не используется will.')"><span class="option-circle">C</span> will press</div>
+                    <div class="option" onclick="fanswer(this,'fq7',false,'❌ would — для Conditional II.')"><span class="option-circle">D</span> would press</div>
+                </div>
+                <div class="feedback" id="ffb7"></div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-block" id="fq8">
+                <div class="question-text"><span class="question-num">8.</span> The new hospital _____ by 2025. (Future Passive)</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq8',false,'❌ Нужен Future Passive: will be + V₃.')"><span class="option-circle">A</span> will build</div>
+                    <div class="option" onclick="fanswer(this,'fq8',true,'✅ Правильно! Future Passive = will be built.')"><span class="option-circle">B</span> will be built</div>
+                    <div class="option" onclick="fanswer(this,'fq8',false,'❌ was built — прошедшее пассивное, не будущее.')"><span class="option-circle">C</span> was built</div>
+                    <div class="option" onclick="fanswer(this,'fq8',false,'❌ is building — Present Active, не Future Passive.')"><span class="option-circle">D</span> is building</div>
+                </div>
+                <div class="feedback" id="ffb8"></div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-block" id="fq9">
+                <div class="question-text"><span class="question-num">9.</span> "Tomorrow" changes to _____ in Reported Speech.</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq9',false,'❌ today → that day, не tomorrow.')"><span class="option-circle">A</span> that day</div>
+                    <div class="option" onclick="fanswer(this,'fq9',true,'✅ Правильно! tomorrow → the next day / the following day.')"><span class="option-circle">B</span> the next day</div>
+                    <div class="option" onclick="fanswer(this,'fq9',false,'❌ yesterday → the day before.')"><span class="option-circle">C</span> the day before</div>
+                    <div class="option" onclick="fanswer(this,'fq9',false,'❌ before не является заменой tomorrow.')"><span class="option-circle">D</span> before</div>
+                </div>
+                <div class="feedback" id="ffb9"></div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-block" id="fq10">
+                <div class="question-text"><span class="question-num">10.</span> She _____ for three hours before she finally found a solution.</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq10',false,'❌ Нужен Past Perfect или Past Perfect Continuous для действия до другого в прошлом.')"><span class="option-circle">A</span> was trying</div>
+                    <div class="option" onclick="fanswer(this,'fq10',false,'❌ tried — Past Simple, но для длительности с акцентом лучше Past Perfect.')"><span class="option-circle">B</span> tried</div>
+                    <div class="option" onclick="fanswer(this,'fq10',true,'✅ Правильно! had been trying — Past Perfect Continuous для длительного действия до другого.')"><span class="option-circle">C</span> had been trying</div>
+                    <div class="option" onclick="fanswer(this,'fq10',false,'❌ has tried — Present Perfect, не прошедшее.')"><span class="option-circle">D</span> has tried</div>
+                </div>
+                <div class="feedback" id="ffb10"></div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="question-block" id="fq11">
+                <div class="question-text"><span class="question-num">11.</span> Which word means «наследие» (cultural legacy)?</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq11',false,'❌ diversity = разнообразие.')"><span class="option-circle">A</span> diversity</div>
+                    <div class="option" onclick="fanswer(this,'fq11',false,'❌ tradition = традиция.')"><span class="option-circle">B</span> tradition</div>
+                    <div class="option" onclick="fanswer(this,'fq11',true,'✅ Правильно! heritage = наследие.')"><span class="option-circle">C</span> heritage</div>
+                    <div class="option" onclick="fanswer(this,'fq11',false,'❌ multicultural = многокультурный.')"><span class="option-circle">D</span> multicultural</div>
+                </div>
+                <div class="feedback" id="ffb11"></div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question-block" id="fq12">
+                <div class="question-text"><span class="question-num">12.</span> He told her _____ his secret to anyone. (отрицательный приказ)</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq12',false,'❌ Reported command: told + not to + V.')"><span class="option-circle">A</span> don't tell</div>
+                    <div class="option" onclick="fanswer(this,'fq12',false,'❌ to not tell — порядок слов неправильный.')"><span class="option-circle">B</span> to not tell</div>
+                    <div class="option" onclick="fanswer(this,'fq12',true,'✅ Правильно! Отрицательный приказ в RS: not to tell.')"><span class="option-circle">C</span> not to tell</div>
+                    <div class="option" onclick="fanswer(this,'fq12',false,'❌ that not tell — грамматически неверно.')"><span class="option-circle">D</span> that not tell</div>
+                </div>
+                <div class="feedback" id="ffb12"></div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question-block" id="fq13">
+                <div class="question-text"><span class="question-num">13.</span> If I _____ you, I would apologise immediately. (Cond. II)</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq13',false,'❌ am — Present Simple, для Cond. I, но смысл нереальный → Cond. II.')"><span class="option-circle">A</span> am</div>
+                    <div class="option" onclick="fanswer(this,'fq13',false,'❌ was — технически допустимо в разговорной речи, но were — правильный ответ.')"><span class="option-circle">B</span> was</div>
+                    <div class="option" onclick="fanswer(this,'fq13',true,'✅ Правильно! Conditional II: if I were you — were для всех лиц.')"><span class="option-circle">C</span> were</div>
+                    <div class="option" onclick="fanswer(this,'fq13',false,'❌ would be — не используется в if-части.')"><span class="option-circle">D</span> would be</div>
+                </div>
+                <div class="feedback" id="ffb13"></div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="question-block" id="fq14">
+                <div class="question-text"><span class="question-num">14.</span> Thousands of species _____ since the industrial revolution. (Present Perfect Passive)</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq14',false,'❌ have disappeared — это Active Voice.')"><span class="option-circle">A</span> have disappeared</div>
+                    <div class="option" onclick="fanswer(this,'fq14',true,'✅ Правильно! have been lost — Present Perfect Passive.')"><span class="option-circle">B</span> have been lost</div>
+                    <div class="option" onclick="fanswer(this,'fq14',false,'❌ were lost — Past Simple Passive, а нужен Present Perfect.')"><span class="option-circle">C</span> were lost</div>
+                    <div class="option" onclick="fanswer(this,'fq14',false,'❌ are losing — Present Continuous Active.')"><span class="option-circle">D</span> are losing</div>
+                </div>
+                <div class="feedback" id="ffb14"></div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question-block" id="fq15">
+                <div class="question-text"><span class="question-num">15.</span> What does "itinerary" mean in the context of travel?</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq15',false,'❌ Это значение слова «виза» или «документ».')"><span class="option-circle">A</span> a travel document like a passport</div>
+                    <div class="option" onclick="fanswer(this,'fq15',true,'✅ Правильно! itinerary = детальный план / маршрут путешествия.')"><span class="option-circle">B</span> a detailed plan or route of a journey</div>
+                    <div class="option" onclick="fanswer(this,'fq15',false,'❌ Это значение слова «проживание» (accommodation).')"><span class="option-circle">C</span> a place to stay during a trip</div>
+                    <div class="option" onclick="fanswer(this,'fq15',false,'❌ Это значение слова «таможня» (customs).')"><span class="option-circle">D</span> a border control checkpoint</div>
+                </div>
+                <div class="feedback" id="ffb15"></div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="question-block" id="fq16">
+                <div class="question-text"><span class="question-num">16.</span> "Can" changes to _____ in Reported Speech (past).</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq16',true,'✅ Правильно! can → could в Reported Speech.')"><span class="option-circle">A</span> could</div>
+                    <div class="option" onclick="fanswer(this,'fq16',false,'❌ would — это изменение для will.')"><span class="option-circle">B</span> would</div>
+                    <div class="option" onclick="fanswer(this,'fq16',false,'❌ might — это изменение для may.')"><span class="option-circle">C</span> might</div>
+                    <div class="option" onclick="fanswer(this,'fq16',false,'❌ had to — это изменение для must.')"><span class="option-circle">D</span> had to</div>
+                </div>
+                <div class="feedback" id="ffb16"></div>
+            </div>
+
+            <!-- Q17 -->
+            <div class="question-block" id="fq17">
+                <div class="question-text"><span class="question-num">17.</span> The doctor _____ me to take the medicine twice a day. (Reported command)</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq17',false,'❌ said to take — менее точно; told + объект + to infinitive.')"><span class="option-circle">A</span> said to take</div>
+                    <div class="option" onclick="fanswer(this,'fq17',true,'✅ Правильно! told + me + to take (Reported command).')"><span class="option-circle">B</span> told me to take</div>
+                    <div class="option" onclick="fanswer(this,'fq17',false,'❌ asked if I take — это структура для вопроса, не приказа.')"><span class="option-circle">C</span> asked if I take</div>
+                    <div class="option" onclick="fanswer(this,'fq17',false,'❌ said that I take — неверная структура для приказа.')"><span class="option-circle">D</span> said that I take</div>
+                </div>
+                <div class="feedback" id="ffb17"></div>
+            </div>
+
+            <!-- Q18 -->
+            <div class="question-block" id="fq18">
+                <div class="question-text"><span class="question-num">18.</span> Which sentence uses the CORRECT Passive Voice?</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq18',false,'❌ The letter wrote — нет вспомогательного глагола be.')"><span class="option-circle">A</span> The letter wrote by Anna.</div>
+                    <div class="option" onclick="fanswer(this,'fq18',false,'❌ The letter is write — неверная форма глагола (нужно written).')"><span class="option-circle">B</span> The letter is write by Anna.</div>
+                    <div class="option" onclick="fanswer(this,'fq18',true,'✅ Правильно! was written — Past Simple Passive: was + V₃.')"><span class="option-circle">C</span> The letter was written by Anna.</div>
+                    <div class="option" onclick="fanswer(this,'fq18',false,'❌ The letter has write — нет V₃, неверная форма.')"><span class="option-circle">D</span> The letter has write by Anna.</div>
+                </div>
+                <div class="feedback" id="ffb18"></div>
+            </div>
+
+            <!-- Q19 -->
+            <div class="question-block" id="fq19">
+                <div class="question-text"><span class="question-num">19.</span> "Vaccination" is most closely related to which topic?</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq19',false,'❌ Vaccination не связана с экологией.')"><span class="option-circle">A</span> Ecology</div>
+                    <div class="option" onclick="fanswer(this,'fq19',false,'❌ Vaccination не связана с путешествиями.')"><span class="option-circle">B</span> Travel</div>
+                    <div class="option" onclick="fanswer(this,'fq19',true,'✅ Правильно! Vaccination — медицинский термин, тема «Здоровье».')"><span class="option-circle">C</span> Health</div>
+                    <div class="option" onclick="fanswer(this,'fq19',false,'❌ Vaccination не связана с технологиями.')"><span class="option-circle">D</span> Technology</div>
+                </div>
+                <div class="feedback" id="ffb19"></div>
+            </div>
+
+            <!-- Q20 -->
+            <div class="question-block" id="fq20">
+                <div class="question-text"><span class="question-num">20.</span> Choose the sentence that correctly combines Past Simple and Past Perfect.</div>
+                <div class="options">
+                    <div class="option" onclick="fanswer(this,'fq20',false,'❌ Неверный порядок — felt должен быть Past Perfect.')"><span class="option-circle">A</span> When she came home, she feels tired.</div>
+                    <div class="option" onclick="fanswer(this,'fq20',false,'❌ had came — неверная форма, come → came → come.')"><span class="option-circle">B</span> When she had came home, she felt tired.</div>
+                    <div class="option" onclick="fanswer(this,'fq20',true,'✅ Правильно! came (PS) + had already eaten (PP) — правильное соотношение.')"><span class="option-circle">C</span> When she came home, the children had already eaten.</div>
+                    <div class="option" onclick="fanswer(this,'fq20',false,'❌ was coming — Continuous, нарушает логику завершённости.')"><span class="option-circle">D</span> When she was coming home, the children had eaten already.</div>
+                </div>
+                <div class="feedback" id="ffb20"></div>
+            </div>
+
+            <!-- FINAL SCORE -->
+            <div class="score-display" id="final-score">
+                <div class="score-number" id="fscore-num">0/20</div>
+                <div class="score-label">Итоговый результат</div>
+                <div class="score-msg" id="fscore-msg"></div>
+
+                <div class="score-bars" id="score-bars-container"></div>
+
+                <div style="margin-top:18px; padding:16px; background:rgba(255,255,255,0.03); border-radius:12px; text-align:left;">
+                    <div style="color:#606070; font-size:0.82em; margin-bottom:8px;">📊 Разбивка по темам:</div>
+                    <div id="topic-breakdown" style="display:flex; flex-direction:column; gap:6px;"></div>
+                </div>
+
+                <button class="reset-btn" onclick="resetFinal()">🔄 Пройти снова</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CHECKLIST
+    ═══════════════════════════════════════════ -->
+    <div id="checklist" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon ic-sky">☑️</div>
+                <div>
+                    <div class="card-title">Чек-лист прогресса</div>
+                    <div class="card-subtitle">Отмечай темы, которые усвоил — нажми на пункт</div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+                <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); border-radius:10px; padding:12px 18px; flex:1; min-width:140px; text-align:center;">
+                    <div style="font-size:1.8em; font-weight:bold; color:#34d399;" id="done-count">0</div>
+                    <div style="font-size:0.78em; color:#505060;">Изучено тем</div>
+                </div>
+                <div style="background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.25); border-radius:10px; padding:12px 18px; flex:1; min-width:140px; text-align:center;">
+                    <div style="font-size:1.8em; font-weight:bold; color:#a78bfa;" id="total-count">18</div>
+                    <div style="font-size:0.78em; color:#505060;">Всего пунктов</div>
+                </div>
+                <div style="background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.25); border-radius:10px; padding:12px 18px; flex:1; min-width:140px; text-align:center;">
+                    <div style="font-size:1.8em; font-weight:bold; color:#fcd34d;" id="pct-count">0%</div>
+                    <div style="font-size:0.78em; color:#505060;">Прогресс</div>
+                </div>
+            </div>
+
+            <div class="progress-container" style="height:10px; margin-bottom:20px;">
+                <div class="progress-bar" id="cl-bar" style="width:0%"></div>
+            </div>
+
+            <ul class="checklist" id="main-checklist">
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">📖 Past Simple — образование (+, –, ?) и правописание</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">📖 Past Simple — сигнальные слова (yesterday, ago, last...)</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">📖 Past Continuous — образование (was/were + Ving)</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">📖 Past Continuous — использование с Past Simple (while)</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">📖 Past Perfect — образование (had + V₃)</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">📖 Past Perfect — сигнальные слова (before, after, by the time)</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">🔄 Passive Voice — образование во всех временах</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">🔄 Passive Voice — преобразование Active → Passive</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">🔵 Conditional I — структура и реальные ситуации</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">🟠 Conditional II — структура и нереальные ситуации</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">🟠 Conditional II — were для всех лиц</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">💬 Reported Speech — таблица сдвига времён</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">💬 Reported Speech — изменение местоимений и слов времени</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">💬 Reported Speech — вопросы и приказы</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">🌿 Лексика: Экология (10+ слов)</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">💻 Лексика: Технологии (10+ слов)</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">✈️🏥🎭 Лексика: Путешествия, Здоровье, Культура</span></li>
+                <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">🏆 Итоговый тест пройден с результатом ≥ 15/20</span></li>
+            </ul>
+
+            <div id="all-done-banner" style="display:none;" class="completion-banner" style="margin-top:20px;">
+                <h2>🎓 Курс завершён!</h2>
+                <p>Вы отметили все пункты. Отличная работа! Продолжайте практиковать английский каждый день.</p>
+                <div class="topic-pills">
+                    <span class="topic-pill pill-done">✓ Past Tenses</span>
+                    <span class="topic-pill pill-done">✓ Passive Voice</span>
+                    <span class="topic-pill pill-done">✓ Conditionals</span>
+                    <span class="topic-pill pill-done">✓ Reported Speech</span>
+                    <span class="topic-pill pill-done">✓ Vocabulary</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         VIDEOS
+    ═══════════════════════════════════════════ -->
+    <div id="videos3" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon ic-rose">🎬</div>
+                <div>
+                    <div class="card-title">Видеоматериалы — Финальные ресурсы</div>
+                    <div class="card-subtitle">Повторение всех тем + дополнительные источники</div>
+                </div>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#1e1b4b,#3730a3);">🏆</div>
+                    <div class="video-info">
+                        <div class="video-title">Все времена Past — сводный урок (русский)</div>
+                        <div class="video-desc">Сравнение PS, PC, PP с примерами и упражнениями</div>
+                        <a href="https://www.youtube.com/results?search_query=all+past+tenses+english+comparison+урок+русский" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#14532d,#166534);">🌿</div>
+                    <div class="video-info">
+                        <div class="video-title">English for Ecology — environmental vocabulary</div>
+                        <div class="video-desc">Полный урок по теме «Экология» с носителями языка</div>
+                        <a href="https://www.youtube.com/results?search_query=english+environment+ecology+vocabulary+lesson+intermediate" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#1e3a5f,#1d4ed8);">💻</div>
+                    <div class="video-info">
+                        <div class="video-title">Grammar in Context — Conditionals (engVid)</div>
+                        <div class="video-desc">Real-life conditionals — как носители используют I и II тип</div>
+                        <a href="https://www.youtube.com/results?search_query=engvid+conditionals+1+2+grammar+lesson" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#3b0764,#7c3aed);">💬</div>
+                    <div class="video-info">
+                        <div class="video-title">Reported Speech — полный разбор (английский для ЕГЭ)</div>
+                        <div class="video-desc">Все типы, сдвиг времён, слова-замены — подробно</div>
+                        <a href="https://www.youtube.com/results?search_query=reported+speech+full+lesson+ЕГЭ+косвенная+речь" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#7f1d1d,#dc2626);">✈️</div>
+                    <div class="video-info">
+                        <div class="video-title">Travel English — полезная лексика и фразы</div>
+                        <div class="video-desc">Слова для путешествий, в аэропорту, в отеле</div>
+                        <a href="https://www.youtube.com/results?search_query=travel+english+vocabulary+phrases+intermediate" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#064e3b,#059669);">🏥</div>
+                    <div class="video-info">
+                        <div class="video-title">Health Vocabulary — English for Medical Topics</div>
+                        <div class="video-desc">Слова по теме здоровье, медицина, хорошее самочувствие</div>
+                        <a href="https://www.youtube.com/results?search_query=health+medical+vocabulary+english+intermediate" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"><span>Дополнительные ресурсы</span></div>
+
+            <div class="review-grid">
+                <div class="review-card">
+                    <span class="review-topic rv-past">🌐 Сайты</span>
+                    <div class="review-title">Онлайн-ресурсы для практики</div>
+                    <ul class="rule-list" style="margin-top:8px;">
+                        <li><a href="https://www.perfect-english-grammar.com" target="_blank" style="color:#6366f1;">perfect-english-grammar.com</a></li>
+                        <li><a href="https://learnenglish.britishcouncil.org" target="_blank" style="color:#6366f1;">British Council LearnEnglish</a></li>
+                        <li><a href="https://www.englishgrammar.org" target="_blank" style="color:#6366f1;">englishgrammar.org</a></li>
+                        <li><a href="https://www.grammarbank.com" target="_blank" style="color:#6366f1;">grammarbank.com</a></li>
+                    </ul>
+                </div>
+                <div class="review-card">
+                    <span class="review-topic rv-passive">📱 Приложения</span>
+                    <div class="review-title">Мобильные приложения</div>
+                    <ul class="rule-list" style="margin-top:8px;">
+                        <li>Anki — карточки для запоминания слов</li>
+                        <li>Duolingo — ежедневная практика</li>
+                        <li>Quizlet — тесты и карточки</li>
+                        <li>LinguaLeo — контекстное изучение</li>
+                    </ul>
+                </div>
+                <div class="review-card">
+                    <span class="review-topic rv-cond">📺 YouTube</span>
+                    <div class="review-title">Лучшие каналы</div>
+                    <ul class="rule-list" style="margin-top:8px;">
+                        <li>@BBCLearningEnglish</li>
+                        <li>@engVid</li>
+                        <li>@EnglishwithLucy</li>
+                        <li>@mmmEnglish</li>
+                        <li>@PuzzleEnglish (рус.)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="completion-banner" style="margin-top:20px;">
+                <h2>🎓 Курс завершён!</h2>
+                <p>Вы изучили все ключевые темы уровня Pre-Intermediate / Intermediate.<br>
+                Продолжайте практиковать язык каждый день — даже 15 минут в день дадут отличный результат!</p>
+                <div class="topic-pills">
+                    <span class="topic-pill pill-done">✓ Past Simple</span>
+                    <span class="topic-pill pill-done">✓ Past Continuous</span>
+                    <span class="topic-pill pill-done">✓ Past Perfect</span>
+                    <span class="topic-pill pill-done">✓ Passive Voice</span>
+                    <span class="topic-pill pill-done">✓ Conditional I</span>
+                    <span class="topic-pill pill-done">✓ Conditional II</span>
+                    <span class="topic-pill pill-done">✓ Reported Speech</span>
+                    <span class="topic-pill pill-done">✓ Vocabulary × 5 тем</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-nav">
+        <button class="footer-btn btn-prev" onclick="alert('Вернитесь к Части 2 — Conditionals, Reported Speech, Vocabulary')">← Часть 2</button>
+        <div style="color:#303040; font-size:0.82em; text-align:center;">Часть 3 из 3 · Финальная</div>
+        <button class="footer-btn btn-complete" onclick="alert('🎉 Поздравляем! Вы прошли весь курс!')">🏁 Завершить курс</button>
+    </div>
+
+</div>
+
+<script>
+/* ─── NAVIGATION ─── */
+function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const map = { review:0, trainer:1, matching:2, 'mixed-ex':3, 'final-test':4, checklist:5, videos3:6 };
+    if (map[id] !== undefined) document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggle(id) {
+    document.getElementById(id).classList.toggle('visible');
+}
+
+/* ─── VOCABULARY TRAINER ─── */
+const vocabData = [
+    { word:'pollution',          transcr:'[pəˈluːʃn]',            ru:'загрязнение',                   topic:'🌿 ECO',  color:'#10b981' },
+    { word:'deforestation',      transcr:'[diːˌfɒrɪˈsteɪʃn]',     ru:'вырубка лесов',                 topic:'🌿 ECO',  color:'#10b981' },
+    { word:'greenhouse effect',  transcr:'[ˈɡriːnhaʊs ɪˌfekt]',   ru:'парниковый эффект',             topic:'🌿 ECO',  color:'#10b981' },
+    { word:'renewable energy',   transcr:'[rɪˈnjuːəbl ˈenərdʒi]', ru:'возобновляемая энергия',        topic:'🌿 ECO',  color:'#10b981' },
+    { word:'carbon footprint',   transcr:'[ˈkɑːbən ˈfʊtprɪnt]',   ru:'углеродный след',               topic:'🌿 ECO',  color:'#10b981' },
+    { word:'endangered species', transcr:'[ɪnˈdeɪndʒəd ˈspiːʃiːz]',ru:'вымирающие виды',             topic:'🌿 ECO',  color:'#10b981' },
+    { word:'recycle',            transcr:'[ˌriːˈsaɪkl]',           ru:'перерабатывать',                topic:'🌿 ECO',  color:'#10b981' },
+    { word:'global warming',     transcr:'[ˌɡloʊbl ˈwɔːrmɪŋ]',    ru:'глобальное потепление',         topic:'🌿 ECO',  color:'#10b981' },
+    { word:'artificial intelligence', transcr:'[ˌɑːrtɪˈfɪʃl ɪnˈtelɪdʒəns]', ru:'искусственный интеллект', topic:'💻 TECH', color:'#38bdf8' },
+    { word:'software',           transcr:'[ˈsɒftweər]',            ru:'программное обеспечение',       topic:'💻 TECH', color:'#38bdf8' },
+    { word:'cybersecurity',      transcr:'[ˌsaɪbəsɪˈkjʊərɪti]',   ru:'кибербезопасность',             topic:'💻 TECH', color:'#38bdf8' },
+    { word:'virtual reality',    transcr:'[ˈvɜːrtʃuəl riˈæləti]', ru:'виртуальная реальность',        topic:'💻 TECH', color:'#38bdf8' },
+    { word:'innovation',         transcr:'[ˌɪnəˈveɪʃn]',          ru:'инновация',                     topic:'💻 TECH', color:'#38bdf8' },
+    { word:'social media',       transcr:'[ˌsoʊʃl ˈmiːdiə]',      ru:'социальные сети',               topic:'💻 TECH', color:'#38bdf8' },
+    { word:'digital',            transcr:'[ˈdɪdʒɪtl]',            ru:'цифровой',                      topic:'💻 TECH', color:'#38bdf8' },
+    { word:'destination',        transcr:'[ˌdestɪˈneɪʃn]',        ru:'пункт назначения',              topic:'✈️ TRAV', color:'#fbbf24' },
+    { word:'itinerary',          transcr:'[aɪˈtɪnəreri]',          ru:'маршрут, план поездки',         topic:'✈️ TRAV', color:'#fbbf24' },
+    { word:'accommodation',      transcr:'[əˌkɒməˈdeɪʃn]',        ru:'жильё, проживание',             topic:'✈️ TRAV', color:'#fbbf24' },
+    { word:'sightseeing',        transcr:'[ˈsaɪtsiːɪŋ]',          ru:'осмотр достопримечательностей', topic:'✈️ TRAV', color:'#fbbf24' },
+    { word:'customs',            transcr:'[ˈkʌstəmz]',             ru:'таможня',                       topic:'✈️ TRAV', color:'#fbbf24' },
+    { word:'backpacker',         transcr:'[ˈbækpækər]',            ru:'путешественник с рюкзаком',     topic:'✈️ TRAV', color:'#fbbf24' },
+    { word:'immune system',      transcr:'[ɪˈmjuːn ˈsɪstəm]',     ru:'иммунная система',              topic:'🏥 HLTH', color:'#f43f5e' },
+    { word:'symptom',            transcr:'[ˈsɪmptəm]',             ru:'симптом',                       topic:'🏥 HLTH', color:'#f43f5e' },
+    { word:'vaccination',        transcr:'[ˌvæksɪˈneɪʃn]',        ru:'вакцинация',                    topic:'🏥 HLTH', color:'#f43f5e' },
+    { word:'well-being',         transcr:'[ˌwel ˈbiːɪŋ]',         ru:'благополучие, самочувствие',    topic:'🏥 HLTH', color:'#f43f5e' },
+    { word:'prescription',       transcr:'[prɪˈskrɪpʃn]',         ru:'рецепт врача',                  topic:'🏥 HLTH', color:'#f43f5e' },
+    { word:'heritage',           transcr:'[ˈherɪtɪdʒ]',           ru:'наследие',                      topic:'🎭 CULT', color:'#a78bfa' },
+    { word:'diversity',          transcr:'[daɪˈvɜːrsəti]',         ru:'разнообразие',                  topic:'🎭 CULT', color:'#a78bfa' },
+    { word:'multicultural',      transcr:'[ˌmʌltiˈkʌltʃərəl]',   ru:'многокультурный',               topic:'🎭 CULT', color:'#a78bfa' },
+    { word:'tradition',          transcr:'[trəˈdɪʃn]',             ru:'традиция',                      topic:'🎭 CULT', color:'#a78bfa' },
+];
+
+let trnIndex  = 0;
+let knownSet  = new Set();
+let shown     = false;
+
+function renderCard() {
+    const d = vocabData[trnIndex];
+    document.getElementById('trn-word').textContent    = d.word;
+    document.getElementById('trn-transcr').textContent = d.transcr;
+    document.getElementById('trn-trans').textContent   = d.ru;
+    document.getElementById('trn-topic').textContent   = d.topic;
+    document.getElementById('trn-topic').style.background = d.color + '22';
+    document.getElementById('trn-topic').style.color   = d.color;
+    document.getElementById('trn-idx').textContent     = trnIndex + 1;
+    document.getElementById('trn-total').textContent   = vocabData.length;
+    document.getElementById('known-count').textContent = '✓ Знаю: ' + knownSet.size;
+    document.getElementById('trn-bar').style.width     = ((trnIndex + 1) / vocabData.length * 100) + '%';
+
+    const trans = document.getElementById('trn-trans');
+    const hint  = document.getElementById('trn-hint-txt');
+    trans.classList.remove('visible');
+    hint.textContent = '👆 Нажми, чтобы увидеть перевод';
+    shown = false;
+
+    document.getElementById('btn-know').disabled   = true;
+    document.getElementById('btn-repeat').disabled = true;
+}
+
+function showTranslation() {
+    if (shown) return;
+    shown = true;
+    document.getElementById('trn-trans').classList.add('visible');
+    document.getElementById('trn-hint-txt').textContent = '';
+    document.getElementById('btn-know').disabled   = false;
+    document.getElementById('btn-repeat').disabled = false;
+}
+
+function markKnow() {
+    knownSet.add(trnIndex);
+    trnNext();
+}
+
+function markRepeat() {
+    knownSet.delete(trnIndex);
+    trnNext();
+}
+
+function trnNext() {
+    if (trnIndex < vocabData.length - 1) {
+        trnIndex++;
+        renderCard();
+    } else {
+        showTrainerComplete();
+    }
+}
+
+function trnPrev() {
+    if (trnIndex > 0) {
+        trnIndex--;
+        renderCard();
+    }
+}
+
+function showTrainerComplete() {
+    document.getElementById('trainer-card').style.display  = 'none';
+    document.querySelector('.trainer-controls').style.display = 'none';
+    document.querySelector('.trainer-progress').style.display = 'none';
+    document.getElementById('trainer-complete').style.display = 'block';
+    document.getElementById('trainer-result-text').textContent =
+        'Знаете: ' + knownSet.size + ' из ' + vocabData.length + ' слов. ' +
+        (knownSet.size >= vocabData.length * 0.8 ? '🎉 Отличный результат!' : '💪 Повторите ещё раз!');
+}
+
+function restartTrainer() {
+    trnIndex = 0;
+    knownSet.clear();
+    document.getElementById('trainer-card').style.display  = 'flex';
+    document.querySelector('.trainer-controls').style.display = 'flex';
+    document.querySelector('.trainer-progress').style.display = 'flex';
+    document.getElementById('trainer-complete').style.display = 'none';
+    renderCard();
+}
+
+renderCard();
+
+/* ─── MATCHING GAME ─── */
+const matchPairs = [
+    { en:'pollution',       ru:'загрязнение' },
+    { en:'heritage',        ru:'наследие' },
+    { en:'vaccination',     ru:'вакцинация' },
+    { en:'itinerary',       ru:'маршрут путешествия' },
+    { en:'deforestation',   ru:'вырубка лесов' },
+    { en:'cybersecurity',   ru:'кибербезопасность' },
+    { en:'symptom',         ru:'симптом' },
+    { en:'innovation',      ru:'инновация' },
+    { en:'diversity',       ru:'разнообразие' },
+    { en:'renewable energy',ru:'возобновляемая энергия' },
+];
+
+let matchSelected = null;
+let matchScore    = 0;
+let matchAttempts = 0;
+
+function shuffle(arr) {
+    return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function initMatch() {
+    matchSelected = null; matchScore = 0; matchAttempts = 0;
+    document.getElementById('match-score').textContent    = 0;
+    document.getElementById('match-total').textContent    = matchPairs.length;
+    document.getElementById('match-attempts').textContent = 0;
+    document.getElementById('match-done').style.display   = 'none';
+
+    const enCol = document.getElementById('match-en-col');
+    const ruCol = document.getElementById('match-ru-col');
+    enCol.innerHTML = ''; ruCol.innerHTML = '';
+
+    shuffle(matchPairs).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'match-item'; el.dataset.word = p.en; el.dataset.side = 'en';
+        el.textContent = p.en;
+        el.onclick = () => selectMatch(el);
+        enCol.appendChild(el);
+    });
+
+    shuffle(matchPairs).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'match-item'; el.dataset.word = p.en; el.dataset.side = 'ru';
+        el.textContent = p.ru;
+        el.onclick = () => selectMatch(el);
+        ruCol.appendChild(el);
+    });
+}
+
+function selectMatch(el) {
+    if (el.classList.contains('matched')) return;
+    if (matchSelected === null) {
+        matchSelected = el;
+        el.classList.add('selected');
+        return;
+    }
+    if (matchSelected === el) {
+        el.classList.remove('selected');
+        matchSelected = null;
+        return;
+    }
+    if (matchSelected.dataset.side === el.dataset.side) {
+        matchSelected.classList.remove('selected');
+        matchSelected = el;
+        document.querySelectorAll('.match-item.selected').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+        return;
+    }
+
+    matchAttempts++;
+    document.getElementById('match-attempts').textContent = matchAttempts;
+
+    if (matchSelected.dataset.word === el.dataset.word) {
+        matchSelected.classList.remove('selected');
+        matchSelected.classList.add('matched');
+        el.classList.add('matched');
+        matchScore++;
+        document.getElementById('match-score').textContent = matchScore;
+        matchSelected = null;
+        if (matchScore === matchPairs.length) {
+            setTimeout(() => document.getElementById('match-done').style.display = 'block', 300);
+        }
+    } else {
+        matchSelected.classList.add('wrong-match');
+        el.classList.add('wrong-match');
+        const prev = matchSelected;
+        setTimeout(() => {
+            prev.classList.remove('wrong-match', 'selected');
+            el.classList.remove('wrong-match', 'selected');
+        }, 600);
+        matchSelected = null;
+    }
+}
+
+function resetMatch() { initMatch(); }
+
+function revealAll() {
+    document.querySelectorAll('#match-en-col .match-item, #match-ru-col .match-item').forEach(el => {
+        el.classList.add('matched');
+    });
+    document.getElementById('match-done').style.display = 'block';
+}
+
+initMatch();
+
+/* ─── GRAMMAR MATCHING ─── */
+const gPairs = [
+    { left:'had + V₃',          right:'Past Perfect' },
+    { left:'was/were + V-ing',   right:'Past Continuous' },
+    { left:'V₂ / did + V',       right:'Past Simple' },
+    { left:'will be + V₃',       right:'Future Passive' },
+    { left:'if + PS → would + V',right:'Conditional II' },
+    { left:'if + Pres.S → will+V',right:'Conditional I' },
+    { left:'said (that) + сдвиг',right:'Reported Speech' },
+    { left:'was/were + V₃',      right:'Past Passive' },
+];
+
+let gSelected = null, gScore = 0, gAttempts = 0;
+
+function initGMatch() {
+    gSelected = null; gScore = 0; gAttempts = 0;
+    document.getElementById('gmatch-score').textContent    = 0;
+    document.getElementById('gmatch-attempts').textContent = 0;
+
+    const lCol = document.getElementById('gmatch-left-col');
+    const rCol = document.getElementById('gmatch-right-col');
+    lCol.innerHTML = ''; rCol.innerHTML = '';
+
+    shuffle(gPairs).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'match-item'; el.dataset.pair = p.left; el.dataset.side = 'left';
+        el.textContent = p.left;
+        el.onclick = () => selectGMatch(el);
+        lCol.appendChild(el);
+    });
+
+    shuffle(gPairs).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'match-item'; el.dataset.pair = p.left; el.dataset.side = 'right';
+        el.textContent = p.right;
+        el.onclick = () => selectGMatch(el);
+        rCol.appendChild(el);
+    });
+}
+
+function selectGMatch(el) {
+    if (el.classList.contains('matched')) return;
+    if (gSelected === null) { gSelected = el; el.classList.add('selected'); return; }
+    if (gSelected === el)   { el.classList.remove('selected'); gSelected = null; return; }
+    if (gSelected.dataset.side === el.dataset.side) {
+        gSelected.classList.remove('selected');
+        gSelected = el;
+        document.querySelectorAll('#gmatch-left-col .selected, #gmatch-right-col .selected').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected'); return;
+    }
+
+    gAttempts++;
+    document.getElementById('gmatch-attempts').textContent = gAttempts;
+
+    if (gSelected.dataset.pair === el.dataset.pair) {
+        gSelected.classList.remove('selected'); gSelected.classList.add('matched');
+        el.classList.add('matched'); gScore++;
+        document.getElementById('gmatch-score').textContent = gScore;
+        gSelected = null;
+    } else {
+        gSelected.classList.add('wrong-match'); el.classList.add('wrong-match');
+        const prev = gSelected;
+        setTimeout(() => { prev.classList.remove('wrong-match','selected'); el.classList.remove('wrong-match','selected'); }, 600);
+        gSelected = null;
+    }
+}
+
+function resetGMatch() { initGMatch(); }
+
+initGMatch();
+
+/* ─── EXERCISES ─── */
+function chk(id, correct, alts) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const v = el.value.toLowerCase().trim();
+    const c = correct.toLowerCase();
+    const ok = v === c || (alts && alts.some(a => v === a.toLowerCase()));
+    el.classList.remove('correct','wrong');
+    el.classList.add(ok ? 'correct' : 'wrong');
+}
+
+function checkExA() {
+    chk('ea1','had lost');
+    chk('ea2a','was walking'); chk('ea2b','saw');
+    chk('ea3a','discovered'); chk('ea3b','had been thinning',['had thinned']);
+    chk('ea4a',"didn't visit",['did not visit']); chk('ea4b','had closed');
+    chk('ea5a','were testing'); chk('ea5b','crashed');
+}
+
+function checkExB() {
+    chk('eb1','are protected');
+    chk('eb2a',"don't wear",['do not wear']); chk('eb2b','will get');
+    chk('eb3a',"didn't pollute",['did not pollute']); chk('eb3b','would thrive');
+    chk('eb4','was developed');
+    chk('eb5a','were'); chk('eb5b','would use');
+}
+
+function checkExC() {
+    chk('ec1','could speak');
+    chk('ec2','were working');
+    chk('ec3','not to use');
+    chk('ec4','had travelled',['had traveled']);
+    chk('ec5','would be published');
+}
+
+/* ─── FINAL TEST ─── */
+let fScore = 0, fAnswered = 0;
+const F_TOTAL = 20;
+
+const fTopics = {
+    fq1:'Past Tenses', fq2:'Passive Voice', fq3:'Conditional II', fq4:'Reported Speech',
+    fq5:'Past Tenses', fq6:'Vocabulary',    fq7:'Conditional I',  fq8:'Passive Voice',
+    fq9:'Reported Speech', fq10:'Past Tenses', fq11:'Vocabulary', fq12:'Reported Speech',
+    fq13:'Conditional II', fq14:'Passive Voice', fq15:'Vocabulary', fq16:'Reported Speech',
+    fq17:'Reported Speech', fq18:'Passive Voice', fq19:'Vocabulary', fq20:'Past Tenses',
+};
+
+let topicScores = {};
+let topicTotals = {};
+
+function fanswer(el, qId, isCorrect, explanation) {
+    const block = document.getElementById(qId);
+    if (block.dataset.answered) return;
+    block.dataset.answered = '1';
+    block.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+
+    const num = qId.replace('fq','');
+    const fb  = document.getElementById('ffb' + num);
+
+    const topic = fTopics[qId];
+    topicTotals[topic] = (topicTotals[topic] || 0) + 1;
+
+    if (isCorrect) {
+        el.classList.add('correct'); fScore++;
+        topicScores[topic] = (topicScores[topic] || 0) + 1;
+        fb.className = 'feedback correct-fb';
+        fb.innerHTML = explanation;
+    } else {
+        el.classList.add('wrong');
+        fb.className = 'feedback wrong-fb';
+        fb.innerHTML = explanation;
+        block.querySelectorAll('.option').forEach(o => {
+            const oc = o.getAttribute('onclick') || '';
+            if (oc.includes('true')) o.classList.add('correct');
+        });
+    }
+    fb.style.display = 'block';
+    fAnswered++;
+    document.getElementById('fpb').style.width      = (fAnswered / F_TOTAL * 100) + '%';
+    document.getElementById('fanswered').textContent = fAnswered;
+    if (fAnswered === F_TOTAL) showFinalScore();
+}
+
+function showFinalScore() {
+    const d = document.getElementById('final-score');
+    d.style.display = 'block';
+    document.getElementById('fscore-num').textContent = fScore + '/' + F_TOTAL;
+
+    const pct = fScore / F_TOTAL;
+    const msgs = [
+        [0.9, '🏆 Превосходно! Вы отлично знаете все темы!'],
+        [0.75,'👍 Хорошо! Повторите слабые темы.'],
+        [0.5, '📚 Неплохо, но нужно больше практики.'],
+        [0,   '💪 Повторите материал и попробуйте снова!']
+    ];
+    document.getElementById('fscore-msg').textContent = msgs.find(([t]) => pct >= t)[1];
+
+    const breakdown = document.getElementById('topic-breakdown');
+    breakdown.innerHTML = '';
+    Object.keys(topicTotals).forEach(t => {
+        const sc  = topicScores[t] || 0;
+        const tot = topicTotals[t];
+        const p   = Math.round(sc / tot * 100);
+        const col = p >= 80 ? '#10b981' : p >= 50 ? '#f59e0b' : '#f43f5e';
+        breakdown.innerHTML += `
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:130px; font-size:0.8em; color:#808090;">${t}</div>
+                <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px; height:8px; overflow:hidden;">
+                    <div style="width:${p}%; height:100%; background:${col}; border-radius:6px; transition:width 1s;"></div>
+                </div>
+                <div style="font-size:0.8em; color:${col}; width:45px; text-align:right;">${sc}/${tot}</div>
+            </div>`;
+    });
+
+    d.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetFinal() {
+    fScore = 0; fAnswered = 0; topicScores = {}; topicTotals = {};
+    document.getElementById('fpb').style.width       = '0%';
+    document.getElementById('fanswered').textContent = '0';
+    document.getElementById('final-score').style.display = 'none';
+    document.querySelectorAll('#final-test .question-block').forEach(b => {
+        delete b.dataset.answered;
+    });
+    document.querySelectorAll('#final-test .option').forEach(o => {
+        o.classList.remove('correct','wrong','disabled');
+    });
+    document.querySelectorAll('#final-test .feedback').forEach(f => {
+        f.style.display = 'none';
+    });
+}
+
+/* ─── CHECKLIST ─── */
+function toggleCheck(li) {
+    const box = li.querySelector('.check-box');
+    const txt = li.querySelector('.check-text');
+    box.classList.toggle('checked');
+    li.classList.toggle('done');
+    updateChecklist();
+}
+
+function updateChecklist() {
+    const total = document.querySelectorAll('#main-checklist li').length;
+    const done  = document.querySelectorAll('#main-checklist li.done').length;
+    const pct   = Math.round(done / total * 100);
+
+    document.getElementById('done-count').textContent  = done;
+    document.getElementById('total-count').textContent = total;
+    document.getElementById('pct-count').textContent   = pct + '%';
+    document.getElementById('cl-bar').style.width      = pct + '%';
+
+    document.getElementById('all-done-banner').style.display = (done === total) ? 'block' : 'none';
+}
+</script>
+</body>
+</html>

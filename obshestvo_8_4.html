@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обществознание - Право</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+
+        header {
+            background: linear-gradient(135deg, #c0392b 0%, #8e44ad 100%);
+            color: white; padding: 30px; text-align: center;
+        }
+        header h1 { font-size: 2em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+
+        nav {
+            background: #fff; padding: 15px; display: flex;
+            justify-content: center; gap: 10px; flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav a {
+            padding: 8px 16px; background: #c0392b; color: white;
+            border-radius: 20px; text-decoration: none; font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        nav a:hover { background: #8e44ad; transform: translateY(-2px); }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+
+        .topic-header {
+            background: linear-gradient(135deg, #c0392b, #8e44ad);
+            color: white; padding: 20px 30px; border-radius: 15px 15px 0 0;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .topic-header .emoji { font-size: 2.5em; }
+        .topic-header h2 { font-size: 1.8em; }
+        .topic-header p { opacity: 0.85; font-size: 0.9em; margin-top: 5px; }
+
+        .section {
+            background: white; border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px; overflow: hidden;
+        }
+        .section-content { padding: 25px; }
+
+        .notebook {
+            background: #fffde7; border-left: 5px solid #f9a825;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .notebook::before {
+            content: '📓 ЗАПИСАТЬ В ТЕТРАДЬ';
+            display: block; font-weight: bold; color: #f57f17;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .notebook .lines {
+            background: repeating-linear-gradient(
+                transparent, transparent 27px, #e3f2fd 27px, #e3f2fd 28px
+            );
+            padding: 10px 10px 10px 15px; border-radius: 5px; line-height: 28px;
+        }
+
+        .tasks {
+            background: #e8f5e9; border-left: 5px solid #43a047;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .tasks::before {
+            content: '✏️ ЗАДАНИЯ С ОБЪЯСНЕНИЕМ';
+            display: block; font-weight: bold; color: #2e7d32;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .task-item {
+            background: white; border-radius: 10px; padding: 15px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .task-item .task-q {
+            font-weight: bold; margin-bottom: 10px;
+            color: #1b5e20; line-height: 1.6;
+        }
+        .task-item .task-a {
+            display: none; background: #f1f8e9; padding: 12px;
+            border-radius: 8px; margin-top: 10px;
+            border-left: 3px solid #76c442; line-height: 1.7;
+        }
+        .task-item .task-a.show { display: block; }
+        .show-btn {
+            background: #43a047; color: white; border: none;
+            padding: 8px 18px; border-radius: 20px; cursor: pointer;
+            font-size: 0.9em; transition: all 0.3s;
+        }
+        .show-btn:hover { background: #2e7d32; }
+
+        .videos {
+            background: #fce4ec; border-left: 5px solid #e91e63;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .videos::before {
+            content: '🎬 ВИДЕОМАТЕРИАЛЫ';
+            display: block; font-weight: bold; color: #880e4f;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .video-link {
+            display: flex; align-items: center; gap: 12px;
+            background: white; padding: 12px 15px; border-radius: 10px;
+            margin-bottom: 10px; text-decoration: none; color: #333;
+            transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .video-link:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .video-link .play-btn {
+            background: #ff0000; color: white; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.2em; flex-shrink: 0;
+        }
+        .video-link .video-info .title { font-weight: bold; font-size: 0.95em; }
+        .video-link .video-info .desc { font-size: 0.82em; color: #666; margin-top: 3px; }
+
+        .test-section {
+            background: #e3f2fd; border-left: 5px solid #1976d2;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .test-section::before {
+            content: '🧪 ИНТЕРАКТИВНЫЙ ТЕСТ';
+            display: block; font-weight: bold; color: #0d47a1;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .question-block {
+            background: white; border-radius: 10px; padding: 18px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .question-block p {
+            font-weight: bold; margin-bottom: 12px;
+            color: #0d47a1; line-height: 1.5;
+        }
+        .options label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 12px; margin: 5px 0; border-radius: 8px;
+            cursor: pointer; transition: background 0.2s; border: 2px solid transparent;
+        }
+        .options label:hover { background: #e3f2fd; }
+        .options input[type="radio"] { display: none; }
+        .options .opt-circle {
+            width: 24px; height: 24px; border: 2px solid #c0392b;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; transition: all 0.2s;
+        }
+        .options input[type="radio"]:checked + .opt-circle { background: #c0392b; }
+        .options input[type="radio"]:checked + .opt-circle::after {
+            content: '✓'; color: white; font-size: 0.8em; font-weight: bold;
+        }
+        .options label.correct { border-color: #43a047; background: #e8f5e9; }
+        .options label.wrong   { border-color: #e53935; background: #ffebee; }
+        .options label.selected { border-color: #c0392b; background: #fde8e8; }
+
+        .check-btn {
+            background: linear-gradient(135deg, #c0392b, #8e44ad);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; cursor: pointer; font-size: 1em;
+            font-weight: bold; transition: all 0.3s; margin-top: 10px;
+        }
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(192,57,43,0.5);
+        }
+
+        .result-box {
+            display: none; padding: 15px; border-radius: 10px;
+            margin-top: 15px; text-align: center;
+            font-size: 1.1em; font-weight: bold;
+        }
+        .result-box.show { display: block; }
+        .result-box.good { background: #e8f5e9; color: #2e7d32; border: 2px solid #43a047; }
+        .result-box.bad  { background: #ffebee; color: #b71c1c; border: 2px solid #e53935; }
+        .result-box.mid  { background: #fff3e0; color: #e65100; border: 2px solid #ff9800; }
+
+        .concepts-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 15px; margin: 15px 0;
+        }
+        .concept-card {
+            background: linear-gradient(135deg, #c0392b12, #8e44ad12);
+            border: 1px solid #c0392b35; border-radius: 12px;
+            padding: 15px; transition: all 0.3s; cursor: default;
+        }
+        .concept-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(192,57,43,0.2);
+        }
+        .concept-card .term { font-weight: bold; color: #c0392b; margin-bottom: 8px; }
+        .concept-card .definition { font-size: 0.88em; color: #555; line-height: 1.5; }
+
+        .subtopic {
+            background: #fff8f8; border-radius: 12px; padding: 20px;
+            margin: 15px 0; border: 1px solid #f5c6c6;
+        }
+        .subtopic h3 { color: #c0392b; margin-bottom: 12px; font-size: 1.15em; }
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.93em; }
+        th { background: #c0392b; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+        tr:nth-child(even) { background: #fff8f8; }
+        tr:hover { background: #fde8e8; }
+
+        ul, ol { padding-left: 22px; }
+        ul li, ol li { margin: 7px 0; line-height: 1.6; }
+
+        .breadcrumb {
+            background: white; padding: 12px 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-size: 0.9em; color: #666;
+        }
+        .progress-bar {
+            background: #e0e0e0; border-radius: 10px;
+            height: 8px; margin: 10px 0; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; border-radius: 10px;
+            background: linear-gradient(135deg, #c0392b, #8e44ad);
+            transition: width 0.5s;
+        }
+
+        .tip-box {
+            background: #fff9c4; border-left: 4px solid #fdd835;
+            border-radius: 8px; padding: 12px 15px;
+            margin: 12px 0; font-size: 0.9em; line-height: 1.6;
+        }
+        .tip-box::before { content: '💡 '; font-size: 1.1em; }
+
+        .warn-box {
+            background: #ffebee; border-left: 4px solid #f44336;
+            border-radius: 8px; padding: 12px 15px;
+            margin: 12px 0; font-size: 0.9em; line-height: 1.6;
+        }
+        .warn-box::before { content: '⚠️ '; font-size: 1.1em; }
+
+        .info-box {
+            background: #e3f2fd; border-left: 4px solid #1976d2;
+            border-radius: 8px; padding: 12px 15px;
+            margin: 12px 0; font-size: 0.9em; line-height: 1.6;
+        }
+        .info-box::before { content: 'ℹ️ '; font-size: 1.1em; }
+
+        .formula-box {
+            background: linear-gradient(135deg, #c0392b, #8e44ad);
+            color: white; border-radius: 10px; padding: 15px 20px;
+            margin: 12px 0; font-size: 1.02em; text-align: center;
+            font-weight: bold; letter-spacing: 0.5px; line-height: 1.6;
+        }
+
+        /* Схема состава правонарушения */
+        .crime-schema {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 15px; margin: 15px 0;
+        }
+        .crime-el {
+            border-radius: 12px; padding: 18px; text-align: center;
+            transition: all 0.3s; cursor: pointer; border: 2px solid transparent;
+        }
+        .crime-el:hover { transform: translateY(-4px); border-color: #c0392b; }
+        .crime-el .el-icon { font-size: 2.2em; margin-bottom: 10px; }
+        .crime-el .el-title { font-weight: bold; margin-bottom: 8px; font-size: 1em; }
+        .crime-el .el-desc { font-size: 0.83em; line-height: 1.5; color: #555; }
+        .crime-el .el-example {
+            margin-top: 8px; font-size: 0.8em; color: #888;
+            font-style: italic; border-top: 1px dashed #ddd; padding-top: 6px;
+        }
+        .el-obj { background: #fff3e0; }
+        .el-subj { background: #e8f5e9; }
+        .el-obj-side { background: #e3f2fd; }
+        .el-subj-side { background: #f3e5f5; }
+
+        /* Виды ответственности */
+        .resp-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px; margin: 15px 0;
+        }
+        .resp-card {
+            border-radius: 12px; padding: 18px; text-align: center;
+            transition: all 0.3s; border-top: 5px solid;
+        }
+        .resp-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+        .resp-card .resp-icon { font-size: 2.2em; margin-bottom: 10px; }
+        .resp-card .resp-title { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; }
+        .resp-card .resp-basis { font-size: 0.78em; color: #777; margin-bottom: 6px; }
+        .resp-card .resp-punish { font-size: 0.82em; line-height: 1.5; }
+
+        /* Права несовершеннолетних таймлайн */
+        .timeline { position: relative; margin: 20px 0; }
+        .timeline::before {
+            content: ''; position: absolute; left: 50px;
+            top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(180deg, #c0392b, #8e44ad);
+            border-radius: 3px;
+        }
+        .tl-item {
+            display: flex; gap: 20px; margin-bottom: 20px;
+            position: relative; align-items: flex-start;
+        }
+        .tl-age {
+            width: 100px; flex-shrink: 0; text-align: center;
+        }
+        .tl-bubble {
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 1em; color: white; flex-shrink: 0;
+            background: linear-gradient(135deg, #c0392b, #8e44ad);
+            box-shadow: 0 4px 12px rgba(192,57,43,0.4);
+            position: relative; z-index: 1;
+        }
+        .tl-content {
+            background: white; border-radius: 12px; padding: 15px;
+            flex: 1; box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid #c0392b;
+        }
+        .tl-content h4 { color: #c0392b; margin-bottom: 8px; font-size: 0.95em; }
+        .tl-content ul { padding-left: 18px; }
+        .tl-content ul li { font-size: 0.85em; margin: 4px 0; line-height: 1.5; }
+
+        /* Игра «Квалифицируй правонарушение» */
+        .quiz-game {
+            background: linear-gradient(135deg, #c0392b10, #8e44ad10);
+            border: 2px solid #c0392b30; border-radius: 12px;
+            padding: 20px; margin: 15px 0;
+        }
+        .quiz-game h4 { color: #c0392b; margin-bottom: 15px; font-size: 1em; }
+        .quiz-case {
+            background: white; border-radius: 10px; padding: 15px;
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .quiz-case .case-text {
+            font-weight: bold; margin-bottom: 12px; color: #333; line-height: 1.5;
+        }
+        .case-options { display: flex; gap: 8px; flex-wrap: wrap; }
+        .case-btn {
+            padding: 7px 14px; border: 2px solid; border-radius: 20px;
+            cursor: pointer; font-size: 0.83em; font-weight: bold;
+            transition: all 0.3s; background: white;
+        }
+        .case-btn:hover { transform: scale(1.05); }
+        .case-btn.adm { border-color: #ff9800; color: #e65100; }
+        .case-btn.crim { border-color: #f44336; color: #b71c1c; }
+        .case-btn.civil { border-color: #2196f3; color: #1565c0; }
+        .case-btn.disc { border-color: #9c27b0; color: #6a1b9a; }
+        .case-btn.correct-ans { background: #e8f5e9; border-color: #43a047; color: #2e7d32; }
+        .case-btn.wrong-ans { background: #ffebee; border-color: #f44336; color: #b71c1c; }
+        .case-result {
+            display: none; margin-top: 10px; padding: 10px;
+            border-radius: 8px; font-size: 0.88em; line-height: 1.5;
+        }
+        .case-result.show { display: block; }
+        .case-result.ok { background: #e8f5e9; border-left: 3px solid #43a047; }
+        .case-result.err { background: #ffebee; border-left: 3px solid #f44336; }
+
+        /* Аккордеон */
+        .accordion { margin: 15px 0; }
+        .acc-item {
+            border-radius: 10px; margin-bottom: 8px;
+            overflow: hidden; border: 1px solid #f5c6c6;
+        }
+        .acc-header {
+            background: linear-gradient(135deg, #c0392b12, #8e44ad12);
+            padding: 14px 18px; cursor: pointer; font-weight: bold;
+            color: #c0392b; display: flex; justify-content: space-between;
+            align-items: center; transition: all 0.3s; font-size: 0.95em;
+        }
+        .acc-header:hover { background: linear-gradient(135deg, #c0392b22, #8e44ad22); }
+        .acc-header .acc-arrow { transition: transform 0.3s; font-size: 0.8em; }
+        .acc-header.open .acc-arrow { transform: rotate(180deg); }
+        .acc-body {
+            display: none; padding: 15px 18px; background: white;
+            font-size: 0.92em; line-height: 1.7;
+            border-top: 1px solid #f5c6c6;
+        }
+        .acc-body.show { display: block; }
+
+        /* Итоговый тренажёр */
+        .trainer-box {
+            background: white; border-radius: 12px; padding: 20px;
+            border: 2px solid #c0392b30; margin: 15px 0;
+        }
+        .trainer-box h4 { color: #c0392b; margin-bottom: 15px; }
+        .trainer-q {
+            font-weight: bold; font-size: 1em; margin-bottom: 15px;
+            color: #333; line-height: 1.5; min-height: 50px;
+        }
+        .trainer-options { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+        .trainer-btn {
+            padding: 10px 18px; border: 2px solid #c0392b40;
+            border-radius: 10px; cursor: pointer; font-size: 0.9em;
+            background: #fff8f8; transition: all 0.3s; flex: 1; min-width: 130px;
+            text-align: center;
+        }
+        .trainer-btn:hover { background: #c0392b; color: white; border-color: #c0392b; }
+        .trainer-btn.t-correct { background: #e8f5e9; border-color: #43a047; color: #2e7d32; }
+        .trainer-btn.t-wrong   { background: #ffebee; border-color: #f44336; color: #b71c1c; }
+        .trainer-feedback {
+            padding: 12px; border-radius: 8px; font-size: 0.9em;
+            line-height: 1.6; display: none; margin-bottom: 10px;
+        }
+        .trainer-feedback.show { display: block; }
+        .trainer-feedback.ok  { background: #e8f5e9; border-left: 3px solid #43a047; }
+        .trainer-feedback.err { background: #ffebee; border-left: 3px solid #f44336; }
+        .trainer-nav {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .trainer-next {
+            background: linear-gradient(135deg, #c0392b, #8e44ad);
+            color: white; border: none; padding: 10px 25px;
+            border-radius: 20px; cursor: pointer; font-size: 0.9em;
+            font-weight: bold; transition: all 0.3s;
+        }
+        .trainer-next:hover { transform: translateY(-2px); }
+        .trainer-progress { font-size: 0.85em; color: #888; }
+
+        /* Финальная карточка */
+        .final-card {
+            background: linear-gradient(135deg, #c0392b, #8e44ad);
+            color: white; border-radius: 15px; padding: 30px;
+            text-align: center; margin: 20px 0;
+        }
+        .final-card h3 { font-size: 1.8em; margin-bottom: 15px; }
+        .final-card p { opacity: 0.9; line-height: 1.7; margin-bottom: 10px; }
+        .final-topics {
+            display: flex; gap: 10px; flex-wrap: wrap;
+            justify-content: center; margin-top: 20px;
+        }
+        .final-topic {
+            background: rgba(255,255,255,0.2); border-radius: 20px;
+            padding: 8px 18px; font-size: 0.9em; font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4em; }
+            .crime-schema { grid-template-columns: 1fr; }
+            .resp-grid { grid-template-columns: 1fr 1fr; }
+            nav a { font-size: 0.8em; padding: 6px 12px; }
+            .timeline::before { left: 30px; }
+            .tl-bubble { width: 44px; height: 44px; font-size: 0.85em; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚖️ Обществознание — Право</h1>
+    <p>Полный курс подготовки | Часть 4 из 4</p>
+    <div style="margin-top:15px; display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+        <span>🚔 Правонарушения • ⚖️ Ответственность • 👦 Права несовершеннолетних</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#">🎭 Духовная культура</a>
+    <a href="#">💰 Экономика</a>
+    <a href="#">👥 Социальная сфера</a>
+    <a href="#">⚖️ Право</a>
+</nav>
+
+<div class="container">
+
+    <div class="breadcrumb">
+        🏠 Обществознание → <strong>Тема 4: Право</strong>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:100%"></div>
+        </div>
+        Прогресс курса: 100% ✅
+    </div>
+
+    <div class="section">
+        <div class="topic-header">
+            <span class="emoji">⚖️</span>
+            <div>
+                <h2>Право</h2>
+                <p>Правонарушения • Юридическая ответственность • Права несовершеннолетних</p>
+            </div>
+        </div>
+
+        <div class="section-content">
+
+            <!-- ВВЕДЕНИЕ -->
+            <div class="notebook">
+                <div class="lines">
+                    <strong>Право</strong> — система общеобязательных норм поведения, установленных
+                    или санкционированных государством и обеспечиваемых его принудительной силой.<br><br>
+                    <strong>Признаки права:</strong><br>
+                    📜 Нормативность — состоит из правовых норм<br>
+                    🏛️ Государственность — исходит от государства<br>
+                    🔒 Общеобязательность — распространяется на всех<br>
+                    ⚡ Принудительность — обеспечивается силой государства<br>
+                    📖 Формальная определённость — закреплено в письменных источниках<br><br>
+                    <strong>Источники права в РФ:</strong><br>
+                    1. 📗 Конституция РФ (высшая юридическая сила)<br>
+                    2. 📘 Федеральные законы<br>
+                    3. 📙 Указы Президента<br>
+                    4. 📕 Постановления Правительства<br>
+                    5. 📔 Нормативные акты министерств и ведомств<br>
+                    6. 📒 Законы субъектов РФ
+                </div>
+            </div>
+
+            <!-- КЛЮЧЕВЫЕ ПОНЯТИЯ -->
+            <div class="subtopic">
+                <h3>🔑 Ключевые понятия</h3>
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="term">Правонарушение</div>
+                        <div class="definition">Виновное, противоправное, общественно вредное деяние (действие или бездействие) деликтоспособного лица, влекущее юридическую ответственность</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Преступление</div>
+                        <div class="definition">Наиболее опасный вид правонарушения, предусмотренный Уголовным кодексом РФ и влекущий уголовную ответственность</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Проступок</div>
+                        <div class="definition">Менее опасный вид правонарушения: административный, дисциплинарный или гражданско-правовой. Не является преступлением</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Юридическая ответственность</div>
+                        <div class="definition">Обязанность лица претерпеть меры государственного принуждения (наказание) за совершённое правонарушение</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Деликтоспособность</div>
+                        <div class="definition">Способность лица нести юридическую ответственность за свои действия; наступает с определённого возраста</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Правовая норма</div>
+                        <div class="definition">Общеобязательное правило поведения, установленное государством. Структура: гипотеза + диспозиция + санкция</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПРАВОНАРУШЕНИЯ -->
+            <div class="subtopic">
+                <h3>🚨 1. Правонарушения: понятие и состав</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Правонарушение</strong> — виновное противоправное деяние
+                        деликтоспособного лица, причиняющее вред обществу.<br><br>
+                        <strong>Признаки правонарушения (все 4 должны быть одновременно!):</strong><br>
+                        1. <strong>Деяние</strong> — действие (кража) или бездействие (неоказание помощи)<br>
+                        2. <strong>Противоправность</strong> — нарушает норму права<br>
+                        3. <strong>Виновность</strong> — есть умысел или неосторожность<br>
+                        4. <strong>Вредность</strong> — причиняет вред личности, обществу, государству<br><br>
+                        <strong>Вина бывает:</strong><br>
+                        🎯 <strong>Умысел прямой</strong> — лицо осознаёт и желает наступления вредных последствий<br>
+                        🎯 <strong>Умысел косвенный</strong> — осознаёт, не желает, но допускает последствия<br>
+                        😰 <strong>Неосторожность (легкомыслие)</strong> — предвидел, но надеялся избежать<br>
+                        😵 <strong>Неосторожность (небрежность)</strong> — не предвидел, хотя должен был<br><br>
+                        <strong>Виды правонарушений:</strong><br>
+                        ⚫ <strong>Преступления</strong> — наиболее тяжкие, УК РФ<br>
+                        🟠 <strong>Административные проступки</strong> — КоАП РФ<br>
+                        🔵 <strong>Гражданско-правовые деликты</strong> — ГК РФ<br>
+                        🟣 <strong>Дисциплинарные проступки</strong> — Трудовой кодекс, уставы
+                    </div>
+                </div>
+
+                <!-- Состав правонарушения -->
+                <h4 style="color:#c0392b; margin: 15px 0 10px; font-size:1em;">
+                    🧩 Состав правонарушения (4 элемента)
+                </h4>
+                <div class="crime-schema">
+                    <div class="crime-el el-obj" onclick="showCrimeInfo('obj')">
+                        <div class="el-icon">🎯</div>
+                        <div class="el-title" style="color:#e65100;">Объект</div>
+                        <div class="el-desc">То, на что направлено правонарушение — общественные отношения, которым причиняется вред</div>
+                        <div class="el-example">Пример при краже: право собственности потерпевшего</div>
+                    </div>
+                    <div class="crime-el el-subj" onclick="showCrimeInfo('subj')">
+                        <div class="el-icon">👤</div>
+                        <div class="el-title" style="color:#2e7d32;">Субъект</div>
+                        <div class="el-desc">Лицо, совершившее правонарушение. Должно быть деликтоспособным (достичь определённого возраста)</div>
+                        <div class="el-example">Пример: гражданин Иванов, 18 лет</div>
+                    </div>
+                    <div class="crime-el el-obj-side" onclick="showCrimeInfo('obj_side')">
+                        <div class="el-icon">💥</div>
+                        <div class="el-title" style="color:#1565c0;">Объективная сторона</div>
+                        <div class="el-desc">Внешнее проявление: само деяние, вредные последствия, причинно-следственная связь между ними</div>
+                        <div class="el-example">Пример: тайное хищение чужого имущества</div>
+                    </div>
+                    <div class="crime-el el-subj-side" onclick="showCrimeInfo('subj_side')">
+                        <div class="el-icon">🧠</div>
+                        <div class="el-title" style="color:#6a1b9a;">Субъективная сторона</div>
+                        <div class="el-desc">Внутреннее отношение лица к деянию: вина (умысел или неосторожность), мотив, цель</div>
+                        <div class="el-example">Пример: корыстный умысел при краже</div>
+                    </div>
+                </div>
+                <div id="crimeInfo" style="background:white; border-radius:10px; padding:15px; border-left:4px solid #c0392b; display:none; margin-top:5px; font-size:0.9em; line-height:1.7;"></div>
+                <p style="font-size:0.82em; color:#888; text-align:center; margin-top:5px;">👆 Нажмите на элемент для подробного объяснения</p>
+
+                <div class="formula-box">
+                    ⚠️ Состав правонарушения = Объект + Субъект + Объективная сторона + Субъективная сторона<br>
+                    <span style="font-size:0.85em; opacity:0.9;">Отсутствие хотя бы одного элемента → нет состава правонарушения → нет ответственности</span>
+                </div>
+
+                <!-- Преступление vs Проступок -->
+                <table>
+                    <tr>
+                        <th>Критерий</th>
+                        <th>⚫ Преступление</th>
+                        <th>🟠 Адм. проступок</th>
+                        <th>🔵 Гражд. деликт</th>
+                        <th>🟣 Дисц. проступок</th>
+                    </tr>
+                    <tr>
+                        <td>Степень опасности</td>
+                        <td>Высокая</td>
+                        <td>Средняя</td>
+                        <td>Вред имуществу/правам</td>
+                        <td>Нарушение дисциплины</td>
+                    </tr>
+                    <tr>
+                        <td>Источник норм</td>
+                        <td>УК РФ</td>
+                        <td>КоАП РФ</td>
+                        <td>ГК РФ</td>
+                        <td>ТК РФ, уставы</td>
+                    </tr>
+                    <tr>
+                        <td>Наказание</td>
+                        <td>Лишение свободы, штраф, исправительные работы</td>
+                        <td>Штраф, арест до 15 суток, лишение прав</td>
+                        <td>Возмещение ущерба, компенсация</td>
+                        <td>Замечание, выговор, увольнение</td>
+                    </tr>
+                    <tr>
+                        <td>Кто привлекает</td>
+                        <td>Суд</td>
+                        <td>Суд, органы власти</td>
+                        <td>Суд</td>
+                        <td>Работодатель, руководство</td>
+                    </tr>
+                    <tr>
+                        <td>Пример</td>
+                        <td>Кража, убийство, мошенничество</td>
+                        <td>Безбилетный проезд, нарушение ПДД</td>
+                        <td>Порча имущества, долг по договору</td>
+                        <td>Прогул, опоздание</td>
+                    </tr>
+                </table>
+
+                <div class="tip-box">
+                    <strong>Запомни:</strong> Не каждое правонарушение — преступление, но каждое преступление — правонарушение. Преступление — самый опасный вид правонарушения!
+                </div>
+
+                <!-- Игра: квалифицируй правонарушение -->
+                <div class="quiz-game">
+                    <h4>🎮 Квалифицируй правонарушение! Выбери правильный вид:</h4>
+                    <div id="caseContainer"></div>
+                </div>
+            </div>
+
+            <!-- ЮРИДИЧЕСКАЯ ОТВЕТСТВЕННОСТЬ -->
+            <div class="subtopic">
+                <h3>⚖️ 2. Юридическая ответственность</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Юридическая ответственность</strong> — применение мер государственного
+                        принуждения к виновному лицу за совершённое правонарушение.<br><br>
+                        <strong>Принципы юридической ответственности:</strong><br>
+                        ✅ <strong>Законность</strong> — только на основании закона<br>
+                        ✅ <strong>Справедливость</strong> — соответствие наказания тяжести деяния<br>
+                        ✅ <strong>Неотвратимость</strong> — каждый правонарушитель должен понести ответственность<br>
+                        ✅ <strong>Гуманизм</strong> — недопустимость жестокого обращения<br>
+                        ✅ <strong>Индивидуализация</strong> — учёт личности виновного<br>
+                        ✅ <strong>Презумпция невиновности</strong> — невиновен, пока не доказано иное<br><br>
+                        <strong>Виды юридической ответственности:</strong><br>
+                        ⚫ <strong>Уголовная</strong> — за преступления (с 16 лет; за тяжкие — с 14 лет)<br>
+                        🟠 <strong>Административная</strong> — за адм. проступки (с 16 лет)<br>
+                        🔵 <strong>Гражданско-правовая</strong> — за причинение вреда имуществу/правам (с 18 лет, частично с 14)<br>
+                        🟣 <strong>Дисциплинарная</strong> — за нарушение трудовой/служебной дисциплины<br><br>
+                        <strong>Обстоятельства, исключающие ответственность:</strong><br>
+                        • Необходимая оборона<br>
+                        • Крайняя необходимость<br>
+                        • Невменяемость<br>
+                        • Недостижение возраста ответственности<br>
+                        • Истечение срока давности
+                    </div>
+                </div>
+
+                <div class="resp-grid">
+                    <div class="resp-card" style="background:#fff3e0; border-color:#ff9800;">
+                        <div class="resp-icon">🔒</div>
+                        <div class="resp-title" style="color:#e65100;">Уголовная</div>
+                        <div class="resp-basis">Основание: УК РФ</div>
+                        <div class="resp-punish">
+                            • Лишение свободы<br>
+                            • Ограничение свободы<br>
+                            • Штраф<br>
+                            • Исправительные работы<br>
+                            • Обязательные работы<br>
+                            • Пожизненное заключение
+                        </div>
+                    </div>
+                    <div class="resp-card" style="background:#fff8e1; border-color:#ffc107;">
+                        <div class="resp-icon">🚗</div>
+                        <div class="resp-title" style="color:#f57f17;">Административная</div>
+                        <div class="resp-basis">Основание: КоАП РФ</div>
+                        <div class="resp-punish">
+                            • Штраф<br>
+                            • Предупреждение<br>
+                            • Арест до 15 суток<br>
+                            • Лишение прав<br>
+                            • Конфискация предмета<br>
+                            • Дисквалификация
+                        </div>
+                    </div>
+                    <div class="resp-card" style="background:#e3f2fd; border-color:#2196f3;">
+                        <div class="resp-icon">💰</div>
+                        <div class="resp-title" style="color:#1565c0;">Гражданско-правовая</div>
+                        <div class="resp-basis">Основание: ГК РФ</div>
+                        <div class="resp-punish">
+                            • Возмещение ущерба<br>
+                            • Компенсация морального вреда<br>
+                            • Неустойка<br>
+                            • Расторжение договора<br>
+                            • Изъятие имущества<br>
+                            • Признание сделки недействительной
+                        </div>
+                    </div>
+                    <div class="resp-card" style="background:#f3e5f5; border-color:#9c27b0;">
+                        <div class="resp-icon">💼</div>
+                        <div class="resp-title" style="color:#6a1b9a;">Дисциплинарная</div>
+                        <div class="resp-basis">Основание: ТК РФ, уставы</div>
+                        <div class="resp-punish">
+                            • Замечание<br>
+                            • Выговор<br>
+                            • Строгий выговор<br>
+                            • Увольнение<br>
+                            • Снижение в звании<br>
+                            • Лишение премии
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            🛡️ Необходимая оборона и крайняя необходимость <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>Необходимая оборона (ст. 37 УК РФ)</strong> — причинение вреда
+                            нападающему при защите личности, прав граждан, общества и государства.
+                            Ответственность <u>не наступает</u>, если не было превышения пределов.<br><br>
+                            <strong>Пример:</strong> Иван ударил грабителя, напавшего на него с ножом,
+                            и тот получил травму. Иван не несёт ответственности.<br><br>
+                            <strong>Превышение пределов необходимой обороны</strong> — явное несоответствие
+                            защиты характеру и опасности нападения (за это уже есть ответственность).<br><br>
+                            <hr style="margin:12px 0; border-color:#eee;"><br>
+                            <strong>Крайняя необходимость (ст. 39 УК РФ)</strong> — причинение вреда
+                            для устранения опасности, которую нельзя было устранить иначе.
+                            Вред причинённый должен быть <u>меньше</u> вреда предотвращённого.<br><br>
+                            <strong>Пример:</strong> Водитель нарушил ПДД, чтобы срочно доставить
+                            тяжелобольного в больницу. Ответственность исключается.
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            ⏰ Сроки исковой давности <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>Срок исковой давности</strong> — время, в течение которого
+                            лицо может обратиться в суд за защитой своих прав.<br><br>
+                            <table style="margin:0; font-size:0.9em;">
+                                <tr><th>Вид</th><th>Срок</th></tr>
+                                <tr><td>Общий (ГК РФ)</td><td>3 года</td></tr>
+                                <tr><td>По трудовым спорам</td><td>1–3 месяца</td></tr>
+                                <tr><td>Уголовные (небольшой тяжести)</td><td>2 года</td></tr>
+                                <tr><td>Уголовные (средней тяжести)</td><td>6 лет</td></tr>
+                                <tr><td>Уголовные (тяжкие)</td><td>10 лет</td></tr>
+                                <tr><td>Уголовные (особо тяжкие)</td><td>15 лет</td></tr>
+                                <tr><td>Убийство, теракт</td><td>Не ограничен</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            🏛️ Презумпция невиновности <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>Презумпция невиновности</strong> (ст. 49 Конституции РФ) —
+                            каждый обвиняемый считается невиновным, пока его вина не
+                            будет доказана в предусмотренном законом порядке и установлена
+                            вступившим в законную силу приговором суда.<br><br>
+                            <strong>Следствия принципа:</strong><br>
+                            ✅ Обвиняемый не обязан доказывать свою невиновность<br>
+                            ✅ Все сомнения толкуются в пользу обвиняемого<br>
+                            ✅ Недоказанная виновность = доказанная невиновность<br><br>
+                            <div class="info-box" style="margin:0;">
+                                Это один из главных принципов правового государства и
+                                международного права (закреплён в Декларации прав человека 1948 г.)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПРАВА НЕСОВЕРШЕННОЛЕТНИХ -->
+            <div class="subtopic">
+                <h3>👦 3. Права и ответственность несовершеннолетних</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Несовершеннолетний</strong> — лицо, не достигшее 18 лет.<br><br>
+                        <strong>Основные документы о правах детей:</strong><br>
+                        🌍 Конвенция ООН о правах ребёнка (1989 г.) — ратифицирована РФ в 1990 г.<br>
+                        📜 Конституция РФ (1993 г.)<br>
+                        📗 Федеральный закон «Об основных гарантиях прав ребёнка в РФ» (1998 г.)<br>
+                        📘 Семейный кодекс РФ<br><br>
+                        <strong>Дееспособность несовершеннолетних:</strong><br>
+                        До 6 лет — полная недееспособность<br>
+                        6–13 лет — частичная (мелкие бытовые сделки)<br>
+                        14–17 лет — неполная (расширенная) дееспособность<br>
+                        С 18 лет — полная дееспособность<br>
+                        С 16 лет — эмансипация (по решению суда или органа опеки)<br><br>
+                        <strong>Возраст уголовной ответственности:</strong><br>
+                        С 14 лет — за тяжкие преступления (убийство, изнасилование, разбой, терроризм и др.)<br>
+                        С 16 лет — за большинство преступлений<br>
+                        С 18 лет — за некоторые преступления (военные и др.)<br><br>
+                        <strong>Административная ответственность:</strong> с 16 лет<br>
+                        <strong>Дисциплинарная ответственность:</strong> с 14–15 лет (если работает)<br>
+                        <strong>Гражданская ответственность:</strong> с 14 лет (субсидиарно с родителями)
+                    </div>
+                </div>
+
+                <!-- Таймлайн прав по возрасту -->
+                <h4 style="color:#c0392b; margin: 15px 0 20px; font-size:1em;">
+                    📅 Права и ответственность по возрасту
+                </h4>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-age">
+                            <div class="tl-bubble">0</div>
+                        </div>
+                        <div class="tl-content">
+                            <h4>С рождения</h4>
+                            <ul>
+                                <li>Право на жизнь, имя, гражданство</li>
+                                <li>Право на семью и родительскую заботу</li>
+                                <li>Право на медицинскую помощь</li>
+                                <li>Право на наследование имущества</li>
+                                <li>Право на защиту от жестокого обращения</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-age">
+                            <div class="tl-bubble">6</div>
+                        </div>
+                        <div class="tl-content">
+                            <h4>С 6 лет</h4>
+                            <ul>
+                                <li>Право совершать мелкие бытовые сделки (купить хлеб)</li>
+                                <li>Право на получение подарков</li>
+                                <li>Право посещать общеобразовательную школу</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-age">
+                            <div class="tl-bubble">10</div>
+                        </div>
+                        <div class="tl-content">
+                            <h4>С 10 лет</h4>
+                            <ul>
+                                <li>Право давать согласие на изменение имени, фамилии</li>
+                                <li>Право быть заслушанным в суде по вопросам усыновления</li>
+                                <li>Право выражать мнение при решении вопросов в семье</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-age">
+                            <div class="tl-bubble">14</div>
+                        </div>
+                        <div class="tl-content">
+                            <h4>С 14 лет — важный рубеж!</h4>
+                            <ul>
+                                <li>✅ Получение паспорта гражданина РФ</li>
+                                <li>✅ Право работать (не более 4 ч/день, с согласия родителей)</li>
+                                <li>✅ Право открывать банковские вклады и распоряжаться заработком</li>
+                                <li>✅ Право быть членом общественных организаций</li>
+                                <li>✅ Право на авторство своих произведений</li>
+                                <li>✅ Право самостоятельно совершать некоторые сделки</li>
+                                <li>⚠️ Уголовная ответственность за тяжкие преступления</li>
+                                <li>⚠️ Гражданская ответственность (субсидиарно с родителями)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-age">
+                            <div class="tl-bubble">16</div>
+                        </div>
+                        <div class="tl-content">
+                            <h4>С 16 лет</h4>
+                            <ul>
+                                <li>✅ Право вступать в брак (с разрешения органов местного самоуправления)</li>
+                                <li>✅ Право на полный рабочий день (не более 35 ч/нед.)</li>
+                                <li>✅ Право управлять мопедом/скутером</li>
+                                <li>✅ Эмансипация (полная дееспособность по решению суда)</li>
+                                <li>⚠️ Полная административная ответственность</li>
+                                <li>⚠️ Уголовная ответственность за большинство преступлений</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-age">
+                            <div class="tl-bubble">18</div>
+                        </div>
+                        <div class="tl-content">
+                            <h4>С 18 лет — совершеннолетие!</h4>
+                            <ul>
+                                <li>✅ Полная гражданская дееспособность</li>
+                                <li>✅ Право голосовать на выборах</li>
+                                <li>✅ Право быть избранным в органы местного самоуправления</li>
+                                <li>✅ Право управлять автомобилем (кат. B)</li>
+                                <li>✅ Право на вступление в брак без ограничений</li>
+                                <li>✅ Воинская обязанность (для мужчин)</li>
+                                <li>⚠️ Полная юридическая ответственность всех видов</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Права ребёнка по Конвенции ООН -->
+                <div class="accordion">
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            🌍 Конвенция ООН о правах ребёнка (1989) — основные положения <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            Конвенция принята в 1989 году, ратифицирована СССР/Россией в 1990 году.
+                            Содержит <strong>54 статьи</strong> о правах детей.<br><br>
+                            <strong>Основные группы прав:</strong><br><br>
+                            🔴 <strong>Право на выживание:</strong><br>
+                            — Право на жизнь<br>
+                            — Право на медицинскую помощь<br>
+                            — Право на достаточный уровень жизни<br><br>
+                            🟡 <strong>Право на развитие:</strong><br>
+                            — Право на образование<br>
+                            — Право на игру и отдых<br>
+                            — Право на культурную жизнь<br>
+                            — Право на свободу мысли и вероисповедания<br><br>
+                            🟢 <strong>Право на защиту:</strong><br>
+                            — Защита от эксплуатации и насилия<br>
+                            — Защита от дискриминации<br>
+                            — Защита детей-беженцев<br>
+                            — Защита от участия в военных действиях (до 15 лет)<br><br>
+                            🔵 <strong>Право на участие:</strong><br>
+                            — Право выражать своё мнение<br>
+                            — Право на свободу слова и информации<br>
+                            — Право создавать объединения<br><br>
+                            <div class="info-box" style="margin:0;">
+                                <strong>4 принципа Конвенции:</strong> недискриминация | наилучшее обеспечение интересов ребёнка | право на жизнь и развитие | уважение взглядов ребёнка
+                            </div>
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            🏫 Права ребёнка в образовательных отношениях <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>По Федеральному закону «Об образовании» (2012):</strong><br><br>
+                            ✅ Право на бесплатное дошкольное, начальное, основное, среднее общее образование<br>
+                            ✅ Право на охрану здоровья в образовательном учреждении<br>
+                            ✅ Право на уважение своего человеческого достоинства<br>
+                            ✅ Право на свободу совести и информации<br>
+                            ✅ Право на защиту от всех форм насилия<br>
+                            ✅ Право на отдых во время каникул<br>
+                            ✅ Право на академический отпуск (в вузе)<br>
+                            ✅ Право на участие в управлении образовательной организацией<br>
+                            ✅ Право обжаловать оценки и решения педагогов<br><br>
+                            <strong>Обязанности обучающихся:</strong><br>
+                            📌 Добросовестно осваивать образовательную программу<br>
+                            📌 Соблюдать Устав школы<br>
+                            📌 Уважать честь и достоинство других участников образовательного процесса<br>
+                            📌 Бережно относиться к имуществу школы
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            👨‍⚖️ Особенности уголовной ответственности несовершеннолетних <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>Особенности (раздел V УК РФ, гл. 14):</strong><br><br>
+                            📌 Суд при назначении наказания обязан учитывать возраст, условия жизни, воспитание<br>
+                            📌 Наказание, как правило, мягче, чем для взрослых<br>
+                            📌 Вместо наказания могут назначаться <strong>принудительные меры воспитательного воздействия:</strong><br>
+                            &nbsp;&nbsp;&nbsp;— Предупреждение<br>
+                            &nbsp;&nbsp;&nbsp;— Передача под надзор родителей или органа опеки<br>
+                            &nbsp;&nbsp;&nbsp;— Обязанность возместить ущерб<br>
+                            &nbsp;&nbsp;&nbsp;— Ограничение досуга<br>
+                            &nbsp;&nbsp;&nbsp;— Помещение в специальное учебно-воспитательное учреждение<br><br>
+                            📌 <strong>Лишение свободы назначается</strong> только за тяжкие и особо тяжкие преступления<br>
+                            📌 Максимальный срок лишения свободы для несовершеннолетних — <strong>10 лет</strong><br>
+                            📌 <strong>Смертная казнь и пожизненное лишение свободы</strong> несовершеннолетним <u>не назначаются</u><br><br>
+                            <div class="warn-box" style="margin:0;">
+                                С 14 лет несовершеннолетний несёт уголовную ответственность за:
+                                убийство, умышленное причинение тяжкого вреда здоровью, разбой,
+                                грабёж, кражу, вымогательство, хулиганство с оружием,
+                                терроризм, захват заложника и ещё ряд преступлений (ст. 20 УК РФ).
+                            </div>
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            💼 Трудовые права несовершеннолетних <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>По Трудовому кодексу РФ:</strong><br><br>
+                            <table style="margin:0; font-size:0.88em;">
+                                <tr><th>Возраст</th><th>Условия работы</th><th>Рабочее время</th></tr>
+                                <tr>
+                                    <td>14–15 лет</td>
+                                    <td>С письменного согласия родителей. Лёгкий труд, не вредящий здоровью</td>
+                                    <td>До 4 ч/день (в учебный период — 2,5 ч)</td>
+                                </tr>
+                                <tr>
+                                    <td>15–16 лет</td>
+                                    <td>Без согласия родителей при получении основного образования</td>
+                                    <td>До 5 ч/день</td>
+                                </tr>
+                                <tr>
+                                    <td>16–18 лет</td>
+                                    <td>Самостоятельно. Запрещён тяжёлый и вредный труд</td>
+                                    <td>До 7 ч/день (35 ч/нед.)</td>
+                                </tr>
+                            </table><br>
+                            <strong>Льготы для несовершеннолетних работников:</strong><br>
+                            ✅ Ежегодный отпуск — 31 календарный день (а не 28)<br>
+                            ✅ Запрет сверхурочных работ и работы в ночное время<br>
+                            ✅ Запрет работы в выходные и праздники<br>
+                            ✅ Обязательный медицинский осмотр при приёме<br>
+                            ✅ Увольнение только с согласия Государственной инспекции труда и комиссии по делам несовершеннолетних
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warn-box">
+                    <strong>Важно знать!</strong> Незнание закона не освобождает от ответственности.
+                    Если несовершеннолетний совершил правонарушение, ответственность несут
+                    как сам несовершеннолетний (при достижении возраста ответственности),
+                    так и его родители или законные представители.
+                </div>
+            </div>
+
+            <!-- ЗАДАНИЯ -->
+            <div class="tasks">
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 1. Определите вид правонарушения и вид юридической ответственности в каждом случае:<br>
+                        а) Водитель проехал на красный сигнал светофора;<br>
+                        б) Иван украл телефон из кармана прохожего;<br>
+                        в) Работник опоздал на работу без уважительной причины;<br>
+                        г) Арендатор не заплатил за квартиру 3 месяца.
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>а) Проезд на красный свет</strong><br>
+                        Вид правонарушения: <span style="color:#e65100"><strong>Административный проступок</strong></span><br>
+                        Ответственность: <strong>Административная</strong> — штраф по КоАП РФ (1000 руб. за первое нарушение)<br><br>
+
+                        <strong>б) Кража телефона</strong><br>
+                        Вид правонарушения: <span style="color:#b71c1c"><strong>Преступление</strong></span><br>
+                        Ответственность: <strong>Уголовная</strong> — ст. 158 УК РФ (кража), наказание — штраф, исправительные работы, или лишение свободы до 2 лет.<br>
+                        <em>Если виновному 14 лет — уже несёт уголовную ответственность!</em><br><br>
+
+                        <strong>в) Опоздание на работу</strong><br>
+                        Вид правонарушения: <span style="color:#6a1b9a"><strong>Дисциплинарный проступок</strong></span><br>
+                        Ответственность: <strong>Дисциплинарная</strong> — замечание, выговор (ст. 192 ТК РФ)<br><br>
+
+                        <strong>г) Невыплата аренды</strong><br>
+                        Вид правонарушения: <span style="color:#1565c0"><strong>Гражданско-правовой деликт</strong></span><br>
+                        Ответственность: <strong>Гражданско-правовая</strong> — взыскание долга + неустойка через суд (ГК РФ)
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 2. Ситуация: «15-летний Артём разбил стекло в школе,
+                        играя в мяч. Директор потребовал возместить ущерб (5 000 руб.)».
+                        Кто должен возместить ущерб? На каком основании?
+                        Изменится ли ситуация, если Артёму 17 лет и он работает?
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Ситуация 1 (15 лет):</strong><br>
+                        По ст. 1073–1074 ГК РФ: несовершеннолетние в возрасте от 14 до 18 лет
+                        несут <u>самостоятельную</u> гражданско-правовую ответственность за
+                        причинённый вред.<br><br>
+                        Однако если у Артёма <strong>нет собственных средств</strong> —
+                        ущерб возмещают <strong>родители или законные представители</strong>
+                        (субсидиарная ответственность).<br><br>
+                        <strong>Ответ:</strong> Платит Артём, а при отсутствии средств — его родители.<br><br>
+
+                        <strong>Ситуация 2 (17 лет, работает):</strong><br>
+                        Если Артём работает и имеет <strong>собственный заработок</strong>,
+                        он <u>полностью самостоятельно</u> возмещает ущерб из своих средств.
+                        Родители освобождаются от ответственности, если докажут, что у
+                        подростка есть доход (ст. 1074 ГК РФ).
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 3. Петя (13 лет) и Вася (15 лет) вместе совершили кражу
+                        из магазина на сумму 3 000 рублей. Какую ответственность понесёт каждый?
+                        Могут ли они быть осуждены по УК РФ?
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Петя (13 лет):</strong><br>
+                        ❌ Уголовной ответственности <u>не несёт</u> — не достиг возраста (14 лет для кражи).<br>
+                        ✅ Может быть поставлен на учёт в КДН (комиссию по делам несовершеннолетних).<br>
+                        ✅ Может быть направлен в специальное учебно-воспитательное учреждение закрытого типа.<br>
+                        💰 Гражданскую ответственность несут его <strong>родители</strong> (возмещение ущерба магазину).<br><br>
+
+                        <strong>Вася (15 лет):</strong><br>
+                        ✅ Несёт <strong>уголовную ответственность</strong> — кража входит в перечень ст. 20 УК РФ,
+                        ответственность с 14 лет.<br>
+                        ⚖️ Суд учтёт несовершеннолетний возраст как смягчающее обстоятельство.<br>
+                        📋 Может быть применена принудительная мера воспитательного воздействия
+                        (передача под надзор родителей, ограничение досуга).<br>
+                        💰 Гражданскую ответственность несёт субсидиарно с родителями.
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 4 (ЕГЭ-формат). Найдите в списке признаки преступления
+                        (в отличие от других правонарушений):<br>
+                        1) Общественная опасность деяния<br>
+                        2) Нарушение правовых норм<br>
+                        3) Виновность лица<br>
+                        4) Предусмотрено только Уголовным кодексом РФ<br>
+                        5) Деяние совершает физическое лицо<br>
+                        6) Влечёт наиболее суровые виды наказания<br>
+                        7) Причиняет вред обществу
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Признаки, характерные именно для преступления (в отличие от проступков):</strong><br><br>
+                        ✅ <strong>1) Высокая общественная опасность</strong> — преступление опаснее проступка<br>
+                        ✅ <strong>4) Предусмотрено только УК РФ</strong> — только преступления описаны в УК<br>
+                        ✅ <strong>6) Наиболее суровые виды наказания</strong> — лишение свободы, пожизненное<br><br>
+                        <strong>Признаки, общие для всех правонарушений (не только преступлений):</strong><br>
+                        ❌ 2) Нарушение правовых норм — есть у всех правонарушений<br>
+                        ❌ 3) Виновность — обязательна для любого правонарушения<br>
+                        ❌ 5) Физическое лицо — проступки тоже совершают люди<br>
+                        ❌ 7) Вред обществу — признак любого правонарушения<br><br>
+                        <strong>Ответ: 1, 4, 6</strong>
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 5. Напишите эссе-рассуждение (5–7 предложений):
+                        «Почему важно знать свои права с детства?»
+                        (Используйте конкретные примеры из законодательства)
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Примерный план и ответ:</strong><br><br>
+                        <em>Тезис:</em> Знание своих прав с детства — это основа защиты интересов
+                        человека в правовом государстве.<br><br>
+                        <em>Аргумент 1:</em> Несовершеннолетние обладают широким кругом прав:
+                        с 14 лет можно официально работать и получать заработную плату (ТК РФ),
+                        что невозможно реализовать, не зная об этом праве.<br><br>
+                        <em>Аргумент 2:</em> Конвенция ООН о правах ребёнка закрепляет право
+                        ребёнка выражать своё мнение, которое должно учитываться в суде при
+                        разводе родителей — незнание этого права лишает ребёнка реального
+                        участия в решении своей судьбы.<br><br>
+                        <em>Аргумент 3:</em> Знание оснований и возраста юридической ответственности
+                        помогает осознанно избегать правонарушений: понимая, что с 14 лет
+                        грозит реальная уголовная ответственность за кражу, подросток
+                        взвешивает последствия своих поступков.<br><br>
+                        <em>Вывод:</em> Правовая грамотность — неотъемлемая часть жизни
+                        в современном обществе. Гражданин, знающий свои права,
+                        способен защитить себя и других, не нарушая закона.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ТРЕНАЖЁР -->
+            <div class="trainer-box">
+                <h4>🎯 Тренажёр «Право» — быстрые вопросы</h4>
+                <div class="trainer-q" id="trainerQ">Нажмите «Начать» для старта</div>
+                <div class="trainer-options" id="trainerOpts"></div>
+                <div class="trainer-feedback" id="trainerFeedback"></div>
+                <div class="trainer-nav">
+                    <span class="trainer-progress" id="trainerProg"></span>
+                    <button class="trainer-next" id="trainerBtn" onclick="startTrainer()">▶ Начать</button>
+                </div>
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="videos">
+                <a class="video-link" href="https://www.youtube.com/watch?v=qIXoSJeGmHs" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Правонарушения и юридическая ответственность — ОГЭ/ЕГЭ</div>
+                        <div class="desc">Умскул | Виды правонарушений, состав, виды ответственности</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=DTZ0E-Wdjrc" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Права несовершеннолетних в России</div>
+                        <div class="desc">ЕГЭ Лаба | Возраст ответственности, трудовые права, дееспособность</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=X3F5hSJAvHk" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Уголовная ответственность несовершеннолетних</div>
+                        <div class="desc">Обществознание | С какого возраста и за что грозит тюрьма</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=K5Qzeok3kEo" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Конституция РФ и права человека — основы</div>
+                        <div class="desc">Подготовка к ОГЭ | Права и свободы граждан РФ</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=m7vLHKE3yAA" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Презумпция невиновности и принципы правосудия</div>
+                        <div class="desc">Обществознание 9–11 класс | Важные принципы права</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ИТОГОВЫЙ ТЕСТ -->
+            <div class="test-section">
+                <h3 style="color:#0d47a1; margin-bottom:15px;">📋 Итоговый тест по теме «Право» (14 вопросов)</h3>
+
+                <div class="question-block">
+                    <p>1. Какой признак НЕ является обязательным для правонарушения?</p>
+                    <div class="options" id="q1">
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> А) Виновность деяния</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Б) Противоправность</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> В) Наличие судимости у лица</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Г) Общественная вредность</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>2. С какого возраста наступает уголовная ответственность за кражу в России?</p>
+                    <div class="options" id="q2">
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> А) С 12 лет</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Б) С 14 лет</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> В) С 16 лет</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Г) С 18 лет</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>3. Работник получил выговор за систематические опоздания. Это пример:</p>
+                    <div class="options" id="q3">
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> А) Уголовной ответственности</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Б) Административной ответственности</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> В) Дисциплинарной ответственности</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Г) Гражданской ответственности</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>4. Принцип «невиновен, пока не доказано иное» называется:</p>
+                    <div class="options" id="q4">
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> А) Принцип законности</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Б) Принцип справедливости</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> В) Презумпция невиновности</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Г) Принцип гуманизма</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>5. С какого возраста несовершеннолетний может официально работать с согласия родителей (лёгкий труд)?</p>
+                    <div class="options" id="q5">
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> А) С 12 лет</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Б) С 14 лет</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> В) С 15 лет</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Г) С 16 лет</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>6. Что из перечисленного относится к гражданско-правовой ответственности?</p>
+                    <div class="options" id="q6">
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> А) Лишение свободы на 3 года</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Б) Административный штраф</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> В) Возмещение материального ущерба</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Г) Выговор от работодателя</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>7. Конвенция ООН о правах ребёнка была принята в:</p>
+                    <div class="options" id="q7">
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> А) 1948 году</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Б) 1966 году</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> В) 1989 году</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Г) 1993 году</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>8. Состав правонарушения включает:</p>
+                    <div class="options" id="q8">
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> А) Объект, субъект, санкцию, гипотезу</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Б) Объект, субъект, объективную и субъективную стороны</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> В) Деяние, умысел, последствие, виновного</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Г) Преступника, жертву, суд, прокурора</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>9. Максимальный срок ежегодного оплачиваемого отпуска для несовершеннолетнего работника составляет:</p>
+                    <div class="options" id="q9">
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> А) 28 календарных дней</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Б) 31 календарный день</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> В) 42 календарных дня</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Г) 14 календарных дней</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>10. Что является высшим источником права в Российской Федерации?</p>
+                    <div class="options" id="q10">
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> А) Указы Президента РФ</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Б) Федеральные законы</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> В) Конституция РФ</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Г) Международные договоры</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>11. Причинение вреда нападающему при защите от нападения называется:</p>
+                    <div class="options" id="q11">
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> А) Самосуд</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> Б) Необходимая оборона</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> В) Крайняя необходимость</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> Г) Превышение полномочий</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>12. Несовершеннолетним, совершившим преступление, НЕ может быть назначено:</p>
+                    <div class="options" id="q12">
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> А) Штраф</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> Б) Лишение свободы до 10 лет</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> В) Пожизненное лишение свободы</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> Г) Обязательные работы</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>13. С какого возраста наступает полная гражданская дееспособность в России (общее правило)?</p>
+                    <div class="options" id="q13">
+                        <label onclick="selectOption(this,'q13')"><input type="radio" name="q13"><span class="opt-circle"></span> А) С 14 лет</label>
+                        <label onclick="selectOption(this,'q13')"><input type="radio" name="q13"><span class="opt-circle"></span> Б) С 16 лет</label>
+                        <label onclick="selectOption(this,'q13')"><input type="radio" name="q13"><span class="opt-circle"></span> В) С 18 лет</label>
+                        <label onclick="selectOption(this,'q13')"><input type="radio" name="q13"><span class="opt-circle"></span> Г) С 21 года</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>14. Проезд в общественном транспорте без билета — это:</p>
+                    <div class="options" id="q14">
+                        <label onclick="selectOption(this,'q14')"><input type="radio" name="q14"><span class="opt-circle"></span> А) Преступление</label>
+                        <label onclick="selectOption(this,'q14')"><input type="radio" name="q14"><span class="opt-circle"></span> Б) Административный проступок</label>
+                        <label onclick="selectOption(this,'q14')"><input type="radio" name="q14"><span class="opt-circle"></span> В) Дисциплинарный проступок</label>
+                        <label onclick="selectOption(this,'q14')"><input type="radio" name="q14"><span class="opt-circle"></span> Г) Гражданский деликт</label>
+                    </div>
+                </div>
+
+                <button class="check-btn" onclick="checkTest()">✅ Проверить ответы</button>
+                <div class="result-box" id="result"></div>
+            </div>
+
+            <!-- ФИНАЛЬНАЯ КАРТОЧКА -->
+            <div class="final-card">
+                <h3>🎓 Курс завершён!</h3>
+                <p>Вы изучили все 4 темы обществознания. Повторите материал перед экзаменом!</p>
+                <p>Для лучшего запоминания: перечитайте записи в тетради, решите все задания заново, пересмотрите видео по сложным темам.</p>
+                <div class="final-topics">
+                    <div class="final-topic">🎭 Духовная культура</div>
+                    <div class="final-topic">💰 Экономика</div>
+                    <div class="final-topic">👥 Социальная сфера</div>
+                    <div class="final-topic">⚖️ Право ✅</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div style="text-align:center; padding:20px; color:#666; font-size:0.9em;">
+        ✅ Курс полностью завершён! Удачи на экзамене! 🍀
+    </div>
+
+</div>
+
+<script>
+    // ===== ТЕСТ =====
+    const answers = {
+        q1:'В', q2:'Б', q3:'В', q4:'В', q5:'Б',
+        q6:'В', q7:'В', q8:'Б', q9:'Б', q10:'В',
+        q11:'Б', q12:'В', q13:'В', q14:'Б'
+    };
+    const selected = {};
+
+    function selectOption(label, qId) {
+        document.getElementById(qId).querySelectorAll('label')
+            .forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+        selected[qId] = label.textContent.trim().charAt(0);
+    }
+
+    function toggleAnswer(btn) {
+        const ans = btn.nextElementSibling;
+        if (ans.classList.contains('show')) {
+            ans.classList.remove('show');
+            btn.textContent = 'Показать ответ';
+        } else {
+            ans.classList.add('show');
+            btn.textContent = 'Скрыть ответ';
+        }
+    }
+
+    function checkTest() {
+        let score = 0;
+        const total = Object.keys(answers).length;
+        Object.keys(answers).forEach(qId => {
+            const container = document.getElementById(qId);
+            if (!container) return;
+            container.querySelectorAll('label').forEach(label => {
+                label.classList.remove('correct','wrong','selected');
+                if (label.textContent.trim().charAt(0) === answers[qId])
+                    label.classList.add('correct');
+            });
+            if (selected[qId]) {
+                if (selected[qId] === answers[qId]) {
+                    score++;
+                } else {
+                    container.querySelectorAll('label').forEach(label => {
+                        if (label.textContent.trim().charAt(0) === selected[qId])
+                            label.classList.add('wrong');
+                    });
+                }
+            }
+        });
+        const box = document.getElementById('result');
+        const pct = Math.round(score / total * 100);
+        box.classList.add('show');
+        if (pct >= 80) {
+            box.className = 'result-box show good';
+            box.innerHTML = `🏆 Отлично! ${score}/${total} (${pct}%) — Вы отлично знаете право!`;
+        } else if (pct >= 60) {
+            box.className = 'result-box show mid';
+            box.innerHTML = `📖 Неплохо! ${score}/${total} (${pct}%) — Повторите отмеченные темы.`;
+        } else {
+            box.className = 'result-box show bad';
+            box.innerHTML = `📚 Нужно повторить! ${score}/${total} (${pct}%) — Перечитайте теорию.`;
+        }
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== АККОРДЕОН =====
+    function toggleAcc(header) {
+        const body = header.nextElementSibling;
+        const isOpen = body.classList.contains('show');
+        document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('show'));
+        document.querySelectorAll('.acc-header').forEach(h => h.classList.remove('open'));
+        if (!isOpen) {
+            body.classList.add('show');
+            header.classList.add('open');
+        }
+    }
+
+    // ===== СОСТАВ ПРАВОНАРУШЕНИЯ =====
+    const crimeData = {
+        obj: {
+            title: '🎯 Объект правонарушения',
+            text: `<strong>Объект</strong> — это охраняемые законом общественные отношения, 
+            которым причиняется вред.<br><br>
+            <strong>Виды объектов:</strong><br>
+            • <em>Общий</em> — все общественные отношения, охраняемые правом<br>
+            • <em>Родовой</em> — группа однородных отношений (жизнь и здоровье людей)<br>
+            • <em>Непосредственный</em> — конкретное отношение (жизнь конкретного человека)<br><br>
+            <strong>Примеры объектов:</strong><br>
+            При краже → право собственности<br>
+            При убийстве → жизнь человека<br>
+            При вандализме → общественный порядок и имущество`
+        },
+        subj: {
+            title: '👤 Субъект правонарушения',
+            text: `<strong>Субъект</strong> — лицо, совершившее правонарушение.<br><br>
+            <strong>Требования к субъекту:</strong><br>
+            ✅ Физическое или юридическое лицо<br>
+            ✅ Достижение возраста ответственности<br>
+            ✅ Вменяемость (способность осознавать свои действия)<br><br>
+            <strong>Возраст субъекта:</strong><br>
+            Уголовная: 14–16 лет (в зависимости от преступления)<br>
+            Административная: 16 лет<br>
+            Гражданская: 14 лет (субсидиарно с родителями)<br>
+            Дисциплинарная: 14–15 лет<br><br>
+            <strong>Невменяемый</strong> не является субъектом — его направляют
+            на принудительное лечение, а не наказывают.`
+        },
+        obj_side: {
+            title: '💥 Объективная сторона',
+            text: `<strong>Объективная сторона</strong> — внешнее выражение правонарушения.<br><br>
+            <strong>Элементы объективной стороны:</strong><br>
+            1. <em>Деяние</em> — действие (активное) или бездействие (пассивное)<br>
+            2. <em>Вредные последствия</em> — реальный ущерб, причинённый объекту<br>
+            3. <em>Причинно-следственная связь</em> — деяние должно быть
+               причиной последствий<br>
+            4. <em>Время, место, способ, обстановка</em> — факультативные признаки<br><br>
+            <strong>Пример:</strong> При краже объективная сторона — тайное изъятие
+            (способ) чужого имущества (деяние), причинение имущественного
+            ущерба (последствие), связь между изъятием и ущербом (причинность).`
+        },
+        subj_side: {
+            title: '🧠 Субъективная сторона',
+            text: `<strong>Субъективная сторона</strong> — внутреннее (психическое) отношение
+            лица к совершённому деянию.<br><br>
+            <strong>Вина (главный элемент):</strong><br>
+            🎯 <em>Прямой умысел</em> — осознаёт, предвидит, желает последствий<br>
+            🎯 <em>Косвенный умысел</em> — осознаёт, предвидит, безразличен к последствиям<br>
+            😰 <em>Легкомыслие</em> — предвидит возможность, но надеется избежать<br>
+            😵 <em>Небрежность</em> — не предвидит, хотя должен и мог предвидеть<br><br>
+            <strong>Мотив</strong> — побуждение к совершению (корысть, ревность, хулиганство)<br>
+            <strong>Цель</strong> — желаемый результат (завладеть имуществом)<br><br>
+            <strong>Важно:</strong> Без вины нет ответственности!
+            Случайное причинение вреда ≠ правонарушение.`
+        }
+    };
+
+    function showCrimeInfo(key) {
+        const box = document.getElementById('crimeInfo');
+        const d = crimeData[key];
+        box.style.display = 'block';
+        box.innerHTML = `<strong style="color:#c0392b; font-size:1em;">${d.title}</strong><br><br>${d.text}`;
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ===== КВИЗ «КВАЛИФИЦИРУЙ ПРАВОНАРУШЕНИЕ» =====
+    const cases = [
+        {
+            text: '🚴 Антон ехал на велосипеде по тротуару и сбил пешехода, причинив ему лёгкие царапины.',
+            correct: 'adm',
+            explanation: 'Езда на велосипеде по тротуару — административный проступок (КоАП РФ). Лёгкий вред здоровью при нарушении ПДД — административная ответственность.'
+        },
+        {
+            text: '🔪 Группа подростков напала на прохожего и ограбила его, применив насилие.',
+            correct: 'crim',
+            explanation: 'Разбой (нападение с применением насилия в целях хищения) — уголовное преступление, ст. 162 УК РФ. Ответственность с 14 лет!'
+        },
+        {
+            text: '📱 Школьник разбил телефон одноклассника во время ссоры.',
+            correct: 'civil',
+            explanation: 'Умышленное повреждение чужого имущества влечёт гражданско-правовую ответственность — возмещение стоимости телефона (ГК РФ). Также возможна административная ответственность.'
+        },
+        {
+            text: '⏰ Студент-практикант систематически опаздывал на рабочее место.',
+            correct: 'disc',
+            explanation: 'Нарушение трудовой дисциплины (опоздание) — дисциплинарный проступок. Наказание: замечание или выговор по Трудовому кодексу РФ.'
+        },
+        {
+            text: '🏷️ Магазин продавал товары с истёкшим сроком годности.',
+            correct: 'adm',
+            explanation: 'Продажа товаров ненадлежащего качества — административный проступок (КоАП РФ, ст. 14.4). Штраф для юридических лиц до 300 000 руб.'
+        },
+        {
+            text: '💊 Гражданин хранил наркотические вещества в крупном размере.',
+            correct: 'crim',
+            explanation: 'Незаконное хранение наркотиков в крупном размере — уголовное преступление (ст. 228 УК РФ), наказание — лишение свободы.'
+        }
+    ];
+
+    let answeredCases = new Set();
+
+    function renderCases() {
+        const container = document.getElementById('caseContainer');
+        container.innerHTML = cases.map((c, i) => `
+            <div class="quiz-case" id="case${i}">
+                <div class="case-text">${c.text}</div>
+                <div class="case-options">
+                    <button class="case-btn adm" onclick="answerCase(${i}, 'adm')">🟠 Адм. проступок</button>
+                    <button class="case-btn crim" onclick="answerCase(${i}, 'crim')">⚫ Преступление</button>
+                    <button class="case-btn civil" onclick="answerCase(${i}, 'civil')">🔵 Гражд. деликт</button>
+                    <button class="case-btn disc" onclick="answerCase(${i}, 'disc')">🟣 Дисц. проступок</button>
+                </div>
+                <div class="case-result" id="caseResult${i}"></div>
+            </div>
+        `).join('');
+    }
+
+    function answerCase(idx, answer) {
+        if (answeredCases.has(idx)) return;
+        answeredCases.add(idx);
+        const c = cases[idx];
+        const resultBox = document.getElementById(`caseResult${idx}`);
+        const caseEl = document.getElementById(`case${idx}`);
+        const btns = caseEl.querySelectorAll('.case-btn');
+        btns.forEach(btn => btn.style.pointerEvents = 'none');
+        btns.forEach(btn => {
+            const type = btn.className.match(/case-btn (\w+)/)[1];
+            if (type === c.correct) btn.classList.add('correct-ans');
+            else if (type === answer && answer !== c.correct) btn.classList.add('wrong-ans');
+        });
+        if (answer === c.correct) {
+            resultBox.className = 'case-result show ok';
+            resultBox.innerHTML = `✅ <strong>Верно!</strong> ${c.explanation}`;
+        } else {
+            resultBox.className = 'case-result show err';
+            resultBox.innerHTML = `❌ <strong>Неверно.</strong> ${c.explanation}`;
+        }
+    }
+
+    // ===== ТРЕНАЖЁР =====
+    const trainerQuestions = [
+        {
+            q: 'Что является главным нормативным актом в системе права РФ?',
+            opts: ['Гражданский кодекс', 'Конституция РФ', 'Уголовный кодекс', 'Указ Президента'],
+            correct: 1,
+            explain: 'Конституция РФ обладает высшей юридической силой. Все остальные законы не должны ей противоречить (ст. 15 Конституции РФ).'
+        },
+        {
+            q: 'С какого возраста наступает административная ответственность?',
+            opts: ['С 12 лет', 'С 14 лет', 'С 16 лет', 'С 18 лет'],
+            correct: 2,
+            explain: 'Административная ответственность наступает с 16 лет (ст. 2.3 КоАП РФ). До этого возраста дело передаётся в комиссию по делам несовершеннолетних.'
+        },
+        {
+            q: 'Какой вид умысла, когда лицо не желает, но сознательно допускает вредные последствия?',
+            opts: ['Прямой умысел', 'Косвенный умысел', 'Легкомыслие', 'Небрежность'],
+            correct: 1,
+            explain: 'Косвенный умысел: лицо осознаёт общественную опасность, предвидит возможность последствий, не желает их, но сознательно допускает (ст. 25 УК РФ).'
+        },
+        {
+            q: 'Какой документ подросток получает в 14 лет?',
+            opts: ['Свидетельство о рождении', 'Паспорт гражданина РФ', 'Водительское удостоверение', 'ИНН'],
+            correct: 1,
+            explain: 'В 14 лет гражданин РФ обязан получить паспорт — основной документ, удостоверяющий личность на территории России.'
+        },
+        {
+            q: 'Что такое эмансипация?',
+            opts: [
+                'Освобождение от уголовной ответственности',
+                'Признание несовершеннолетнего полностью дееспособным до 18 лет',
+                'Лишение родительских прав',
+                'Особый вид административного наказания'
+            ],
+            correct: 1,
+            explain: 'Эмансипация (ст. 27 ГК РФ) — признание несовершеннолетнего (с 16 лет) полностью дееспособным, если он работает по трудовому договору или занимается предпринимательством.'
+        },
+        {
+            q: 'Бездействие может быть правонарушением?',
+            opts: ['Нет, только активные действия', 'Да, если есть обязанность действовать', 'Только в уголовном праве', 'Только в административном праве'],
+            correct: 1,
+            explain: 'Правонарушение — это деяние (действие ИЛИ бездействие). Бездействие преступно, когда лицо было обязано действовать: например, неоказание помощи больному (ст. 124 УК РФ).'
+        },
+        {
+            q: 'Какой принцип означает, что каждый должен понести ответственность за правонарушение?',
+            opts: ['Принцип законности', 'Принцип справедливости', 'Принцип неотвратимости', 'Принцип гуманизма'],
+            correct: 2,
+            explain: 'Принцип неотвратимости: ни одно правонарушение не должно оставаться без юридической ответственности. Это важнейший предупредительный принцип права.'
+        },
+        {
+            q: 'Родители 13-летнего ребёнка, причинившего вред чужому имуществу, несут ответственность?',
+            opts: [
+                'Нет, ребёнок сам отвечает',
+                'Да, полностью несут ответственность за вред',
+                'Только если докажут свою вину',
+                'Нет никакой ответственности'
+            ],
+            correct: 1,
+            explain: 'По ст. 1073 ГК РФ: за вред, причинённый несовершеннолетним до 14 лет, отвечают родители (или иные законные представители). Сам ребёнок ответственности не несёт.'
+        }
+    ];
+
+    let trainerIndex = 0;
+    let trainerScore = 0;
+    let trainerAnswered = false;
+    let trainerStarted = false;
+
+    function startTrainer() {
+        trainerStarted = true;
+        trainerIndex = 0;
+        trainerScore = 0;
+        showTrainerQ();
+    }
+
+    function showTrainerQ() {
+        if (trainerIndex >= trainerQuestions.length) {
+            showTrainerResult();
+            return;
+        }
+        trainerAnswered = false;
+        const q = trainerQuestions[trainerIndex];
+        document.getElementById('trainerQ').textContent = `❓ ${q.q}`;
+        document.getElementById('trainerProg').textContent =
+            `Вопрос ${trainerIndex + 1} из ${trainerQuestions.length} | Очки: ${trainerScore}`;
+        document.getElementById('trainerFeedback').className = 'trainer-feedback';
+        document.getElementById('trainerBtn').textContent = '⏭ Следующий';
+        document.getElementById('trainerBtn').onclick = nextTrainerQ;
+
+        const optsDiv = document.getElementById('trainerOpts');
+        optsDiv.innerHTML = q.opts.map((opt, i) => `
+            <button class="trainer-btn" onclick="answerTrainer(${i})">${opt}</button>
+        `).join('');
+    }
+
+    function answerTrainer(idx) {
+        if (trainerAnswered) return;
+        trainerAnswered = true;
+        const q = trainerQuestions[trainerIndex];
+        const btns = document.querySelectorAll('.trainer-btn');
+        const fb = document.getElementById('trainerFeedback');
+        btns.forEach(b => b.onclick = null);
+        btns[q.correct].classList.add('t-correct');
+        if (idx === q.correct) {
+            trainerScore++;
+            fb.className = 'trainer-feedback show ok';
+            fb.innerHTML = `✅ <strong>Верно!</strong> ${q.explain}`;
+        } else {
+            btns[idx].classList.add('t-wrong');
+            fb.className = 'trainer-feedback show err';
+            fb.innerHTML = `❌ <strong>Неверно.</strong> ${q.explain}`;
+        }
+        document.getElementById('trainerProg').textContent =
+            `Вопрос ${trainerIndex + 1} из ${trainerQuestions.length} | Очки: ${trainerScore}`;
+    }
+
+    function nextTrainerQ() {
+        trainerIndex++;
+        showTrainerQ();
+    }
+
+    function showTrainerResult() {
+        const total = trainerQuestions.length;
+        const pct = Math.round(trainerScore / total * 100);
+        document.getElementById('trainerQ').innerHTML =
+            `🏁 Тренажёр завершён!<br>Результат: <strong>${trainerScore}/${total} (${pct}%)</strong>`;
+        document.getElementById('trainerOpts').innerHTML = '';
+        const fb = document.getElementById('trainerFeedback');
+        fb.className = 'trainer-feedback show ' + (pct >= 70 ? 'ok' : 'err');
+        fb.innerHTML = pct >= 80 ? '🏆 Отличный результат! Вы хорошо знаете правовую тему!'
+            : pct >= 60 ? '📖 Неплохо! Повторите сложные вопросы.'
+            : '📚 Нужно повторить теорию и попробовать снова.';
+        document.getElementById('trainerProg').textContent = '';
+        document.getElementById('trainerBtn').textContent = '🔄 Начать заново';
+        document.getElementById('trainerBtn').onclick = startTrainer;
+    }
+
+    // ===== ИНИЦИАЛИЗАЦИЯ =====
+    window.onload = function () {
+        renderCases();
+    };
+</script>
+
+</body>
+</html>

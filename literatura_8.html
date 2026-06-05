@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Литература — Полный курс подготовки</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
+
+        :root {
+            --primary: #c2793a;
+            --primary-light: #e8a96a;
+            --primary-dark: #9a5a25;
+            --secondary: #7b5ea7;
+            --accent: #3a8c8c;
+            --success: #2d7a4f;
+            --warning: #b5860d;
+            --danger: #8c2d2d;
+            --bg: #0c0a08;
+            --bg-secondary: #130f0a;
+            --bg-card: #1a1410;
+            --bg-card-hover: #241c14;
+            --text: #f0e6d3;
+            --text-secondary: #c4a882;
+            --text-muted: #7a6548;
+            --border: #2e2318;
+            --parchment: rgba(194,119,58,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(194,119,58,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(123,94,167,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 55% 85%, rgba(58,140,140,0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Текстурный фон — как старая бумага */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ══ HERO ══ */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(194,119,58,0.12);
+            border: 1px solid rgba(194,119,58,0.3);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f0e6d3 0%, var(--primary-light) 45%, #c4a0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto 40px;
+            font-style: italic;
+        }
+
+        /* Книжная полка */
+        .bookshelf {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .book-spine {
+            width: 52px;
+            height: 140px;
+            border-radius: 4px 2px 2px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: default;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.5), inset -2px 0 4px rgba(0,0,0,0.2);
+        }
+
+        .book-spine:hover {
+            transform: translateY(-12px) rotate(-2deg);
+            box-shadow: 4px 8px 20px rgba(0,0,0,0.6);
+        }
+
+        .book-spine span {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            font-size: 0.62rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: rgba(255,255,255,0.9);
+            padding: 8px 4px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .book-spine::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 6px;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .book1 { background: linear-gradient(135deg, #8B4513, #A0522D); }
+        .book2 { background: linear-gradient(135deg, #1a3a5c, #2c5f8a); }
+        .book3 { background: linear-gradient(135deg, #2d4a2d, #3d6b3d); }
+        .book4 { background: linear-gradient(135deg, #4a1a1a, #6b2d2d); }
+        .book5 { background: linear-gradient(135deg, #3a2d1a, #5c4a2a); }
+
+        /* ══ Progress ══ */
+        .progress-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 30px;
+            margin-bottom: 48px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-header span { font-weight: 600; font-size: 0.92rem; }
+        .progress-percent { color: var(--primary-light); font-family: 'JetBrains Mono', monospace; }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(194,119,58,0.12);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* ══ Nav ══ */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .nav-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px 18px;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(194,119,58,0.12);
+        }
+
+        .nav-icon { font-size: 1.2rem; }
+
+        /* ══ Sections ══ */
+        .section {
+            margin-bottom: 90px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 32px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .book-icon {
+            width: 62px;
+            height: 80px;
+            border-radius: 6px 3px 3px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.4), inset -2px 0 4px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .book-icon::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 8px;
+            height: 100%;
+            background: rgba(0,0,0,0.15);
+            border-radius: 0 3px 3px 0;
+        }
+
+        .b1 { background: linear-gradient(135deg, #8B4513, #A0522D); }
+        .b2 { background: linear-gradient(135deg, #1a3a5c, #2c5f8a); }
+        .b3 { background: linear-gradient(135deg, #2d4a2d, #3d6b3d); }
+        .b4 { background: linear-gradient(135deg, #4a1a1a, #6b2d2d); }
+        .b5 { background: linear-gradient(135deg, #3a2d1a, #5c4a2a); }
+
+        .section-header-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+
+        .section-header-text .author {
+            font-size: 0.82rem;
+            color: var(--primary-light);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .section-header-text .work-year {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ══ Cards ══ */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 30px;
+            margin-bottom: 18px;
+            transition: border-color 0.3s;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--parchment);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        .card:hover { border-color: rgba(194,119,58,0.25); }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #fff;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .card-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 11px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .label-notebook { background: rgba(194,119,58,0.12); color: var(--primary-light); border: 1px solid rgba(194,119,58,0.28); }
+        .label-practice { background: rgba(45,122,79,0.12); color: #5dbc8a; border: 1px solid rgba(45,122,79,0.28); }
+        .label-video { background: rgba(140,45,45,0.12); color: #e07070; border: 1px solid rgba(140,45,45,0.28); }
+        .label-test { background: rgba(181,134,13,0.12); color: #f0c040; border: 1px solid rgba(181,134,13,0.28); }
+        .label-quote { background: rgba(123,94,167,0.12); color: #b49fd0; border: 1px solid rgba(123,94,167,0.28); }
+
+        /* ══ Notebook ══ */
+        .notebook {
+            background: rgba(194,119,58,0.04);
+            border: 1px dashed rgba(194,119,58,0.25);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin: 14px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '✒️';
+            position: absolute;
+            top: -11px; left: 16px;
+            background: var(--bg-card);
+            padding: 0 7px;
+            font-size: 1rem;
+        }
+
+        .notebook h4 {
+            color: var(--primary-light);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .notebook ul, .notebook ol { padding-left: 20px; }
+        .notebook li { margin: 5px 0; color: var(--text-secondary); font-size: 0.92rem; }
+
+        /* ══ Definition / Context ══ */
+        .definition {
+            background: rgba(58,140,140,0.05);
+            border: 1px solid rgba(58,140,140,0.2);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 14px 0;
+            position: relative;
+        }
+
+        .definition::before {
+            content: '📖 Контекст';
+            position: absolute;
+            top: -10px; left: 14px;
+            background: var(--bg-card);
+            padding: 0 9px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #5dbbbb;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ══ Quote block ══ */
+        .quote-block {
+            background: rgba(123,94,167,0.06);
+            border-left: 4px solid var(--secondary);
+            border-radius: 0 12px 12px 0;
+            padding: 18px 22px;
+            margin: 14px 0;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        .quote-block .quote-author {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-style: normal;
+            font-family: 'Inter', sans-serif;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* ══ Tip / Warning ══ */
+        .tip {
+            background: rgba(194,119,58,0.06);
+            border-left: 3px solid var(--primary);
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.88rem;
+        }
+
+        .tip strong { color: var(--primary-light); }
+
+        .warning-box {
+            background: rgba(181,134,13,0.07);
+            border: 1px solid rgba(181,134,13,0.2);
+            border-radius: 12px;
+            padding: 13px 17px;
+            margin: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            font-size: 0.88rem;
+        }
+
+        .warn-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+        /* ══ Hero info block ══ */
+        .hero-info {
+            background: linear-gradient(135deg, rgba(194,119,58,0.08), rgba(123,94,167,0.05));
+            border: 1px solid rgba(194,119,58,0.2);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin: 14px 0;
+            position: relative;
+        }
+
+        .hero-info::before {
+            content: '🎭 Герои';
+            position: absolute;
+            top: -10px; left: 14px;
+            background: var(--bg-card);
+            padding: 0 9px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ══ Table ══ */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.88rem;
+        }
+
+        .styled-table th {
+            background: rgba(194,119,58,0.12);
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.77rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-light);
+        }
+
+        .styled-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .styled-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* ══ Characters grid ══ */
+        .chars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 13px;
+            margin: 14px 0;
+        }
+
+        .char-card {
+            background: rgba(0,0,0,0.25);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 17px;
+            transition: all 0.3s;
+        }
+
+        .char-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+        .char-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary-light);
+        }
+
+        .char-type {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .type-pos { background: rgba(45,122,79,0.15); color: #5dbc8a; }
+        .type-neg { background: rgba(140,45,45,0.15); color: #e07070; }
+        .type-amb { background: rgba(181,134,13,0.15); color: #f0c040; }
+
+        .char-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+        .char-quote {
+            margin-top: 8px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            color: var(--secondary);
+            padding: 6px 10px;
+            background: rgba(123,94,167,0.06);
+            border-radius: 6px;
+        }
+
+        /* ══ Practice ══ */
+        .practice {
+            background: rgba(45,122,79,0.04);
+            border: 1px solid rgba(45,122,79,0.17);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 14px 0;
+        }
+
+        .problem {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 16px 19px;
+            margin: 11px 0;
+        }
+
+        .problem-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .problem-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: #5dbc8a;
+            font-size: 0.78rem;
+        }
+
+        .problem-type {
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .ptype-analysis { background: rgba(194,119,58,0.18); color: var(--primary-light); }
+        .ptype-essay { background: rgba(123,94,167,0.18); color: #b49fd0; }
+        .ptype-compare { background: rgba(58,140,140,0.18); color: #5dbbbb; }
+        .ptype-quote { background: rgba(181,134,13,0.18); color: #f0c040; }
+
+        .problem-text { font-size: 0.94rem; margin-bottom: 8px; color: var(--text); }
+
+        .solution-toggle {
+            background: rgba(194,119,58,0.1);
+            border: 1px solid rgba(194,119,58,0.25);
+            color: var(--primary-light);
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.79rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .solution-toggle:hover { background: rgba(194,119,58,0.2); }
+
+        .solution {
+            display: none;
+            margin-top: 12px;
+            padding: 16px;
+            background: rgba(194,119,58,0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .solution.show { display: block; animation: slideDown 0.3s ease; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step {
+            margin: 7px 0;
+            padding-left: 10px;
+            border-left: 2px solid rgba(194,119,58,0.25);
+            font-size: 0.9rem;
+        }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.76rem;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .answer {
+            margin-top: 11px;
+            padding: 10px 15px;
+            background: rgba(45,122,79,0.1);
+            border: 1px solid rgba(45,122,79,0.25);
+            border-radius: 8px;
+            color: #5dbc8a;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        /* ══ Video ══ */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 13px;
+            margin: 13px 0;
+        }
+
+        .video-card {
+            background: rgba(140,45,45,0.04);
+            border: 1px solid rgba(140,45,45,0.17);
+            border-radius: 12px;
+            padding: 17px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .video-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(140,45,45,0.35);
+            box-shadow: 0 8px 25px rgba(140,45,45,0.08);
+        }
+
+        .video-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(140,45,45,0.12);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .video-info h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 3px; }
+        .video-info p { font-size: 0.76rem; color: var(--text-muted); }
+        .channel { color: #e07070!important; font-weight: 500; }
+
+        /* ══ Tests ══ */
+        .test-container {
+            background: rgba(181,134,13,0.04);
+            border: 1px solid rgba(181,134,13,0.17);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 13px 0;
+        }
+
+        .test-question {
+            margin-bottom: 16px;
+            padding: 16px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+
+        .test-question p { font-weight: 600; margin-bottom: 10px; font-size: 0.94rem; }
+
+        .test-options { display: grid; gap: 7px; }
+
+        .test-option {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.89rem;
+        }
+
+        .test-option:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(181,134,13,0.28);
+        }
+
+        .test-option input[type="radio"] {
+            appearance: none;
+            width: 17px;
+            height: 17px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .test-option input[type="radio"]:checked { border-color: var(--primary); background: var(--primary); }
+        .test-option.correct { background: rgba(45,122,79,0.12); border-color: var(--success); }
+        .test-option.incorrect { background: rgba(140,45,45,0.12); border-color: var(--danger); }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--warning), #d4780d);
+            color: #fff;
+            border: none;
+            padding: 11px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(181,134,13,0.28); }
+
+        .test-result {
+            margin-top: 13px;
+            padding: 13px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .test-result.show { display: block; animation: slideDown 0.3s ease; }
+        .test-result.success { background: rgba(45,122,79,0.12); border: 1px solid rgba(45,122,79,0.28); color: #5dbc8a; }
+        .test-result.error { background: rgba(140,45,45,0.12); border: 1px solid rgba(140,45,45,0.28); color: #e07070; }
+
+        /* ══ Themes grid ══ */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .theme-card {
+            background: rgba(0,0,0,0.22);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 15px;
+            transition: all 0.3s;
+        }
+
+        .theme-card:hover { border-color: var(--primary); }
+
+        .theme-card h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 7px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .theme-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* ══ Summary card ══ */
+        .summary-card {
+            background: linear-gradient(135deg, rgba(194,119,58,0.07), rgba(123,94,167,0.04));
+            border: 1px solid rgba(194,119,58,0.25);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin: 14px 0;
+        }
+
+        .summary-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+
+        /* ══ Timeline ══ */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            margin: 14px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            opacity: 0.4;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 14px;
+            padding-left: 16px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 7px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(194,119,58,0.4);
+        }
+
+        .timeline-item .t-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .timeline-item .t-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        /* ══ Footer ══ */
+        .footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.87rem;
+        }
+
+        .footer .footer-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        /* ══ Back to top ══ */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 48px; height: 48px;
+            background: var(--primary);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(194,119,58,0.4);
+        }
+
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.71rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-gold { background: rgba(194,119,58,0.15); color: var(--primary-light); }
+        .badge-purple { background: rgba(123,94,167,0.15); color: #b49fd0; }
+        .badge-teal { background: rgba(58,140,140,0.15); color: #5dbbbb; }
+        .badge-red { background: rgba(140,45,45,0.15); color: #e07070; }
+        .badge-green { background: rgba(45,122,79,0.15); color: #5dbc8a; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .nav-grid { grid-template-columns: 1fr 1fr; }
+            .card { padding: 18px; }
+            .video-grid { grid-template-columns: 1fr; }
+            .chars-grid { grid-template-columns: 1fr; }
+            .bookshelf { gap: 4px; }
+            .book-spine { width: 44px; height: 115px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.8rem; }
+            .section-header h2 { font-size: 1.3rem; }
+            .bookshelf { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+    <div class="hero-badge">📚 Полный курс подготовки</div>
+    <h1>Литература</h1>
+    <p>Анализ произведений, характеристика героев, темы и проблемы, видеоуроки и тесты</p>
+
+    <!-- Книжная полка -->
+    <div class="bookshelf">
+        <div class="book-spine book1"><span>Недоросль Фонвизин</span></div>
+        <div class="book-spine book2"><span>Капитанская дочка Пушкин</span></div>
+        <div class="book-spine book3"><span>Мцыри Лермонтов</span></div>
+        <div class="book-spine book4"><span>Ревизор Гоголь</span></div>
+        <div class="book-spine book4" style="background: linear-gradient(135deg, #3a1a3a, #5c2d5c);"><span>Шинель Гоголь</span></div>
+        <div class="book-spine book5"><span>После бала Толстой</span></div>
+    </div>
+</div>
+
+<!-- ══════════ PROGRESS ══════════ -->
+<div class="progress-container">
+    <div class="progress-header">
+        <span>📊 Прогресс изучения</span>
+        <span class="progress-percent" id="progressText">0%</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<div class="nav-grid">
+    <a href="#section1" class="nav-btn"><span class="nav-icon">🎭</span>Фонвизин «Недоросль»</a>
+    <a href="#section2" class="nav-btn"><span class="nav-icon">⚔️</span>Пушкин «Капитанская дочка»</a>
+    <a href="#section3" class="nav-btn"><span class="nav-icon">🔥</span>Лермонтов «Мцыри»</a>
+    <a href="#section4" class="nav-btn"><span class="nav-icon">😂</span>Гоголь «Ревизор» / «Шинель»</a>
+    <a href="#section5" class="nav-btn"><span class="nav-icon">🎭</span>Толстой «После бала»</a>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 1: ФОНВИЗИН «НЕДОРОСЛЬ» -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section1">
+    <div class="section-header">
+        <div class="book-icon b1">🎭</div>
+        <div class="section-header-text">
+            <div class="author">Денис Иванович Фонвизин</div>
+            <h2>«Недоросль»</h2>
+            <div class="work-year">1782 г. · Комедия · Классицизм</div>
+        </div>
+    </div>
+
+    <!-- КОНСПЕКТ -->
+    <div class="card">
+        <div class="card-title">
+            <span>✒️</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;"><strong>«Недоросль»</strong> — первая социально-политическая комедия в русской литературе. Написана в эпоху <strong>Просвещения</strong>. «Недоросль» — молодой дворянин, не получивший должного воспитания и не поступивший на государственную службу. Слово стало нарицательным.</p>
+        </div>
+
+        <div class="notebook" style="margin-top:16px;">
+            <h4>Ключевые темы и проблемы</h4>
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <h4>🎓 Воспитание и образование</h4>
+                    <p>Главная проблема пьесы. Митрофан не получил ни истинного образования, ни нравственного воспитания. Учителя — карикатура.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>👑 Крепостное право</h4>
+                    <p>Простакова жестоко обращается с крепостными. Гоголь показывает пагубность неограниченной власти над людьми.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>⚖️ Долг перед государством</h4>
+                    <p>Дворянин обязан служить Отечеству. Митрофан и его мать этого долга не понимают.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>🏛️ Критика невежества</h4>
+                    <p>Фонвизин высмеивает невежество дворянства, ложное «образование», продажных учителей.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-info" style="margin-top:16px;">
+            <div class="chars-grid">
+                <div class="char-card">
+                    <div class="char-name">Митрофан Простаков</div>
+                    <span class="char-type type-neg">Отрицательный</span>
+                    <div class="char-desc">16-летний балованный лентяй. Избалован матерью, не хочет учиться, груб, эгоистичен. Стал символом невежества и инфантильности.</div>
+                    <div class="char-quote">«Не хочу учиться, хочу жениться»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Госпожа Простакова</div>
+                    <span class="char-type type-neg">Отрицательный</span>
+                    <div class="char-desc">Тиранша, деспотичная помещица. Слепо обожает сына, жестока к слугам, невежественна и лицемерна. В финале наказана — Митрофан её отвергает.</div>
+                    <div class="char-quote">«Вот до чего я дожила»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Стародум</div>
+                    <span class="char-type type-pos">Положительный</span>
+                    <div class="char-desc">Резонёр, выразитель взглядов автора. Олицетворяет честь, долг, истинное просвещение. Его монологи — голос Фонвизина.</div>
+                    <div class="char-quote">«Имей сердце, имей душу — и будешь человек»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Правдин</div>
+                    <span class="char-type type-pos">Положительный</span>
+                    <div class="char-desc">Государственный чиновник, представитель закона. В финале берёт имение Простаковых под опеку государства.</div>
+                    <div class="char-quote">Воплощение законности и справедливости</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Скотинин</div>
+                    <span class="char-type type-neg">Отрицательный</span>
+                    <div class="char-desc">Брат Простаковой. Любит свиней больше людей. Воплощение животного начала в человеке, полного скотства.</div>
+                    <div class="char-quote">«Люблю свиней, сестрица»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Софья</div>
+                    <span class="char-type type-pos">Положительный</span>
+                    <div class="char-desc">Воспитанная, образованная девушка. Возлюбленная Милона. Контраст Митрофану — пример истинного воспитания.</div>
+                    <div class="char-quote">Идеал просвещённой молодёжи</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notebook">
+            <h4>Черты классицизма в «Недоросле»</h4>
+            <ul>
+                <li><strong>Единство места</strong> — действие в имении Простаковых</li>
+                <li><strong>Единство времени</strong> — события в течение одних суток</li>
+                <li><strong>Единство действия</strong> — одна сюжетная линия</li>
+                <li><strong>Говорящие имена</strong>: Простакова, Скотинин, Стародум, Правдин, Вральман, Цифиркин, Кутейкин</li>
+                <li><strong>Деление на положительных и отрицательных</strong> героев</li>
+                <li><strong>Жанр комедии</strong> — низкий стиль, воспитательная цель</li>
+            </ul>
+        </div>
+
+        <div class="quote-block">
+            «Вот злонравия достойные плоды!»
+            <span class="quote-author">— Стародум, финал комедии (о судьбе Простаковой)</span>
+        </div>
+
+        <div class="summary-card">
+            <h4>Идея произведения</h4>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Фонвизин доказывает: без истинного нравственного воспитания дворянство деградирует и становится опасным для общества. Просвещение без добродетели — ничто. Государство обязано контролировать нравы дворян.</p>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Задания с разбором<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-type ptype-analysis">Анализ</span>
+                </div>
+                <p class="problem-text">Объясните смысл финала: Митрофан отвергает мать. Какова авторская идея?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Анализ финала:</span>
+                        Когда Правдин берёт имение под опеку и Митрофана отправляют на службу, мать бросается к нему: «Один ты у меня остался». Митрофан отвечает: «Да отвяжись, матушка!»
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Авторская идея:</span>
+                        Простакова сама воспитала в сыне эгоизм и бессердечие — и пожинает плоды. Фонвизин показывает: слепая материнская любовь без воспитания добродетели губит и ребёнка, и саму мать. Это «злонравия достойные плоды».
+                    </div>
+                    <div class="answer">✅ Финал — закономерное следствие безнравственного воспитания. Простакова наказана своим же творением.</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-type ptype-quote">Цитата</span>
+                </div>
+                <p class="problem-text">Объясните значение высказывания Стародума: «Имей сердце, имей душу — и будешь человек во всякое время».</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Смысл:</span>
+                        Стародум противопоставляет истинное человеческое начало (сердце, душа = нравственность) внешним признакам знатности и богатства. Для Фонвизина человеком делает не происхождение и не образование само по себе, а нравственность.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Связь с темой:</span>
+                        Митрофан учится, но не имеет ни сердца (груб с матерью, жесток к слугам), ни души (ленив, эгоистичен) → не человек, хотя и дворянин.
+                    </div>
+                    <div class="answer">✅ Главный критерий человека по Фонвизину — нравственность, а не знатность</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 3</span>
+                    <span class="problem-type ptype-essay">Сочинение</span>
+                </div>
+                <p class="problem-text">Напишите план сочинения: «Почему Митрофан стал символом невежества?»</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать план</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">I. Вступление:</span> Слово «недоросль» стало нарицательным. Почему?
+                    </div>
+                    <div class="step">
+                        <span class="step-num">II. Основная часть:</span>
+                        1. Воспитание в семье: мать-тиранша, вседозволенность<br>
+                        2. «Образование» Митрофана: учителя-недоучки, нежелание учиться<br>
+                        3. Черты характера: лень, грубость, эгоизм, инфантильность<br>
+                        4. Говорящее имя — Митрофан = «являющий свою мать» (греч.)
+                    </div>
+                    <div class="step">
+                        <span class="step-num">III. Заключение:</span> Образ Митрофана — обобщение; актуален и сегодня.
+                    </div>
+                    <div class="answer">✅ Используй цитаты: «Не хочу учиться, хочу жениться» и слова Стародума</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=SYwMfX6p3ew" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«Недоросль» — полный разбор</h4>
+                    <p class="channel">Литература Просто</p>
+                    <p>Темы, герои, проблематика, классицизм</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=fXzNSRV3FP0" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Фонвизин: жизнь и творчество</h4>
+                    <p class="channel">КиноПоиск Культура</p>
+                    <p>Биография автора и исторический контекст</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=jkV3nGf2Xo8" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Образ Митрофана — анализ</h4>
+                    <p class="channel">Умскул Литература</p>
+                    <p>Характеристика героя для ОГЭ/ЕГЭ</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 1 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test1">
+            <div class="test-question">
+                <p>1. Кто является «резонёром» — выразителем взглядов Фонвизина?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_1" value="a"> Простакова</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="b"> Стародум</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="c"> Митрофан</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="d"> Скотинин</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Что означает слово «недоросль» в XVIII веке?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_2" value="a"> Малолетний ребёнок</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="b"> Дворянин, не поступивший на государственную службу</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="c"> Необразованный крестьянин</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="d"> Молодой офицер</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Чем заканчивается комедия для Простаковой?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_3" value="a"> Она становится богатой</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="b"> Имение берут под опеку, Митрофан отвергает её</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="c"> Она уезжает за границу</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="d"> Митрофан женится на Софье</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Какой литературный метод лежит в основе «Недоросля»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_4" value="a"> Романтизм</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="b"> Реализм</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="c"> Классицизм</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="d"> Сентиментализм</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Что обозначает говорящее имя «Скотинин»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_5" value="a"> Он занимается скотоводством и любит животных больше людей</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="b"> Он живёт на скотном дворе</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="c"> Он боится животных</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="d"> Он работает пастухом</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test1',{q1_1:'b',q1_2:'b',q1_3:'b',q1_4:'c',q1_5:'a'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test1-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 2: ПУШКИН «КАПИТАНСКАЯ ДОЧКА» -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section2">
+    <div class="section-header">
+        <div class="book-icon b2">⚔️</div>
+        <div class="section-header-text">
+            <div class="author">Александр Сергеевич Пушкин</div>
+            <h2>«Капитанская дочка»</h2>
+            <div class="work-year">1836 г. · Исторический роман · Реализм</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>✒️</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;">«Капитанская дочка» — <strong>исторический роман</strong> (повесть) о Пугачёвском восстании 1773–1775 гг. Написан от лица Петра Гринёва — мемуары-воспоминания. <strong>Эпиграф:</strong> «Береги честь смолоду» — народная пословица, ставшая лейтмотивом.</p>
+        </div>
+
+        <div class="notebook">
+            <h4>Ключевые темы и проблемы</h4>
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <h4>⚔️ Честь и долг</h4>
+                    <p>Главная тема. Гринёв хранит честь офицера и человека; Швабрин изменяет присяге. Выбор между честью и выживанием.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>👥 Народ и власть</h4>
+                    <p>Пугачёв — вождь народного восстания. Пушкин показывает его неоднозначно: бунтарь и разбойник, но и человек чести.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>💝 Любовь и верность</h4>
+                    <p>История любви Гринёва и Маши. Маша спасает возлюбленного, обратившись к императрице. Верность проверяется в испытаниях.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>🦁 Милосердие</h4>
+                    <p>Пугачёв помилует Гринёва, помня о заячьем тулупе. Екатерина помилует Гринёва по просьбе Маши. Тема прощения.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Герои -->
+        <div class="hero-info">
+            <div class="chars-grid">
+                <div class="char-card">
+                    <div class="char-name">Пётр Гринёв</div>
+                    <span class="char-type type-pos">Положительный</span>
+                    <div class="char-desc">Молодой офицер, рассказчик. Честен, благороден, верен долгу и присяге. Проходит путь от легкомысленного юноши к зрелому человеку чести.</div>
+                    <div class="char-quote">«Береги честь смолоду»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Емельян Пугачёв</div>
+                    <span class="char-type type-amb">Неоднозначный</span>
+                    <div class="char-desc">Вождь крестьянского восстания. Жесток к врагам, но великодушен к Гринёву. Помнит добро (тулуп), ценит честность. Орёл из калмыцкой сказки.</div>
+                    <div class="char-quote">«Лучше раз напиться живой крови, чем 300 лет питаться падалью»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Маша Миронова</div>
+                    <span class="char-type type-pos">Положительный</span>
+                    <div class="char-desc">«Капитанская дочка». Сначала тихая, робкая. Ради любви проявляет огромное мужество — едет к императрице, добивается справедливости.</div>
+                    <div class="char-quote">Воплощение искренней любви и нравственной силы</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Швабрин</div>
+                    <span class="char-type type-neg">Отрицательный</span>
+                    <div class="char-desc">Антагонист Гринёва. Перешёл на сторону Пугачёва ради выживания, преследовал Машу. Умён, но бесчестен — антипод Гринёва.</div>
+                    <div class="char-quote">Изменник, ставящий жизнь выше чести</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пугачёв подробнее -->
+        <div class="summary-card" style="margin-top:16px;">
+            <h4>🦅 Образ Пугачёва — двойственность</h4>
+            <table class="styled-table">
+                <thead><tr><th>Как разбойник</th><th>Как человек чести</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>Организует казни (капитан Миронов)</td>
+                        <td>Помнит добро — отпускает Гринёва</td>
+                    </tr>
+                    <tr>
+                        <td>Самозванец, лжецарь</td>
+                        <td>Ценит честность («Мне твоя искренность нравится»)</td>
+                    </tr>
+                    <tr>
+                        <td>Жесток к «господам»</td>
+                        <td>Освобождает Машу от Швабрина</td>
+                    </tr>
+                    <tr>
+                        <td>Ведёт к гибели своих сторонников</td>
+                        <td>Орёл в калмыцкой сказке — предпочитает жить ярко</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="quote-block">
+            «Казнить так казнить, миловать так миловать.»
+            <span class="quote-author">— Пугачёв (принцип народного правосудия)</span>
+        </div>
+
+        <div class="notebook">
+            <h4>Калмыцкая сказка об орле и вороне — символ романа</h4>
+            <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:8px;">Пугачёв рассказывает Гринёву: орёл живёт 33 года, питаясь живой кровью; ворона — 300 лет, питаясь падалью. Что лучше? «Лучше раз напиться живой крови, чем 300 лет питаться падалью». Это ключ к пониманию Пугачёва: он выбирает яркую, бурную жизнь, даже зная о своей гибели.</p>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Задания с разбором<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-type ptype-analysis">Анализ</span>
+                </div>
+                <p class="problem-text">Почему Пушкин изображает Пугачёва не однозначно злодеем? В чём двойственность образа?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Позиция Пушкина:</span>
+                        Пушкин — реалист. Он показывает исторически достоверный образ: Пугачёв — сложная личность, не просто злодей.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Положительные черты:</span>
+                        Благодарность (помнит заячий тулупчик), великодушие (отпускает Гринёва), честность (ценит искренность), своеобразный кодекс чести («казнить так казнить»).
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Исторический контекст:</span>
+                        Пугачёв — порождение народного гнева против крепостничества. Пушкин понимает причины восстания.
+                    </div>
+                    <div class="answer">✅ Пушкин создаёт живой, многогранный образ — Пугачёв одновременно жестокий бунтарь и человек с народной честью</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-type ptype-compare">Сравнение</span>
+                </div>
+                <p class="problem-text">Сравните Гринёва и Швабрина по теме чести.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Гринёв:</span>
+                        Отказывается присягнуть Пугачёву, рискуя жизнью. Не называет имя Маши на суде, чтобы не компрометировать её. Честь выше жизни.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Швабрин:</span>
+                        Переходит на сторону Пугачёва ради спасения. Преследует Машу, доносит на Гринёва. Жизнь выше чести.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Авторская позиция:</span>
+                        Пушкин однозначно на стороне Гринёва. Эпиграф «Береги честь смолоду» — это заповедь всему роману.
+                    </div>
+                    <div class="answer">✅ Гринёв и Швабрин — два пути: честь или жизнь. Пушкин утверждает ценность чести</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=TvL_aIPsUYo" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«Капитанская дочка» — разбор</h4>
+                    <p class="channel">Литература Просто</p>
+                    <p>Тема чести, образ Пугачёва, герои</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=WfkneFpqUAM" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Образ Пугачёва у Пушкина</h4>
+                    <p class="channel">Умскул Литература</p>
+                    <p>Двойственность, калмыцкая сказка</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=Fp-Yxk4YTJQ" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«Капитанская дочка» — ОГЭ/ЕГЭ</h4>
+                    <p class="channel">100балльный репетитор</p>
+                    <p>Ключевые цитаты, план сочинения</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 2 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test2">
+            <div class="test-question">
+                <p>1. Каков эпиграф к роману «Капитанская дочка»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_1" value="a"> «И жить торопится, и чувствовать спешит»</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="b"> «Береги честь смолоду»</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="c"> «Трудись, но береги честь»</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="d"> «Не место красит человека»</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Почему Пугачёв первый раз отпускает Гринёва?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_2" value="a"> Гринёв богатый дворянин</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="b"> Помнит о заячьем тулупе — Гринёв проявил доброту раньше</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="c"> Швабрин попросил помиловать</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="d"> Маша умолила Пугачёва</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. В чём смысл калмыцкой сказки об орле и вороне?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_3" value="a"> Лучше долгая жизнь в безопасности</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="b"> Лучше яркая, вольная жизнь, чем долгое прозябание</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="c"> Орёл мудрее вороны</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="d"> Сказка о природе птиц</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Как Маша Миронова спасает Гринёва?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_4" value="a"> Просит Пугачёва</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="b"> Едет к Екатерине II и рассказывает правду</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="c"> Подкупает судей</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="d"> Бежит с ним из тюрьмы</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Чем Швабрин отличается от Гринёва в моральном плане?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_5" value="a"> Швабрин умнее и образованнее</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="b"> Гринёв храбрее физически</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="c"> Швабрин ставит жизнь выше чести; Гринёв — честь выше жизни</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="d"> Они одинаковы по характеру</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test2',{q2_1:'b',q2_2:'b',q2_3:'b',q2_4:'b',q2_5:'c'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test2-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 3: ЛЕРМОНТОВ «МЦЫРИ» -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section3">
+    <div class="section-header">
+        <div class="book-icon b3">🔥</div>
+        <div class="section-header-text">
+            <div class="author">Михаил Юрьевич Лермонтов</div>
+            <h2>«Мцыри»</h2>
+            <div class="work-year">1839 г. · Поэма · Романтизм</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>✒️</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;">«Мцыри» — <strong>романтическая поэма</strong>. «Мцыри» по-грузински — «послушник», «чужеземец», «одинокий». Юный горец, захваченный в плен, воспитан в монастыре. Три дня на воле — его мечта и подвиг.</p>
+        </div>
+
+        <div class="notebook">
+            <h4>Ключевые темы и проблемы</h4>
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <h4>🕊️ Свобода и неволя</h4>
+                    <p>Монастырь — тюрьма для Мцыри. Три дня свободы важнее всей прожитой жизни в плену. Свобода — высшая ценность романтика.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>🏔️ Романтический герой</h4>
+                    <p>Мцыри — типичный романтический герой: одинокий, бунтующий, исключительный, противопоставлен обществу (монастырю).</p>
+                </div>
+                <div class="theme-card">
+                    <h4>🏠 Родина и изгнание</h4>
+                    <p>Мечта Мцыри — вернуться на родину, в горы. Ностальгия, тоска по родному краю — романтическая тема.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>⚡ Борьба и поражение</h4>
+                    <p>Мцыри борется с судьбой. Побег — акт протеста. Но природа (лес, барс) побеждает его тело; воля его не сломлена.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Черты романтизма -->
+        <div class="summary-card">
+            <h4>🌙 Черты романтизма в поэме «Мцыри»</h4>
+            <table class="styled-table">
+                <thead><tr><th>Признак романтизма</th><th>Как проявляется в «Мцыри»</th></tr></thead>
+                <tbody>
+                    <tr><td>Исключительный герой</td><td>Мцыри — горец, пленник, одиночка с необычной судьбой</td></tr>
+                    <tr><td>Исключительные обстоятельства</td><td>Монастырский плен, три дня побега, схватка с барсом</td></tr>
+                    <tr><td>Конфликт личности и общества</td><td>Мцыри против монастыря, против покорности, против судьбы</td></tr>
+                    <tr><td>Природа как зеркало души</td><td>Буря, горы, лес — воплощение свободы и мощи</td></tr>
+                    <tr><td>Тема свободы и бунта</td><td>Побег — протест против плена</td></tr>
+                    <tr><td>Трагический финал</td><td>Мцыри погибает, но умирает свободным духом</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Эпизоды -->
+        <div class="notebook">
+            <h4>Ключевые эпизоды (знать обязательно!)</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="t-label">День 1</div>
+                    <div class="t-text">Побег во время грозы. Буря для Мцыри — родная стихия, не страх. «Я сам, как зверь, был чужд людей / И полз и прятался, как змей»</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="t-label">День 2</div>
+                    <div class="t-text">Встреча с грузинкой у ручья — мгновение любви, красоты жизни. Мцыри не остаётся — его влечёт родина.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="t-label">Ночь 2–3</div>
+                    <div class="t-text">Схватка с барсом — кульминация. Мцыри побеждает зверя голыми руками. Барс — символ дикой свободы, Мцыри сам как барс.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="t-label">День 3</div>
+                    <div class="t-text">Блуждает в лесу, понимает, что ходит по кругу. Возвращается к монастырю. Смертельно ранен. Умирает с мечтой о родине.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-block">
+            «Я мало жил и жил в плену. / Таких две жизни за одну, / Но только полную тревог, / Я променял бы, если б мог.»
+            <span class="quote-author">— Мцыри (исповедь монаху)</span>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Для сочинения:</strong> Ключевая идея — Лермонтов утверждает: лучше короткая, но свободная жизнь, чем долгое прозябание в оковах. Мцыри проигрывает физически, но побеждает духовно — он сохраняет свою личность и свободу воли.
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Задания с разбором<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-type ptype-analysis">Анализ</span>
+                </div>
+                <p class="problem-text">Почему Мцыри умирает, но его образ воспринимается как победа, а не поражение?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Физическое поражение:</span>
+                        Мцыри умирает от ран, не добравшись до родины. Монастырь «победил» тело.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Духовная победа:</span>
+                        Мцыри не сломлен. Он умирает, не раскаиваясь в побеге, не просит прощения у монахов. «Я не молю тебя о том, чтоб ты меня мог слушать...» Он остаётся верен себе.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Романтический идеал:</span>
+                        Для романтизма духовная свобода важнее физического выживания. Три дня воли — это целая жизнь.
+                    </div>
+                    <div class="answer">✅ Мцыри побеждает духовно: он жил — пусть три дня — как свободный человек</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-type ptype-analysis">Символ</span>
+                </div>
+                <p class="problem-text">Что символизирует барс в сцене схватки?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Барс как символ:</span>
+                        Барс — воплощение дикой природы, свободной стихии. Это «противник достойный» — равный Мцыри по силе духа.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Мцыри как барс:</span>
+                        В схватке раскрывается истинная природа Мцыри — не послушника, а горца-воина. Он сам «как зверь» — существо свободное и сильное.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Итог:</span>
+                        Победа над барсом — победа человеческой воли над природой. Но она стоит жизни — романтическая цена за свободу.
+                    </div>
+                    <div class="answer">✅ Барс = дикая свобода; схватка = испытание, раскрывающее истинную природу Мцыри</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=Ov0JH1LD7JU" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«Мцыри» Лермонтова — полный разбор</h4>
+                    <p class="channel">Литература Просто</p>
+                    <p>Романтизм, образ героя, темы и проблемы</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=u0ZyXj3YqJQ" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Романтический герой в «Мцыри»</h4>
+                    <p class="channel">Умскул Литература</p>
+                    <p>Черты романтизма, анализ ключевых эпизодов</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=9Ri3tHV-CMM" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Мцыри — читаем и анализируем</h4>
+                    <p class="channel">Нарышкина о литературе</p>
+                    <p>Построчный анализ ключевых отрывков</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 3 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test3">
+            <div class="test-question">
+                <p>1. Что означает слово «мцыри» по-грузински?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_1" value="a"> Воин</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="b"> Послушник, чужеземец, одинокий</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="c"> Беглец</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="d"> Горец</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Сколько дней провёл Мцыри на воле?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_2" value="a"> Один</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="b"> Три</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="c"> Семь</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="d"> Тридцать</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Что является кульминацией поэмы?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_3" value="a"> Побег из монастыря</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="b"> Встреча с грузинкой</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="c"> Схватка с барсом</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="d"> Смерть Мцыри</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. К какому литературному направлению относится поэма «Мцыри»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_4" value="a"> Классицизм</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="b"> Реализм</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="c"> Романтизм</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="d"> Сентиментализм</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Чем заканчивает Мцыри свою исповедь?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_5" value="a"> Просит прощения у монахов</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="b"> Хочет вернуться в монастырь навсегда</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value" value="c"> Не раскаивается и мечтает умереть, видя горы</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="d"> Обещает больше не бегать</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test3',{q3_1:'b',q3_2:'b',q3_3:'c',q3_4:'c',q3_5:'c'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test3-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 4: ГОГОЛЬ «РЕВИЗОР» / «ШИНЕЛЬ» -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section4">
+    <div class="section-header">
+        <div class="book-icon b4">😂</div>
+        <div class="section-header-text">
+            <div class="author">Николай Васильевич Гоголь</div>
+            <h2>«Ревизор» / «Шинель»</h2>
+            <div class="work-year">1836 / 1842 г. · Комедия / Повесть · Реализм, сатира</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>✒️</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <!-- РЕВИЗОР -->
+        <div style="margin-bottom:24px;">
+            <h3 style="font-family:'Playfair Display',serif; color:var(--primary-light); font-size:1.15rem; margin-bottom:14px;">🎭 «Ревизор» (1836)</h3>
+
+            <div class="definition">
+                <p style="margin-top:8px;">«Ревизор» — <strong>сатирическая комедия</strong>. Гоголь высмеивает пороки чиновничества. <strong>Хлестаков</strong> — пустой столичный чиновник — принят за ревизора. Все взяточники в панике дают ему взятки. Финал — немая сцена.</p>
+            </div>
+
+            <div class="notebook">
+                <h4>Тема и идея «Ревизора»</h4>
+                <ul>
+                    <li><strong>Тема:</strong> взяточничество, коррупция, страх перед властью, ложь в чиновничьей среде</li>
+                    <li><strong>Идея:</strong> всеобщее разложение — порок не одного человека, а системы. «Чему смеётесь? Над собой смеётесь!»</li>
+                    <li><strong>Эпиграф:</strong> «На зеркало неча пенять, коли рожа крива» — намёк на правдивость сатиры</li>
+                    <li><strong>Немая сцена</strong> — аллегория: настоящий ревизор — это суд Божий, совесть</li>
+                </ul>
+            </div>
+
+            <div class="chars-grid">
+                <div class="char-card">
+                    <div class="char-name">Хлестаков</div>
+                    <span class="char-type type-amb">Неоднозначный</span>
+                    <div class="char-desc">Пустой, легкомысленный чиновник. Врёт без умысла, сам не понимает, как его приняли за ревизора. Образ «миража». Хлестаковщина = пустозвонство, самовлюблённость.</div>
+                    <div class="char-quote">«Лёгкость в мыслях необыкновенная»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Городничий</div>
+                    <span class="char-type type-neg">Отрицательный</span>
+                    <div class="char-desc">Главный чиновник города. Взяточник, плут, но и жертва собственного страха. В финале унижен и обманут — сам обманывавший всю жизнь.</div>
+                    <div class="char-quote">«Тридцать лет живу на службе... ни один купец, ни подрядчик не мог провести»</div>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                «Чему смеётесь? Над собой смеётесь!»
+                <span class="quote-author">— Городничий (обращение в зал, к зрителям)</span>
+            </div>
+        </div>
+
+        <!-- ШИНЕЛЬ -->
+        <div style="padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="font-family:'Playfair Display',serif; color:#b49fd0; font-size:1.15rem; margin-bottom:14px;">🧥 «Шинель» (1842)</h3>
+
+            <div class="definition">
+                <p style="margin-top:8px;">«Шинель» — повесть из цикла «Петербургские повести». <strong>Тема «маленького человека»</strong> — человека из низших слоёв, задавленного обществом. Акакий Акакиевич Башмачкин — мелкий чиновник, для которого шинель становится смыслом жизни.</p>
+            </div>
+
+            <div class="notebook">
+                <h4>«Маленький человек» — литературный тип</h4>
+                <ul>
+                    <li>Низкий чин, бедность, социальная незащищённость</li>
+                    <li>Ограниченный внутренний мир (но искренний!)</li>
+                    <li>Равнодушие общества и власти к его судьбе</li>
+                    <li>Гибель от столкновения с «большим» миром</li>
+                    <li><strong>В русской литературе:</strong> Самсон Вырин (Пушкин), Башмачкин (Гоголь), Девушкин (Достоевский), Мармеладов (Достоевский)</li>
+                </ul>
+            </div>
+
+            <div class="chars-grid">
+                <div class="char-card">
+                    <div class="char-name">Акакий Башмачкин</div>
+                    <span class="char-type type-pos">Жертва</span>
+                    <div class="char-desc">Титулярный советник. Переписывает бумаги с любовью. Шинель — его мечта, символ достоинства. После кражи шинели — гибель. Фантастическая месть призрака.</div>
+                    <div class="char-quote">«Зачем вы меня обижаете?»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Значительное лицо</div>
+                    <span class="char-type type-neg">Виновник</span>
+                    <div class="char-desc">Чиновник, к которому обращается Башмачкин. Груб, равнодушен к просьбе. Олицетворяет бездушие системы, власть без человечности.</div>
+                    <div class="char-quote">Символ равнодушия власти к «маленькому человеку»</div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h4>Идея «Шинели» — знаменитая фраза</h4>
+                <div class="quote-block" style="margin-top:10px;">
+                    «Мы все вышли из гоголевской "Шинели"»
+                    <span class="quote-author">— Ф.М. Достоевский (о значении темы маленького человека в русской литературе)</span>
+                </div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">Гоголь первым сказал: за внешней ничтожностью «маленького человека» скрыта живая душа, достойная сострадания. Это открытие определило развитие всей русской литературы XIX века.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Задания с разбором<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-type ptype-analysis">Анализ</span>
+                </div>
+                <p class="problem-text">Что означает «немая сцена» в финале «Ревизора»? Почему Гоголь заканчивает пьесу именно так?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Сюжетный смысл:</span>
+                        Жандарм объявляет о приезде настоящего ревизора из Петербурга. Все чиновники застывают в панике — немая сцена.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Символический смысл:</span>
+                        Настоящий ревизор — суд Небесный, суд Совести. Все виноваты, и никому не спастись. Гоголь говорит: наказание неизбежно.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Художественный приём:</span>
+                        15 секунд молчания — шок, осознание. Комедия превращается в трагедию. Зрители тоже «немеют», узнавая себя.
+                    </div>
+                    <div class="answer">✅ Немая сцена = неизбежность возмездия; настоящий ревизор = совесть и Божий суд</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-type ptype-analysis">Анализ</span>
+                </div>
+                <p class="problem-text">Почему шинель стала смыслом жизни Башмачкина? Что она символизирует?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шинель = мечта:</span>
+                        Для бедного чиновника шинель — недостижимая роскошь. Башмачкин копит, экономит, мечтает — шинель становится целью, смыслом.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шинель = достоинство:</span>
+                        В новой шинели Башмачкина впервые замечают, приглашают на вечер. Шинель = социальное признание, место в обществе.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">После кражи:</span>
+                        Без шинели — смерть. Общество равнодушно. Значительное лицо отказывает. Гоголь: система убивает маленького человека.
+                    </div>
+                    <div class="answer">✅ Шинель = мечта, достоинство, жизнь. Её потеря = гибель человека, которого не защищает общество</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=wfKv8RNjZrk" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«Ревизор» — анализ комедии</h4>
+                    <p class="channel">Литература Просто</p>
+                    <p>Сатира, образы, немая сцена</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=OYxRjHsU09w" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«Шинель» — маленький человек у Гоголя</h4>
+                    <p class="channel">Умскул Литература</p>
+                    <p>Образ Башмачкина, тема и идея</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=JxNvxh26CjU" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Хлестаков — образ пустоты</h4>
+                    <p class="channel">Нарышкина о литературе</p>
+                    <p>Хлестаковщина как явление</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 4 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test4">
+            <div class="test-question">
+                <p>1. Кем является Хлестаков на самом деле?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_1" value="a"> Настоящим ревизором из Петербурга</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="b"> Пустым мелким чиновником, проигравшимся в карты</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="c"> Известным писателем</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="d"> Другом городничего</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Что символизирует немая сцена в финале «Ревизора»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_2" value="a"> Радость чиновников</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="b"> Неизбежность наказания, суд совести</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="c"> Смерть городничего</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="d"> Хлестаков раскрыт</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Почему Башмачкин умирает в «Шинели»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_3" value="a"> От болезни</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="b"> Его убивают воры</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="c"> После кражи шинели и равнодушия властей заболевает горячкой</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="d"> Он уходит из города</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Что такое «хлестаковщина»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_4" value="a"> Взяточничество</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="b"> Самовлюблённое пустозвонство, беспочвенное хвастовство</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="c"> Способность обманывать чиновников</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="d"> Привычка играть в карты</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Что означает фраза «Мы все вышли из гоголевской "Шинели"»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_5" value="a"> Все писатели читали Гоголя</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="b"> Тема маленького человека определила развитие русской литературы</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="c"> Все носили шинели</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="d"> Гоголь — основатель реализма</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test4',{q4_1:'b',q4_2:'b',q4_3:'c',q4_4:'b',q4_5:'b'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test4-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 5: ТОЛСТОЙ «ПОСЛЕ БАЛА» -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section5">
+    <div class="section-header">
+        <div class="book-icon b5">🎭</div>
+        <div class="section-header-text">
+            <div class="author">Лев Николаевич Толстой</div>
+            <h2>«После бала»</h2>
+            <div class="work-year">1903 г. · Рассказ · Реализм</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>✒️</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;">«После бала» — рассказ-воспоминание. Основан на реальном событии из жизни брата Толстого. Главный художественный приём — <strong>контраст</strong>: блестящий бал и жестокое прогонание сквозь строй на следующее утро.</p>
+        </div>
+
+        <div class="notebook">
+            <h4>Ключевые темы и проблемы</h4>
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <h4>⚖️ Нравственный выбор</h4>
+                    <p>Иван Васильевич видит жестокость полковника и делает нравственный выбор — не служить в такой системе. Личная ответственность за моральное состояние.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>🎭 Двуличие и лицемерие</h4>
+                    <p>Полковник на балу — любящий отец, галантный кавалер. После бала — жестокий палач. Два лица одного человека. Система делает человека двуличным?</p>
+                </div>
+                <div class="theme-card">
+                    <h4>🔆 Контраст как приём</h4>
+                    <p>Бал: свет, музыка, белое платье, радость. Утро: серый туман, красная кровь, удары, стоны. Резкий контраст подчёркивает безнравственность.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>🏛️ Среда и личность</h4>
+                    <p>Формирует ли среда человека? Толстой оставляет вопрос открытым: полковник — жертва системы или её воплощение?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Герои -->
+        <div class="hero-info">
+            <div class="chars-grid">
+                <div class="char-card">
+                    <div class="char-name">Иван Васильевич</div>
+                    <span class="char-type type-pos">Рассказчик</span>
+                    <div class="char-desc">Студент, влюблённый в Варю. Добрый, искренний. После увиденного на плацу — нравственный шок. Отказывается от карьеры и от любви. Его выбор — пассивный протест.</div>
+                    <div class="char-quote">«Всё это, что я делаю, я делаю по необходимости»</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Полковник Пётр Анисимович</div>
+                    <span class="char-type type-amb">Двойственный</span>
+                    <div class="char-desc">На балу — нежный отец, танцующий с дочерью, в замшевых перчатках. На плацу — жестокий командир, бьющий солдата. Один и тот же человек — разные маски.</div>
+                    <div class="char-quote">Главный символ лицемерия общества</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Варенька</div>
+                    <span class="char-type type-pos">Положительный</span>
+                    <div class="char-desc">Красивая, радостная девушка. После сцены на плацу Иван Васильевич уже не может её полюбить — образ отца неотделим от образа дочери. Варенька — невольная жертва ситуации.</div>
+                    <div class="char-quote">Символ любви, утраченной из-за нравственного потрясения</div>
+                </div>
+                <div class="char-card">
+                    <div class="char-name">Татарин (солдат)</div>
+                    <span class="char-type type-pos">Жертва</span>
+                    <div class="char-desc">Дезертир, которого прогоняют сквозь строй. «Братцы, помилосердствуйте!» — его мольба остаётся без ответа. Символ жертвы бесчеловечной системы.</div>
+                    <div class="char-quote">«Братцы, помилосердствуйте!»</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контраст -->
+        <div class="summary-card">
+            <h4>🎭 Художественный приём: контраст (антитеза)</h4>
+            <table class="styled-table">
+                <thead><tr><th>На балу</th><th>После бала (утро)</th></tr></thead>
+                <tbody>
+                    <tr><td>Белое платье Вари</td><td>Красная, пёстрая спина татарина</td></tr>
+                    <tr><td>Мазурка, нежная музыка</td><td>Визгливая, нехорошая музыка флейты</td></tr>
+                    <tr><td>Свет, тепло, радость</td><td>Серый туман, сырость, холод</td></tr>
+                    <tr><td>Полковник — нежный отец</td><td>Полковник — жестокий командир</td></tr>
+                    <tr><td>Замшевая перчатка</td><td>Рукав бьёт слабого солдата</td></tr>
+                    <tr><td>Любовь расцветает</td><td>Любовь умирает</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="quote-block">
+            «...и вся моя любовь... пошла на убыль с этого утра. Когда она, как это часто бывает, улыбалась и задумывалась, я тотчас же вспоминал полковника на площади...»
+            <span class="quote-author">— Иван Васильевич</span>
+        </div>
+
+        <div class="notebook">
+            <h4>Проблема нравственного выбора — позиция Толстого</h4>
+            <ul>
+                <li>Толстой считал: каждый человек несёт личную ответственность за происходящее</li>
+                <li>Нельзя закрыть глаза на зло — это соучастие</li>
+                <li>Иван Васильевич уходит — это пассивный протест. Достаточно ли этого? Толстой оставляет вопрос открытым.</li>
+                <li>Главный вопрос: виновна ли «среда», или человек всегда сам несёт ответственность?</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <span class="warn-icon">💡</span>
+            <div><strong>Для сочинения:</strong> Жанр рассказа — «рассказ в рассказе». Есть рамочное повествование (разговор в гостях) и основная история. Это усиливает достоверность — мы слышим живого очевидца.</div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Задания с разбором<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-type ptype-analysis">Анализ</span>
+                </div>
+                <p class="problem-text">Зачем Толстой использует приём контраста? Как он раскрывает идею рассказа?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Роль контраста:</span>
+                        Резкое противопоставление бала и утра создаёт эффект шока — и для героя, и для читателя. Мы сами переживаем нравственное потрясение Ивана Васильевича.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Что доказывает контраст:</span>
+                        Один и тот же человек (полковник) может быть нежным и жестоким. Это не исключение — это норма для общества. Значит, зло системно, а не единично.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Идея:</span>
+                        Нельзя наслаждаться красотой бала, зная, что рядом — жестокость. Толстой требует нравственной зоркости — видеть мир во всей его противоречивости.
+                    </div>
+                    <div class="answer">✅ Контраст — главный художественный приём, разоблачающий лицемерие общества</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-type ptype-essay">Сочинение</span>
+                </div>
+                <p class="problem-text">Составьте тезисный план сочинения: «Нравственный выбор Ивана Васильевича в рассказе "После бала"»</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать план</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">I. Вступление:</span>
+                        Что такое нравственный выбор? Как он стоит перед героем рассказа?
+                    </div>
+                    <div class="step">
+                        <span class="step-num">II. До выбора — бал:</span>
+                        Иван Васильевич счастлив, влюблён, мир прекрасен. Полковник — идеал.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">III. Нравственное потрясение — утро:</span>
+                        Сцена на плацу. Полковник-палач. Мольба татарина. Внутренний разлом героя.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">IV. Выбор героя:</span>
+                        Отказ от карьеры и от любви. Уход. Достаточен ли пассивный протест?
+                    </div>
+                    <div class="step">
+                        <span class="step-num">V. Позиция Толстого и вывод:</span>
+                        Каждый несёт ответственность. Нельзя молчать перед злом.
+                    </div>
+                    <div class="answer">✅ Используй цитаты о замшевой перчатке и о «пошедшей на убыль» любви</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=JMdpFomfSmI" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«После бала» — полный разбор</h4>
+                    <p class="channel">Литература Просто</p>
+                    <p>Контраст, герои, нравственный выбор</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=DwPf5OvhVp4" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Толстой «После бала» — анализ</h4>
+                    <p class="channel">Умскул Литература</p>
+                    <p>Проблематика, антитеза, идея произведения</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=N7KTDi7gUCk" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>«После бала» — сочинение на ОГЭ</h4>
+                    <p class="channel">100балльный репетитор</p>
+                    <p>Как писать сочинение, план, аргументы</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 5 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test5">
+            <div class="test-question">
+                <p>1. Какой художественный приём является главным в рассказе «После бала»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_1" value="a"> Гипербола</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="b"> Контраст (антитеза)</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="c"> Метафора</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="d"> Ирония</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Что происходит с любовью Ивана Васильевича после сцены на плацу?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_2" value="a"> Усиливается</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="b"> Не меняется</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="c"> Постепенно угасает и умирает</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="d"> Превращается в ненависть к Вареньке</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. В чём двойственность образа полковника?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_3" value="a"> Он добр дома, но зол на улице</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="b"> На балу — нежный отец, после бала — жестокий военный</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="c"> Он притворяется добрым, а на самом деле всегда жестокий</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="d"> Двойственности нет — он просто выполняет приказ</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Каков нравственный выбор Ивана Васильевича?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_4" value="a"> Донести на полковника</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="b"> Жениться на Вареньке вопреки всему</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="c"> Отказаться от карьеры и любви, не поступить на военную службу</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="d"> Уехать из города</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Что символизирует замшевая перчатка полковника?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_5" value="a"> Богатство полковника</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="b"> Лицемерие: той же рукой он нежно держит дочь и жестоко бьёт солдата</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="c"> Военную власть</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="d"> Моду того времени</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test5',{q5_1:'b',q5_2:'c',q5_3:'b',q5_4:'c',q5_5:'b'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test5-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════ ШПАРГАЛКА ══════════ -->
+<div class="section" id="summary">
+    <div class="card" style="border-color:rgba(194,119,58,0.3); background:linear-gradient(135deg,rgba(194,119,58,0.07),rgba(123,94,167,0.04));">
+        <div class="card-title"><span>🏆</span>Шпаргалка — Все произведения</div>
+        <table class="styled-table" style="margin-top:10px;">
+            <thead>
+                <tr><th>Произведение</th><th>Направление</th><th>Главная тема</th><th>Ключевой герой</th><th>Главная цитата</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>«Недоросль»</strong><br><small>Фонвизин, 1782</small></td>
+                    <td><span class="badge badge-gold">Классицизм</span></td>
+                    <td>Воспитание, невежество дворянства</td>
+                    <td>Митрофан (отрицат.), Стародум (положит.)</td>
+                    <td>«Имей сердце, имей душу»</td>
+                </tr>
+                <tr>
+                    <td><strong>«Капитанская дочка»</strong><br><small>Пушкин, 1836</small></td>
+                    <td><span class="badge badge-teal">Реализм</span></td>
+                    <td>Честь и долг, народ и власть</td>
+                    <td>Гринёв, Пугачёв (неоднозначен)</td>
+                    <td>«Береги честь смолоду»</td>
+                </tr>
+                <tr>
+                    <td><strong>«Мцыри»</strong><br><small>Лермонтов, 1839</small></td>
+                    <td><span class="badge badge-purple">Романтизм</span></td>
+                    <td>Свобода, родина, бунт личности</td>
+                    <td>Мцыри — романтический герой</td>
+                    <td>«Таких две жизни за одну»</td>
+                </tr>
+                <tr>
+                    <td><strong>«Ревизор»</strong><br><small>Гоголь, 1836</small></td>
+                    <td><span class="badge badge-teal">Реализм, сатира</span></td>
+                    <td>Взяточничество, страх перед властью</td>
+                    <td>Хлестаков, городничий</td>
+                    <td>«Над собой смеётесь!»</td>
+                </tr>
+                <tr>
+                    <td><strong>«Шинель»</strong><br><small>Гоголь, 1842</small></td>
+                    <td><span class="badge badge-teal">Реализм</span></td>
+                    <td>«Маленький человек», равнодушие общества</td>
+                    <td>Акакий Башмачкин</td>
+                    <td>«Зачем вы меня обижаете?»</td>
+                </tr>
+                <tr>
+                    <td><strong>«После бала»</strong><br><small>Толстой, 1903</small></td>
+                    <td><span class="badge badge-teal">Реализм</span></td>
+                    <td>Контраст, нравственный выбор, лицемерие</td>
+                    <td>Иван Васильевич, полковник</td>
+                    <td>«Любовь пошла на убыль»</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footer-quote">«Читать — это значит думать чужой головой»</div>
+    <p>📚 Литература — 5 произведений, анализ, герои, темы, видео, тесты</p>
+    <p style="margin-top:8px; color:var(--text-muted);">Читай, думай, пиши! ✍️</p>
+</div>
+
+</div><!-- /container -->
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    function toggleSolution(btn) {
+        const sol = btn.nextElementSibling;
+        if (sol.classList.contains('show')) {
+            sol.classList.remove('show');
+            btn.innerHTML = '👁 Показать разбор';
+        } else {
+            sol.classList.add('show');
+            btn.innerHTML = '🙈 Скрыть разбор';
+        }
+    }
+
+    let completedTests = new Set();
+
+    function checkTest(testId, answers) {
+        const container = document.getElementById(testId);
+        const resultDiv = document.getElementById(testId + '-result');
+        let correct = 0;
+        const total = Object.keys(answers).length;
+
+        container.querySelectorAll('.test-option').forEach(o => o.classList.remove('correct','incorrect'));
+
+        for (const [name, correctVal] of Object.entries(answers)) {
+            const selected = container.querySelector(`input[name="${name}"]:checked`);
+            const correctEl = container.querySelector(`input[name="${name}"][value="${correctVal}"]`);
+            if (correctEl) correctEl.closest('.test-option').classList.add('correct');
+            if (selected) {
+                if (selected.value === correctVal) correct++;
+                else selected.closest('.test-option').classList.add('incorrect');
+            }
+        }
+
+        const pct = Math.round(correct / total * 100);
+        resultDiv.classList.add('show');
+
+        if (pct >= 80) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `🎉 Отлично! ${correct} из ${total} (${pct}%) — вы знаете произведение!`;
+            completedTests.add(testId);
+        } else if (pct >= 50) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `👍 Хорошо! ${correct} из ${total} (${pct}%). Повтори ошибки.`;
+            completedTests.add(testId);
+        } else {
+            resultDiv.className = 'test-result show error';
+            resultDiv.innerHTML = `📖 ${correct} из ${total} (${pct}%). Перечитай конспект и произведение!`;
+        }
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const pct = Math.round(completedTests.size / 5 * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = pct + '%';
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.07 });
+
+    document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+    window.addEventListener('scroll', () => {
+        document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(btn.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.querySelectorAll('.section').forEach((s, i) => {
+                setTimeout(() => s.classList.add('visible'), i * 80);
+            });
+        }, 200);
+    });
+</script>
+</body>
+</html>

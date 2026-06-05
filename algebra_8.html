@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгебра — Полный курс подготовки</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --bg-card-hover: #1a2747;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #334155;
+            --glow: rgba(99, 102, 241, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: floatParticle linear infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-duration: 20s; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-duration: 25s; animation-delay: 2s; width: 3px; height: 3px; }
+        .particle:nth-child(3) { left: 35%; animation-duration: 18s; animation-delay: 4s; background: var(--secondary); }
+        .particle:nth-child(4) { left: 50%; animation-duration: 22s; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 65%; animation-duration: 28s; animation-delay: 3s; width: 5px; height: 5px; background: var(--accent); }
+        .particle:nth-child(6) { left: 75%; animation-duration: 19s; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 85%; animation-duration: 24s; animation-delay: 2s; background: var(--secondary); }
+        .particle:nth-child(8) { left: 92%; animation-duration: 21s; animation-delay: 4s; }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 48px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-header span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .progress-header .progress-percent {
+            color: var(--primary-light);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(99, 102, 241, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* Navigation */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .nav-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.15);
+        }
+
+        .nav-btn .nav-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        .section-number.s1 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+        .section-number.s2 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+        .section-number.s3 { background: linear-gradient(135deg, #06b6d4, #0ea5e9); }
+        .section-number.s4 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+        .section-number.s5 { background: linear-gradient(135deg, #f59e0b, #f97316); }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 small {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .card-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .card-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .label-notebook {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .label-practice {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .label-video {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .label-test {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* Notebook content */
+        .notebook {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px dashed rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '📝';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--bg-card);
+            padding: 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .notebook h4 {
+            color: var(--primary-light);
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .notebook ul, .notebook ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .notebook li {
+            margin: 6px 0;
+            color: var(--text-secondary);
+        }
+
+        /* Formula boxes */
+        .formula-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.05));
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+            color: #e0e7ff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .formula-box .formula-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .formula-big {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* Practice problems */
+        .practice {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+        }
+
+        .problem {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 12px 0;
+        }
+
+        .problem-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .problem-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--success);
+            font-size: 0.85rem;
+        }
+
+        .problem-difficulty {
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .diff-easy { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .diff-medium { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .diff-hard { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        .problem-text {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        /* Solution toggle */
+        .solution-toggle {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--primary-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .solution-toggle:hover {
+            background: rgba(99, 102, 241, 0.25);
+        }
+
+        .solution {
+            display: none;
+            margin-top: 12px;
+            padding: 16px;
+            background: rgba(99, 102, 241, 0.08);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            animation: slideDown 0.3s ease;
+        }
+
+        .solution.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .solution .step {
+            margin: 8px 0;
+            padding-left: 12px;
+            border-left: 2px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .solution .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .solution .answer {
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            color: #34d399;
+            font-weight: 600;
+        }
+
+        /* Video links */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .video-card {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .video-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(239, 68, 68, 0.4);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.1);
+        }
+
+        .video-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(239, 68, 68, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .video-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .video-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .video-info .channel {
+            color: #f87171;
+            font-weight: 500;
+        }
+
+        /* Interactive Tests */
+        .test-container {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 16px;
+            padding: 28px;
+            margin: 16px 0;
+        }
+
+        .test-question {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+        }
+
+        .test-question p {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .test-options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .test-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .test-option:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .test-option input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .test-option input[type="radio"]:checked {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .test-option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .test-option.correct {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--success);
+        }
+
+        .test-option.incorrect {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--danger);
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--warning), #f97316);
+            color: #000;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .test-result {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .test-result.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .test-result.success {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+
+        .test-result.error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        /* Theorem/Definition boxes */
+        .theorem {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.08), rgba(139, 92, 246, 0.08));
+            border: 1px solid rgba(236, 72, 153, 0.25);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .theorem::before {
+            content: '📐 Теорема';
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            background: var(--bg-card);
+            padding: 0 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .definition {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(14, 165, 233, 0.08));
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .definition::before {
+            content: '📖 Определение';
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            background: var(--bg-card);
+            padding: 0 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .warning-box .warn-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Table styles */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .styled-table th {
+            background: rgba(99, 102, 241, 0.15);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-light);
+        }
+
+        .styled-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .styled-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Collapsible sections */
+        .collapsible {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .collapsible .collapse-icon {
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .collapsible.active .collapse-icon {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .collapsible-content.open {
+            max-height: 10000px;
+        }
+
+        /* Tips */
+        .tip {
+            background: rgba(99, 102, 241, 0.08);
+            border-left: 3px solid var(--primary);
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .tip strong {
+            color: var(--primary-light);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .formula-big {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Math formatting helpers */
+        .math {
+            font-family: 'JetBrains Mono', monospace;
+            color: #c7d2fe;
+        }
+
+        .highlight {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        sup {
+            font-size: 0.7em;
+        }
+
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 4px;
+        }
+
+        .fraction .num, .fraction .den {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .fraction .num {
+            border-bottom: 1px solid var(--text-secondary);
+            padding-bottom: 2px;
+        }
+
+        .fraction .den {
+            padding-top: 2px;
+        }
+
+        /* Accordion animation */
+        .accordion-item {
+            margin-bottom: 8px;
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 20px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-trigger:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 20px;
+        }
+
+        .accordion-body.open {
+            max-height: 2000px;
+            padding: 16px 20px;
+        }
+
+        .sqrt-symbol {
+            font-size: 1.2em;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-badge">📚 Полный курс подготовки</div>
+        <h1>Алгебра</h1>
+        <p>Конспекты, формулы, разбор задач, видеоуроки и интерактивные тесты — всё в одном месте</p>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-container">
+        <div class="progress-header">
+            <span>📊 Прогресс изучения</span>
+            <span class="progress-percent" id="progressText">0%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-grid">
+        <a href="#section1" class="nav-btn">
+            <span class="nav-icon">📐</span>
+            Квадратные уравнения
+        </a>
+        <a href="#section2" class="nav-btn">
+            <span class="nav-icon">√</span>
+            Квадратный корень
+        </a>
+        <a href="#section3" class="nav-btn">
+            <span class="nav-icon">🔢</span>
+            Алгебраические дроби
+        </a>
+        <a href="#section4" class="nav-btn">
+            <span class="nav-icon">📈</span>
+            Квадратичная функция
+        </a>
+        <a href="#section5" class="nav-btn">
+            <span class="nav-icon">⚖️</span>
+            Неравенства
+        </a>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- РАЗДЕЛ 1: КВАДРАТНЫЕ УРАВНЕНИЯ -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section" id="section1">
+        <div class="section-header">
+            <div class="section-number s1">1</div>
+            <h2>Квадратные уравнения <small>Дискриминант, формула корней, теорема Виета</small></h2>
+        </div>
+
+        <!-- КОНСПЕКТ -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📝</span>
+                Запиши в тетрадь — Конспект
+                <span class="card-label label-notebook">Тетрадь</span>
+            </div>
+
+            <div class="definition" style="margin-top: 24px;">
+                <p style="margin-top:8px;"><strong>Квадратное уравнение</strong> — уравнение вида <span class="math">ax² + bx + c = 0</span>, где <span class="math">a ≠ 0</span>, а коэффициенты <span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span> — действительные числа.</p>
+            </div>
+
+            <div class="notebook">
+                <h4>Основные понятия</h4>
+                <ul>
+                    <li><strong>a</strong> — старший коэффициент (при x²)</li>
+                    <li><strong>b</strong> — коэффициент при x</li>
+                    <li><strong>c</strong> — свободный член</li>
+                    <li><strong>Приведённое</strong> квадратное уравнение — когда <span class="math">a = 1</span>: <span class="math">x² + px + q = 0</span></li>
+                    <li><strong>Неполные</strong> квадратные уравнения:
+                        <ul>
+                            <li><span class="math">ax² + bx = 0</span> (c = 0) → вынести x за скобку</li>
+                            <li><span class="math">ax² + c = 0</span> (b = 0) → выразить x²</li>
+                            <li><span class="math">ax² = 0</span> (b = 0, c = 0) → x = 0</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Дискриминант</span>
+                <div class="formula-big">D = b² − 4ac</div>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Формула корней квадратного уравнения</span>
+                <div class="formula-big">x₁,₂ = (−b ± √D) / (2a)</div>
+            </div>
+
+            <div class="notebook">
+                <h4>Количество корней в зависимости от D</h4>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Условие</th>
+                            <th>Кол-во корней</th>
+                            <th>Пояснение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="math">D &gt; 0</span></td>
+                            <td>2 различных корня</td>
+                            <td>Парабола пересекает ось Ox в двух точках</td>
+                        </tr>
+                        <tr>
+                            <td><span class="math">D = 0</span></td>
+                            <td>1 корень (кратный)</td>
+                            <td>Парабола касается оси Ox</td>
+                        </tr>
+                        <tr>
+                            <td><span class="math">D &lt; 0</span></td>
+                            <td>Нет действительных корней</td>
+                            <td>Парабола не пересекает ось Ox</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="theorem" style="margin-top:24px;">
+                <p style="margin-top:8px;"><strong>Теорема Виета</strong> (для приведённого уравнения <span class="math">x² + px + q = 0</span>):</p>
+                <div class="formula-box" style="margin-top:12px;">
+                    <div class="formula-big">x₁ + x₂ = −p &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x₁ · x₂ = q</div>
+                </div>
+                <p style="margin-top:8px;">Для общего вида <span class="math">ax² + bx + c = 0</span>:</p>
+                <div class="formula-box">
+                    <div class="formula-big">x₁ + x₂ = −b/a &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x₁ · x₂ = c/a</div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <span class="warn-icon">⚠️</span>
+                <div>
+                    <strong>Важно запомнить!</strong> Теорема Виета позволяет быстро находить корни «в уме» без вычисления дискриминанта, если корни — целые или простые дроби. Особенно полезна для проверки ответов!
+                </div>
+            </div>
+
+            <div class="notebook">
+                <h4>Обратная теорема Виета</h4>
+                <p>Если числа <span class="math">x₁</span> и <span class="math">x₂</span> таковы, что <span class="math">x₁ + x₂ = −p</span> и <span class="math">x₁ · x₂ = q</span>, то <span class="math">x₁</span> и <span class="math">x₂</span> — корни уравнения <span class="math">x² + px + q = 0</span>.</p>
+            </div>
+        </div>
+
+        <!-- ПРАКТИКА -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">✏️</span>
+                Разбор задач с объяснениями
+                <span class="card-label label-practice">Практика</span>
+            </div>
+
+            <div class="practice">
+                <!-- Задача 1 -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 1</span>
+                        <span class="problem-difficulty diff-easy">Лёгкая</span>
+                    </div>
+                    <p class="problem-text">Решите уравнение: <span class="math">x² − 5x + 6 = 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">
+                        👁 Показать решение
+                    </button>
+                    <div class="solution">
+                        <p><strong>Способ 1: Через дискриминант</strong></p>
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Определяем коэффициенты: <span class="math">a = 1, b = −5, c = 6</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Вычисляем дискриминант:<br>
+                            <span class="math">D = (−5)² − 4·1·6 = 25 − 24 = 1</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> D > 0 → два корня:<br>
+                            <span class="math">x₁ = (5 + √1) / 2 = 6/2 = 3</span><br>
+                            <span class="math">x₂ = (5 − √1) / 2 = 4/2 = 2</span>
+                        </div>
+                        <p style="margin-top:12px;"><strong>Способ 2: По теореме Виета</strong></p>
+                        <div class="step">
+                            Уравнение приведённое (a=1). Ищем два числа:<br>
+                            <span class="math">x₁ + x₂ = 5</span> и <span class="math">x₁ · x₂ = 6</span><br>
+                            Подходят числа <span class="math">2</span> и <span class="math">3</span>: 2+3=5 ✓, 2·3=6 ✓
+                        </div>
+                        <div class="answer">✅ Ответ: x = 2, x = 3</div>
+                    </div>
+                </div>
+
+                <!-- Задача 2 -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 2</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Решите уравнение: <span class="math">2x² + 3x − 5 = 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">
+                        👁 Показать решение
+                    </button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> <span class="math">a = 2, b = 3, c = −5</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> <span class="math">D = 3² − 4·2·(−5) = 9 + 40 = 49</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> <span class="math">√D = 7</span><br>
+                            <span class="math">x₁ = (−3 + 7) / (2·2) = 4/4 = 1</span><br>
+                            <span class="math">x₂ = (−3 − 7) / 4 = −10/4 = −2,5</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Проверка (Виет):</span>
+                            <span class="math">x₁ + x₂ = 1 + (−2,5) = −1,5 = −b/a = −3/2</span> ✓<br>
+                            <span class="math">x₁ · x₂ = 1 · (−2,5) = −2,5 = c/a = −5/2</span> ✓
+                        </div>
+                        <div class="answer">✅ Ответ: x = 1, x = −2,5</div>
+                    </div>
+                </div>
+
+                <!-- Задача 3 -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 3</span>
+                        <span class="problem-difficulty diff-easy">Лёгкая</span>
+                    </div>
+                    <p class="problem-text">Решите неполное уравнение: <span class="math">3x² − 12x = 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">
+                        👁 Показать решение
+                    </button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Выносим общий множитель:<br>
+                            <span class="math">3x(x − 4) = 0</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Произведение равно нулю, когда хотя бы один множитель = 0:<br>
+                            <span class="math">3x = 0 → x = 0</span><br>
+                            <span class="math">x − 4 = 0 → x = 4</span>
+                        </div>
+                        <div class="answer">✅ Ответ: x = 0, x = 4</div>
+                    </div>
+                </div>
+
+                <!-- Задача 4 -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 4</span>
+                        <span class="problem-difficulty diff-hard">Сложная</span>
+                    </div>
+                    <p class="problem-text">При каких значениях <span class="math">k</span> уравнение <span class="math">x² − 2kx + k + 2 = 0</span> имеет два различных корня?</p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">
+                        👁 Показать решение
+                    </button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Два различных корня ⟺ <span class="math">D > 0</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> <span class="math">a = 1, b = −2k, c = k + 2</span><br>
+                            <span class="math">D = (−2k)² − 4·1·(k+2) = 4k² − 4k − 8 > 0</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> Делим на 4:<br>
+                            <span class="math">k² − k − 2 > 0</span><br>
+                            <span class="math">(k − 2)(k + 1) > 0</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 4.</span> Методом интервалов: корни k = −1, k = 2<br>
+                            Знак «+» при <span class="math">k < −1</span> или <span class="math">k > 2</span>
+                        </div>
+                        <div class="answer">✅ Ответ: k ∈ (−∞; −1) ∪ (2; +∞)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВИДЕО -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🎥</span>
+                Видеоматериалы
+                <span class="card-label label-video">Видео</span>
+            </div>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=i7idZfS8t8w" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Квадратные уравнения с нуля</h4>
+                        <p class="channel">Математика Просто</p>
+                        <p>Полный разбор: дискриминант, формулы, все типы</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=5GdGlaIB3yQ" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Теорема Виета — объяснение и примеры</h4>
+                        <p class="channel">Валерий Волков</p>
+                        <p>Как решать уравнения устно по теореме Виета</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=N-KBe6xFgsQ" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Квадратные уравнения — всё для ОГЭ</h4>
+                        <p class="channel">MathTutor</p>
+                        <p>Формулы, приёмы, разбор заданий ОГЭ</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ТЕСТ 1 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🧪</span>
+                Интерактивный тест
+                <span class="card-label label-test">Тест</span>
+            </div>
+            <div class="test-container" id="test1">
+                <div class="test-question">
+                    <p>1. Чему равен дискриминант уравнения <span class="math">x² − 6x + 9 = 0</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option">
+                            <input type="radio" name="q1_1" value="a"> D = 0
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_1" value="b"> D = 36
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_1" value="c"> D = −36
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_1" value="d"> D = 72
+                        </label>
+                    </div>
+                </div>
+
+                <div class="test-question">
+                    <p>2. Сколько корней имеет уравнение <span class="math">x² + 4 = 0</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option">
+                            <input type="radio" name="q1_2" value="a"> Два корня
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_2" value="b"> Один корень
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_2" value="c"> Нет корней
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_2" value="d"> Бесконечно много
+                        </label>
+                    </div>
+                </div>
+
+                <div class="test-question">
+                    <p>3. По теореме Виета, если корни уравнения <span class="math">x² + px + q = 0</span> равны 3 и −7, то чему равно p?</p>
+                    <div class="test-options">
+                        <label class="test-option">
+                            <input type="radio" name="q1_3" value="a"> p = 4
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_3" value="b"> p = −4
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_3" value="c"> p = 10
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_3" value="d"> p = −10
+                        </label>
+                    </div>
+                </div>
+
+                <div class="test-question">
+                    <p>4. Решите уравнение <span class="math">x² − 9 = 0</span>:</p>
+                    <div class="test-options">
+                        <label class="test-option">
+                            <input type="radio" name="q1_4" value="a"> x = 3
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_4" value="b"> x = −3
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_4" value="c"> x = ±3
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_4" value="d"> x = 81
+                        </label>
+                    </div>
+                </div>
+
+                <div class="test-question">
+                    <p>5. Найдите произведение корней уравнения <span class="math">2x² − 7x + 3 = 0</span>:</p>
+                    <div class="test-options">
+                        <label class="test-option">
+                            <input type="radio" name="q1_5" value="a"> 3/2
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_5" value="b"> 7/2
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_5" value="c"> 3
+                        </label>
+                        <label class="test-option">
+                            <input type="radio" name="q1_5" value="d"> −3/2
+                        </label>
+                    </div>
+                </div>
+
+                <button class="check-btn" onclick="checkTest('test1', {q1_1:'a', q1_2:'c', q1_3:'a', q1_4:'c', q1_5:'a'})">
+                    ✓ Проверить ответы
+                </button>
+                <div class="test-result" id="test1-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- РАЗДЕЛ 2: КВАДРАТНЫЙ КОРЕНЬ -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section" id="section2">
+        <div class="section-header">
+            <div class="section-number s2">2</div>
+            <h2>Квадратный корень <small>Арифметический корень и его свойства</small></h2>
+        </div>
+
+        <!-- КОНСПЕКТ -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📝</span>
+                Запиши в тетрадь — Конспект
+                <span class="card-label label-notebook">Тетрадь</span>
+            </div>
+
+            <div class="definition" style="margin-top:24px;">
+                <p style="margin-top:8px;"><strong>Арифметический квадратный корень</strong> числа <span class="math">a</span> (при <span class="math">a ≥ 0</span>) — это неотрицательное число <span class="math">b</span>, квадрат которого равен <span class="math">a</span>.</p>
+                <div class="formula-box" style="margin-top:12px;">
+                    <div class="formula-big">√a = b &nbsp;⟺&nbsp; b ≥ 0 и b² = a</div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <span class="warn-icon">⚠️</span>
+                <div>
+                    <strong>√a всегда ≥ 0!</strong> Выражение √4 = 2 (а не ±2). Запись √4 = −2 — ошибка! Знак ± появляется только при решении уравнения x² = a.
+                </div>
+            </div>
+
+            <div class="notebook">
+                <h4>Свойства квадратного корня (записать и выучить!)</h4>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Свойство</th>
+                            <th>Формула</th>
+                            <th>Пример</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Корень из произведения</td>
+                            <td><span class="math">√(a·b) = √a · √b</span></td>
+                            <td><span class="math">√12 = √(4·3) = 2√3</span></td>
+                        </tr>
+                        <tr>
+                            <td>Корень из частного</td>
+                            <td><span class="math">√(a/b) = √a / √b</span></td>
+                            <td><span class="math">√(9/16) = 3/4</span></td>
+                        </tr>
+                        <tr>
+                            <td>Корень из степени</td>
+                            <td><span class="math">√(a²) = |a|</span></td>
+                            <td><span class="math">√((-5)²) = |-5| = 5</span></td>
+                        </tr>
+                        <tr>
+                            <td>Возведение в степень</td>
+                            <td><span class="math">(√a)² = a</span></td>
+                            <td><span class="math">(√7)² = 7</span></td>
+                        </tr>
+                        <tr>
+                            <td>Вынесение из-под корня</td>
+                            <td><span class="math">√(a²·b) = a·√b</span> (a≥0)</td>
+                            <td><span class="math">√50 = √(25·2) = 5√2</span></td>
+                        </tr>
+                        <tr>
+                            <td>Внесение под корень</td>
+                            <td><span class="math">a·√b = √(a²·b)</span> (a≥0)</td>
+                            <td><span class="math">3√2 = √(9·2) = √18</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="notebook">
+                <h4>Упрощение выражений с корнями</h4>
+                <ul>
+                    <li><strong>Сложение/вычитание</strong> — только подобных: <span class="math">3√5 + 2√5 = 5√5</span></li>
+                    <li><strong>Умножение:</strong> <span class="math">√a · √b = √(ab)</span></li>
+                    <li><strong>Избавление от иррациональности в знаменателе:</strong><br>
+                        <span class="math">1/√a = √a/a</span><br>
+                        <span class="math">1/(√a ± √b) = (√a ∓ √b)/(a − b)</span> — умножаем на сопряжённое
+                    </li>
+                </ul>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Ключевое тождество</span>
+                <div class="formula-big">√(a²) = |a| &nbsp;&nbsp;(для любого a)</div>
+            </div>
+        </div>
+
+        <!-- ПРАКТИКА -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">✏️</span>
+                Разбор задач с объяснениями
+                <span class="card-label label-practice">Практика</span>
+            </div>
+
+            <div class="practice">
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 1</span>
+                        <span class="problem-difficulty diff-easy">Лёгкая</span>
+                    </div>
+                    <p class="problem-text">Упростите: <span class="math">√72</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Раскладываем 72 на множители, ищем полные квадраты:<br>
+                            <span class="math">72 = 36 · 2</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Применяем свойство корня из произведения:<br>
+                            <span class="math">√72 = √(36·2) = √36 · √2 = 6√2</span>
+                        </div>
+                        <div class="answer">✅ Ответ: 6√2</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 2</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Упростите: <span class="math">3√8 − √50 + 2√2</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Упрощаем каждый корень:<br>
+                            <span class="math">3√8 = 3·√(4·2) = 3·2√2 = 6√2</span><br>
+                            <span class="math">√50 = √(25·2) = 5√2</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Складываем подобные:<br>
+                            <span class="math">6√2 − 5√2 + 2√2 = (6 − 5 + 2)√2 = 3√2</span>
+                        </div>
+                        <div class="answer">✅ Ответ: 3√2</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 3</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Избавьтесь от иррациональности в знаменателе: <span class="math">6 / (√3 − 1)</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Умножаем числитель и знаменатель на сопряжённое <span class="math">(√3 + 1)</span>:<br>
+                            <span class="math">6(√3 + 1) / ((√3 − 1)(√3 + 1))</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> В знаменателе — разность квадратов:<br>
+                            <span class="math">(√3)² − 1² = 3 − 1 = 2</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> <span class="math">6(√3 + 1) / 2 = 3(√3 + 1) = 3√3 + 3</span>
+                        </div>
+                        <div class="answer">✅ Ответ: 3√3 + 3</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 4</span>
+                        <span class="problem-difficulty diff-hard">Сложная</span>
+                    </div>
+                    <p class="problem-text">Упростите: <span class="math">√(a⁴b²)</span> при <span class="math">b < 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> <span class="math">√(a⁴b²) = √(a⁴) · √(b²) = |a²| · |b| = a² · |b|</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Так как <span class="math">a² ≥ 0</span> всегда, то <span class="math">|a²| = a²</span>.<br>
+                            Так как <span class="math">b < 0</span>, то <span class="math">|b| = −b</span>.
+                        </div>
+                        <div class="answer">✅ Ответ: −a²b</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВИДЕО -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🎥</span>
+                Видеоматериалы
+                <span class="card-label label-video">Видео</span>
+            </div>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=jENHsXl4eX4" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Квадратный корень — всё, что нужно знать</h4>
+                        <p class="channel">Математика Просто</p>
+                        <p>Определение, свойства, примеры упрощения</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=kR6Q3-3cbZQ" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Свойства квадратных корней</h4>
+                        <p class="channel">Валерий Волков</p>
+                        <p>Вынесение, внесение, рационализация знаменателя</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=bZzwETbyxCk" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Иррациональность в знаменателе</h4>
+                        <p class="channel">Ёжик в тумане математики</p>
+                        <p>Как избавиться от корня в знаменателе дроби</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ТЕСТ 2 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🧪</span>
+                Интерактивный тест
+                <span class="card-label label-test">Тест</span>
+            </div>
+            <div class="test-container" id="test2">
+                <div class="test-question">
+                    <p>1. Чему равно √144?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q2_1" value="a"> 14</label>
+                        <label class="test-option"><input type="radio" name="q2_1" value="b"> 12</label>
+                        <label class="test-option"><input type="radio" name="q2_1" value="c"> ±12</label>
+                        <label class="test-option"><input type="radio" name="q2_1" value="d"> 72</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>2. Упростите √48:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q2_2" value="a"> 6√2</label>
+                        <label class="test-option"><input type="radio" name="q2_2" value="b"> 4√3</label>
+                        <label class="test-option"><input type="radio" name="q2_2" value="c"> 2√12</label>
+                        <label class="test-option"><input type="radio" name="q2_2" value="d"> 3√4</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>3. Чему равно √((-7)²)?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q2_3" value="a"> −7</label>
+                        <label class="test-option"><input type="radio" name="q2_3" value="b"> 7</label>
+                        <label class="test-option"><input type="radio" name="q2_3" value="c"> 49</label>
+                        <label class="test-option"><input type="radio" name="q2_3" value="d"> ±7</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>4. Какое выражение равно 5/√5?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q2_4" value="a"> √5</label>
+                        <label class="test-option"><input type="radio" name="q2_4" value="b"> 5√5</label>
+                        <label class="test-option"><input type="radio" name="q2_4" value="c"> 1</label>
+                        <label class="test-option"><input type="radio" name="q2_4" value="d"> 25</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>5. Вычислите: √3 · √27</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q2_5" value="a"> 9</label>
+                        <label class="test-option"><input type="radio" name="q2_5" value="b"> 3√9</label>
+                        <label class="test-option"><input type="radio" name="q2_5" value="c"> 81</label>
+                        <label class="test-option"><input type="radio" name="q2_5" value="d"> 3√3</label>
+                    </div>
+                </div>
+                <button class="check-btn" onclick="checkTest('test2', {q2_1:'b', q2_2:'b', q2_3:'b', q2_4:'a', q2_5:'a'})">
+                    ✓ Проверить ответы
+                </button>
+                <div class="test-result" id="test2-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- РАЗДЕЛ 3: АЛГЕБРАИЧЕСКИЕ ДРОБИ -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section" id="section3">
+        <div class="section-header">
+            <div class="section-number s3">3</div>
+            <h2>Алгебраические дроби <small>Сокращение, сложение, вычитание, умножение, деление</small></h2>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📝</span>
+                Запиши в тетрадь — Конспект
+                <span class="card-label label-notebook">Тетрадь</span>
+            </div>
+
+            <div class="definition" style="margin-top:24px;">
+                <p style="margin-top:8px;"><strong>Алгебраическая дробь</strong> — выражение вида <span class="math">P(x)/Q(x)</span>, где P(x) и Q(x) — многочлены, причём <span class="math">Q(x) ≠ 0</span>.</p>
+            </div>
+
+            <div class="notebook">
+                <h4>Основное свойство дроби</h4>
+                <div class="formula-box">
+                    <span class="formula-label">Основное свойство</span>
+                    <div class="formula-big">P·M / (Q·M) = P/Q &nbsp;&nbsp;(M ≠ 0)</div>
+                </div>
+                <p>Числитель и знаменатель можно умножать или делить на одно и то же выражение, не равное нулю.</p>
+            </div>
+
+            <div class="notebook">
+                <h4>Правила действий с алгебраическими дробями</h4>
+
+                <p style="margin-top:12px;"><strong>1. Сокращение дроби</strong></p>
+                <ul>
+                    <li>Разложить числитель и знаменатель на множители</li>
+                    <li>Сократить общие множители</li>
+                </ul>
+                <div class="tip">
+                    <strong>Пример:</strong> <span class="math">(x² − 4)/(x + 2) = (x−2)(x+2)/(x+2) = x − 2</span> &nbsp;(при x ≠ −2)
+                </div>
+
+                <p style="margin-top:16px;"><strong>2. Сложение и вычитание</strong></p>
+                <div class="formula-box">
+                    <div class="formula-big">a/c ± b/c = (a ± b)/c</div>
+                </div>
+                <p>При разных знаменателях — привести к общему знаменателю (НОК).</p>
+                <div class="formula-box">
+                    <div class="formula-big">a/b ± c/d = (a·d ± c·b) / (b·d)</div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>3. Умножение</strong></p>
+                <div class="formula-box">
+                    <div class="formula-big">(a/b) · (c/d) = (a·c) / (b·d)</div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>4. Деление</strong></p>
+                <div class="formula-box">
+                    <div class="formula-big">(a/b) ÷ (c/d) = (a/b) · (d/c) = (a·d) / (b·c)</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <h4>Формулы сокращённого умножения (необходимы для разложения!)</h4>
+                <ul>
+                    <li><span class="math">a² − b² = (a − b)(a + b)</span></li>
+                    <li><span class="math">(a ± b)² = a² ± 2ab + b²</span></li>
+                    <li><span class="math">a³ ± b³ = (a ± b)(a² ∓ ab + b²)</span></li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <span class="warn-icon">⚠️</span>
+                <div>
+                    <strong>Нельзя сокращать слагаемые!</strong> Например: <span class="math">(x + 3)/(x + 5) ≠ 3/5</span>. Сокращать можно только <em>множители</em>!
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАКТИКА -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">✏️</span>
+                Разбор задач с объяснениями
+                <span class="card-label label-practice">Практика</span>
+            </div>
+
+            <div class="practice">
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 1</span>
+                        <span class="problem-difficulty diff-easy">Лёгкая</span>
+                    </div>
+                    <p class="problem-text">Сократите дробь: <span class="math">(x² − 9) / (x² + 6x + 9)</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Разложим числитель и знаменатель:<br>
+                            Числитель: <span class="math">x² − 9 = (x − 3)(x + 3)</span> (разность квадратов)<br>
+                            Знаменатель: <span class="math">x² + 6x + 9 = (x + 3)²</span> (полный квадрат)
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Сокращаем <span class="math">(x + 3)</span>:<br>
+                            <span class="math">(x − 3)(x + 3) / (x + 3)² = (x − 3) / (x + 3)</span>
+                        </div>
+                        <div class="answer">✅ Ответ: (x − 3)/(x + 3), при x ≠ −3</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 2</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Выполните действие: <span class="math">1/(x − 2) + 1/(x + 2)</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Общий знаменатель: <span class="math">(x − 2)(x + 2)</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Приводим:<br>
+                            <span class="math">(x + 2)/((x−2)(x+2)) + (x − 2)/((x−2)(x+2))</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> Складываем числители:<br>
+                            <span class="math">(x + 2 + x − 2) / ((x−2)(x+2)) = 2x / (x² − 4)</span>
+                        </div>
+                        <div class="answer">✅ Ответ: 2x / (x² − 4)</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 3</span>
+                        <span class="problem-difficulty diff-hard">Сложная</span>
+                    </div>
+                    <p class="problem-text">Упростите: <span class="math">(x/(x+1) − 1/(x−1)) · (x² − 1)</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Разность дробей — общий знаменатель <span class="math">(x+1)(x−1)</span>:<br>
+                            <span class="math">x(x−1)/((x+1)(x−1)) − (x+1)/((x+1)(x−1))</span><br>
+                            <span class="math">= (x² − x − x − 1) / ((x+1)(x−1))</span><br>
+                            <span class="math">= (x² − 2x − 1) / (x² − 1)</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Умножаем на <span class="math">(x² − 1)</span>:<br>
+                            <span class="math">((x² − 2x − 1) / (x² − 1)) · (x² − 1) = x² − 2x − 1</span>
+                        </div>
+                        <div class="answer">✅ Ответ: x² − 2x − 1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВИДЕО -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🎥</span>
+                Видеоматериалы
+                <span class="card-label label-video">Видео</span>
+            </div>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=S6TBbqdUGLo" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Алгебраические дроби с нуля</h4>
+                        <p class="channel">Математика Просто</p>
+                        <p>Сокращение, сложение, вычитание дробей</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=wdOE3sBwJMU" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Действия с алгебраическими дробями</h4>
+                        <p class="channel">Валерий Волков</p>
+                        <p>Все операции с дробями, ОДЗ, примеры</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=uMsR-4v9MyM" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Упрощение сложных дробей</h4>
+                        <p class="channel">Wild Math</p>
+                        <p>Разложение на множители + сокращение</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ТЕСТ 3 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🧪</span>
+                Интерактивный тест
+                <span class="card-label label-test">Тест</span>
+            </div>
+            <div class="test-container" id="test3">
+                <div class="test-question">
+                    <p>1. Сократите дробь <span class="math">(x² − 1)/(x + 1)</span>:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q3_1" value="a"> x − 1</label>
+                        <label class="test-option"><input type="radio" name="q3_1" value="b"> x + 1</label>
+                        <label class="test-option"><input type="radio" name="q3_1" value="c"> x² − 1</label>
+                        <label class="test-option"><input type="radio" name="q3_1" value="d"> 1</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>2. Чему равно <span class="math">2/x + 3/x</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q3_2" value="a"> 5/x²</label>
+                        <label class="test-option"><input type="radio" name="q3_2" value="b"> 5/x</label>
+                        <label class="test-option"><input type="radio" name="q3_2" value="c"> 6/x²</label>
+                        <label class="test-option"><input type="radio" name="q3_2" value="d"> 5/2x</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>3. Чему равно <span class="math">(a/b) ÷ (a/c)</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q3_3" value="a"> a²/(bc)</label>
+                        <label class="test-option"><input type="radio" name="q3_3" value="b"> c/b</label>
+                        <label class="test-option"><input type="radio" name="q3_3" value="c"> b/c</label>
+                        <label class="test-option"><input type="radio" name="q3_3" value="d"> ac/b</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>4. Какое выражение равно <span class="math">1/(x−1) − 1/(x+1)</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q3_4" value="a"> 2/(x²−1)</label>
+                        <label class="test-option"><input type="radio" name="q3_4" value="b"> 0</label>
+                        <label class="test-option"><input type="radio" name="q3_4" value="c"> −2/(x²−1)</label>
+                        <label class="test-option"><input type="radio" name="q3_4" value="d"> 2x/(x²−1)</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>5. При каком значении x дробь <span class="math">(x+3)/(x−5)</span> не определена?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q3_5" value="a"> x = −3</label>
+                        <label class="test-option"><input type="radio" name="q3_5" value="b"> x = 5</label>
+                        <label class="test-option"><input type="radio" name="q3_5" value="c"> x = 0</label>
+                        <label class="test-option"><input type="radio" name="q3_5" value="d"> x = 3</label>
+                    </div>
+                </div>
+                <button class="check-btn" onclick="checkTest('test3', {q3_1:'a', q3_2:'b', q3_3:'b', q3_4:'a', q3_5:'b'})">
+                    ✓ Проверить ответы
+                </button>
+                <div class="test-result" id="test3-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- РАЗДЕЛ 4: КВАДРАТИЧНАЯ ФУНКЦИЯ -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section" id="section4">
+        <div class="section-header">
+            <div class="section-number s4">4</div>
+            <h2>Квадратичная функция <small>График (парабола) и свойства</small></h2>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📝</span>
+                Запиши в тетрадь — Конспект
+                <span class="card-label label-notebook">Тетрадь</span>
+            </div>
+
+            <div class="definition" style="margin-top:24px;">
+                <p style="margin-top:8px;"><strong>Квадратичная функция</strong> — функция вида <span class="math">y = ax² + bx + c</span>, где <span class="math">a ≠ 0</span>. Её график — <strong>парабола</strong>.</p>
+            </div>
+
+            <div class="notebook">
+                <h4>Направление ветвей параболы</h4>
+                <table class="styled-table">
+                    <thead>
+                        <tr><th>Условие</th><th>Ветви</th><th>Вершина</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="math">a > 0</span></td>
+                            <td>Вверх ∪</td>
+                            <td>Точка минимума</td>
+                        </tr>
+                        <tr>
+                            <td><span class="math">a < 0</span></td>
+                            <td>Вниз ∩</td>
+                            <td>Точка максимума</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Координаты вершины параболы</span>
+                <div class="formula-big">x₀ = −b/(2a) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; y₀ = −D/(4a)</div>
+                <div style="font-size:0.85rem; margin-top:8px; color: var(--text-muted);">или y₀ вычисляется подстановкой x₀ в формулу функции</div>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Ось симметрии параболы</span>
+                <div class="formula-big">x = −b/(2a)</div>
+            </div>
+
+            <div class="notebook">
+                <h4>Свойства квадратичной функции (записать!)</h4>
+                <ol>
+                    <li><strong>Область определения:</strong> D(f) = (−∞; +∞) — все действительные числа</li>
+                    <li><strong>Область значений:</strong>
+                        <ul>
+                            <li>При a > 0: E(f) = [y₀; +∞)</li>
+                            <li>При a < 0: E(f) = (−∞; y₀]</li>
+                        </ul>
+                    </li>
+                    <li><strong>Нули функции</strong> (y = 0) — точки пересечения с осью Ox (корни уравнения ax² + bx + c = 0)</li>
+                    <li><strong>Пересечение с осью Oy:</strong> точка (0; c)</li>
+                    <li><strong>Монотонность</strong> (при a > 0):
+                        <ul>
+                            <li>Убывает на (−∞; x₀)</li>
+                            <li>Возрастает на (x₀; +∞)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Парабола симметрична</strong> относительно прямой x = x₀</li>
+                </ol>
+            </div>
+
+            <div class="notebook">
+                <h4>Алгоритм построения графика</h4>
+                <ol>
+                    <li>Определить направление ветвей (знак a)</li>
+                    <li>Найти вершину: <span class="math">x₀ = −b/(2a)</span>, <span class="math">y₀ = f(x₀)</span></li>
+                    <li>Найти пересечение с Oy: подставить x = 0</li>
+                    <li>Найти нули (если D ≥ 0): решить ax² + bx + c = 0</li>
+                    <li>Построить точку, симметричную точке (0; c) относительно оси x = x₀</li>
+                    <li>Провести плавную кривую через найденные точки</li>
+                </ol>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Подсказка для запоминания:</strong> Коэффициент <span class="math">c</span> — это точка пересечения параболы с осью Oy. Если c = 0, парабола проходит через начало координат.
+            </div>
+        </div>
+
+        <!-- ПРАКТИКА -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">✏️</span>
+                Разбор задач с объяснениями
+                <span class="card-label label-practice">Практика</span>
+            </div>
+
+            <div class="practice">
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 1</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Найдите вершину параболы <span class="math">y = 2x² − 8x + 3</span> и определите направление ветвей.</p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> <span class="math">a = 2 > 0</span> → ветви вверх (∪), вершина — точка минимума
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> <span class="math">x₀ = −(−8)/(2·2) = 8/4 = 2</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> <span class="math">y₀ = 2·4 − 8·2 + 3 = 8 − 16 + 3 = −5</span>
+                        </div>
+                        <div class="answer">✅ Ответ: Вершина (2; −5), ветви вверх</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 2</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Найдите область значений функции <span class="math">y = −x² + 4x − 1</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> <span class="math">a = −1 < 0</span> → ветви вниз, вершина — максимум
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> <span class="math">x₀ = −4/(2·(−1)) = −4/(−2) = 2</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> <span class="math">y₀ = −4 + 8 − 1 = 3</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 4.</span> Ветви вниз → максимальное значение y = 3
+                        </div>
+                        <div class="answer">✅ Ответ: E(f) = (−∞; 3]</div>
+                    </div>
+                </div>
+
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 3</span>
+                        <span class="problem-difficulty diff-hard">Сложная</span>
+                    </div>
+                    <p class="problem-text">Постройте эскиз графика <span class="math">y = x² − 2x − 3</span> и определите промежутки знакопостоянства.</p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> <span class="math">a = 1 > 0</span> → ветви вверх
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Вершина: <span class="math">x₀ = 2/2 = 1</span>, <span class="math">y₀ = 1 − 2 − 3 = −4</span> → вершина (1; −4)
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> Нули: <span class="math">x² − 2x − 3 = 0</span>, <span class="math">D = 4 + 12 = 16</span><br>
+                            <span class="math">x₁ = (2 + 4)/2 = 3</span>, <span class="math">x₂ = (2 − 4)/2 = −1</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 4.</span> Пересечение с Oy: (0; −3)
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 5.</span> Промежутки знакопостоянства:<br>
+                            <span class="math">y > 0</span> при <span class="math">x ∈ (−∞; −1) ∪ (3; +∞)</span><br>
+                            <span class="math">y < 0</span> при <span class="math">x ∈ (−1; 3)</span>
+                        </div>
+                        <div class="answer">✅ Вершина (1; −4), нули: x = −1 и x = 3, ветви вверх</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВИДЕО -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🎥</span>
+                Видеоматериалы
+                <span class="card-label label-video">Видео</span>
+            </div>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=TBoERk0t2w0" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Квадратичная функция и парабола</h4>
+                        <p class="channel">Математика Просто</p>
+                        <p>Построение графика, свойства функции</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=F-G3VIR9kNI" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Как построить параболу за 5 минут</h4>
+                        <p class="channel">Валерий Волков</p>
+                        <p>Пошаговый алгоритм построения</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=ABCD1234" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Свойства квадратичной функции для ОГЭ</h4>
+                        <p class="channel">MathTutor</p>
+                        <p>Область значений, монотонность, экстремумы</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ТЕСТ 4 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🧪</span>
+                Интерактивный тест
+                <span class="card-label label-test">Тест</span>
+            </div>
+            <div class="test-container" id="test4">
+                <div class="test-question">
+                    <p>1. Куда направлены ветви параболы <span class="math">y = −3x² + 2x − 1</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q4_1" value="a"> Вверх</label>
+                        <label class="test-option"><input type="radio" name="q4_1" value="b"> Вниз</label>
+                        <label class="test-option"><input type="radio" name="q4_1" value="c"> Вправо</label>
+                        <label class="test-option"><input type="radio" name="q4_1" value="d"> Зависит от x</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>2. Чему равна абсцисса вершины параболы <span class="math">y = x² − 6x + 5</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q4_2" value="a"> x = −3</label>
+                        <label class="test-option"><input type="radio" name="q4_2" value="b"> x = 6</label>
+                        <label class="test-option"><input type="radio" name="q4_2" value="c"> x = 3</label>
+                        <label class="test-option"><input type="radio" name="q4_2" value="d"> x = 5</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>3. В какой точке парабола <span class="math">y = x² + 4x + 7</span> пересекает ось Oy?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q4_3" value="a"> (0; 4)</label>
+                        <label class="test-option"><input type="radio" name="q4_3" value="b"> (0; 7)</label>
+                        <label class="test-option"><input type="radio" name="q4_3" value="c"> (7; 0)</label>
+                        <label class="test-option"><input type="radio" name="q4_3" value="d"> (0; 1)</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>4. Наименьшее значение функции <span class="math">y = x² − 4x + 7</span> равно:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q4_4" value="a"> 7</label>
+                        <label class="test-option"><input type="radio" name="q4_4" value="b"> 3</label>
+                        <label class="test-option"><input type="radio" name="q4_4" value="c"> −3</label>
+                        <label class="test-option"><input type="radio" name="q4_4" value="d"> 2</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>5. Сколько точек пересечения с осью Ox имеет парабола <span class="math">y = x² + 2x + 5</span>?</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q4_5" value="a"> 2</label>
+                        <label class="test-option"><input type="radio" name="q4_5" value="b"> 1</label>
+                        <label class="test-option"><input type="radio" name="q4_5" value="c"> 0</label>
+                        <label class="test-option"><input type="radio" name="q4_5" value="d"> 3</label>
+                    </div>
+                </div>
+                <button class="check-btn" onclick="checkTest('test4', {q4_1:'b', q4_2:'c', q4_3:'b', q4_4:'b', q4_5:'c'})">
+                    ✓ Проверить ответы
+                </button>
+                <div class="test-result" id="test4-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- РАЗДЕЛ 5: НЕРАВЕНСТВА -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section" id="section5">
+        <div class="section-header">
+            <div class="section-number s5">5</div>
+            <h2>Неравенства <small>Линейные, квадратные, метод интервалов</small></h2>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📝</span>
+                Запиши в тетрадь — Конспект
+                <span class="card-label label-notebook">Тетрадь</span>
+            </div>
+
+            <!-- Линейные неравенства -->
+            <div class="notebook" style="margin-top:20px;">
+                <h4>1. Линейные неравенства</h4>
+                <p>Неравенства вида <span class="math">ax + b > 0</span> (или ≥, <, ≤).</p>
+                <p><strong>Правила решения:</strong></p>
+                <ul>
+                    <li>К обеим частям можно прибавлять/вычитать одно число</li>
+                    <li>Обе части можно умножать/делить на <strong>положительное</strong> число (знак сохраняется)</li>
+                    <li>При умножении/делении на <strong>отрицательное</strong> число — <strong>знак неравенства меняется на противоположный!</strong></li>
+                </ul>
+                <div class="warning-box">
+                    <span class="warn-icon">⚠️</span>
+                    <div><strong>Главное правило:</strong> при делении на отрицательное число знак неравенства переворачивается! Например: <span class="math">−2x > 6 → x < −3</span></div>
+                </div>
+            </div>
+
+            <!-- Квадратные неравенства -->
+            <div class="notebook">
+                <h4>2. Квадратные неравенства</h4>
+                <p>Неравенства вида <span class="math">ax² + bx + c > 0</span> (или ≥, <, ≤).</p>
+                <p><strong>Алгоритм решения:</strong></p>
+                <ol>
+                    <li>Найти корни уравнения <span class="math">ax² + bx + c = 0</span> (дискриминант)</li>
+                    <li>Отметить корни на числовой оси</li>
+                    <li>Определить знак на каждом промежутке (по параболе или подстановкой)</li>
+                    <li>Выбрать промежутки, подходящие по знаку неравенства</li>
+                </ol>
+
+                <div class="tip">
+                    <strong>💡 Запоминалка:</strong> Если <span class="math">a > 0</span> (ветви вверх), то парабола «+» снаружи корней и «−» между корнями. Если <span class="math">a < 0</span> — наоборот.
+                </div>
+
+                <table class="styled-table" style="margin-top:16px;">
+                    <thead>
+                        <tr><th>Неравенство (a > 0)</th><th>D > 0 (корни x₁ < x₂)</th><th>D = 0 (x₀)</th><th>D < 0</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="math">ax²+bx+c > 0</span></td>
+                            <td>(−∞; x₁) ∪ (x₂; +∞)</td>
+                            <td>x ≠ x₀ (все кроме точки)</td>
+                            <td>(−∞; +∞)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="math">ax²+bx+c ≥ 0</span></td>
+                            <td>(−∞; x₁] ∪ [x₂; +∞)</td>
+                            <td>(−∞; +∞)</td>
+                            <td>(−∞; +∞)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="math">ax²+bx+c < 0</span></td>
+                            <td>(x₁; x₂)</td>
+                            <td>∅ (нет решений)</td>
+                            <td>∅</td>
+                        </tr>
+                        <tr>
+                            <td><span class="math">ax²+bx+c ≤ 0</span></td>
+                            <td>[x₁; x₂]</td>
+                            <td>x = x₀ (одна точка)</td>
+                            <td>∅</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Метод интервалов -->
+            <div class="notebook">
+                <h4>3. Метод интервалов</h4>
+                <p>Универсальный метод решения неравенств с произведением/частным множителей.</p>
+                <p><strong>Алгоритм:</strong></p>
+                <ol>
+                    <li>Перенести всё в одну сторону (в правой — 0)</li>
+                    <li>Разложить левую часть на множители</li>
+                    <li>Найти нули каждого множителя (корни)</li>
+                    <li>Отметить корни на числовой оси</li>
+                    <li>Определить знак на самом правом промежутке (обычно «+»)</li>
+                    <li>Чередовать знаки при переходе через каждый корень (для нечётных кратностей)</li>
+                    <li>Выбрать промежутки с нужным знаком</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Правило знаков:</strong> Начинаем с крайнего правого промежутка. Если старший коэффициент положительный — ставим «+». При переходе через простой корень знак меняется.
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАКТИКА -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">✏️</span>
+                Разбор задач с объяснениями
+                <span class="card-label label-practice">Практика</span>
+            </div>
+
+            <div class="practice">
+                <!-- Линейное -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 1 — Линейное</span>
+                        <span class="problem-difficulty diff-easy">Лёгкая</span>
+                    </div>
+                    <p class="problem-text">Решите неравенство: <span class="math">3x − 7 > 2x + 5</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Перенесём x влево, числа вправо:<br>
+                            <span class="math">3x − 2x > 5 + 7</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> <span class="math">x > 12</span>
+                        </div>
+                        <div class="answer">✅ Ответ: x ∈ (12; +∞)</div>
+                    </div>
+                </div>
+
+                <!-- Линейное со сменой знака -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 2 — Линейное</span>
+                        <span class="problem-difficulty diff-easy">Лёгкая</span>
+                    </div>
+                    <p class="problem-text">Решите неравенство: <span class="math">−4x + 3 ≤ 11</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> <span class="math">−4x ≤ 11 − 3</span> → <span class="math">−4x ≤ 8</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Делим на (−4), <strong>меняем знак</strong>:<br>
+                            <span class="math">x ≥ −2</span>
+                        </div>
+                        <div class="answer">✅ Ответ: x ∈ [−2; +∞)</div>
+                    </div>
+                </div>
+
+                <!-- Квадратное -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 3 — Квадратное</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Решите неравенство: <span class="math">x² − 5x + 6 < 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Находим корни: <span class="math">x² − 5x + 6 = 0</span><br>
+                            По Виету: <span class="math">x₁ + x₂ = 5</span>, <span class="math">x₁ · x₂ = 6</span> → <span class="math">x₁ = 2, x₂ = 3</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> <span class="math">a = 1 > 0</span> → парабола ветвями вверх<br>
+                            «Минус» между корнями
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> Нам нужно < 0 (минус), значит берём промежуток между корнями
+                        </div>
+                        <div class="answer">✅ Ответ: x ∈ (2; 3)</div>
+                    </div>
+                </div>
+
+                <!-- Квадратное ≥ -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 4 — Квадратное</span>
+                        <span class="problem-difficulty diff-medium">Средняя</span>
+                    </div>
+                    <p class="problem-text">Решите неравенство: <span class="math">x² + 2x − 8 ≥ 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> <span class="math">D = 4 + 32 = 36</span>, <span class="math">x₁ = (−2+6)/2 = 2</span>, <span class="math">x₂ = (−2−6)/2 = −4</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> <span class="math">a = 1 > 0</span> → «+» снаружи корней, «−» внутри
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> Нужно ≥ 0 → берём «+» и включаем сами корни
+                        </div>
+                        <div class="answer">✅ Ответ: x ∈ (−∞; −4] ∪ [2; +∞)</div>
+                    </div>
+                </div>
+
+                <!-- Метод интервалов -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 5 — Метод интервалов</span>
+                        <span class="problem-difficulty diff-hard">Сложная</span>
+                    </div>
+                    <p class="problem-text">Решите неравенство: <span class="math">(x − 1)(x + 3)(x − 5) > 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Корни: <span class="math">x = 1, x = −3, x = 5</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Отмечаем на оси (в порядке): −3, 1, 5
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> Расставляем знаки (начиная справа — «+»):<br>
+                            <span class="math">
+                                (−∞; −3) → «−» &nbsp;|&nbsp; (−3; 1) → «+» &nbsp;|&nbsp; (1; 5) → «−» &nbsp;|&nbsp; (5; +∞) → «+»
+                            </span>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 4.</span> Нужен «+» (строгое > 0, корни не включаем)
+                        </div>
+                        <div class="answer">✅ Ответ: x ∈ (−3; 1) ∪ (5; +∞)</div>
+                    </div>
+                </div>
+
+                <!-- Дробное неравенство -->
+                <div class="problem">
+                    <div class="problem-header">
+                        <span class="problem-num">Задача 6 — Метод интервалов (дробь)</span>
+                        <span class="problem-difficulty diff-hard">Сложная</span>
+                    </div>
+                    <p class="problem-text">Решите неравенство: <span class="math">(x + 2)/(x − 4) ≤ 0</span></p>
+                    <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                    <div class="solution">
+                        <div class="step">
+                            <span class="step-num">Шаг 1.</span> Нули числителя: <span class="math">x = −2</span><br>
+                            Нули знаменателя: <span class="math">x = 4</span> (точка выколота, т.к. знаменатель ≠ 0!)
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 2.</span> Отмечаем на оси: −2 (●), 4 (○ — выколотая)<br>
+                            Знаки: (−∞;−2) → «+», (−2;4) → «−», (4;+∞) → «+»
+                        </div>
+                        <div class="step">
+                            <span class="step-num">Шаг 3.</span> Нужно ≤ 0 → берём «−» и включаем x = −2 (числитель = 0), но x = 4 НЕ включаем
+                        </div>
+                        <div class="answer">✅ Ответ: x ∈ [−2; 4)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВИДЕО -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🎥</span>
+                Видеоматериалы
+                <span class="card-label label-video">Видео</span>
+            </div>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=JY9_BFNbqks" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Квадратные неравенства — полный разбор</h4>
+                        <p class="channel">Математика Просто</p>
+                        <p>Все случаи D>0, D=0, D<0</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=R1n0kGT0u-M" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Метод интервалов — понятное объяснение</h4>
+                        <p class="channel">Валерий Волков</p>
+                        <p>Алгоритм, примеры, типичные ошибки</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=oPqcLGUh22k" target="_blank" class="video-card">
+                    <div class="video-icon">▶️</div>
+                    <div class="video-info">
+                        <h4>Линейные неравенства и системы</h4>
+                        <p class="channel">Wild Math</p>
+                        <p>Линейные неравенства, двойные неравенства</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ТЕСТ 5 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🧪</span>
+                Интерактивный тест
+                <span class="card-label label-test">Тест</span>
+            </div>
+            <div class="test-container" id="test5">
+                <div class="test-question">
+                    <p>1. Решите неравенство <span class="math">2x − 6 > 0</span>:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q5_1" value="a"> x > 3</label>
+                        <label class="test-option"><input type="radio" name="q5_1" value="b"> x > 6</label>
+                        <label class="test-option"><input type="radio" name="q5_1" value="c"> x < 3</label>
+                        <label class="test-option"><input type="radio" name="q5_1" value="d"> x > −3</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>2. Решите неравенство <span class="math">x² − 4 < 0</span>:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q5_2" value="a"> x ∈ (−∞; −2) ∪ (2; +∞)</label>
+                        <label class="test-option"><input type="radio" name="q5_2" value="b"> x ∈ (−2; 2)</label>
+                        <label class="test-option"><input type="radio" name="q5_2" value="c"> x ∈ [−2; 2]</label>
+                        <label class="test-option"><input type="radio" name="q5_2" value="d"> ∅</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>3. При решении неравенства <span class="math">−5x > 10</span>, после деления на (−5) получим:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q5_3" value="a"> x > −2</label>
+                        <label class="test-option"><input type="radio" name="q5_3" value="b"> x < −2</label>
+                        <label class="test-option"><input type="radio" name="q5_3" value="c"> x > 2</label>
+                        <label class="test-option"><input type="radio" name="q5_3" value="d"> x < 2</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>4. Методом интервалов решите <span class="math">(x − 1)(x + 2) > 0</span>:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q5_4" value="a"> (−2; 1)</label>
+                        <label class="test-option"><input type="radio" name="q5_4" value="b"> (−∞; −2) ∪ (1; +∞)</label>
+                        <label class="test-option"><input type="radio" name="q5_4" value="c"> [−2; 1]</label>
+                        <label class="test-option"><input type="radio" name="q5_4" value="d"> (1; +∞)</label>
+                    </div>
+                </div>
+                <div class="test-question">
+                    <p>5. Неравенство <span class="math">x² + x + 1 > 0</span> имеет решение:</p>
+                    <div class="test-options">
+                        <label class="test-option"><input type="radio" name="q5_5" value="a"> (−1; 1)</label>
+                        <label class="test-option"><input type="radio" name="q5_5" value="b"> ∅ (нет решений)</label>
+                        <label class="test-option"><input type="radio" name="q5_5" value="c"> Все действительные числа</label>
+                        <label class="test-option"><input type="radio" name="q5_5" value="d"> x > 0</label>
+                    </div>
+                </div>
+                <button class="check-btn" onclick="checkTest('test5', {q5_1:'a', q5_2:'b', q5_3:'b', q5_4:'b', q5_5:'c'})">
+                    ✓ Проверить ответы
+                </button>
+                <div class="test-result" id="test5-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- ИТОГОВАЯ СЕКЦИЯ -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="section" id="summary">
+        <div class="card" style="border-color: rgba(99, 102, 241, 0.3); background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.05));">
+            <div class="card-title">
+                <span class="icon">🏆</span>
+                Шпаргалка — Все формулы в одном месте
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Квадратное уравнение</span>
+                <div>D = b² − 4ac &nbsp;&nbsp;|&nbsp;&nbsp; x = (−b ± √D) / 2a</div>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Теорема Виета</span>
+                <div>x₁ + x₂ = −b/a &nbsp;&nbsp;|&nbsp;&nbsp; x₁ · x₂ = c/a</div>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Свойства корня</span>
+                <div>√(ab) = √a·√b &nbsp;|&nbsp; √(a/b) = √a/√b &nbsp;|&nbsp; √(a²) = |a|</div>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Вершина параболы</span>
+                <div>x₀ = −b/(2a) &nbsp;&nbsp;|&nbsp;&nbsp; y₀ = f(x₀)</div>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Формулы сокращённого умножения</span>
+                <div>a²−b² = (a−b)(a+b) &nbsp;|&nbsp; (a±b)² = a² ± 2ab + b²</div>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-label">Дроби</span>
+                <div>a/b · c/d = ac/bd &nbsp;|&nbsp; (a/b) ÷ (c/d) = ad/bc</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>📚 Материалы по алгебре — 5 тем, конспекты, задачи, видео, тесты</p>
+        <p style="margin-top:8px; color: var(--text-muted);">Удачи в подготовке! 💪</p>
+    </div>
+
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+    // ============ SOLUTION TOGGLE ============
+    function toggleSolution(btn) {
+        const solution = btn.nextElementSibling;
+        if (solution.classList.contains('show')) {
+            solution.classList.remove('show');
+            btn.innerHTML = '👁 Показать решение';
+        } else {
+            solution.classList.add('show');
+            btn.innerHTML = '🙈 Скрыть решение';
+        }
+    }
+
+    // ============ TEST CHECKING ============
+    let completedTests = new Set();
+
+    function checkTest(testId, answers) {
+        const container = document.getElementById(testId);
+        const resultDiv = document.getElementById(testId + '-result');
+        let correct = 0;
+        let total = Object.keys(answers).length;
+
+        // Reset previous styling
+        container.querySelectorAll('.test-option').forEach(opt => {
+            opt.classList.remove('correct', 'incorrect');
+        });
+
+        for (const [name, correctValue] of Object.entries(answers)) {
+            const selected = container.querySelector(`input[name="${name}"]:checked`);
+            if (selected) {
+                const selectedOption = selected.closest('.test-option');
+                if (selected.value === correctValue) {
+                    correct++;
+                    selectedOption.classList.add('correct');
+                } else {
+                    selectedOption.classList.add('incorrect');
+                    // Highlight correct answer
+                    const correctInput = container.querySelector(`input[name="${name}"][value="${correctValue}"]`);
+                    if (correctInput) {
+                        correctInput.closest('.test-option').classList.add('correct');
+                    }
+                }
+            } else {
+                // Not answered — highlight correct
+                const correctInput = container.querySelector(`input[name="${name}"][value="${correctValue}"]`);
+                if (correctInput) {
+                    correctInput.closest('.test-option').classList.add('correct');
+                }
+            }
+        }
+
+        const percentage = Math.round((correct / total) * 100);
+        resultDiv.classList.add('show');
+
+        if (percentage >= 80) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `🎉 Отлично! ${correct} из ${total} правильно (${percentage}%)`;
+            completedTests.add(testId);
+        } else if (percentage >= 50) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `👍 Неплохо! ${correct} из ${total} правильно (${percentage}%). Повтори ошибки.`;
+            completedTests.add(testId);
+        } else {
+            resultDiv.className = 'test-result show error';
+            resultDiv.innerHTML = `📖 ${correct} из ${total} правильно (${percentage}%). Перечитай конспект и попробуй снова!`;
+        }
+
+        updateProgress();
+    }
+
+    // ============ PROGRESS ============
+    function updateProgress() {
+        const totalTests = 5;
+        const completed = completedTests.size;
+        const percent = Math.round((completed / totalTests) * 100);
+        document.getElementById('progressFill').style.width = percent + '%';
+        document.getElementById('progressText').textContent = percent + '%';
+    }
+
+    // ============ SCROLL ANIMATIONS ============
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+    });
+
+    // ============ BACK TO TOP ============
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 500) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    });
+
+    // ============ SMOOTH SCROLL FOR NAV ============
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(btn.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ============ INITIAL ANIMATION ============
+    window.addEventListener('load', () => {
+        // Trigger first section visibility
+        setTimeout(() => {
+            document.querySelectorAll('.section').forEach((s, i) => {
+                setTimeout(() => s.classList.add('visible'), i * 100);
+            });
+        }, 300);
+    });
+</script>
+
+</body>
+</html>

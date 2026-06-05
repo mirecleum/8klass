@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обществознание - Социальная сфера</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+
+        header {
+            background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+            color: white; padding: 30px; text-align: center;
+        }
+        header h1 { font-size: 2em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+
+        nav {
+            background: #fff; padding: 15px; display: flex;
+            justify-content: center; gap: 10px; flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav a {
+            padding: 8px 16px; background: #8e2de2; color: white;
+            border-radius: 20px; text-decoration: none; font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        nav a:hover { background: #4a00e0; transform: translateY(-2px); }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+
+        .topic-header {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white; padding: 20px 30px; border-radius: 15px 15px 0 0;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .topic-header .emoji { font-size: 2.5em; }
+        .topic-header h2 { font-size: 1.8em; }
+        .topic-header p { opacity: 0.85; font-size: 0.9em; margin-top: 5px; }
+
+        .section {
+            background: white; border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .section-content { padding: 25px; }
+
+        /* Тетрадь */
+        .notebook {
+            background: #fffde7; border-left: 5px solid #f9a825;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .notebook::before {
+            content: '📓 ЗАПИСАТЬ В ТЕТРАДЬ';
+            display: block; font-weight: bold; color: #f57f17;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .notebook .lines {
+            background: repeating-linear-gradient(
+                transparent, transparent 27px, #e3f2fd 27px, #e3f2fd 28px
+            );
+            padding: 10px 10px 10px 15px; border-radius: 5px; line-height: 28px;
+        }
+
+        /* Задания */
+        .tasks {
+            background: #e8f5e9; border-left: 5px solid #43a047;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .tasks::before {
+            content: '✏️ ЗАДАНИЯ С ОБЪЯСНЕНИЕМ';
+            display: block; font-weight: bold; color: #2e7d32;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .task-item {
+            background: white; border-radius: 10px; padding: 15px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .task-item .task-q { font-weight: bold; margin-bottom: 10px; color: #1b5e20; line-height: 1.6; }
+        .task-item .task-a {
+            display: none; background: #f1f8e9; padding: 12px;
+            border-radius: 8px; margin-top: 10px; border-left: 3px solid #76c442;
+            line-height: 1.7;
+        }
+        .task-item .task-a.show { display: block; }
+        .show-btn {
+            background: #43a047; color: white; border: none;
+            padding: 8px 18px; border-radius: 20px; cursor: pointer;
+            font-size: 0.9em; transition: all 0.3s;
+        }
+        .show-btn:hover { background: #2e7d32; }
+
+        /* Видео */
+        .videos {
+            background: #fce4ec; border-left: 5px solid #e91e63;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .videos::before {
+            content: '🎬 ВИДЕОМАТЕРИАЛЫ';
+            display: block; font-weight: bold; color: #880e4f;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .video-link {
+            display: flex; align-items: center; gap: 12px;
+            background: white; padding: 12px 15px; border-radius: 10px;
+            margin-bottom: 10px; text-decoration: none; color: #333;
+            transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .video-link:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .video-link .play-btn {
+            background: #ff0000; color: white; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.2em; flex-shrink: 0;
+        }
+        .video-link .video-info .title { font-weight: bold; font-size: 0.95em; }
+        .video-link .video-info .desc { font-size: 0.82em; color: #666; margin-top: 3px; }
+
+        /* Тест */
+        .test-section {
+            background: #e3f2fd; border-left: 5px solid #1976d2;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .test-section::before {
+            content: '🧪 ИНТЕРАКТИВНЫЙ ТЕСТ';
+            display: block; font-weight: bold; color: #0d47a1;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .question-block {
+            background: white; border-radius: 10px; padding: 18px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .question-block p { font-weight: bold; margin-bottom: 12px; color: #0d47a1; line-height: 1.5; }
+        .options label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 12px; margin: 5px 0; border-radius: 8px;
+            cursor: pointer; transition: background 0.2s; border: 2px solid transparent;
+        }
+        .options label:hover { background: #e3f2fd; }
+        .options input[type="radio"] { display: none; }
+        .options .opt-circle {
+            width: 24px; height: 24px; border: 2px solid #8e2de2;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; transition: all 0.2s;
+        }
+        .options input[type="radio"]:checked + .opt-circle { background: #8e2de2; }
+        .options input[type="radio"]:checked + .opt-circle::after {
+            content: '✓'; color: white; font-size: 0.8em; font-weight: bold;
+        }
+        .options label.correct { border-color: #43a047; background: #e8f5e9; }
+        .options label.wrong { border-color: #e53935; background: #ffebee; }
+        .options label.selected { border-color: #8e2de2; background: #f3e5f5; }
+
+        .check-btn {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; cursor: pointer; font-size: 1em;
+            font-weight: bold; transition: all 0.3s; margin-top: 10px;
+        }
+        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(142,45,226,0.5); }
+
+        .result-box {
+            display: none; padding: 15px; border-radius: 10px;
+            margin-top: 15px; text-align: center; font-size: 1.1em; font-weight: bold;
+        }
+        .result-box.show { display: block; }
+        .result-box.good { background: #e8f5e9; color: #2e7d32; border: 2px solid #43a047; }
+        .result-box.bad  { background: #ffebee; color: #b71c1c; border: 2px solid #e53935; }
+        .result-box.mid  { background: #fff3e0; color: #e65100; border: 2px solid #ff9800; }
+
+        /* Карточки понятий */
+        .concepts-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 15px; margin: 15px 0;
+        }
+        .concept-card {
+            background: linear-gradient(135deg, #8e2de215, #4a00e015);
+            border: 1px solid #8e2de240; border-radius: 12px;
+            padding: 15px; transition: all 0.3s; cursor: default;
+        }
+        .concept-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(142,45,226,0.2); }
+        .concept-card .term { font-weight: bold; color: #8e2de2; margin-bottom: 8px; }
+        .concept-card .definition { font-size: 0.88em; color: #555; line-height: 1.5; }
+
+        .subtopic {
+            background: #faf8ff; border-radius: 12px; padding: 20px;
+            margin: 15px 0; border: 1px solid #e0d0ff;
+        }
+        .subtopic h3 { color: #8e2de2; margin-bottom: 12px; font-size: 1.15em; }
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.93em; }
+        th { background: #8e2de2; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+        tr:nth-child(even) { background: #faf8ff; }
+        tr:hover { background: #f3e5f5; }
+
+        ul, ol { padding-left: 22px; }
+        ul li, ol li { margin: 7px 0; line-height: 1.6; }
+
+        .breadcrumb {
+            background: white; padding: 12px 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-size: 0.9em; color: #666;
+        }
+        .progress-bar { background: #e0e0e0; border-radius: 10px; height: 8px; margin: 10px 0; overflow: hidden; }
+        .progress-fill {
+            height: 100%; border-radius: 10px;
+            background: linear-gradient(135deg, #8e2de2, #4a00e0); transition: width 0.5s;
+        }
+
+        .tip-box {
+            background: #fff9c4; border-left: 4px solid #fdd835;
+            border-radius: 8px; padding: 12px 15px; margin: 12px 0; font-size: 0.9em; line-height: 1.6;
+        }
+        .tip-box::before { content: '💡 '; font-size: 1.1em; }
+
+        .formula-box {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white; border-radius: 10px; padding: 15px 20px;
+            margin: 12px 0; font-size: 1.05em; text-align: center;
+            font-weight: bold; letter-spacing: 0.5px;
+        }
+
+        /* Пирамида стратификации */
+        .pyramid-wrap {
+            display: flex; flex-direction: column; align-items: center;
+            margin: 20px 0; gap: 4px;
+        }
+        .pyr-level {
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold; font-size: 0.88em;
+            border-radius: 6px; cursor: pointer; transition: all 0.3s;
+            text-align: center; padding: 0 10px;
+        }
+        .pyr-level:hover { filter: brightness(1.15); transform: scaleX(1.03); }
+
+        /* Интерактивные статусы */
+        .status-game {
+            background: linear-gradient(135deg, #8e2de210, #4a00e010);
+            border: 2px solid #8e2de230; border-radius: 12px;
+            padding: 20px; margin: 15px 0;
+        }
+        .status-game h4 { color: #8e2de2; margin-bottom: 15px; font-size: 1em; }
+        .status-items {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;
+        }
+        .status-chip {
+            padding: 8px 16px; border-radius: 20px; cursor: pointer;
+            font-size: 0.88em; font-weight: bold; transition: all 0.3s;
+            border: 2px solid transparent; user-select: none;
+        }
+        .status-chip:hover { transform: translateY(-2px); }
+        .status-chip.predp { background: #e8f5e9; color: #2e7d32; border-color: #4caf50; }
+        .status-chip.preds { background: #e3f2fd; color: #1976d2; border-color: #2196f3; }
+        .status-chip.selected-p { background: #4caf50; color: white; }
+        .status-chip.selected-s { background: #2196f3; color: white; }
+        .status-answer {
+            background: white; border-radius: 8px; padding: 12px;
+            border-left: 4px solid #8e2de2; display: none; font-size: 0.9em; line-height: 1.6;
+        }
+        .status-answer.show { display: block; }
+
+        /* Социальная мобильность визуализация */
+        .mobility-demo {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;
+        }
+        .mob-card {
+            border-radius: 12px; padding: 18px; text-align: center;
+            transition: all 0.3s;
+        }
+        .mob-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .mob-card .mob-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .mob-card .mob-title { font-weight: bold; margin-bottom: 8px; font-size: 1em; }
+        .mob-card .mob-desc { font-size: 0.83em; line-height: 1.5; }
+        .mob-vert-up   { background: #e8f5e9; border: 2px solid #4caf50; }
+        .mob-vert-down { background: #ffebee; border: 2px solid #f44336; }
+        .mob-horiz     { background: #e3f2fd; border: 2px solid #2196f3; }
+        .mob-group     { background: #fff3e0; border: 2px solid #ff9800; }
+
+        /* Социальные нормы */
+        .norms-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px; margin: 15px 0;
+        }
+        .norm-card {
+            border-radius: 10px; padding: 15px; text-align: center;
+            border-top: 4px solid; transition: all 0.3s;
+        }
+        .norm-card:hover { transform: translateY(-3px); }
+        .norm-card .norm-icon { font-size: 2em; margin-bottom: 8px; }
+        .norm-card .norm-title { font-weight: bold; font-size: 0.9em; margin-bottom: 6px; }
+        .norm-card .norm-desc { font-size: 0.8em; line-height: 1.4; color: #555; }
+
+        /* Канал мобильности */
+        .channels-list {
+            display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0;
+        }
+        .channel-item {
+            background: linear-gradient(135deg, #8e2de215, #4a00e015);
+            border: 1px solid #8e2de240; border-radius: 25px;
+            padding: 8px 18px; font-size: 0.88em; font-weight: bold; color: #8e2de2;
+            transition: all 0.3s; cursor: default;
+        }
+        .channel-item:hover { background: #8e2de2; color: white; transform: scale(1.05); }
+
+        /* Роли карточки */
+        .roles-demo {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px; margin: 15px 0;
+        }
+        .role-card {
+            background: white; border-radius: 12px; padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08); text-align: center;
+            transition: all 0.3s; border-top: 4px solid #8e2de2;
+        }
+        .role-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(142,45,226,0.2); }
+        .role-card .role-icon { font-size: 2.2em; margin-bottom: 10px; }
+        .role-card .role-person { font-weight: bold; margin-bottom: 5px; color: #8e2de2; }
+        .role-card .role-statuses { font-size: 0.82em; color: #666; margin-bottom: 8px; }
+        .role-card .role-roles { font-size: 0.82em; color: #333; line-height: 1.5; }
+
+        /* Аккордеон */
+        .accordion { margin: 15px 0; }
+        .acc-item { border-radius: 10px; margin-bottom: 8px; overflow: hidden; border: 1px solid #e0d0ff; }
+        .acc-header {
+            background: linear-gradient(135deg, #8e2de215, #4a00e015);
+            padding: 14px 18px; cursor: pointer; font-weight: bold;
+            color: #8e2de2; display: flex; justify-content: space-between;
+            align-items: center; transition: all 0.3s; font-size: 0.95em;
+        }
+        .acc-header:hover { background: linear-gradient(135deg, #8e2de225, #4a00e025); }
+        .acc-header .acc-arrow { transition: transform 0.3s; font-size: 0.8em; }
+        .acc-header.open .acc-arrow { transform: rotate(180deg); }
+        .acc-body {
+            display: none; padding: 15px 18px; background: white;
+            font-size: 0.92em; line-height: 1.7; border-top: 1px solid #e0d0ff;
+        }
+        .acc-body.show { display: block; }
+
+        /* Социальный лифт интерактив */
+        .lift-game {
+            background: white; border-radius: 12px; padding: 20px;
+            border: 2px solid #8e2de230; margin: 15px 0; text-align: center;
+        }
+        .lift-game h4 { color: #8e2de2; margin-bottom: 15px; }
+        .lift-building {
+            display: flex; flex-direction: column; gap: 4px;
+            max-width: 350px; margin: 0 auto 15px;
+        }
+        .lift-floor {
+            display: flex; align-items: center; border-radius: 8px;
+            padding: 10px 15px; font-size: 0.85em; font-weight: bold;
+            transition: all 0.4s; position: relative;
+        }
+        .floor-top    { background: #ffd700; color: #333; }
+        .floor-mid    { background: #c0c0c0; color: #333; }
+        .floor-bottom { background: #cd7f32; color: white; }
+        .floor-label  { flex: 1; text-align: left; }
+        .lift-person  {
+            font-size: 1.5em; transition: all 0.5s;
+            position: absolute; right: 15px;
+        }
+        .lift-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+        .lift-btn {
+            padding: 8px 20px; border: none; border-radius: 20px; cursor: pointer;
+            font-size: 0.88em; font-weight: bold; transition: all 0.3s; color: white;
+        }
+        .lift-btn:hover { transform: translateY(-2px); }
+        .lift-msg { margin-top: 12px; font-size: 0.88em; color: #8e2de2; min-height: 20px; font-weight: bold; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4em; }
+            .mobility-demo { grid-template-columns: 1fr; }
+            nav a { font-size: 0.8em; padding: 6px 12px; }
+            .pyramid-wrap .pyr-level { font-size: 0.75em; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>👥 Обществознание — Социальная сфера</h1>
+    <p>Полный курс подготовки | Часть 3 из 4</p>
+    <div style="margin-top:15px; display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+        <span>🏛️ Структура • 📊 Стратификация • 🎭 Роли и статусы • 🔄 Мобильность</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#">🎭 Духовная культура</a>
+    <a href="#">💰 Экономика</a>
+    <a href="#">👥 Социальная сфера</a>
+    <a href="#">⚖️ Право</a>
+</nav>
+
+<div class="container">
+
+    <div class="breadcrumb">
+        🏠 Обществознание → <strong>Тема 3: Социальная сфера</strong>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:75%"></div>
+        </div>
+        Прогресс курса: 75%
+    </div>
+
+    <div class="section">
+        <div class="topic-header">
+            <span class="emoji">👥</span>
+            <div>
+                <h2>Социальная сфера</h2>
+                <p>Социальная структура • Стратификация • Социальные роли и статусы • Мобильность</p>
+            </div>
+        </div>
+
+        <div class="section-content">
+
+            <!-- ВВЕДЕНИЕ -->
+            <div class="notebook">
+                <div class="lines">
+                    <strong>Социальная сфера</strong> — область общественной жизни, охватывающая
+                    отношения между различными социальными группами, слоями и классами общества.<br><br>
+                    <strong>Социология</strong> — наука, изучающая общество, социальные отношения и
+                    закономерности социального поведения людей.<br><br>
+                    <strong>Социальная структура общества</strong> — совокупность взаимосвязанных
+                    социальных групп, общностей и институтов, а также отношений между ними.<br><br>
+                    <strong>Ключевые понятия темы:</strong><br>
+                    • Социальная группа • Социальный статус • Социальная роль<br>
+                    • Социальная стратификация • Социальная мобильность<br>
+                    • Социальные нормы • Социальный контроль • Девиантное поведение
+                </div>
+            </div>
+
+            <!-- КЛЮЧЕВЫЕ ПОНЯТИЯ -->
+            <div class="subtopic">
+                <h3>🔑 Ключевые понятия</h3>
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="term">Социальная группа</div>
+                        <div class="definition">Совокупность людей, объединённых общими признаками (интересы, цели, нормы поведения) и осознающих свою принадлежность к ней</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Социальный статус</div>
+                        <div class="definition">Положение человека в обществе, определяющее его права, обязанности и привилегии относительно других людей</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Социальная роль</div>
+                        <div class="definition">Ожидаемое поведение человека, соответствующее его социальному статусу; модель поведения, одобренная обществом</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Стратификация</div>
+                        <div class="definition">Расслоение общества на группы (страты) по критериям дохода, власти, образования, престижа; иерархическое неравенство</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Социальная мобильность</div>
+                        <div class="definition">Перемещение человека или группы из одной социальной позиции в другую; изменение места в социальной иерархии</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Девиантное поведение</div>
+                        <div class="definition">Поведение, отклоняющееся от принятых в обществе норм и ценностей (как в негативную, так и в позитивную сторону)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СОЦИАЛЬНАЯ СТРУКТУРА -->
+            <div class="subtopic">
+                <h3>🏛️ 1. Социальная структура общества</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Социальная группа</strong> — объединение людей, имеющих общий признак.<br><br>
+                        <strong>Виды социальных групп:</strong><br><br>
+                        <u>По численности:</u><br>
+                        • <strong>Малые</strong> (2–30 чел.) — семья, класс, компания друзей<br>
+                        • <strong>Средние</strong> — коллектив предприятия, жители района<br>
+                        • <strong>Большие</strong> — нация, класс, профессиональная группа<br><br>
+                        <u>По характеру взаимодействия:</u><br>
+                        • <strong>Первичные</strong> — тесный личный контакт (семья, друзья)<br>
+                        • <strong>Вторичные</strong> — формальные отношения (рабочий коллектив, партия)<br><br>
+                        <u>По факту существования:</u><br>
+                        • <strong>Реальные</strong> — существуют в действительности (класс, семья)<br>
+                        • <strong>Номинальные (условные)</strong> — выделены искусственно (блондины, левши)<br><br>
+                        <u>По членству:</u><br>
+                        • <strong>Ингруппа</strong> — «своя» группа (мы)<br>
+                        • <strong>Аутгруппа</strong> — «чужая» группа (они)
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            👨‍👩‍👧 Семья как малая социальная группа <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>Семья</strong> — основная ячейка общества, малая группа, основанная на браке или кровном родстве.<br><br>
+                            <strong>Функции семьи:</strong><br>
+                            🍼 <strong>Репродуктивная</strong> — воспроизводство населения<br>
+                            📚 <strong>Воспитательная</strong> — социализация детей<br>
+                            💰 <strong>Экономическая</strong> — совместное хозяйство, бюджет<br>
+                            ❤️ <strong>Эмоциональная</strong> — психологическая поддержка<br>
+                            🛡️ <strong>Защитная</strong> — забота о слабых членах семьи<br><br>
+                            <strong>Виды семьи:</strong><br>
+                            — По составу: <em>нуклеарная</em> (родители + дети) и <em>расширенная</em> (+ бабушки, дедушки)<br>
+                            — По числу детей: <em>бездетная, малодетная (1–2), многодетная (3+)</em><br>
+                            — По главенству: <em>патриархальная</em> (глава — мужчина), <em>матриархальная</em> (глава — женщина), <em>эгалитарная</em> (равноправная)
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            🏘️ Нация, народность, этнос <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>Этническая общность (этнос)</strong> — исторически сложившаяся устойчивая группа людей, объединённых общим языком, территорией, культурой, самосознанием.<br><br>
+                            <strong>Виды этнических общностей:</strong><br>
+                            — <strong>Племя</strong> — ранняя форма, связана кровным родством<br>
+                            — <strong>Народность</strong> — объединение нескольких племён, общая территория и язык<br>
+                            — <strong>Нация</strong> — высшая форма, есть государственность, развитая культура, единое самосознание<br><br>
+                            <strong>Межнациональные отношения:</strong><br>
+                            ✅ Интеграция (сближение народов) | ✅ Ассимиляция (слияние)<br>
+                            ❌ Дискриминация | ❌ Сегрегация | ❌ Геноцид
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-header" onclick="toggleAcc(this)">
+                            🌐 Социальные институты <span class="acc-arrow">▼</span>
+                        </div>
+                        <div class="acc-body">
+                            <strong>Социальный институт</strong> — устойчивая форма организации совместной деятельности людей, регулирующая отношения в обществе.<br><br>
+                            <strong>Основные социальные институты:</strong><br>
+                            👨‍👩‍👧 <strong>Семья</strong> — воспроизводство, социализация<br>
+                            🏫 <strong>Образование</strong> — передача знаний, культуры<br>
+                            🏛️ <strong>Государство</strong> — управление, защита, порядок<br>
+                            ⛪ <strong>Религия</strong> — духовные ценности<br>
+                            💼 <strong>Экономика</strong> — производство, распределение благ<br>
+                            📰 <strong>СМИ</strong> — информирование, формирование мнений
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СТРАТИФИКАЦИЯ -->
+            <div class="subtopic">
+                <h3>📊 2. Социальная стратификация</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Социальная стратификация</strong> — расслоение общества на страты
+                        (слои) по определённым критериям.<br><br>
+                        <strong>Критерии (основания) стратификации (по П. Сорокину):</strong><br>
+                        💰 <strong>Доход</strong> — размер денежных поступлений<br>
+                        🎓 <strong>Образование</strong> — уровень и престижность<br>
+                        ⚡ <strong>Власть</strong> — возможность влиять на других<br>
+                        🏆 <strong>Престиж</strong> — авторитет, уважение в обществе<br><br>
+                        <strong>Исторические типы стратификации:</strong><br>
+                        🏰 <strong>Рабство</strong> — деление на рабов и свободных<br>
+                        🎖️ <strong>Касты</strong> — закрытые группы (Индия), статус передаётся по рождению<br>
+                        🛡️ <strong>Сословия</strong> — Россия до 1917 г. (дворяне, духовенство, крестьяне)<br>
+                        💼 <strong>Классы</strong> — современное общество, мобильные группы<br><br>
+                        <strong>Классовая структура современного общества:</strong><br>
+                        👑 Высший класс (элита) → 💼 Средний класс → 👷 Низший класс
+                    </div>
+                </div>
+
+                <!-- Пирамида стратификации -->
+                <div style="background: #faf8ff; border-radius: 12px; padding: 20px; border: 1px solid #e0d0ff;">
+                    <h4 style="color:#8e2de2; text-align:center; margin-bottom:15px;">🏔️ Пирамида социальной стратификации</h4>
+                    <div class="pyramid-wrap" id="pyramidWrap">
+                        <div class="pyr-level" style="width:120px; height:50px; background:linear-gradient(135deg,#ffd700,#ff9800);" onclick="showPyrInfo('elite')">
+                            👑 Элита
+                        </div>
+                        <div class="pyr-level" style="width:200px; height:50px; background:linear-gradient(135deg,#8e2de2,#9c27b0);" onclick="showPyrInfo('upper')">
+                            🏛️ Высший класс
+                        </div>
+                        <div class="pyr-level" style="width:310px; height:55px; background:linear-gradient(135deg,#1976d2,#2196f3);" onclick="showPyrInfo('middle')">
+                            💼 Средний класс (основа общества)
+                        </div>
+                        <div class="pyr-level" style="width:430px; height:55px; background:linear-gradient(135deg,#43a047,#66bb6a);" onclick="showPyrInfo('working')">
+                            👷 Рабочий класс
+                        </div>
+                        <div class="pyr-level" style="width:550px; height:55px; background:linear-gradient(135deg,#f57f17,#ffa726);" onclick="showPyrInfo('lower')">
+                            🌾 Низший класс
+                        </div>
+                        <div class="pyr-level" style="width:650px; height:50px; background:linear-gradient(135deg,#757575,#9e9e9e);" onclick="showPyrInfo('marginal')">
+                            😔 Маргиналы и люмпены
+                        </div>
+                    </div>
+                    <div id="pyrInfo" style="background:white; border-radius:8px; padding:12px; border-left:4px solid #8e2de2; display:none; margin-top:10px; font-size:0.9em; line-height:1.6;"></div>
+                    <p style="text-align:center; font-size:0.82em; color:#888; margin-top:10px;">👆 Нажмите на уровень, чтобы узнать подробнее</p>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Тип стратификации</th>
+                        <th>Эпоха</th>
+                        <th>Мобильность</th>
+                        <th>Основание</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td>Рабство</td>
+                        <td>Древность</td>
+                        <td>Нет (закрытая)</td>
+                        <td>Происхождение, завоевание</td>
+                        <td>Древний Рим, Египет</td>
+                    </tr>
+                    <tr>
+                        <td>Касты</td>
+                        <td>Средневековье — н.в.</td>
+                        <td>Практически нет</td>
+                        <td>Рождение</td>
+                        <td>Индия</td>
+                    </tr>
+                    <tr>
+                        <td>Сословия</td>
+                        <td>Средневековье</td>
+                        <td>Ограниченная</td>
+                        <td>Рождение + заслуги</td>
+                        <td>Россия до 1917 г.</td>
+                    </tr>
+                    <tr>
+                        <td>Классы</td>
+                        <td>Новое время — н.в.</td>
+                        <td>Высокая (открытая)</td>
+                        <td>Доход, образование, власть</td>
+                        <td>Современные страны</td>
+                    </tr>
+                </table>
+
+                <div class="tip-box">
+                    <strong>Средний класс</strong> — опора стабильного общества. В развитых странах составляет 60–70% населения. Признаки: стабильный доход выше среднего, высшее образование, собственность, политическая активность.
+                </div>
+            </div>
+
+            <!-- СТАТУСЫ И РОЛИ -->
+            <div class="subtopic">
+                <h3>🎭 3. Социальные статусы и роли</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Социальный статус</strong> — положение человека в обществе.<br><br>
+                        <strong>Виды социального статуса:</strong><br>
+                        🎂 <strong>Предписанный (прирождённый)</strong> — дан от рождения, нельзя изменить:<br>
+                        &nbsp;&nbsp;&nbsp;пол, возраст, национальность, место рождения<br>
+                        🏆 <strong>Достигнутый (приобретённый)</strong> — получен в результате усилий:<br>
+                        &nbsp;&nbsp;&nbsp;профессия, образование, должность, семейное положение<br>
+                        ⭐ <strong>Главный (ключевой) статус</strong> — наиболее значимый для данного человека:<br>
+                        &nbsp;&nbsp;&nbsp;чаще всего определяется профессией или семейным положением<br><br>
+                        <strong>Социальная роль</strong> — ожидаемое поведение, соответствующее статусу.<br><br>
+                        <strong>Ролевой набор</strong> — совокупность ролей одного человека.<br>
+                        Пример: учитель (на работе) + отец (дома) + сын (у родителей) + гражданин (в обществе)<br><br>
+                        <strong>Ролевой конфликт</strong> — противоречие между разными ролями одного человека.<br>
+                        Пример: женщина разрывается между карьерой и материнством.<br><br>
+                        <strong>Ролевое напряжение</strong> — трудности при исполнении одной роли.
+                    </div>
+                </div>
+
+                <!-- Интерактивный блок статусов -->
+                <div class="status-game">
+                    <h4>🎮 Определи тип статуса!</h4>
+                    <p style="font-size:0.88em; color:#555; margin-bottom:12px;">
+                        Нажмите на характеристику и выберите: это <strong>предписанный</strong> или <strong>достигнутый</strong> статус?
+                    </p>
+                    <div id="statusQuiz"></div>
+                    <div class="status-answer" id="statusAnswerBox"></div>
+                </div>
+
+                <!-- Ролевой набор -->
+                <div class="roles-demo">
+                    <div class="role-card">
+                        <div class="role-icon">👩‍⚕️</div>
+                        <div class="role-person">Анна, 35 лет</div>
+                        <div class="role-statuses">Статусы: врач, мать, дочь, гражданка, жена</div>
+                        <div class="role-roles">
+                            🏥 Врач → лечит пациентов<br>
+                            👶 Мать → воспитывает ребёнка<br>
+                            🏠 Дочь → заботится о родителях<br>
+                            🗳️ Гражданка → участвует в выборах
+                        </div>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">👨‍🏫</div>
+                        <div class="role-person">Иван, 42 года</div>
+                        <div class="role-statuses">Статусы: учитель, отец, брат, спортсмен</div>
+                        <div class="role-roles">
+                            📚 Учитель → обучает детей<br>
+                            👦 Отец → воспитывает сына<br>
+                            🤝 Брат → поддерживает сестру<br>
+                            🏃 Спортсмен → участвует в соревн.
+                        </div>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">🧑‍🎓</div>
+                        <div class="role-person">Маша, 17 лет</div>
+                        <div class="role-statuses">Статусы: школьница, дочь, подруга, волонтёр</div>
+                        <div class="role-roles">
+                            📖 Школьница → учится, сдаёт ОГЭ<br>
+                            💝 Дочь → помогает родителям<br>
+                            👭 Подруга → поддерживает друзей<br>
+                            🌱 Волонтёр → помогает нуждающимся
+                        </div>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">👨‍💼</div>
+                        <div class="role-person">Пётр, 55 лет</div>
+                        <div class="role-statuses">Статусы: директор, муж, дед, депутат</div>
+                        <div class="role-roles">
+                            🏢 Директор → руководит фирмой<br>
+                            💍 Муж → партнёр в браке<br>
+                            👶 Дед → нянчит внуков<br>
+                            🗳️ Депутат → представляет граждан
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СОЦИАЛЬНАЯ МОБИЛЬНОСТЬ -->
+            <div class="subtopic">
+                <h3>🔄 4. Социальная мобильность</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Социальная мобильность</strong> (П. Сорокин) — перемещение людей
+                        между различными позициями в социальной иерархии.<br><br>
+                        <strong>Виды социальной мобильности:</strong><br><br>
+                        📐 <u>По направлению:</u><br>
+                        ⬆️ <strong>Вертикальная восходящая</strong> — повышение статуса (рядовой → офицер)<br>
+                        ⬇️ <strong>Вертикальная нисходящая</strong> — понижение статуса (директор → рядовой)<br>
+                        ↔️ <strong>Горизонтальная</strong> — смена без изменения статуса (учитель математики → учитель физики)<br><br>
+                        👤 <u>По субъекту:</u><br>
+                        🙋 <strong>Индивидуальная</strong> — перемещение отдельного человека<br>
+                        👥 <strong>Групповая</strong> — перемещение целой группы (революция меняет классовую структуру)<br><br>
+                        🔓 <u>По типу общества:</u><br>
+                        🔓 <strong>Открытое общество</strong> — высокая мобильность (демократии)<br>
+                        🔒 <strong>Закрытое общество</strong> — низкая мобильность (кастовое)<br><br>
+                        <strong>Каналы (лифты) социальной мобильности:</strong><br>
+                        🎓 Образование | 💼 Армия | ⛪ Церковь | 💍 Брак | 💰 Бизнес | 🏛️ Политика
+                    </div>
+                </div>
+
+                <div class="mobility-demo">
+                    <div class="mob-card mob-vert-up">
+                        <div class="mob-icon">⬆️</div>
+                        <div class="mob-title" style="color:#2e7d32;">Вертикальная восходящая</div>
+                        <div class="mob-desc">
+                            Повышение социального статуса<br><br>
+                            <em>Примеры:</em><br>
+                            • Рабочий стал инженером<br>
+                            • Студент окончил вуз и устроился на хорошую работу<br>
+                            • Предприниматель разбогател
+                        </div>
+                    </div>
+                    <div class="mob-card mob-vert-down">
+                        <div class="mob-icon">⬇️</div>
+                        <div class="mob-title" style="color:#b71c1c;">Вертикальная нисходящая</div>
+                        <div class="mob-desc">
+                            Понижение социального статуса<br><br>
+                            <em>Примеры:</em><br>
+                            • Директор разорился<br>
+                            • Чиновник был уволен<br>
+                            • Потеря работы и статуса
+                        </div>
+                    </div>
+                    <div class="mob-card mob-horiz">
+                        <div class="mob-icon">↔️</div>
+                        <div class="mob-title" style="color:#1976d2;">Горизонтальная</div>
+                        <div class="mob-desc">
+                            Смена без изменения уровня статуса<br><br>
+                            <em>Примеры:</em><br>
+                            • Переезд в другой город<br>
+                            • Смена профессии на равную<br>
+                            • Переход в другую компанию
+                        </div>
+                    </div>
+                    <div class="mob-card mob-group">
+                        <div class="mob-icon">👥</div>
+                        <div class="mob-title" style="color:#e65100;">Групповая</div>
+                        <div class="mob-desc">
+                            Перемещение целого социального слоя<br><br>
+                            <em>Примеры:</em><br>
+                            • Революция 1917 г. (рабочие и крестьяне пришли к власти)<br>
+                            • Повышение статуса IT-специалистов
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Каналы мобильности -->
+                <div style="background: #faf8ff; border-radius: 12px; padding: 20px; border: 1px solid #e0d0ff; margin: 15px 0;">
+                    <h4 style="color:#8e2de2; margin-bottom:12px;">🛗 Каналы (лифты) социальной мобильности</h4>
+                    <div class="channels-list">
+                        <div class="channel-item">🎓 Образование</div>
+                        <div class="channel-item">🪖 Армия</div>
+                        <div class="channel-item">⛪ Церковь</div>
+                        <div class="channel-item">💍 Брак</div>
+                        <div class="channel-item">💼 Предпринимательство</div>
+                        <div class="channel-item">🏛️ Политика</div>
+                        <div class="channel-item">🎨 Искусство, спорт</div>
+                        <div class="channel-item">🔬 Наука</div>
+                    </div>
+                </div>
+
+                <!-- Интерактивный социальный лифт -->
+                <div class="lift-game">
+                    <h4>🛗 Социальный лифт — интерактив</h4>
+                    <p style="font-size:0.85em; color:#555; margin-bottom:15px;">
+                        Управляй социальным лифтом и посмотри, как меняется статус
+                    </p>
+                    <div class="lift-building">
+                        <div class="lift-floor floor-top" id="floorTop">
+                            <span class="floor-label">👑 Высший класс (элита)</span>
+                            <span class="lift-person" id="person1" style="display:none;">🧑</span>
+                        </div>
+                        <div class="lift-floor floor-mid" id="floorMid">
+                            <span class="floor-label">💼 Средний класс</span>
+                            <span class="lift-person" id="person2" style="display:none;">🧑</span>
+                        </div>
+                        <div class="lift-floor floor-bottom" id="floorBot">
+                            <span class="floor-label">👷 Низший класс</span>
+                            <span class="lift-person" id="person3">🧑</span>
+                        </div>
+                    </div>
+                    <div class="lift-controls">
+                        <button class="lift-btn" style="background:#4caf50;" onclick="moveLift('up')">⬆️ Повысить статус</button>
+                        <button class="lift-btn" style="background:#f44336;" onclick="moveLift('down')">⬇️ Понизить статус</button>
+                        <button class="lift-btn" style="background:#9e9e9e;" onclick="resetLift()">🔄 Сброс</button>
+                    </div>
+                    <div class="lift-msg" id="liftMsg">Текущий статус: 👷 Низший класс</div>
+                </div>
+            </div>
+
+            <!-- СОЦИАЛЬНЫЕ НОРМЫ И КОНТРОЛЬ -->
+            <div class="subtopic">
+                <h3>⚖️ 5. Социальные нормы и социальный контроль</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Социальные нормы</strong> — правила поведения, регулирующие отношения
+                        между людьми в обществе.<br><br>
+                        <strong>Виды социальных норм:</strong><br>
+                        📜 <strong>Правовые</strong> — закреплены в законах, охраняются государством<br>
+                        ⚖️ <strong>Моральные</strong> — основаны на понятиях добра и зла<br>
+                        🕌 <strong>Религиозные</strong> — установлены религиозными организациями<br>
+                        🤝 <strong>Обычаи и традиции</strong> — исторически сложившиеся правила<br>
+                        💼 <strong>Корпоративные</strong> — нормы организаций (устав, кодекс)<br>
+                        🎩 <strong>Этикет</strong> — правила поведения в обществе<br><br>
+                        <strong>Социальный контроль</strong> — механизм поддержания порядка.<br>
+                        Включает: <em>социальные нормы</em> + <em>санкции</em><br><br>
+                        <strong>Санкции</strong> — реакция общества на поведение человека:<br>
+                        ✅ <strong>Позитивные</strong> — поощрение (награда, похвала, премия)<br>
+                        ❌ <strong>Негативные</strong> — наказание (штраф, осуждение, тюрьма)<br>
+                        🎭 <strong>Формальные</strong> — официально установленные (закон)<br>
+                        💬 <strong>Неформальные</strong> — от общества (одобрение, бойкот)<br><br>
+                        <strong>Девиантное поведение</strong> — отклонение от социальных норм:<br>
+                        (+) Позитивное: гений, герой, первооткрыватель<br>
+                        (−) Негативное: преступление, наркомания, хулиганство
+                    </div>
+                </div>
+
+                <div class="norms-grid">
+                    <div class="norm-card" style="background:#fff3e0; border-color:#ff9800;">
+                        <div class="norm-icon">📜</div>
+                        <div class="norm-title" style="color:#e65100;">Правовые нормы</div>
+                        <div class="norm-desc">Закреплены в законах. Нарушение → юридическая ответственность.<br><em>Пример: нельзя воровать</em></div>
+                    </div>
+                    <div class="norm-card" style="background:#fce4ec; border-color:#e91e63;">
+                        <div class="norm-icon">❤️</div>
+                        <div class="norm-title" style="color:#880e4f;">Моральные нормы</div>
+                        <div class="norm-desc">В сознании людей. Нарушение → осуждение общества.<br><em>Пример: помогай слабым</em></div>
+                    </div>
+                    <div class="norm-card" style="background:#e8eaf6; border-color:#3f51b5;">
+                        <div class="norm-icon">🕌</div>
+                        <div class="norm-title" style="color:#1a237e;">Религиозные нормы</div>
+                        <div class="norm-desc">Установлены религией. Нарушение → грех, отлучение.<br><em>Пример: не убий</em></div>
+                    </div>
+                    <div class="norm-card" style="background:#e8f5e9; border-color:#4caf50;">
+                        <div class="norm-icon">🤝</div>
+                        <div class="norm-title" style="color:#1b5e20;">Обычаи и традиции</div>
+                        <div class="norm-desc">Исторически сложились. Нарушение → осуждение группы.<br><em>Пример: свадебные обряды</em></div>
+                    </div>
+                    <div class="norm-card" style="background:#e3f2fd; border-color:#2196f3;">
+                        <div class="norm-icon">🎩</div>
+                        <div class="norm-title" style="color:#0d47a1;">Этикет</div>
+                        <div class="norm-desc">Правила вежливости. Нарушение → неловкость, осуждение.<br><em>Пример: не перебивай</em></div>
+                    </div>
+                    <div class="norm-card" style="background:#f3e5f5; border-color:#9c27b0;">
+                        <div class="norm-icon">💼</div>
+                        <div class="norm-title" style="color:#4a148c;">Корпоративные нормы</div>
+                        <div class="norm-desc">Нормы организации. Нарушение → дисциплинарное взыскание.<br><em>Пример: устав школы</em></div>
+                    </div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Тип санкции</th>
+                        <th>Позитивные (+)</th>
+                        <th>Негативные (−)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Формальные</strong><br>(официальные)</td>
+                        <td>Государственная награда, премия, грамота, повышение по службе</td>
+                        <td>Штраф, арест, увольнение, лишение прав, тюремное заключение</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Неформальные</strong><br>(общественные)</td>
+                        <td>Похвала, аплодисменты, уважение, народная слава, лайки</td>
+                        <td>Осуждение, бойкот, игнорирование, насмешки, сплетни</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- СОЦИАЛИЗАЦИЯ -->
+            <div class="subtopic">
+                <h3>🌱 6. Социализация личности</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Социализация</strong> — процесс усвоения человеком норм, ценностей,
+                        образцов поведения, необходимых для жизни в обществе.<br><br>
+                        <strong>Агенты социализации</strong> — те, кто оказывает влияние на социализацию:<br>
+                        <u>Первичные (личный контакт):</u><br>
+                        👨‍👩‍👧 Семья | 👫 Друзья | 🏫 Школа | 🏘️ Соседи<br><br>
+                        <u>Вторичные (формальные организации):</u><br>
+                        🏛️ Государство | 📺 СМИ | ⛪ Церковь | 💼 Работодатели<br><br>
+                        <strong>Этапы социализации:</strong><br>
+                        🍼 <strong>Первичная</strong> — детство и юность (семья, школа)<br>
+                        💼 <strong>Вторичная</strong> — зрелость (работа, армия, брак)<br>
+                        🔄 <strong>Ресоциализация</strong> — освоение новых норм взамен старых<br><br>
+                        <strong>Десоциализация</strong> — утрата усвоенных норм и ценностей<br>
+                        (например, при попадании в тюрьму или при маргинализации)
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗАДАНИЯ -->
+            <div class="tasks">
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 1. Определите вид статуса (предписанный или достигнутый) в каждом случае:<br>
+                        а) Николай — русский по национальности;<br>
+                        б) Алина окончила университет и стала врачом;<br>
+                        в) Сергей — мужчина;<br>
+                        г) Татьяна вышла замуж и стала женой;<br>
+                        д) Дмитрий родился в семье дворян (в XIX веке)
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>а) Русский</strong> → <span style="color:#8e2de2"><strong>Предписанный</strong></span>
+                        (национальность дана от рождения, нельзя изменить)<br><br>
+                        <strong>б) Врач</strong> → <span style="color:#11998e"><strong>Достигнутый</strong></span>
+                        (получен в результате обучения и собственных усилий)<br><br>
+                        <strong>в) Мужчина</strong> → <span style="color:#8e2de2"><strong>Предписанный</strong></span>
+                        (пол определяется от рождения, биологически задан)<br><br>
+                        <strong>г) Жена</strong> → <span style="color:#11998e"><strong>Достигнутый</strong></span>
+                        (семейное положение — результат сознательного выбора и действий)<br><br>
+                        <strong>д) Дворянин</strong> → <span style="color:#8e2de2"><strong>Предписанный</strong></span>
+                        (в сословном обществе статус передавался по рождению, по происхождению)
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 2. Определите вид социальной мобильности:<br>
+                        а) Учитель истории перешёл работать учителем географии в ту же школу;<br>
+                        б) Рядовой солдат дослужился до звания полковника;<br>
+                        в) Известный актёр разорился и потерял всё состояние;<br>
+                        г) Вся группа рабочих стала акционерами предприятия после приватизации.
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>а) Учитель истории → учитель географии</strong><br>
+                        → <span style="color:#1976d2"><strong>Горизонтальная мобильность</strong></span>
+                        (смена без повышения/понижения статуса, должность та же — учитель)<br><br>
+                        <strong>б) Рядовой → полковник</strong><br>
+                        → <span style="color:#2e7d32"><strong>Вертикальная восходящая (индивидуальная)</strong></span>
+                        (повышение статуса через армейский «лифт»)<br><br>
+                        <strong>в) Актёр разорился</strong><br>
+                        → <span style="color:#b71c1c"><strong>Вертикальная нисходящая (индивидуальная)</strong></span>
+                        (понижение статуса, потеря материального положения)<br><br>
+                        <strong>г) Рабочие стали акционерами</strong><br>
+                        → <span style="color:#e65100"><strong>Вертикальная восходящая групповая</strong></span>
+                        (целая группа повысила свой социальный и экономический статус)
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 3. Прочитайте ситуацию и ответьте на вопросы.<br>
+                        «Марина — 30-летняя женщина. Она работает менеджером в крупной компании.
+                        Дома она — заботливая мать двух детей и любящая жена. По выходным она волонтёрит в приюте для животных.
+                        Недавно Марина получила предложение занять должность директора, но тогда ей придётся работать по 12 часов,
+                        что скажется на времени с детьми.»<br><br>
+                        а) Перечислите все статусы Марины.<br>
+                        б) Какие роли соответствуют каждому статусу?<br>
+                        в) Какой ролевой конфликт описан в тексте?
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>а) Статусы Марины:</strong><br>
+                        Предписанные: женщина, 30 лет<br>
+                        Достигнутые: менеджер, мать, жена, волонтёр (потенциально — директор)<br><br>
+                        <strong>б) Ролевой набор:</strong><br>
+                        👔 Менеджер → выполняет рабочие задачи, управляет проектами<br>
+                        👶 Мать → воспитывает детей, проводит с ними время<br>
+                        💍 Жена → поддерживает отношения с мужем<br>
+                        🐾 Волонтёр → помогает животным в приюте<br><br>
+                        <strong>в) Ролевой конфликт:</strong><br>
+                        Марина стоит перед выбором между ролью <em>директора</em> (карьера, 12-часовой рабочий день)
+                        и ролью <em>матери</em> (время с детьми). Это классический ролевой конфликт
+                        между профессиональными и семейными обязанностями.
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 4 (ЕГЭ-формат). Установите соответствие между примером и видом санкции:<br>
+                        1) Студенту вручили грамоту «Лучший ученик года»<br>
+                        2) Нарушителя оштрафовали за превышение скорости<br>
+                        3) Одноклассники перестали общаться с грубияном<br>
+                        4) Сотруднику выплатили квартальную премию<br>
+                        5) На человека косо смотрят за неопрятный вид<br><br>
+                        А) Формальная позитивная<br>
+                        Б) Формальная негативная<br>
+                        В) Неформальная позитивная<br>
+                        Г) Неформальная негативная
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>1) Грамота «Лучший ученик»</strong> → <strong>А) Формальная позитивная</strong>
+                        (официальное поощрение от организации)<br><br>
+                        <strong>2) Штраф за превышение скорости</strong> → <strong>Б) Формальная негативная</strong>
+                        (официальное наказание, установленное законом)<br><br>
+                        <strong>3) Бойкот грубияна</strong> → <strong>Г) Неформальная негативная</strong>
+                        (осуждение со стороны группы, не закреплённое официально)<br><br>
+                        <strong>4) Квартальная премия</strong> → <strong>А) Формальная позитивная</strong>
+                        (официальное поощрение работодателя)<br><br>
+                        <strong>5) Косые взгляды</strong> → <strong>Г) Неформальная негативная</strong>
+                        (неофициальное осуждение обществом)
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 5. Приведите примеры каналов социальной мобильности из реальной жизни или истории. Заполните таблицу (3–4 примера).
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <table style="margin:0;">
+                            <tr><th>Канал мобильности</th><th>Пример</th><th>Вид мобильности</th></tr>
+                            <tr>
+                                <td>🎓 Образование</td>
+                                <td>Сын рабочего окончил МГУ, стал учёным</td>
+                                <td>Вертикальная восходящая</td>
+                            </tr>
+                            <tr>
+                                <td>🪖 Армия</td>
+                                <td>Михаил Кутузов — сын дворянина, дослужился до фельдмаршала</td>
+                                <td>Вертикальная восходящая</td>
+                            </tr>
+                            <tr>
+                                <td>💍 Брак</td>
+                                <td>Золушка (сказка): девушка из бедной семьи вышла замуж за принца</td>
+                                <td>Вертикальная восходящая</td>
+                            </tr>
+                            <tr>
+                                <td>💼 Предпринимательство</td>
+                                <td>Стив Джобс начал бизнес в гараже, стал миллиардером</td>
+                                <td>Вертикальная восходящая</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="videos">
+                <a class="video-link" href="https://www.youtube.com/watch?v=4eVvFsT2wNs" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Социальная стратификация и мобильность — ЕГЭ/ОГЭ</div>
+                        <div class="desc">Умскул | Полный разбор темы с примерами и схемами</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=Y8sQyYJ4KNQ" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Социальные статусы и роли — обществознание</div>
+                        <div class="desc">ЕГЭ Лаба | Предписанный и достигнутый статус, ролевой конфликт</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=Ll5QQTAZM8E" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Социальные нормы и социальный контроль</div>
+                        <div class="desc">Обществознание 8-9 класс | Санкции, девиантное поведение</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=K2qLzaBHnFI" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Семья как социальный институт и малая группа</div>
+                        <div class="desc">Подготовка к ОГЭ | Функции семьи, виды, брак</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=3HHuBjfk97I" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Социализация личности — агенты и этапы</div>
+                        <div class="desc">Обществознание | Первичная, вторичная, ресоциализация</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ТЕСТ -->
+            <div class="test-section">
+                <h3 style="color:#0d47a1; margin-bottom:15px;">📋 Тест по теме «Социальная сфера» (12 вопросов)</h3>
+
+                <div class="question-block">
+                    <p>1. Что такое социальная стратификация?</p>
+                    <div class="options" id="q1">
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> А) Объединение людей по интересам</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Б) Расслоение общества на группы по критериям неравенства</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> В) Перемещение людей между группами</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Г) Система социальных норм</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>2. Национальность человека — это пример:</p>
+                    <div class="options" id="q2">
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> А) Достигнутого статуса</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Б) Социальной роли</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> В) Предписанного статуса</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Г) Социальной нормы</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>3. Рядовой получил звание лейтенанта — это пример:</p>
+                    <div class="options" id="q3">
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> А) Горизонтальной мобильности</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Б) Нисходящей вертикальной мобильности</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> В) Восходящей вертикальной мобильности</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Г) Групповой мобильности</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>4. Что из перечисленного является каналом социальной мобильности?</p>
+                    <div class="options" id="q4">
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> А) Девиантное поведение</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Б) Социальный контроль</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> В) Получение высшего образования</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Г) Социальная норма</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>5. Совокупность ролей, соответствующих одному статусу, называется:</p>
+                    <div class="options" id="q5">
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> А) Ролевым конфликтом</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Б) Ролевым набором</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> В) Социальной структурой</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Г) Социальным контролем</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>6. Штраф за нарушение ПДД — это пример какой санкции?</p>
+                    <div class="options" id="q6">
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> А) Неформальной позитивной</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Б) Формальной позитивной</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> В) Неформальной негативной</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Г) Формальной негативной</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>7. В каком типе стратификации мобильность практически отсутствует?</p>
+                    <div class="options" id="q7">
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> А) Классовая система</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Б) Сословная система</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> В) Кастовая система</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Г) Смешанная система</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>8. Учитель математики перешёл работать учителем физики. Это пример:</p>
+                    <div class="options" id="q8">
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> А) Восходящей мобильности</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Б) Нисходящей мобильности</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> В) Горизонтальной мобильности</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Г) Групповой мобильности</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>9. Какую функцию семьи выражает фраза «В семье родился третий ребёнок»?</p>
+                    <div class="options" id="q9">
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> А) Экономическую</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Б) Репродуктивную</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> В) Воспитательную</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Г) Защитную</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>10. Девиантное поведение — это всегда:</p>
+                    <div class="options" id="q10">
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> А) Преступление</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Б) Отклонение от социальных норм</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> В) Аморальный поступок</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Г) Нарушение закона</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>11. К первичным агентам социализации относится:</p>
+                    <div class="options" id="q11">
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> А) Государство</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> Б) СМИ</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> В) Семья</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> Г) Церковь</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>12. Критерии социальной стратификации по П. Сорокину — это:</p>
+                    <div class="options" id="q12">
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> А) Рост, вес, возраст</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> Б) Доход, власть, образование, престиж</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> В) Национальность, пол, гражданство</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> Г) Место жительства, семейное положение</label>
+                    </div>
+                </div>
+
+                <button class="check-btn" onclick="checkTest()">✅ Проверить ответы</button>
+                <div class="result-box" id="result"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div style="text-align:center; padding:20px; color:#666; font-size:0.9em;">
+        📚 Часть 3 из 4 | Следующая тема: <strong>⚖️ Право</strong>
+    </div>
+
+</div>
+
+<script>
+    // ========== ТЕСТ ==========
+    const answers = {
+        q1:'Б', q2:'В', q3:'В', q4:'В', q5:'Б',
+        q6:'Г', q7:'В', q8:'В', q9:'Б', q10:'Б',
+        q11:'В', q12:'Б'
+    };
+    const selected = {};
+
+    function selectOption(label, qId) {
+        document.getElementById(qId).querySelectorAll('label')
+            .forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+        selected[qId] = label.textContent.trim().charAt(0);
+    }
+
+    function toggleAnswer(btn) {
+        const ans = btn.nextElementSibling;
+        if (ans.classList.contains('show')) {
+            ans.classList.remove('show');
+            btn.textContent = 'Показать ответ';
+        } else {
+            ans.classList.add('show');
+            btn.textContent = 'Скрыть ответ';
+        }
+    }
+
+    function checkTest() {
+        let score = 0;
+        const total = Object.keys(answers).length;
+        Object.keys(answers).forEach(qId => {
+            const container = document.getElementById(qId);
+            if (!container) return;
+            container.querySelectorAll('label').forEach(label => {
+                label.classList.remove('correct','wrong','selected');
+                if (label.textContent.trim().charAt(0) === answers[qId])
+                    label.classList.add('correct');
+            });
+            if (selected[qId]) {
+                if (selected[qId] === answers[qId]) {
+                    score++;
+                } else {
+                    container.querySelectorAll('label').forEach(label => {
+                        if (label.textContent.trim().charAt(0) === selected[qId])
+                            label.classList.add('wrong');
+                    });
+                }
+            }
+        });
+        const box = document.getElementById('result');
+        const pct = Math.round(score / total * 100);
+        box.classList.add('show');
+        if (pct >= 80) {
+            box.className = 'result-box show good';
+            box.innerHTML = `🏆 Отлично! ${score}/${total} (${pct}%) — Вы отлично знаете социальную сферу!`;
+        } else if (pct >= 60) {
+            box.className = 'result-box show mid';
+            box.innerHTML = `📖 Неплохо! ${score}/${total} (${pct}%) — Повторите отмеченные темы.`;
+        } else {
+            box.className = 'result-box show bad';
+            box.innerHTML = `📚 Нужно повторить! ${score}/${total} (${pct}%) — Перечитайте теорию.`;
+        }
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ========== АККОРДЕОН ==========
+    function toggleAcc(header) {
+        const body = header.nextElementSibling;
+        const isOpen = body.classList.contains('show');
+        document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('show'));
+        document.querySelectorAll('.acc-header').forEach(h => h.classList.remove('open'));
+        if (!isOpen) {
+            body.classList.add('show');
+            header.classList.add('open');
+        }
+    }
+
+    // ========== ПИРАМИДА ==========
+    const pyrData = {
+        elite: {
+            title: '👑 Элита',
+            text: `Самая узкая, самая привилегированная группа общества. Политическая, 
+            экономическая, культурная элита. Контролирует ресурсы страны. 
+            Составляет менее 1% населения. Примеры: крупные предприниматели, 
+            высшие чиновники, политики федерального уровня.`
+        },
+        upper: {
+            title: '🏛️ Высший класс',
+            text: `Богатые люди с высоким доходом, влиянием и престижем. 
+            Крупные предприниматели, топ-менеджеры, известные деятели культуры. 
+            Составляет около 5–10% населения.`
+        },
+        middle: {
+            title: '💼 Средний класс',
+            text: `Основа стабильного общества. Образованные специалисты с 
+            устойчивым доходом, собственностью. Врачи, учителя, менеджеры, 
+            предприниматели малого бизнеса. В развитых странах — 60–70% населения. 
+            Именно средний класс обеспечивает экономический рост и политическую стабильность.`
+        },
+        working: {
+            title: '👷 Рабочий класс',
+            text: `Работники физического труда, квалифицированные рабочие. 
+            Стабильный, но невысокий доход. Заводские рабочие, строители, водители. 
+            Составляет значительную часть населения промышленных стран.`
+        },
+        lower: {
+            title: '🌾 Низший класс',
+            text: `Низкооплачиваемые работники, часто без постоянной занятости. 
+            Неквалифицированный труд. Бедность, ограниченный доступ к образованию 
+            и медицине. Уборщики, подсобные рабочие, мигранты.`
+        },
+        marginal: {
+            title: '😔 Маргиналы и люмпены',
+            text: `<strong>Маргиналы</strong> — люди, оказавшиеся на «краю» социальных групп, 
+            утратившие прежний статус (мигранты, разорившиеся предприниматели).<br>
+            <strong>Люмпены</strong> — деклассированные элементы: бродяги, 
+            бомжи, хронически безработные, без постоянного дохода и социальных связей.`
+        }
+    };
+
+    function showPyrInfo(key) {
+        const box = document.getElementById('pyrInfo');
+        const d = pyrData[key];
+        box.style.display = 'block';
+        box.innerHTML = `<strong style="color:#8e2de2;">${d.title}</strong><br><br>${d.text}`;
+    }
+
+    // ========== СТАТУС КВИЗ ==========
+    const statusItems = [
+        { text: '🇷🇺 Гражданство России', type: 'predp', reason: 'Гражданство по рождению — предписанный статус' },
+        { text: '👨‍⚕️ Профессия «врач»', type: 'preds', reason: 'Профессия достигается через учёбу и труд' },
+        { text: '♂️ Пол мужской', type: 'predp', reason: 'Биологический пол дан от рождения' },
+        { text: '🎓 Учёная степень', type: 'preds', reason: 'Учёная степень — результат многолетнего труда' },
+        { text: '👴 Возраст', type: 'predp', reason: 'Возраст меняется независимо от нашей воли' },
+        { text: '💍 Семейное положение', type: 'preds', reason: 'Брак — сознательный выбор человека' },
+        { text: '🌍 Место рождения', type: 'predp', reason: 'Место рождения не выбирают — предписанный' },
+        { text: '🏆 Звание «чемпион»', type: 'preds', reason: 'Спортивный титул достигается тренировками' }
+    ];
+
+    let currentStatusIndex = 0;
+
+    function renderStatusQuiz() {
+        const container = document.getElementById('statusQuiz');
+        if (currentStatusIndex >= statusItems.length) {
+            container.innerHTML = `<div style="text-align:center; padding:15px; color:#8e2de2; font-weight:bold;">
+                🎉 Все вопросы пройдены! Вы молодец!
+                <br><button onclick="resetStatusQuiz()" style="margin-top:10px; padding:8px 20px; background:#8e2de2; color:white; border:none; border-radius:20px; cursor:pointer;">🔄 Начать заново</button>
+            </div>`;
+            return;
+        }
+        const item = statusItems[currentStatusIndex];
+        container.innerHTML = `
+            <div style="background:white; border-radius:10px; padding:18px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+                <p style="font-weight:bold; font-size:1.05em; margin-bottom:15px; color:#333;">
+                    Вопрос ${currentStatusIndex + 1} из ${statusItems.length}: <br>
+                    <span style="color:#8e2de2; font-size:1.1em;">${item.text}</span>
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button onclick="answerStatus('predp')" 
+                        style="flex:1; padding:12px; background:#f3e5f5; border:2px solid #8e2de2; border-radius:10px; cursor:pointer; font-weight:bold; color:#8e2de2; font-size:0.95em; transition:all 0.2s;"
+                        onmouseover="this.style.background='#8e2de2';this.style.color='white'"
+                        onmouseout="this.style.background='#f3e5f5';this.style.color='#8e2de2'">
+                        🎂 Предписанный
+                    </button>
+                    <button onclick="answerStatus('preds')" 
+                        style="flex:1; padding:12px; background:#e8f5e9; border:2px solid #43a047; border-radius:10px; cursor:pointer; font-weight:bold; color:#43a047; font-size:0.95em; transition:all 0.2s;"
+                        onmouseover="this.style.background='#43a047';this.style.color='white'"
+                        onmouseout="this.style.background='#e8f5e9';this.style.color='#43a047'">
+                        🏆 Достигнутый
+                    </button>
+                </div>
+            </div>
+        `;
+        document.getElementById('statusAnswerBox').classList.remove('show');
+    }
+
+    function answerStatus(answer) {
+        const item = statusItems[currentStatusIndex];
+        const answerBox = document.getElementById('statusAnswerBox');
+        answerBox.classList.add('show');
+        if (answer === item.type) {
+            answerBox.style.borderColor = '#43a047';
+            answerBox.innerHTML = `✅ <strong style="color:#2e7d32;">Правильно!</strong> ${item.reason}`;
+        } else {
+            const correct = item.type === 'predp' ? 'Предписанный 🎂' : 'Достигнутый 🏆';
+            answerBox.style.borderColor = '#f44336';
+            answerBox.innerHTML = `❌ <strong style="color:#b71c1c;">Неверно.</strong> Правильный ответ: <strong>${correct}</strong>. ${item.reason}`;
+        }
+        currentStatusIndex++;
+        setTimeout(() => { renderStatusQuiz(); }, 2000);
+    }
+
+    function resetStatusQuiz() {
+        currentStatusIndex = 0;
+        renderStatusQuiz();
+        document.getElementById('statusAnswerBox').classList.remove('show');
+    }
+
+    // ========== СОЦИАЛЬНЫЙ ЛИФТ ==========
+    let liftLevel = 0; // 0=низший, 1=средний, 2=высший
+
+    const liftMessages = [
+        '📍 Текущий статус: 👷 Низший класс',
+        '📍 Текущий статус: 💼 Средний класс — использован канал мобильности!',
+        '📍 Текущий статус: 👑 Высший класс — максимальный уровень!'
+    ];
+
+    const liftUpMessages = [
+        '⬆️ Восходящая мобильность! Получил образование → стал специалистом!',
+        '⬆️ Ещё выше! Открыл бизнес → попал в высший класс!'
+    ];
+
+    const liftDownMessages = [
+        '⬇️ Нисходящая мобильность! Потерял бизнес → вернулся в средний класс.',
+        '⬇️ Потерял работу → вернулся в низший класс.'
+    ];
+
+    function updateLiftUI() {
+        document.getElementById('person1').style.display = liftLevel === 2 ? 'inline' : 'none';
+        document.getElementById('person2').style.display = liftLevel === 1 ? 'inline' : 'none';
+        document.getElementById('person3').style.display = liftLevel === 0 ? 'inline' : 'none';
+        document.getElementById('liftMsg').textContent = liftMessages[liftLevel];
+    }
+
+    function moveLift(dir) {
+        const msg = document.getElementById('liftMsg');
+        if (dir === 'up') {
+            if (liftLevel < 2) {
+                msg.textContent = liftUpMessages[liftLevel];
+                liftLevel++;
+                setTimeout(updateLiftUI, 600);
+            } else {
+                msg.textContent = '⭐ Вы уже на вершине! Высший класс достигнут.';
+            }
+        } else {
+            if (liftLevel > 0) {
+                liftLevel--;
+                msg.textContent = liftDownMessages[liftLevel];
+                updateLiftUI();
+            } else {
+                msg.textContent = '⚠️ Дальше некуда. Минимальный статус.';
+            }
+        }
+    }
+
+    function resetLift() {
+        liftLevel = 0;
+        updateLiftUI();
+    }
+
+    // ========== ИНИЦИАЛИЗАЦИЯ ==========
+    window.onload = function () {
+        renderStatusQuiz();
+        updateLiftUI();
+    };
+</script>
+
+</body>
+</html>

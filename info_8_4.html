@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информатика - Электронные таблицы</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0a0a0f; color: #e0e0e0; }
+
+        .header {
+            background: linear-gradient(135deg, #0a0f1a, #0d1a2e, #0a1a2e);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #1e88e5;
+        }
+        .header h1 { font-size: 2.5em; color: #42a5f5; text-shadow: 0 0 20px #1e88e5; }
+        .header p { color: #90caf9; margin-top: 10px; font-size: 1.1em; }
+
+        .nav {
+            background: #0d1117;
+            padding: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 2px solid #1a2a3a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav a {
+            background: #1a2a3a;
+            color: #42a5f5;
+            padding: 7px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.82em;
+            transition: all 0.3s;
+            border: 1px solid #1e88e533;
+        }
+        .nav a:hover { background: #1e88e5; color: #fff; }
+
+        .container { max-width: 1150px; margin: 0 auto; padding: 30px 20px; }
+
+        .section {
+            background: #0d1117;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #1a2a3a;
+            box-shadow: 0 4px 20px rgba(30,136,229,0.08);
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #42a5f5;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a2a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* БЛОКИ */
+        .notebook {
+            background: linear-gradient(135deg, #1a1a0a, #2b2b0d);
+            border: 2px solid #ffeb3b;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .notebook::before {
+            content: '📓 В ТЕТРАДЬ';
+            position: absolute;
+            top: -12px; left: 20px;
+            background: #ffeb3b; color: #000;
+            padding: 2px 12px; border-radius: 10px;
+            font-size: 0.8em; font-weight: bold;
+        }
+        .notebook h3 { color: #fff176; margin-bottom: 15px; }
+        .notebook p, .notebook li { color: #fffde7; line-height: 1.9; }
+        .notebook ul, .notebook ol { padding-left: 25px; margin-top: 8px; }
+        .notebook strong { color: #ffee58; }
+
+        .practice {
+            background: #080d1a;
+            border: 2px solid #42a5f5;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .practice::before {
+            content: '✏️ РЕШАЕМ С ОБЪЯСНЕНИЕМ';
+            position: absolute;
+            top: -12px; left: 20px;
+            background: #42a5f5; color: #000;
+            padding: 2px 12px; border-radius: 10px;
+            font-size: 0.8em; font-weight: bold;
+        }
+
+        .video-block {
+            background: #1a0808;
+            border: 2px solid #ff5252;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .video-block::before {
+            content: '🎬 ВИДЕО';
+            position: absolute;
+            top: -12px; left: 20px;
+            background: #ff5252; color: #fff;
+            padding: 2px 12px; border-radius: 10px;
+            font-size: 0.8em; font-weight: bold;
+        }
+        .video-link {
+            display: flex; align-items: center; gap: 15px;
+            background: #2b1515; border-radius: 8px; padding: 14px;
+            margin: 8px 0; text-decoration: none; transition: all 0.3s;
+            border: 1px solid #ff525233;
+        }
+        .video-link:hover { background: #3d1a1a; border-color: #ff5252; transform: translateX(5px); }
+        .video-thumb { font-size: 2em; }
+        .video-title { color: #ff8a80; font-weight: bold; }
+        .video-desc  { color: #ffcdd2; font-size: 0.85em; margin-top: 4px; }
+
+        /* ЭЛЕКТРОННАЯ ТАБЛИЦА */
+        .spreadsheet-wrap { overflow-x: auto; margin: 15px 0; }
+        .spreadsheet {
+            border-collapse: collapse;
+            font-size: 0.88em;
+            font-family: 'Segoe UI', sans-serif;
+            min-width: 500px;
+        }
+        .spreadsheet .col-header {
+            background: #1e3a5f;
+            color: #90caf9;
+            padding: 6px 14px;
+            border: 1px solid #1e88e533;
+            text-align: center;
+            font-weight: bold;
+            min-width: 80px;
+        }
+        .spreadsheet .row-header {
+            background: #1e3a5f;
+            color: #90caf9;
+            padding: 6px 10px;
+            border: 1px solid #1e88e533;
+            text-align: center;
+            font-weight: bold;
+            min-width: 36px;
+        }
+        .spreadsheet td {
+            border: 1px solid #1a2a3a;
+            padding: 6px 12px;
+            min-width: 80px;
+            background: #0d1117;
+            color: #e0e0e0;
+            text-align: right;
+        }
+        .spreadsheet td.text-cell { text-align: left; }
+        .spreadsheet td.formula-cell {
+            color: #42a5f5;
+            font-family: monospace;
+            font-size: 0.9em;
+            text-align: left;
+        }
+        .spreadsheet td.result-cell {
+            background: #0d1a2e;
+            color: #00ff88;
+            font-weight: bold;
+        }
+        .spreadsheet td.header-row {
+            background: #0d2040;
+            color: #90caf9;
+            font-weight: bold;
+            text-align: center;
+        }
+        .spreadsheet td.selected {
+            background: #1e3a5f;
+            outline: 2px solid #42a5f5;
+        }
+        .spreadsheet td.highlight-yellow { background: #1a1a00; color: #ffeb3b; font-weight: bold; }
+        .spreadsheet td.highlight-green  { background: #001a00; color: #00ff88; font-weight: bold; }
+        .spreadsheet td.highlight-red    { background: #1a0000; color: #ff5252; font-weight: bold; }
+        .spreadsheet td.highlight-purple { background: #100018; color: #ce93d8; font-weight: bold; }
+        .spreadsheet td.sum-row {
+            background: #0d2040;
+            color: #42a5f5;
+            font-weight: bold;
+        }
+
+        /* ФОРМУЛА-БАР */
+        .formula-bar {
+            background: #0d1a2e;
+            border: 1px solid #1e88e5;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: monospace;
+        }
+        .formula-bar .cell-ref {
+            background: #1e3a5f;
+            color: #90caf9;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            min-width: 50px;
+            text-align: center;
+        }
+        .formula-bar .fx { color: #ff9800; font-style: italic; font-size: 0.9em; }
+        .formula-bar .formula-text { color: #42a5f5; font-size: 0.95em; flex: 1; }
+
+        /* ИНФО */
+        .info-box {
+            background: #080d1a;
+            border-left: 4px solid #42a5f5;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 12px 0;
+            color: #90caf9;
+            line-height: 1.7;
+        }
+        .warn-box {
+            background: #1a0f00;
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 12px 0;
+            color: #ffe0b2;
+            line-height: 1.7;
+        }
+        .step-box {
+            background: #080d1a;
+            border-left: 4px solid #42a5f5;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .step-num { color: #42a5f5; font-weight: bold; margin-bottom: 8px; font-size: 1.05em; }
+
+        .formula-ref {
+            background: #080d1a;
+            border: 1px solid #1e88e544;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin: 8px 0;
+            font-family: monospace;
+            color: #42a5f5;
+            font-size: 1.05em;
+        }
+
+        /* ТАБЛИЦА */
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.92em;
+        }
+        .table-custom th {
+            background: #1e3a5f;
+            color: #42a5f5;
+            padding: 10px 14px;
+            border: 1px solid #1e88e533;
+            text-align: left;
+        }
+        .table-custom td {
+            padding: 9px 14px;
+            border: 1px solid #1a2a3a;
+            color: #c0c0c0;
+            vertical-align: top;
+        }
+        .table-custom tr:nth-child(even) { background: #080d1a; }
+        .table-custom tr:hover { background: #0d1a2e; }
+        .table-custom code {
+            background: #0d1117;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #42a5f5;
+            font-size: 0.95em;
+        }
+
+        /* ФУНКЦИИ - КАРТОЧКИ */
+        .func-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .func-card {
+            background: #080d1a;
+            border-radius: 10px;
+            padding: 18px;
+            border: 2px solid;
+            transition: transform 0.3s;
+        }
+        .func-card:hover { transform: translateY(-3px); }
+        .func-math   { border-color: #42a5f5; }
+        .func-stat   { border-color: #00ff88; }
+        .func-text   { border-color: #ff9800; }
+        .func-logic  { border-color: #ce93d8; }
+        .func-date   { border-color: #ff5252; }
+        .func-lookup { border-color: #ffeb3b; }
+        .func-title  { font-weight: bold; font-size: 1.1em; margin-bottom: 10px; }
+        .func-math   .func-title { color: #42a5f5; }
+        .func-stat   .func-title { color: #00ff88; }
+        .func-text   .func-title { color: #ff9800; }
+        .func-logic  .func-title { color: #ce93d8; }
+        .func-date   .func-title { color: #ff5252; }
+        .func-lookup .func-title { color: #ffeb3b; }
+        .func-item {
+            font-family: monospace;
+            font-size: 0.85em;
+            margin: 5px 0;
+            padding: 5px 8px;
+            background: #0d1117;
+            border-radius: 5px;
+            color: #c0c0c0;
+        }
+        .func-item span { font-weight: bold; }
+        .func-math  .func-item span { color: #42a5f5; }
+        .func-stat  .func-item span { color: #00ff88; }
+        .func-text  .func-item span { color: #ff9800; }
+        .func-logic .func-item span { color: #ce93d8; }
+        .func-date  .func-item span { color: #ff5252; }
+        .func-lookup .func-item span { color: #ffeb3b; }
+
+        /* ДИАГРАММЫ */
+        .chart-container {
+            background: #080d1a;
+            border: 1px solid #1a2a3a;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .chart-title {
+            color: #90caf9;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        canvas { display: block; margin: 0 auto; max-width: 100%; }
+
+        /* ИНТЕРАКТИВНАЯ ТАБЛИЦА */
+        .interactive-table { overflow-x: auto; margin: 15px 0; }
+        .i-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.9em;
+        }
+        .i-table th {
+            background: #1e3a5f;
+            color: #90caf9;
+            padding: 8px 12px;
+            border: 1px solid #1e88e533;
+            text-align: center;
+        }
+        .i-table td {
+            border: 1px solid #1a2a3a;
+            padding: 0;
+        }
+        .i-table .row-h {
+            background: #1e3a5f;
+            color: #90caf9;
+            padding: 8px 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .cell-input {
+            width: 100%;
+            background: #0d1117;
+            border: none;
+            outline: none;
+            color: #e0e0e0;
+            padding: 8px 12px;
+            font-family: monospace;
+            font-size: 0.95em;
+            text-align: right;
+            transition: background 0.2s;
+        }
+        .cell-input:focus { background: #1e3a5f; color: #fff; }
+        .cell-input.formula-input { color: #42a5f5; }
+        .cell-input.result-input  { color: #00ff88; background: #001a08; cursor: default; }
+        .calc-sheet-btn {
+            background: linear-gradient(135deg, #1e88e5, #1565c0);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            display: block;
+        }
+        .calc-sheet-btn:hover { transform: scale(1.03); box-shadow: 0 4px 15px rgba(30,136,229,0.4); }
+
+        /* ССЫЛКИ */
+        .ref-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        @media(max-width:600px) { .ref-demo { grid-template-columns: 1fr; } }
+        .ref-box {
+            background: #080d1a;
+            border: 2px solid;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .ref-relative { border-color: #42a5f5; }
+        .ref-absolute { border-color: #ff9800; }
+        .ref-box-title { font-weight: bold; margin-bottom: 12px; font-size: 1.05em; }
+        .ref-relative .ref-box-title { color: #42a5f5; }
+        .ref-absolute .ref-box-title { color: #ff9800; }
+
+        /* ТЕСТ */
+        .test-container {
+            background: #080d1a;
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .test-title { color: #ff9800; font-size: 1.5em; margin-bottom: 25px; text-align: center; }
+        .question {
+            background: #0d1117;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid #1a2a3a;
+        }
+        .question-text {
+            color: #e0e0e0; font-size: 1.05em;
+            margin-bottom: 15px; font-weight: bold; line-height: 1.6;
+        }
+        .question-code {
+            background: #080d1a;
+            border: 1px solid #1a2a3a;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-family: monospace;
+            color: #90caf9;
+            margin: 10px 0;
+            font-size: 0.9em;
+            line-height: 1.7;
+        }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option {
+            background: #080808;
+            border: 2px solid #1a2a3a;
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            color: #c0c0c0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-family: monospace;
+        }
+        .option:hover { border-color: #ff9800; background: #1a0f00; color: #fff; }
+        .option.correct { border-color: #4caf50; background: #001a00; color: #81c784; }
+        .option.wrong   { border-color: #ff5252; background: #1a0000; color: #ff8a80; }
+        .option-letter {
+            background: #1e3a5f;
+            color: #42a5f5;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; flex-shrink: 0;
+            font-family: sans-serif;
+        }
+        .explanation {
+            background: #001a00;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 14px;
+            color: #a5d6a7;
+            font-size: 0.9em;
+            display: none;
+            line-height: 1.7;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .test-submit {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: #000; border: none; padding: 14px 40px;
+            border-radius: 10px; font-size: 1.1em; font-weight: bold;
+            cursor: pointer; display: block; margin: 25px auto 0;
+            transition: all 0.3s;
+        }
+        .test-submit:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(255,152,0,0.4); }
+        .test-result {
+            text-align: center; padding: 25px; border-radius: 12px;
+            margin-top: 20px; font-size: 1.2em; font-weight: bold;
+            display: none; line-height: 1.8;
+        }
+        .score-excellent { background: #001a00; border: 2px solid #4caf50; color: #81c784; }
+        .score-good      { background: #1a0f00; border: 2px solid #ff9800; color: #ffcc80; }
+        .score-bad       { background: #1a0000; border: 2px solid #ff5252; color: #ff8a80; }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #1e88e5, transparent);
+            margin: 25px 0;
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width:650px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px; border-radius: 10px;
+            font-size: 0.82em; font-weight: bold; margin: 2px;
+        }
+        .badge-blue   { background: #1e3a5f; color: #42a5f5; }
+        .badge-green  { background: #001a00; color: #00ff88; }
+        .badge-orange { background: #1a0f00; color: #ff9800; }
+        .badge-purple { background: #100018; color: #ce93d8; }
+
+        .highlight        { color: #00ff88; font-weight: bold; }
+        .highlight-blue   { color: #42a5f5; font-weight: bold; }
+        .highlight-yellow { color: #ffeb3b; font-weight: bold; }
+        .highlight-purple { color: #ce93d8; font-weight: bold; }
+        .highlight-orange { color: #ff9800; font-weight: bold; }
+        .highlight-red    { color: #ff5252; font-weight: bold; }
+
+        /* ИТОГОВАЯ КАРТОЧКА */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .summary-card {
+            background: #080d1a;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #1a2a3a;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .summary-card:hover { transform: translateY(-3px); border-color: #1e88e5; }
+        .summary-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .summary-title { color: #42a5f5; font-weight: bold; margin-bottom: 8px; }
+        .summary-desc { color: #888; font-size: 0.85em; line-height: 1.6; }
+
+        /* ФИНАЛЬНЫЙ БАННЕР */
+        .final-banner {
+            background: linear-gradient(135deg, #0d1a2e, #1a0d2e, #0d2e0d);
+            border: 2px solid #42a5f5;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .final-banner h2 { color: #42a5f5; font-size: 1.8em; margin-bottom: 15px; }
+        .final-banner p { color: #90caf9; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📊 ЭЛЕКТРОННЫЕ ТАБЛИЦЫ</h1>
+    <p>Тема 4: Формулы, функции и диаграммы</p>
+    <p style="margin-top:8px; color:#ffeb3b; font-size:0.9em;">
+        Microsoft Excel • Google Sheets • LibreOffice Calc
+    </p>
+</div>
+
+<div class="nav">
+    <a href="#intro">📖 Введение</a>
+    <a href="#notebook">📓 В тетрадь</a>
+    <a href="#interface">🖥️ Интерфейс</a>
+    <a href="#address">📍 Адресация</a>
+    <a href="#formulas">➕ Формулы</a>
+    <a href="#functions">🔧 Функции</a>
+    <a href="#links">🔗 Ссылки</a>
+    <a href="#if-func">❓ ЕСЛИ</a>
+    <a href="#practice">✏️ Практика</a>
+    <a href="#charts">📈 Диаграммы</a>
+    <a href="#simulator">⚡ Симулятор</a>
+    <a href="#videos">🎬 Видео</a>
+    <a href="#test">✅ Тест</a>
+</div>
+
+<div class="container">
+
+<!-- ВВЕДЕНИЕ -->
+<div class="section" id="intro">
+    <div class="section-title">📖 Что такое электронная таблица?</div>
+    <p style="color:#c0c0c0; line-height:1.8; margin-bottom:20px;">
+        <strong style="color:#42a5f5;">Электронная таблица</strong> — программа для хранения, обработки
+        и анализа данных в табличном виде. Позволяет автоматически выполнять вычисления,
+        строить графики и диаграммы.
+    </p>
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-icon">📊</div>
+            <div class="summary-title">Microsoft Excel</div>
+            <div class="summary-desc">Самый популярный редактор. Используется в бизнесе, науке, образовании.</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-icon">🌐</div>
+            <div class="summary-title">Google Sheets</div>
+            <div class="summary-desc">Бесплатный онлайн-редактор. Совместная работа в реальном времени.</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-icon">📋</div>
+            <div class="summary-title">LibreOffice Calc</div>
+            <div class="summary-desc">Бесплатная офлайн-альтернатива Excel. Открытый исходный код.</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-icon">🎓</div>
+            <div class="summary-title">Применение</div>
+            <div class="summary-desc">Расчёты, бюджеты, базы данных, графики, статистика, ЕГЭ.</div>
+        </div>
+    </div>
+</div>
+
+<!-- В ТЕТРАДЬ -->
+<div class="section" id="notebook">
+    <div class="section-title">📓 Что записать в тетрадь</div>
+    <div class="notebook">
+        <h3>📌 Основные понятия</h3>
+        <p><strong>Ячейка</strong> — основной элемент таблицы, место пересечения строки и столбца.</p>
+        <p><strong>Адрес ячейки</strong> — имя столбца + номер строки. Например: A1, B5, D12.</p>
+        <p><strong>Диапазон</strong> — прямоугольная область ячеек. Например: A1:C5.</p>
+        <p><strong>Формула</strong> — выражение для вычислений, начинается со знака «=».</p>
+        <p><strong>Функция</strong> — встроенная формула с именем. Например: =СУММ(A1:A10).</p>
+        <p><strong>Относительная ссылка</strong> — A1 — меняется при копировании формулы.</p>
+        <p><strong>Абсолютная ссылка</strong> — $A$1 — НЕ меняется при копировании.</p>
+        <p><strong>Смешанная ссылка</strong> — $A1 или A$1 — фиксируется только столбец или строка.</p>
+
+        <div class="divider"></div>
+
+        <h3>📌 Типы данных в ячейке</h3>
+        <ul>
+            <li><strong>Число</strong> — выравнивается по правому краю: 42, 3.14, -100</li>
+            <li><strong>Текст</strong> — выравнивается по левому краю: «Привет», «Январь»</li>
+            <li><strong>Формула</strong> — начинается с «=»: =A1+B1, =СУММ(A1:A5)</li>
+            <li><strong>Дата/Время</strong> — специальный числовой формат</li>
+            <li><strong>Логическое</strong> — ИСТИНА / ЛОЖЬ (TRUE / FALSE)</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h3>📌 Основные арифметические операторы</h3>
+        <table class="table-custom">
+            <tr><th>Оператор</th><th>Действие</th><th>Пример</th><th>Результат</th></tr>
+            <tr><td>+</td><td>Сложение</td><td><code>=A1+B1</code></td><td>Сумма A1 и B1</td></tr>
+            <tr><td>-</td><td>Вычитание</td><td><code>=A1-B1</code></td><td>Разность</td></tr>
+            <tr><td>*</td><td>Умножение</td><td><code>=A1*B1</code></td><td>Произведение</td></tr>
+            <tr><td>/</td><td>Деление</td><td><code>=A1/B1</code></td><td>Частное</td></tr>
+            <tr><td>^</td><td>Степень</td><td><code>=A1^2</code></td><td>A1 в квадрате</td></tr>
+            <tr><td>%</td><td>Процент</td><td><code>=A1*20%</code></td><td>20% от A1</td></tr>
+        </table>
+
+        <div class="divider"></div>
+
+        <h3>📌 Важнейшие функции</h3>
+        <table class="table-custom">
+            <tr><th>Функция</th><th>Что делает</th><th>Пример</th></tr>
+            <tr><td><code>=СУММ()</code></td><td>Сумма значений</td><td><code>=СУММ(A1:A10)</code></td></tr>
+            <tr><td><code>=СРЕДНЕЕ()</code></td><td>Среднее арифметическое</td><td><code>=СРЕДНЕЕ(B1:B5)</code></td></tr>
+            <tr><td><code>=МИН()</code></td><td>Минимальное значение</td><td><code>=МИН(C1:C20)</code></td></tr>
+            <tr><td><code>=МАКС()</code></td><td>Максимальное значение</td><td><code>=МАКС(D1:D20)</code></td></tr>
+            <tr><td><code>=СЧЁТ()</code></td><td>Количество чисел</td><td><code>=СЧЁТ(A1:A100)</code></td></tr>
+            <tr><td><code>=ЕСЛИ()</code></td><td>Условие (if)</td><td><code>=ЕСЛИ(A1>0;"+";"−")</code></td></tr>
+            <tr><td><code>=ABS()</code></td><td>Модуль числа</td><td><code>=ABS(A1)</code></td></tr>
+            <tr><td><code>=ОКРУГЛ()</code></td><td>Округление</td><td><code>=ОКРУГЛ(A1;2)</code></td></tr>
+            <tr><td><code>=КОРЕНЬ()</code></td><td>Квадратный корень</td><td><code>=КОРЕНЬ(A1)</code></td></tr>
+            <tr><td><code>=СТЕПЕНЬ()</code></td><td>Возведение в степень</td><td><code>=СТЕПЕНЬ(2;8)</code></td></tr>
+        </table>
+
+        <div class="divider"></div>
+
+        <h3>📌 Правила записи формул</h3>
+        <ol>
+            <li>Всегда начинается со знака <strong>=</strong></li>
+            <li>Адреса ячеек пишутся латинскими буквами: A1, B5</li>
+            <li>Диапазон — через двоеточие: A1:A10</li>
+            <li>Аргументы функций — через <strong>;</strong> (в русском Excel) или <strong>,</strong> (в английском)</li>
+            <li>Текст в формулах — в кавычках: "Да", "Нет"</li>
+            <li>Порядок действий как в математике: сначала ^ затем */  затем +-</li>
+        </ol>
+
+        <div class="divider"></div>
+
+        <h3>📌 Типы диаграмм и их применение</h3>
+        <table class="table-custom">
+            <tr><th>Тип</th><th>Когда использовать</th><th>Пример</th></tr>
+            <tr><td>📊 Гистограмма (столбчатая)</td><td>Сравнение значений</td><td>Продажи по месяцам</td></tr>
+            <tr><td>📈 График (линейная)</td><td>Изменение во времени</td><td>Температура за неделю</td></tr>
+            <tr><td>🥧 Круговая (секторная)</td><td>Доли целого</td><td>Бюджет по статьям</td></tr>
+            <tr><td>📉 Точечная</td><td>Зависимость двух величин</td><td>Рост и вес учеников</td></tr>
+            <tr><td>📊 Линейчатая (горизонтальная)</td><td>Длинные подписи</td><td>Рейтинг стран</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- ИНТЕРФЕЙС -->
+<div class="section" id="interface">
+    <div class="section-title">🖥️ Интерфейс электронной таблицы</div>
+
+    <div class="formula-bar">
+        <div class="cell-ref">B3</div>
+        <div class="fx">fx</div>
+        <div class="formula-text">=СУММ(B1:B2)*C3</div>
+    </div>
+
+    <div class="spreadsheet-wrap">
+        <table class="spreadsheet">
+            <tr>
+                <td style="background:#0a0a15; border:1px solid #1a2a3a; width:36px;"></td>
+                <td class="col-header">A</td>
+                <td class="col-header">B</td>
+                <td class="col-header">C</td>
+                <td class="col-header">D</td>
+                <td class="col-header">E</td>
+            </tr>
+            <tr>
+                <td class="row-header">1</td>
+                <td class="text-cell">Товар</td>
+                <td class="header-row">Цена (₽)</td>
+                <td class="header-row">Кол-во</td>
+                <td class="header-row">Сумма</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="row-header">2</td>
+                <td class="text-cell">Тетрадь</td>
+                <td>45</td>
+                <td>10</td>
+                <td class="formula-cell">=B2*C2</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="row-header">3</td>
+                <td class="text-cell">Ручка</td>
+                <td>25</td>
+                <td>5</td>
+                <td class="formula-cell">=B3*C3</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="row-header">4</td>
+                <td class="text-cell">Учебник</td>
+                <td>350</td>
+                <td>2</td>
+                <td class="formula-cell selected">=B4*C4</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="row-header">5</td>
+                <td class="text-cell"><strong>ИТОГО</strong></td>
+                <td class="sum-row"></td>
+                <td class="sum-row"></td>
+                <td class="formula-cell result-cell">=СУММ(D2:D4)</td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="info-box" style="margin-top:15px;">
+        <strong>Разбор таблицы:</strong><br>
+        📌 <strong style="color:#42a5f5;">D4 выделена</strong> — активная ячейка, её формула показана в строке формул<br>
+        📌 <span class="highlight-blue">=B4*C4</span> — умножает цену на количество<br>
+        📌 <span class="highlight-blue">=СУММ(D2:D4)</span> — суммирует все строки автоматически<br>
+        📌 Если изменить любую цену или количество — итог пересчитается мгновенно!
+    </div>
+</div>
+
+<!-- АДРЕСАЦИЯ -->
+<div class="section" id="address">
+    <div class="section-title">📍 Адресация ячеек и диапазонов</div>
+
+    <div class="spreadsheet-wrap">
+        <table class="spreadsheet">
+            <tr>
+                <td style="background:#0a0a15; border:1px solid #1a2a3a; width:36px;"></td>
+                <td class="col-header">A</td>
+                <td class="col-header">B</td>
+                <td class="col-header">C</td>
+                <td class="col-header">D</td>
+            </tr>
+            <tr>
+                <td class="row-header">1</td>
+                <td class="highlight-green">A1</td>
+                <td>B1</td>
+                <td>C1</td>
+                <td>D1</td>
+            </tr>
+            <tr>
+                <td class="row-header">2</td>
+                <td>A2</td>
+                <td class="highlight-yellow">B2</td>
+                <td class="highlight-yellow">C2</td>
+                <td>D2</td>
+            </tr>
+            <tr>
+                <td class="row-header">3</td>
+                <td>A3</td>
+                <td class="highlight-yellow">B3</td>
+                <td class="highlight-yellow">C3</td>
+                <td>D3</td>
+            </tr>
+            <tr>
+                <td class="row-header">4</td>
+                <td>A4</td>
+                <td>B4</td>
+                <td>C4</td>
+                <td class="highlight-purple">D4</td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin:15px 0;">
+        <div class="badge badge-green">A1 — одна ячейка</div>
+        <div class="badge badge-blue">B2:C3 — диапазон 4 ячейки (выделен жёлтым)</div>
+        <div class="badge badge-purple">D4 — ячейка столбца D строки 4</div>
+        <div class="badge badge-orange">A1:A100 — весь столбец A (100 ячеек)</div>
+        <div class="badge badge-blue">1:1 — вся первая строка</div>
+        <div class="badge badge-green">A:A — весь столбец A</div>
+    </div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:15px;">
+            Сколько ячеек содержит диапазон B2:D5?
+        </div>
+        <div class="step-box">
+            <div class="step-num">Считаем:</div>
+            <div style="color:#c0c0c0; margin-top:8px; font-family:monospace;">
+                Столбцы: B, C, D → 3 столбца<br>
+                Строки: 2, 3, 4, 5 → 4 строки<br>
+                <span class="highlight">Всего: 3 × 4 = 12 ячеек</span>
+            </div>
+        </div>
+        <div class="info-box" style="margin-top:10px;">
+            💡 <strong>Формула:</strong> (последний столбец − первый + 1) × (последняя строка − первая + 1)
+        </div>
+    </div>
+</div>
+
+<!-- ФОРМУЛЫ -->
+<div class="section" id="formulas">
+    <div class="section-title">➕ Написание формул</div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:20px; font-size:1.1em;">
+            Задача: Рассчитать итоги таблицы продаж
+        </div>
+
+        <div class="spreadsheet-wrap">
+            <table class="spreadsheet">
+                <tr>
+                    <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                    <td class="col-header">A</td>
+                    <td class="col-header">B</td>
+                    <td class="col-header">C</td>
+                    <td class="col-header">D</td>
+                    <td class="col-header">E</td>
+                </tr>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td class="header-row">Месяц</td>
+                    <td class="header-row">Доходы</td>
+                    <td class="header-row">Расходы</td>
+                    <td class="header-row">Прибыль</td>
+                    <td class="header-row">% прибыли</td>
+                </tr>
+                <tr>
+                    <td class="row-header">2</td>
+                    <td class="text-cell">Январь</td>
+                    <td>150000</td><td>120000</td>
+                    <td class="formula-cell">=B2-C2</td>
+                    <td class="formula-cell">=D2/B2*100</td>
+                </tr>
+                <tr>
+                    <td class="row-header">3</td>
+                    <td class="text-cell">Февраль</td>
+                    <td>180000</td><td>130000</td>
+                    <td class="formula-cell">=B3-C3</td>
+                    <td class="formula-cell">=D3/B3*100</td>
+                </tr>
+                <tr>
+                    <td class="row-header">4</td>
+                    <td class="text-cell">Март</td>
+                    <td>220000</td><td>140000</td>
+                    <td class="formula-cell">=B4-C4</td>
+                    <td class="formula-cell">=D4/B4*100</td>
+                </tr>
+                <tr>
+                    <td class="row-header">5</td>
+                    <td class="text-cell" style="color:#42a5f5; font-weight:bold;">ИТОГО</td>
+                    <td class="formula-cell">=СУММ(B2:B4)</td>
+                    <td class="formula-cell">=СУММ(C2:C4)</td>
+                    <td class="formula-cell result-cell">=СУММ(D2:D4)</td>
+                    <td class="formula-cell">=СРЕДНЕЕ(E2:E4)</td>
+                </tr>
+                <tr>
+                    <td class="row-header">6</td>
+                    <td class="text-cell" style="color:#ff9800;">Максимум</td>
+                    <td></td><td></td>
+                    <td class="formula-cell">=МАКС(D2:D4)</td><td></td>
+                </tr>
+                <tr>
+                    <td class="row-header">7</td>
+                    <td class="text-cell" style="color:#ff5252;">Минимум</td>
+                    <td></td><td></td>
+                    <td class="formula-cell">=МИН(D2:D4)</td><td></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="step-box" style="margin-top:15px;">
+            <div class="step-num">Разбор формулы =D2/B2*100 (процент прибыли):</div>
+            <div style="color:#c0c0c0; margin-top:8px; font-family:monospace;">
+                D2 = Прибыль (Доходы − Расходы)<br>
+                B2 = Доходы<br>
+                D2/B2 = доля прибыли (например 0.2)<br>
+                D2/B2*100 = процент (например 20%)
+            </div>
+        </div>
+    </div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:15px;">
+            Задача: Перевод температуры °C → °F
+        </div>
+        <div class="step-box">
+            <div class="step-num">Формула: °F = °C × 9/5 + 32</div>
+        </div>
+        <div class="spreadsheet-wrap">
+            <table class="spreadsheet">
+                <tr>
+                    <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                    <td class="col-header">A</td>
+                    <td class="col-header">B</td>
+                </tr>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td class="header-row">Цельсий (°C)</td>
+                    <td class="header-row">Фаренгейт (°F)</td>
+                </tr>
+                <tr><td class="row-header">2</td><td>0</td><td class="formula-cell">=A2*9/5+32</td></tr>
+                <tr><td class="row-header">3</td><td>20</td><td class="formula-cell">=A3*9/5+32</td></tr>
+                <tr><td class="row-header">4</td><td>100</td><td class="formula-cell">=A4*9/5+32</td></tr>
+                <tr><td class="row-header">5</td><td>-40</td><td class="formula-cell">=A5*9/5+32</td></tr>
+            </table>
+        </div>
+        <div class="info-box" style="margin-top:10px;">
+            ✅ Результаты: 0°C=32°F | 20°C=68°F | 100°C=212°F | -40°C=-40°F (совпадают!)
+        </div>
+    </div>
+</div>
+
+<!-- ФУНКЦИИ -->
+<div class="section" id="functions">
+    <div class="section-title">🔧 Встроенные функции</div>
+
+    <div class="func-grid">
+        <div class="func-card func-math">
+            <div class="func-title">📐 Математические</div>
+            <div class="func-item"><span>=СУММ(A1:A10)</span> — сумма</div>
+            <div class="func-item"><span>=ПРОИЗВЕД(A1:A5)</span> — произведение</div>
+            <div class="func-item"><span>=ABS(A1)</span> — модуль</div>
+            <div class="func-item"><span>=КОРЕНЬ(A1)</span> — √</div>
+            <div class="func-item"><span>=СТЕПЕНЬ(A1;3)</span> — A1³</div>
+            <div class="func-item"><span>=ОСТАТ(A1;B1)</span> — остаток от /</div>
+            <div class="func-item"><span>=ЦЕЛОЕ(A1)</span> — целая часть</div>
+            <div class="func-item"><span>=ОКРУГЛ(A1;2)</span> — до 2 знаков</div>
+            <div class="func-item"><span>=СЛЧИС()</span> — случайное 0..1</div>
+        </div>
+        <div class="func-card func-stat">
+            <div class="func-title">📊 Статистические</div>
+            <div class="func-item"><span>=СРЕДНЕЕ(A1:A10)</span> — среднее</div>
+            <div class="func-item"><span>=МЕДИАНА(A1:A10)</span> — медиана</div>
+            <div class="func-item"><span>=МИН(A1:A10)</span> — минимум</div>
+            <div class="func-item"><span>=МАКС(A1:A10)</span> — максимум</div>
+            <div class="func-item"><span>=СЧЁТ(A1:A10)</span> — кол-во чисел</div>
+            <div class="func-item"><span>=СЧЁТЗ(A1:A10)</span> — кол-во непуст.</div>
+            <div class="func-item"><span>=СЧЁТЕСЛИ(A1:A10;">0")</span></div>
+            <div class="func-item"><span>=СУММЕСЛИ()</span> — сумма по условию</div>
+        </div>
+        <div class="func-card func-logic">
+            <div class="func-title">🧠 Логические</div>
+            <div class="func-item"><span>=ЕСЛИ(условие;да;нет)</span></div>
+            <div class="func-item"><span>=И(A1>0;B1>0)</span> — AND</div>
+            <div class="func-item"><span>=ИЛИ(A1=1;B1=1)</span> — OR</div>
+            <div class="func-item"><span>=НЕ(A1=0)</span> — NOT</div>
+            <div class="func-item"><span>=ИСТИНА()</span> — TRUE</div>
+            <div class="func-item"><span>=ЛОЖЬ()</span> — FALSE</div>
+            <div class="func-item"><span>=ЕСЛИОШИБКА(;"")</span> — обработка ошибок</div>
+        </div>
+        <div class="func-card func-text">
+            <div class="func-title">📝 Текстовые</div>
+            <div class="func-item"><span>=ДЛСТР(A1)</span> — длина строки</div>
+            <div class="func-item"><span>=ЛЕВСИМВ(A1;3)</span> — левые 3 символа</div>
+            <div class="func-item"><span>=ПРАВСИМВ(A1;3)</span> — правые 3</div>
+            <div class="func-item"><span>=ПСТР(A1;2;4)</span> — часть строки</div>
+            <div class="func-item"><span>=СЖПРОБЕЛЫ(A1)</span> — убрать пробелы</div>
+            <div class="func-item"><span>=ПРОПИСН(A1)</span> — ВЕРХНИЙ РЕГИСТР</div>
+            <div class="func-item"><span>=СТРОЧН(A1)</span> — нижний регистр</div>
+            <div class="func-item"><span>=СЦЕП(A1;" ";B1)</span> — объединить</div>
+        </div>
+        <div class="func-card func-date">
+            <div class="func-title">📅 Дата и время</div>
+            <div class="func-item"><span>=СЕГОДНЯ()</span> — текущая дата</div>
+            <div class="func-item"><span>=ТДАТА()</span> — дата и время</div>
+            <div class="func-item"><span>=ГОД(A1)</span> — год из даты</div>
+            <div class="func-item"><span>=МЕСЯЦ(A1)</span> — месяц</div>
+            <div class="func-item"><span>=ДЕНЬ(A1)</span> — день</div>
+            <div class="func-item"><span>=ДЕНЬНЕД(A1)</span> — день недели</div>
+            <div class="func-item"><span>=РАЗНДАТ()</span> — разница дат</div>
+        </div>
+        <div class="func-card func-lookup">
+            <div class="func-title">🔍 Поиск и ссылки</div>
+            <div class="func-item"><span>=ВПР(что;где;столбец)</span> — поиск по строке</div>
+            <div class="func-item"><span>=ГПР()</span> — поиск по столбцу</div>
+            <div class="func-item"><span>=ИНДЕКС()</span> — значение по позиции</div>
+            <div class="func-item"><span>=ПОИСКПОЗ()</span> — позиция элемента</div>
+            <div class="func-item"><span>=СТРОКА()</span> — номер строки</div>
+            <div class="func-item"><span>=СТОЛБЕЦ()</span> — номер столбца</div>
+        </div>
+    </div>
+
+    <div class="warn-box">
+        ⚠️ <strong>Внимание:</strong> В русском Excel аргументы разделяются <strong>;</strong> (точка с запятой),
+        в английском — <strong>,</strong> (запятая). В Google Sheets — запятая.
+    </div>
+</div>
+
+<!-- ССЫЛКИ -->
+<div class="section" id="links">
+    <div class="section-title">🔗 Относительные и абсолютные ссылки</div>
+
+    <div class="ref-demo">
+        <div class="ref-box ref-relative">
+            <div class="ref-box-title">📌 Относительная ссылка — A1</div>
+            <p style="color:#c0c0c0; font-size:0.9em; line-height:1.7; margin-bottom:12px;">
+                При копировании формулы ссылка <strong style="color:#42a5f5;">автоматически сдвигается</strong>
+                вместе с ячейкой.
+            </p>
+            <div class="spreadsheet-wrap">
+                <table class="spreadsheet" style="font-size:0.82em;">
+                    <tr>
+                        <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                        <td class="col-header">A</td>
+                        <td class="col-header">B</td>
+                        <td class="col-header">C</td>
+                    </tr>
+                    <tr><td class="row-header">1</td><td>10</td><td>5</td><td class="formula-cell">=A1+B1 → 15</td></tr>
+                    <tr><td class="row-header">2</td><td>20</td><td>8</td><td class="formula-cell">=A2+B2 → 28</td></tr>
+                    <tr><td class="row-header">3</td><td>30</td><td>3</td><td class="formula-cell">=A3+B3 → 33</td></tr>
+                </table>
+            </div>
+            <div class="info-box" style="margin-top:10px; font-size:0.85em;">
+                Формула из C1 скопирована в C2 и C3.<br>
+                Ссылки автоматически изменились!
+            </div>
+        </div>
+
+        <div class="ref-box ref-absolute">
+            <div class="ref-box-title">🔒 Абсолютная ссылка — $A$1</div>
+            <p style="color:#c0c0c0; font-size:0.9em; line-height:1.7; margin-bottom:12px;">
+                При копировании ссылка <strong style="color:#ff9800;">остаётся неизменной</strong>.
+                Используется для фиксации константы.
+            </p>
+            <div class="spreadsheet-wrap">
+                <table class="spreadsheet" style="font-size:0.82em;">
+                    <tr>
+                        <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                        <td class="col-header">A</td>
+                        <td class="col-header">B</td>
+                        <td class="col-header">C</td>
+                    </tr>
+                    <tr><td class="row-header">1</td><td class="highlight-orange">18%</td><td>Цена</td><td>НДС</td></tr>
+                    <tr><td class="row-header">2</td><td></td><td>1000</td><td class="formula-cell">=B2*$A$1</td></tr>
+                    <tr><td class="row-header">3</td><td></td><td>2500</td><td class="formula-cell">=B3*$A$1</td></tr>
+                    <tr><td class="row-header">4</td><td></td><td>800</td><td class="formula-cell">=B4*$A$1</td></tr>
+                </table>
+            </div>
+            <div class="info-box" style="margin-top:10px; font-size:0.85em;">
+                $A$1 — ставка НДС — всегда ссылается на одну ячейку при копировании!
+            </div>
+        </div>
+    </div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:15px;">
+            Таблица умножения с абсолютными и смешанными ссылками
+        </div>
+        <div class="spreadsheet-wrap">
+            <table class="spreadsheet" style="font-size:0.82em;">
+                <tr>
+                    <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                    <td class="col-header">A</td>
+                    <td class="col-header">B</td>
+                    <td class="col-header">C</td>
+                    <td class="col-header">D</td>
+                    <td class="col-header">E</td>
+                </tr>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td style="background:#0a0a15;"></td>
+                    <td class="highlight-yellow">1</td>
+                    <td class="highlight-yellow">2</td>
+                    <td class="highlight-yellow">3</td>
+                    <td class="highlight-yellow">4</td>
+                </tr>
+                <tr>
+                    <td class="row-header">2</td>
+                    <td class="highlight-green">1</td>
+                    <td class="formula-cell">=B$1*$A2</td>
+                    <td>2</td><td>3</td><td>4</td>
+                </tr>
+                <tr>
+                    <td class="row-header">3</td>
+                    <td class="highlight-green">2</td>
+                    <td>2</td><td>4</td><td>6</td><td>8</td>
+                </tr>
+                <tr>
+                    <td class="row-header">4</td>
+                    <td class="highlight-green">3</td>
+                    <td>3</td><td>6</td><td>9</td><td>12</td>
+                </tr>
+            </table>
+        </div>
+        <div class="step-box" style="margin-top:10px;">
+            <div class="step-num">Разбор формулы =B$1*$A2 в ячейке B2:</div>
+            <div style="color:#c0c0c0; font-family:monospace; margin-top:8px; line-height:1.8;">
+                <span class="highlight-blue">B$1</span> — столбец B меняется, строка 1 зафиксирована ($)<br>
+                <span class="highlight-orange">$A2</span> — столбец A зафиксирован ($), строка 2 меняется<br>
+                При копировании вправо: столбец B сдвигается → C, D...<br>
+                При копировании вниз:  строка 2 сдвигается → 3, 4...<br>
+                Одна формула для всей таблицы умножения! 🎯
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ФУНКЦИЯ ЕСЛИ -->
+<div class="section" id="if-func">
+    <div class="section-title">❓ Функция ЕСЛИ (условие в таблице)</div>
+
+    <div class="formula-ref">
+        =ЕСЛИ(логическое_выражение; значение_если_истина; значение_если_ложь)
+    </div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:20px; font-size:1.1em;">
+            Пример 1: Автоматическая оценка по баллам
+        </div>
+        <div class="spreadsheet-wrap">
+            <table class="spreadsheet">
+                <tr>
+                    <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                    <td class="col-header">A</td>
+                    <td class="col-header">B</td>
+                    <td class="col-header">C</td>
+                </tr>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td class="header-row">Ученик</td>
+                    <td class="header-row">Баллы</td>
+                    <td class="header-row">Оценка</td>
+                </tr>
+                <tr>
+                    <td class="row-header">2</td>
+                    <td class="text-cell">Алиса</td>
+                    <td>92</td>
+                    <td class="formula-cell">=ЕСЛИ(B2>=90;"5";ЕСЛИ(B2>=75;"4";ЕСЛИ(B2>=60;"3";"2")))</td>
+                </tr>
+                <tr>
+                    <td class="row-header">3</td>
+                    <td class="text-cell">Боря</td>
+                    <td>74</td>
+                    <td class="formula-cell result-cell">→ "4"</td>
+                </tr>
+                <tr>
+                    <td class="row-header">4</td>
+                    <td class="text-cell">Вера</td>
+                    <td>55</td>
+                    <td class="formula-cell result-cell">→ "3" (55≥60? Нет → "2")</td>
+                </tr>
+                <tr>
+                    <td class="row-header">5</td>
+                    <td class="text-cell">Гена</td>
+                    <td>38</td>
+                    <td class="formula-cell result-cell">→ "2"</td>
+                </tr>
+            </table>
+        </div>
+        <div class="step-box" style="margin-top:15px;">
+            <div class="step-num">Разбор вложенной функции ЕСЛИ:</div>
+            <div style="color:#c0c0c0; font-family:monospace; font-size:0.9em; margin-top:8px; line-height:1.9;">
+                =ЕСЛИ( <span class="highlight-blue">B2&gt;=90</span>; <span class="highlight">"5"</span>;
+                <span style="color:#ff9800;">ЕСЛИ(</span> <span class="highlight-blue">B2&gt;=75</span>; <span class="highlight">"4"</span>;
+                <span style="color:#ce93d8;">ЕСЛИ(</span> <span class="highlight-blue">B2&gt;=60</span>; <span class="highlight">"3"</span>;
+                <span class="highlight-red">"2"</span><span style="color:#ce93d8;">)</span><span style="color:#ff9800;">)</span> )
+            </div>
+        </div>
+    </div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:15px;">
+            Пример 2: ЕСЛИ с функциями И / ИЛИ
+        </div>
+        <div class="spreadsheet-wrap">
+            <table class="spreadsheet">
+                <tr>
+                    <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                    <td class="col-header">A</td>
+                    <td class="col-header">B</td>
+                    <td class="col-header">C</td>
+                    <td class="col-header">D</td>
+                </tr>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td class="header-row">Имя</td>
+                    <td class="header-row">Возраст</td>
+                    <td class="header-row">Стаж (лет)</td>
+                    <td class="header-row">Право на льготу</td>
+                </tr>
+                <tr>
+                    <td class="row-header">2</td>
+                    <td class="text-cell">Иван</td>
+                    <td>45</td><td>20</td>
+                    <td class="formula-cell">=ЕСЛИ(И(B2>=40;C2>=15);"Да";"Нет")</td>
+                </tr>
+                <tr>
+                    <td class="row-header">3</td>
+                    <td class="text-cell">Мария</td>
+                    <td>35</td><td>18</td>
+                    <td class="result-cell formula-cell">→ "Нет" (возраст &lt;40)</td>
+                </tr>
+            </table>
+        </div>
+        <div class="info-box" style="margin-top:10px;">
+            💡 <code style="color:#42a5f5;">=ЕСЛИ(И(B2&gt;=40; C2&gt;=15); "Да"; "Нет")</code><br>
+            Льгота даётся только если <strong>оба</strong> условия выполнены одновременно (И).
+        </div>
+    </div>
+</div>
+
+<!-- ПРАКТИКА -->
+<div class="section" id="practice">
+    <div class="section-title">✏️ Разбор практических задач</div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:20px; font-size:1.1em;">
+            📋 Задача ЕГЭ: По данным таблицы найти максимальную сумму
+        </div>
+
+        <div class="spreadsheet-wrap">
+            <table class="spreadsheet">
+                <tr>
+                    <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                    <td class="col-header">A</td>
+                    <td class="col-header">B</td>
+                    <td class="col-header">C</td>
+                    <td class="col-header">D</td>
+                </tr>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td class="header-row">Фамилия</td>
+                    <td class="header-row">Математика</td>
+                    <td class="header-row">Русский</td>
+                    <td class="header-row">Сумма баллов</td>
+                </tr>
+                <tr><td class="row-header">2</td><td class="text-cell">Иванов</td><td>82</td><td>75</td><td class="formula-cell">=B2+C2</td></tr>
+                <tr><td class="row-header">3</td><td class="text-cell">Петров</td><td>91</td><td>88</td><td class="formula-cell">=B3+C3</td></tr>
+                <tr><td class="row-header">4</td><td class="text-cell">Сидоров</td><td>74</td><td>90</td><td class="formula-cell">=B4+C4</td></tr>
+                <tr><td class="row-header">5</td><td class="text-cell">Козлов</td><td>95</td><td>92</td><td class="formula-cell">=B5+C5</td></tr>
+                <tr>
+                    <td class="row-header">6</td>
+                    <td class="text-cell" style="color:#ff9800; font-weight:bold;">Максимум</td>
+                    <td></td><td></td>
+                    <td class="formula-cell result-cell">=МАКС(D2:D5)</td>
+                </tr>
+                <tr>
+                    <td class="row-header">7</td>
+                    <td class="text-cell" style="color:#ce93d8; font-weight:bold;">Кол-во ≥ 160</td>
+                    <td></td><td></td>
+                    <td class="formula-cell result-cell">=СЧЁТЕСЛИ(D2:D5;">=160")</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="step-box" style="margin-top:15px;">
+            <div class="step-num">Проверка вычислений вручную:</div>
+            <div style="color:#c0c0c0; font-family:monospace; line-height:1.9; margin-top:8px;">
+                Иванов:  82 + 75 = <span class="highlight-blue">157</span><br>
+                Петров:  91 + 88 = <span class="highlight">179</span><br>
+                Сидоров: 74 + 90 = <span class="highlight-blue">164</span><br>
+                Козлов:  95 + 92 = <span class="highlight">187</span> ← Максимум<br><br>
+                =МАКС(D2:D5) = <span class="highlight" style="font-size:1.1em;">187</span><br>
+                =СЧЁТЕСЛИ(D2:D5;"&gt;=160") = <span class="highlight" style="font-size:1.1em;">3</span>
+                (Петров, Сидоров, Козлов)
+            </div>
+        </div>
+    </div>
+
+    <div class="practice">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:15px; font-size:1.1em;">
+            📋 Задача: Расчёт скидки и итоговой цены
+        </div>
+        <div class="spreadsheet-wrap">
+            <table class="spreadsheet">
+                <tr>
+                    <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                    <td class="col-header">A</td>
+                    <td class="col-header">B</td>
+                    <td class="col-header">C</td>
+                    <td class="col-header">D</td>
+                    <td class="col-header">E</td>
+                </tr>
+                <tr>
+                    <td class="row-header">1</td>
+                    <td class="header-row">Товар</td>
+                    <td class="header-row">Цена</td>
+                    <td class="header-row">Скидка %</td>
+                    <td class="header-row">Скидка ₽</td>
+                    <td class="header-row">Итого</td>
+                </tr>
+                <tr>
+                    <td class="row-header">2</td>
+                    <td class="text-cell">Ноутбук</td>
+                    <td>50000</td><td>15</td>
+                    <td class="formula-cell">=B2*C2/100</td>
+                    <td class="formula-cell">=B2-D2</td>
+                </tr>
+                <tr>
+                    <td class="row-header">3</td>
+                    <td class="text-cell">Телефон</td>
+                    <td>30000</td><td>10</td>
+                    <td class="formula-cell">=B3*C3/100</td>
+                    <td class="formula-cell">=B3-D3</td>
+                </tr>
+                <tr>
+                    <td class="row-header">4</td>
+                    <td class="text-cell">Наушники</td>
+                    <td>5000</td><td>20</td>
+                    <td class="formula-cell">=B4*C4/100</td>
+                    <td class="formula-cell">=B4-D4</td>
+                </tr>
+                <tr>
+                    <td class="row-header">5</td>
+                    <td class="text-cell"><strong>ИТОГО</strong></td>
+                    <td class="formula-cell">=СУММ(B2:B4)</td>
+                    <td></td>
+                    <td class="formula-cell">=СУММ(D2:D4)</td>
+                    <td class="formula-cell result-cell">=СУММ(E2:E4)</td>
+                </tr>
+            </table>
+        </div>
+        <div class="info-box" style="margin-top:10px;">
+            ✅ Результаты: Скидки: 7500, 3000, 1000 | Итого: 42500 + 27000 + 4000 = <strong>73500 ₽</strong>
+        </div>
+    </div>
+</div>
+
+<!-- ДИАГРАММЫ -->
+<div class="section" id="charts">
+    <div class="section-title">📈 Диаграммы и графики</div>
+
+    <div class="info-box">
+        <strong>Как создать диаграмму:</strong><br>
+        1️⃣ Выделить данные (вместе с заголовками)<br>
+        2️⃣ Вкладка «Вставка» → «Диаграмма»<br>
+        3️⃣ Выбрать тип диаграммы<br>
+        4️⃣ Настроить заголовок, подписи, цвета
+    </div>
+
+    <div class="grid-2" style="margin-top:20px;">
+        <div class="chart-container">
+            <div class="chart-title">📊 Гистограмма — Оценки класса</div>
+            <canvas id="barChart" width="380" height="220"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title">🥧 Круговая — Бюджет по статьям</div>
+            <canvas id="pieChart" width="380" height="220"></canvas>
+        </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px;">
+        <div class="chart-container">
+            <div class="chart-title">📈 График — Температура за неделю</div>
+            <canvas id="lineChart" width="380" height="220"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title">📊 Данные для диаграммы</div>
+            <div class="spreadsheet-wrap">
+                <table class="spreadsheet" style="font-size:0.85em; width:100%;">
+                    <tr>
+                        <td style="background:#0a0a15; border:1px solid #1a2a3a;"></td>
+                        <td class="col-header">A</td>
+                        <td class="col-header">B</td>
+                    </tr>
+                    <tr><td class="row-header">1</td><td class="header-row">День</td><td class="header-row">°C</td></tr>
+                    <tr><td class="row-header">2</td><td class="text-cell">Пн</td><td>12</td></tr>
+                    <tr><td class="row-header">3</td><td class="text-cell">Вт</td><td>15</td></tr>
+                    <tr><td class="row-header">4</td><td class="text-cell">Ср</td><td>18</td></tr>
+                    <tr><td class="row-header">5</td><td class="text-cell">Чт</td><td>14</td></tr>
+                    <tr><td class="row-header">6</td><td class="text-cell">Пт</td><td>20</td></tr>
+                    <tr><td class="row-header">7</td><td class="text-cell">Сб</td><td>22</td></tr>
+                    <tr><td class="row-header">8</td><td class="text-cell">Вс</td><td>19</td></tr>
+                    <tr>
+                        <td class="row-header">9</td>
+                        <td class="text-cell" style="color:#42a5f5;">Среднее</td>
+                        <td class="formula-cell">=СРЕДНЕЕ(B2:B8)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="practice" style="margin-top:20px;">
+        <div style="color:#42a5f5; font-weight:bold; margin-bottom:15px;">
+            🎨 Какой тип диаграммы выбрать?
+        </div>
+        <table class="table-custom">
+            <tr>
+                <th>Ситуация</th><th>Тип диаграммы</th><th>Почему</th>
+            </tr>
+            <tr>
+                <td>Сравнить продажи по городам</td>
+                <td>📊 Гистограмма</td>
+                <td>Наглядное сравнение категорий</td>
+            </tr>
+            <tr>
+                <td>Показать рост населения за 10 лет</td>
+                <td>📈 График</td>
+                <td>Отображение изменений во времени</td>
+            </tr>
+            <tr>
+                <td>Доля расходов в бюджете</td>
+                <td>🥧 Круговая</td>
+                <td>Части целого (сумма = 100%)</td>
+            </tr>
+            <tr>
+                <td>Связь роста и веса</td>
+                <td>🔵 Точечная</td>
+                <td>Зависимость двух числовых величин</td>
+            </tr>
+            <tr>
+                <td>Рейтинг стран с длинными названиями</td>
+                <td>📉 Линейчатая</td>
+                <td>Длинные подписи удобнее сбоку</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- СИМУЛЯТОР -->
+<div class="section" id="simulator">
+    <div class="section-title">⚡ Интерактивный симулятор таблицы</div>
+
+    <div class="info-box">
+        Введите числа в ячейки B2:B6. Нажмите «Вычислить» — формулы пересчитаются автоматически!<br>
+        Попробуйте также изменить ставку НДС в ячейке E1.
+    </div>
+
+    <div class="interactive-table">
+        <table class="i-table">
+            <tr>
+                <th style="width:36px;"></th>
+                <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>
+            </tr>
+            <tr>
+                <td class="row-h">1</td>
+                <td><input class="cell-input text-cell" value="Продукт" readonly style="color:#90caf9; font-weight:bold;"></td>
+                <td><input class="cell-input text-cell" value="Цена (₽)" readonly style="color:#90caf9; font-weight:bold;"></td>
+                <td><input class="cell-input text-cell" value="Кол-во" readonly style="color:#90caf9; font-weight:bold;"></td>
+                <td><input class="cell-input text-cell" value="Сумма" readonly style="color:#90caf9; font-weight:bold;"></td>
+                <td><input class="cell-input" id="vat" value="20" style="color:#ff9800; font-weight:bold; text-align:center;" placeholder="НДС %"></td>
+            </tr>
+            <tr>
+                <td class="row-h">2</td>
+                <td><input class="cell-input text-cell" value="Тетрадь" readonly></td>
+                <td><input class="cell-input" id="p2" value="45" type="number" min="0"></td>
+                <td><input class="cell-input" id="q2" value="10" type="number" min="0"></td>
+                <td><input class="cell-input result-input" id="s2" readonly></td>
+                <td><input class="cell-input result-input" id="n2" readonly style="color:#ff9800;"></td>
+            </tr>
+            <tr>
+                <td class="row-h">3</td>
+                <td><input class="cell-input text-cell" value="Ручка" readonly></td>
+                <td><input class="cell-input" id="p3" value="25" type="number" min="0"></td>
+                <td><input class="cell-input" id="q3" value="5" type="number" min="0"></td>
+                <td><input class="cell-input result-input" id="s3" readonly></td>
+                <td><input class="cell-input result-input" id="n3" readonly style="color:#ff9800;"></td>
+            </tr>
+            <tr>
+                <td class="row-h">4</td>
+                <td><input class="cell-input text-cell" value="Учебник" readonly></td>
+                <td><input class="cell-input" id="p4" value="350" type="number" min="0"></td>
+                <td><input class="cell-input" id="q4" value="2" type="number" min="0"></td>
+                <td><input class="cell-input result-input" id="s4" readonly></td>
+                <td><input class="cell-input result-input" id="n4" readonly style="color:#ff9800;"></td>
+            </tr>
+            <tr>
+                <td class="row-h">5</td>
+                <td><input class="cell-input text-cell" value="Линейка" readonly></td>
+                <td><input class="cell-input" id="p5" value="60" type="number" min="0"></td>
+                <td><input class="cell-input" id="q5" value="3" type="number" min="0"></td>
+                <td><input class="cell-input result-input" id="s5" readonly></td>
+                <td><input class="cell-input result-input" id="n5" readonly style="color:#ff9800;"></td>
+            </tr>
+            <tr>
+                <td class="row-h">6</td>
+                <td><input class="cell-input text-cell" value="Карандаш" readonly></td>
+                <td><input class="cell-input" id="p6" value="15" type="number" min="0"></td>
+                <td><input class="cell-input" id="q6" value="20" type="number" min="0"></td>
+                <td><input class="cell-input result-input" id="s6" readonly></td>
+                <td><input class="cell-input result-input" id="n6" readonly style="color:#ff9800;"></td>
+            </tr>
+            <tr style="background:#0d1a2e;">
+                <td class="row-h">7</td>
+                <td><input class="cell-input" value="=СУММ(D2:D6)" readonly style="color:#42a5f5; font-style:italic;"></td>
+                <td><input class="cell-input result-input" id="totalLabel" readonly style="font-weight:bold;"></td>
+                <td></td>
+                <td><input class="cell-input result-input" id="totalSum" readonly style="font-size:1.1em; font-weight:bold;"></td>
+                <td><input class="cell-input result-input" id="totalVat" readonly style="color:#ff9800; font-weight:bold;"></td>
+            </tr>
+            <tr>
+                <td class="row-h">8</td>
+                <td><input class="cell-input" value="=МАКС(D2:D6)" readonly style="color:#42a5f5; font-style:italic;"></td>
+                <td><input class="cell-input result-input" id="maxLabel" readonly></td>
+                <td></td>
+                <td><input class="cell-input result-input" id="maxVal" readonly style="color:#ffeb3b;"></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="row-h">9</td>
+                <td><input class="cell-input" value="=МИН(D2:D6)" readonly style="color:#42a5f5; font-style:italic;"></td>
+                <td><input class="cell-input result-input" id="minLabel" readonly></td>
+                <td></td>
+                <td><input class="cell-input result-input" id="minVal" readonly style="color:#ff5252;"></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="row-h">10</td>
+                <td><input class="cell-input" value="=СРЕДНЕЕ(D2:D6)" readonly style="color:#42a5f5; font-style:italic;"></td>
+                <td><input class="cell-input result-input" id="avgLabel" readonly></td>
+                <td></td>
+                <td><input class="cell-input result-input" id="avgVal" readonly style="color:#ce93d8;"></td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+
+    <button class="calc-sheet-btn" onclick="calcSheet()">⚡ Вычислить все формулы</button>
+
+    <div id="sheetResult" style="margin-top:15px; display:none;">
+        <div class="info-box" id="sheetInfo"></div>
+    </div>
+</div>
+
+<!-- ВИДЕО -->
+<div class="section" id="videos">
+    <div class="section-title">🎬 Видеоматериалы</div>
+    <div class="video-block">
+        <a href="https://www.youtube.com/results?search_query=excel+для+начинающих+формулы+функции+урок" target="_blank" class="video-link">
+            <div class="video-thumb">▶️</div>
+            <div class="video-info">
+                <div class="video-title">Excel для начинающих — формулы и функции</div>
+                <div class="video-desc">Полный урок с нуля: СУММ, ЕСЛИ, СРЕДНЕЕ и другие • YouTube</div>
+            </div>
+        </a>
+        <a href="https://www.youtube.com/results?search_query=электронные+таблицы+информатика+9+класс+формулы" target="_blank" class="video-link">
+            <div class="video-thumb">▶️</div>
+            <div class="video-info">
+                <div class="video-title">Электронные таблицы — школьный курс информатики</div>
+                <div class="video-desc">Урок для 9 класса: адресация, формулы, диаграммы • YouTube</div>
+            </div>
+        </a>
+        <a href="https://www.youtube.com/results?search_query=абсолютные+относительные+ссылки+excel+объяснение" target="_blank" class="video-link">
+            <div class="video-thumb">▶️</div>
+            <div class="video-info">
+                <div class="video-title">Абсолютные и относительные ссылки в Excel</div>
+                <div class="video-desc">Знак $ — когда и зачем его ставить • YouTube</div>
+            </div>
+        </a>
+        <a href="https://www.youtube.com/results?search_query=функция+если+excel+вложенные+примеры" target="_blank" class="video-link">
+            <div class="video-thumb">▶️</div>
+            <div class="video-info">
+                <div class="video-title">Функция ЕСЛИ в Excel — вложенные условия</div>
+                <div class="video-desc">Разбор сложных вариантов с И/ИЛИ • YouTube</div>
+            </div>
+        </a>
+        <a href="https://www.youtube.com/results?search_query=диаграммы+excel+как+построить+урок" target="_blank" class="video-link">
+            <div class="video-thumb">▶️</div>
+            <div class="video-info">
+                <div class="video-title">Диаграммы в Excel — пошаговое создание</div>
+                <div class="video-desc">Гистограмма, круговая, график — когда что использовать • YouTube</div>
+            </div>
+        </a>
+        <a href="https://www.youtube.com/results?search_query=задачи+электронные+таблицы+егэ+огэ+информатика" target="_blank" class="video-link">
+            <div class="video-thumb">▶️</div>
+            <div class="video-info">
+                <div class="video-title">Задачи на электронные таблицы — ЕГЭ/ОГЭ</div>
+                <div class="video-desc">Разбор типичных экзаменационных задач • YouTube</div>
+            </div>
+        </a>
+    </div>
+    <div class="info-box">
+        🌐 <strong>Полезные ресурсы:</strong><br>
+        • <a href="https://docs.google.com/spreadsheets" target="_blank" style="color:#42a5f5;">Google Sheets</a> — бесплатные таблицы онлайн<br>
+        • <a href="https://www.microsoft.com/ru-ru/microsoft-365/excel" target="_blank" style="color:#42a5f5;">Microsoft Excel Online</a> — бесплатная веб-версия<br>
+        • <a href="https://support.microsoft.com/ru-ru/excel" target="_blank" style="color:#42a5f5;">Справка Excel</a> — официальная документация всех функций
+    </div>
+</div>
+
+<!-- ТЕСТ -->
+<div class="section" id="test">
+    <div class="section-title">✅ Проверь себя — Финальный тест</div>
+    <div class="test-container">
+        <div class="test-title">🎯 Электронные таблицы — 12 вопросов</div>
+
+        <!-- Q1 -->
+        <div class="question">
+            <div class="question-text">1. Как начинается любая формула в электронной таблице?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,1)"><div class="option-letter">А</div>#</div>
+                <div class="option" onclick="checkAnswer(this,true,1)"><div class="option-letter">Б</div>=</div>
+                <div class="option" onclick="checkAnswer(this,false,1)"><div class="option-letter">В</div>@</div>
+                <div class="option" onclick="checkAnswer(this,false,1)"><div class="option-letter">Г</div>/</div>
+            </div>
+            <div class="explanation" id="exp1">Любая формула в Excel/Sheets начинается со знака =
+Например: =A1+B1, =СУММ(A1:A10), =ЕСЛИ(A1>0;"да";"нет")
+Без = программа воспринимает содержимое ячейки как текст!</div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question">
+            <div class="question-text">2. Сколько ячеек содержит диапазон C3:E7?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,2)"><div class="option-letter">А</div>8</div>
+                <div class="option" onclick="checkAnswer(this,false,2)"><div class="option-letter">Б</div>12</div>
+                <div class="option" onclick="checkAnswer(this,true,2)"><div class="option-letter">В</div>15</div>
+                <div class="option" onclick="checkAnswer(this,false,2)"><div class="option-letter">Г</div>10</div>
+            </div>
+            <div class="explanation" id="exp2">Столбцы: C, D, E → 3 столбца
+Строки: 3, 4, 5, 6, 7 → 5 строк
+Всего ячеек: 3 × 5 = 15</div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question">
+            <div class="question-text">3. Что вычислит формула =СУММ(B2:B5), если B2=10, B3=20, B4=30, B5=40?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,3)"><div class="option-letter">А</div>60</div>
+                <div class="option" onclick="checkAnswer(this,true,3)"><div class="option-letter">Б</div>100</div>
+                <div class="option" onclick="checkAnswer(this,false,3)"><div class="option-letter">В</div>40</div>
+                <div class="option" onclick="checkAnswer(this,false,3)"><div class="option-letter">Г</div>25</div>
+            </div>
+            <div class="explanation" id="exp3">=СУММ(B2:B5) складывает все значения в диапазоне:
+10 + 20 + 30 + 40 = 100</div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question">
+            <div class="question-text">4. Формула =A1*$B$1 скопирована из C1 в C2. Как изменится формула?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,true,4)"><div class="option-letter">А</div>=A2*$B$1</div>
+                <div class="option" onclick="checkAnswer(this,false,4)"><div class="option-letter">Б</div>=A1*$B$1</div>
+                <div class="option" onclick="checkAnswer(this,false,4)"><div class="option-letter">В</div>=A2*$B$2</div>
+                <div class="option" onclick="checkAnswer(this,false,4)"><div class="option-letter">Г</div>=A1*$B$2</div>
+            </div>
+            <div class="explanation" id="exp4">При копировании вниз (из строки 1 в строку 2):
+- A1 → A2 (относительная ссылка, строка сдвигается)
+- $B$1 → $B$1 (абсолютная ссылка, НЕ меняется!)
+Результат: =A2*$B$1</div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question">
+            <div class="question-text">5. Что выведет функция =ЕСЛИ(5>3; "Да"; "Нет")?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,true,5)"><div class="option-letter">А</div>Да</div>
+                <div class="option" onclick="checkAnswer(this,false,5)"><div class="option-letter">Б</div>Нет</div>
+                <div class="option" onclick="checkAnswer(this,false,5)"><div class="option-letter">В</div>ИСТИНА</div>
+                <div class="option" onclick="checkAnswer(this,false,5)"><div class="option-letter">Г</div>5>3</div>
+            </div>
+            <div class="explanation" id="exp5">5 > 3 → ИСТИНА (True)
+Функция ЕСЛИ: если условие истинно → возвращает второй аргумент "Да"
+Результат: Да</div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question">
+            <div class="question-text">6. Какая функция находит среднее арифметическое?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,6)"><div class="option-letter">А</div>=СУММ(A1:A10)</div>
+                <div class="option" onclick="checkAnswer(this,false,6)"><div class="option-letter">Б</div>=МЕДИАНА(A1:A10)</div>
+                <div class="option" onclick="checkAnswer(this,true,6)"><div class="option-letter">В</div>=СРЕДНЕЕ(A1:A10)</div>
+                <div class="option" onclick="checkAnswer(this,false,6)"><div class="option-letter">Г</div>=СЧЁТ(A1:A10)</div>
+            </div>
+            <div class="explanation" id="exp6">СУММ — сумма чисел
+МЕДИАНА — серединное значение
+СРЕДНЕЕ — среднее арифметическое (сумма / количество)
+СЧЁТ — количество числовых ячеек</div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question">
+            <div class="question-text">7. В ячейке A1 число 25. Что вычислит =КОРЕНЬ(A1)?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,7)"><div class="option-letter">А</div>12.5</div>
+                <div class="option" onclick="checkAnswer(this,true,7)"><div class="option-letter">Б</div>5</div>
+                <div class="option" onclick="checkAnswer(this,false,7)"><div class="option-letter">В</div>625</div>
+                <div class="option" onclick="checkAnswer(this,false,7)"><div class="option-letter">Г</div>50</div>
+            </div>
+            <div class="explanation" id="exp7">=КОРЕНЬ(25) вычисляет квадратный корень из 25
+√25 = 5 (так как 5² = 25)</div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question">
+            <div class="question-text">8. Какой тип диаграммы лучше всего подходит для отображения долей целого?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,8)"><div class="option-letter">А</div>График (линейная)</div>
+                <div class="option" onclick="checkAnswer(this,false,8)"><div class="option-letter">Б</div>Точечная</div>
+                <div class="option" onclick="checkAnswer(this,true,8)"><div class="option-letter">В</div>Круговая (секторная)</div>
+                <div class="option" onclick="checkAnswer(this,false,8)"><div class="option-letter">Г</div>Гистограмма</div>
+            </div>
+            <div class="explanation" id="exp8">Круговая диаграмма — идеальна когда сумма всех частей = 100%
+Пример: расходы бюджета по статьям, доля рынка по компаниям
+Гистограмма — для сравнения
+График — для изменений во времени</div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question">
+            <div class="question-text">9. Что означает символ $ в ссылке $A3?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,9)"><div class="option-letter">А</div>Обозначение денег</div>
+                <div class="option" onclick="checkAnswer(this,false,9)"><div class="option-letter">Б</div>Зафиксированы и столбец, и строка</div>
+                <div class="option" onclick="checkAnswer(this,true,9)"><div class="option-letter">В</div>Зафиксирован только столбец A, строка 3 меняется</div>
+                <div class="option" onclick="checkAnswer(this,false,9)"><div class="option-letter">Г</div>Зафиксирована только строка 3</div>
+            </div>
+            <div class="explanation" id="exp9">Виды ссылок:
+A3   — оба компонента относительные (меняются)
+$A$3 — абсолютная (ничего не меняется)
+$A3  — столбец A зафиксирован, строка 3 относительная
+A$3  — строка 3 зафиксирована, столбец A относительный</div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question">
+            <div class="question-text">10. Формула =B2*C2 находится в D2. При копировании в D3 она станет:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,10)"><div class="option-letter">А</div>=B2*C2</div>
+                <div class="option" onclick="checkAnswer(this,true,10)"><div class="option-letter">Б</div>=B3*C3</div>
+                <div class="option" onclick="checkAnswer(this,false,10)"><div class="option-letter">В</div>=C2*D2</div>
+                <div class="option" onclick="checkAnswer(this,false,10)"><div class="option-letter">Г</div>=B2*C3</div>
+            </div>
+            <div class="explanation" id="exp10">Все ссылки относительные (без $).
+При копировании из строки 2 в строку 3 — все номера строк увеличиваются на 1:
+B2 → B3, C2 → C3
+Результат: =B3*C3</div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question">
+            <div class="question-text">11. Что вычислит =СЧЁТЕСЛИ(A1:A5;"&gt;10"), если A1:A5 = {5, 15, 8, 20, 12}?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,11)"><div class="option-letter">А</div>5</div>
+                <div class="option" onclick="checkAnswer(this,false,11)"><div class="option-letter">Б</div>47</div>
+                <div class="option" onclick="checkAnswer(this,true,11)"><div class="option-letter">В</div>3</div>
+                <div class="option" onclick="checkAnswer(this,false,11)"><div class="option-letter">Г</div>2</div>
+            </div>
+            <div class="explanation" id="exp11">=СЧЁТЕСЛИ считает количество ячеек, удовлетворяющих условию.
+Условие: > 10
+5  > 10? НЕТ
+15 > 10? ДА ✓
+8  > 10? НЕТ
+20 > 10? ДА ✓
+12 > 10? ДА ✓
+Итого: 3 ячейки</div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question">
+            <div class="question-text">12. Какую формулу нужно написать в D2, чтобы вычислить 18% НДС от суммы в C2?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this,false,12)"><div class="option-letter">А</div>=C2+18</div>
+                <div class="option" onclick="checkAnswer(this,false,12)"><div class="option-letter">Б</div>=C2/18*100</div>
+                <div class="option" onclick="checkAnswer(this,true,12)"><div class="option-letter">В</div>=C2*18/100</div>
+                <div class="option" onclick="checkAnswer(this,false,12)"><div class="option-letter">Г</div>=C2*118/100</div>
+            </div>
+            <div class="explanation" id="exp12">18% от числа = число × 18 / 100
+=C2*18/100 — вычисляет 18% от C2 (сумму НДС)
+=C2*18% — тоже верно (% работает как /100)
+=C2*118/100 — это сумма С НДС (не только НДС)</div>
+        </div>
+
+        <button class="test-submit" onclick="submitTest()">📊 Проверить результаты</button>
+        <div class="test-result" id="testResult"></div>
+    </div>
+</div>
+
+<!-- ФИНАЛЬНЫЙ БАННЕР -->
+<div class="final-banner">
+    <h2>🎓 Курс «Информатика» завершён!</h2>
+    <p style="font-size:1.1em; margin-bottom:15px;">Вы изучили все 4 темы:</p>
+    <div class="summary-grid" style="margin:15px 0;">
+        <div class="summary-card" style="border-color:#00d4ff44;">
+            <div class="summary-icon">🔢</div>
+            <div class="summary-title" style="color:#00d4ff;">Системы счисления</div>
+            <div class="summary-desc">Двоичная, восьмеричная, шестнадцатеричная, перевод чисел</div>
+        </div>
+        <div class="summary-card" style="border-color:#b44dff44;">
+            <div class="summary-icon">🧠</div>
+            <div class="summary-title" style="color:#b44dff;">Основы логики</div>
+            <div class="summary-desc">И, ИЛИ, НЕ, таблицы истинности, законы алгебры логики</div>
+        </div>
+        <div class="summary-card" style="border-color:#00ff8844;">
+            <div class="summary-icon">💻</div>
+            <div class="summary-title" style="color:#00ff88;">Программирование</div>
+            <div class="summary-desc">Переменные, ветвления, циклы на Python и Pascal</div>
+        </div>
+        <div class="summary-card" style="border-color:#42a5f544;">
+            <div class="summary-icon">📊</div>
+            <div class="summary-title" style="color:#42a5f5;">Электронные таблицы</div>
+            <div class="summary-desc">Формулы, функции, ссылки, ЕСЛИ, диаграммы</div>
+        </div>
+    </div>
+    <p style="color:#90caf9; margin-top:10px;">
+        💪 Повторяйте темы, решайте задачи и готовьтесь к экзаменам!<br>
+        Удачи на ЕГЭ и ОГЭ по информатике! 🚀
+    </p>
+</div>
+
+<div style="text-align:center; padding:20px; color:#444; font-size:0.9em;">
+    📚 Информатика | Тема 4: Электронные таблицы | Конец курса ✅
+</div>
+
+</div><!-- /container -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// ===== ДИАГРАММЫ =====
+window.addEventListener('load', function() {
+    // Гистограмма
+    const barCtx = document.getElementById('barChart');
+    if (barCtx) {
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Алиса','Боря','Вера','Гена','Дима','Ева'],
+                datasets: [{
+                    label: 'Баллы',
+                    data: [92, 74, 55, 88, 67, 95],
+                    backgroundColor: ['#42a5f5','#00ff88','#ff9800','#ce93d8','#ff5252','#ffeb3b'],
+                    borderColor: 'transparent',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: ctx => ' ' + ctx.raw + ' баллов' } }
+                },
+                scales: {
+                    x: { ticks: { color: '#90caf9' }, grid: { color: '#1a2a3a' } },
+                    y: {
+                        ticks: { color: '#90caf9' }, grid: { color: '#1a2a3a' },
+                        min: 0, max: 100
+                    }
+                }
+            }
+        });
+    }
+
+    // Круговая
+    const pieCtx = document.getElementById('pieChart');
+    if (pieCtx) {
+        new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Питание','Транспорт','Одежда','Развлечения','Прочее'],
+                datasets: [{
+                    data: [35, 20, 15, 20, 10],
+                    backgroundColor: ['#42a5f5','#00ff88','#ff9800','#ce93d8','#ff5252'],
+                    borderColor: '#0d1117',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#90caf9', font: { size: 11 }, padding: 10 }
+                    },
+                    tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.raw + '%' } }
+                }
+            }
+        });
+    }
+
+    // График
+    const lineCtx = document.getElementById('lineChart');
+    if (lineCtx) {
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+                datasets: [{
+                    label: 'Температура °C',
+                    data: [12, 15, 18, 14, 20, 22, 19],
+                    borderColor: '#42a5f5',
+                    backgroundColor: 'rgba(66,165,245,0.15)',
+                    borderWidth: 2.5,
+                    pointBackgroundColor: '#42a5f5',
+                    pointRadius: 5,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#90caf9' } },
+                    tooltip: { callbacks: { label: ctx => ' ' + ctx.raw + ' °C' } }
+                },
+                scales: {
+                    x: { ticks: { color: '#90caf9' }, grid: { color: '#1a2a3a' } },
+                    y: { ticks: { color: '#90caf9' }, grid: { color: '#1a2a3a' } }
+                }
+            }
+        });
+    }
+});
+
+// ===== СИМУЛЯТОР ТАБЛИЦЫ =====
+function calcSheet() {
+    const prices = [
+        parseFloat(document.getElementById('p2').value) || 0,
+        parseFloat(document.getElementById('p3').value) || 0,
+        parseFloat(document.getElementById('p4').value) || 0,
+        parseFloat(document.getElementById('p5').value) || 0,
+        parseFloat(document.getElementById('p6').value) || 0
+    ];
+    const qtys = [
+        parseFloat(document.getElementById('q2').value) || 0,
+        parseFloat(document.getElementById('q3').value) || 0,
+        parseFloat(document.getElementById('q4').value) || 0,
+        parseFloat(document.getElementById('q5').value) || 0,
+        parseFloat(document.getElementById('q6').value) || 0
+    ];
+    const vat = parseFloat(document.getElementById('vat').value) || 0;
+
+    const names = ['Тетрадь','Ручка','Учебник','Линейка','Карандаш'];
+    const sums = prices.map((p, i) => p * qtys[i]);
+    const total = sums.reduce((a, b) => a + b, 0);
+    const maxSum = Math.max(...sums);
+    const minSum = Math.min(...sums);
+    const avg = total / sums.length;
+
+    // Обновляем ячейки сумм
+    for (let i = 0; i < 5; i++) {
+        const sEl = document.getElementById('s' + (i + 2));
+        const nEl = document.getElementById('n' + (i + 2));
+        if (sEl) sEl.value = sums[i].toLocaleString('ru-RU') + ' ₽';
+        if (nEl) nEl.value = (sums[i] * vat / 100).toFixed(2) + ' ₽';
+    }
+
+    document.getElementById('totalLabel').value = 'ИТОГО:';
+    document.getElementById('totalSum').value   = total.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('totalVat').value   = (total * vat / 100).toFixed(2) + ' ₽ (НДС)';
+
+    document.getElementById('maxLabel').value = 'МАКС:';
+    document.getElementById('maxVal').value   = maxSum.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('minLabel').value = 'МИН:';
+    document.getElementById('minVal').value   = minSum.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('avgLabel').value = 'СРЕДНЕЕ:';
+    document.getElementById('avgVal').value   = avg.toFixed(2) + ' ₽';
+
+    const maxItem = names[sums.indexOf(maxSum)];
+    const minItem = names[sums.indexOf(minSum)];
+
+    const infoEl = document.getElementById('sheetInfo');
+    const resultEl = document.getElementById('sheetResult');
+    resultEl.style.display = 'block';
+    infoEl.innerHTML = `
+        ✅ <strong>Вычисления завершены!</strong><br>
+        💰 Общая сумма: <strong style="color:#00ff88;">${total.toLocaleString('ru-RU')} ₽</strong><br>
+        🏷️ НДС ${vat}%: <strong style="color:#ff9800;">${(total * vat / 100).toFixed(2)} ₽</strong><br>
+        📈 Самая дорогая позиция: <strong style="color:#ffeb3b;">${maxItem} (${maxSum.toLocaleString('ru-RU')} ₽)</strong><br>
+        📉 Самая дешёвая позиция: <strong style="color:#ff5252;">${minItem} (${minSum.toLocaleString('ru-RU')} ₽)</strong><br>
+        📊 Среднее по позиции: <strong style="color:#ce93d8;">${avg.toFixed(2)} ₽</strong>
+    `;
+}
+
+// Автопересчёт при вводе
+document.querySelectorAll('.cell-input[type=number], #vat').forEach(inp => {
+    inp.addEventListener('input', function() {
+        if (document.getElementById('sheetResult').style.display !== 'none') {
+            calcSheet();
+        }
+    });
+});
+
+// Запускаем при загрузке
+window.addEventListener('load', calcSheet);
+
+// ===== ТЕСТ =====
+let answers = {}, answered = {};
+
+function checkAnswer(el, isCorrect, qNum) {
+    if (answered[qNum]) return;
+    answered[qNum] = true;
+    answers[qNum] = isCorrect;
+    el.parentElement.querySelectorAll('.option').forEach(o => {
+        o.style.pointerEvents = 'none';
+    });
+    if (isCorrect) {
+        el.classList.add('correct');
+        el.innerHTML += ' ✓';
+    } else {
+        el.classList.add('wrong');
+        el.innerHTML += ' ✗';
+        el.parentElement.querySelectorAll('.option').forEach(o => {
+            if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) {
+                o.classList.add('correct');
+            }
+        });
+    }
+    const exp = document.getElementById('exp' + qNum);
+    if (exp) exp.style.display = 'block';
+}
+
+function submitTest() {
+    const total = 12;
+    let correct = 0;
+    for (let i = 1; i <= total; i++) if (answers[i] === true) correct++;
+    const resultEl = document.getElementById('testResult');
+    resultEl.style.display = 'block';
+    const pct = Math.round(correct / total * 100);
+    let emoji, msg, cls;
+    if (pct >= 83)      { emoji='🏆'; msg='Отлично! Тема освоена!';           cls='score-excellent'; }
+    else if (pct >= 58) { emoji='👍'; msg='Хорошо! Есть небольшие пробелы.';  cls='score-good'; }
+    else                { emoji='📚'; msg='Нужно повторить тему!';             cls='score-bad'; }
+    resultEl.className = 'test-result ' + cls;
+    resultEl.innerHTML = `
+        ${emoji} ${msg}<br>
+        <span style="font-size:2.2em;">${correct}/${total}</span><br>
+        Правильных ответов: ${pct}%<br>
+        <span style="font-size:0.85em; opacity:0.8;">Нажми на вопросы, чтобы увидеть объяснения</span>
+    `;
+    resultEl.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

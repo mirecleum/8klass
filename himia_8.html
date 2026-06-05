@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Химия — Полный курс подготовки</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gradient1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        .main-header {
+            background: var(--gradient1);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .main-header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .atom-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: var(--light);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .nav-links a:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Content Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Topic Section */
+        .topic-section {
+            background: white;
+            border-radius: 20px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .topic-header {
+            padding: 30px 40px;
+            color: white;
+            position: relative;
+        }
+
+        .topic-header h2 {
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topic-header .topic-number {
+            background: rgba(255,255,255,0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .topic-body {
+            padding: 40px;
+        }
+
+        /* Notebook section */
+        .notebook {
+            background: #fffef5;
+            border: 2px dashed var(--warning);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '📝';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #fffef5;
+            padding: 0 10px;
+            font-size: 1.5em;
+        }
+
+        .notebook h3 {
+            color: var(--warning);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .notebook-line {
+            border-bottom: 1px solid #e8e4d0;
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .notebook-line::before {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: #e74c3c;
+            opacity: 0.3;
+        }
+
+        /* Definition */
+        .definition {
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f8ff 100%);
+            border-left: 5px solid var(--secondary);
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .definition strong {
+            color: var(--secondary);
+        }
+
+        /* Formula box */
+        .formula-box {
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f5 100%);
+            border: 2px solid #e74c3c;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .formula-box .formula {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Table */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .styled-table thead {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .styled-table th,
+        .styled-table td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        .styled-table tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+
+        .styled-table tbody tr:hover {
+            background: #f5f9ff;
+        }
+
+        .styled-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        /* Practice section */
+        .practice {
+            background: linear-gradient(135deg, #f0fff0 0%, #f5fffa 100%);
+            border: 2px solid var(--success);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .practice h3 {
+            color: var(--success);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .task {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--success);
+        }
+
+        .task-title {
+            font-weight: bold;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+
+        /* Solution toggle */
+        .solution-toggle {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .solution-toggle:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+
+        .solution {
+            display: none;
+            background: #f0fff0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .solution.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .solution .step {
+            padding: 8px 0;
+            border-bottom: 1px dotted #c3e6cb;
+        }
+
+        .solution .step:last-child {
+            border-bottom: none;
+        }
+
+        .solution .step-number {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+
+        /* Video section */
+        .video-section {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .video-section h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+            border: 1px solid #f0d0d0;
+        }
+
+        .video-link:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+            border-color: var(--accent);
+        }
+
+        .video-link .play-icon {
+            background: var(--accent);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .video-link .video-info {
+            flex: 1;
+        }
+
+        .video-link .video-title {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .video-link .video-desc {
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        /* Quiz section */
+        .quiz-section {
+            background: linear-gradient(135deg, #f0f0ff 0%, #e8e8ff 100%);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .quiz-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 1px solid #d0d0ff;
+        }
+
+        .quiz-question p {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .quiz-options label {
+            display: block;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            background: #f8f8ff;
+        }
+
+        .quiz-options label:hover {
+            background: #e8e8ff;
+            border-color: #667eea;
+        }
+
+        .quiz-options input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #667eea;
+        }
+
+        .quiz-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .quiz-btn:hover {
+            background: #5a6fd6;
+            transform: translateY(-2px);
+        }
+
+        .quiz-result {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .quiz-result.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .quiz-result.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid var(--warning);
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+        }
+
+        .important::before {
+            content: '⚠️ ';
+        }
+
+        /* Collapsible */
+        .collapsible {
+            margin: 10px 0;
+        }
+
+        .collapsible-header {
+            background: var(--light);
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .collapsible-header:hover {
+            background: #dfe6e9;
+        }
+
+        .collapsible-header .arrow {
+            transition: transform 0.3s;
+        }
+
+        .collapsible-header.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 0 0 10px 10px;
+            margin-top: -5px;
+        }
+
+        .collapsible-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Progress tracker */
+        .progress-bar-container {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar {
+            background: #eee;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient4);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Mnemonic */
+        .mnemonic {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .mnemonic::before {
+            content: '💡 Лайфхак: ';
+            font-style: normal;
+            font-weight: bold;
+        }
+
+        /* Periodic table mini */
+        .periodic-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 5px;
+            margin: 20px 0;
+        }
+
+        .element-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .element-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+            position: relative;
+        }
+
+        .element-card .number {
+            font-size: 0.7em;
+            color: #999;
+        }
+
+        .element-card .symbol {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .element-card .name {
+            font-size: 0.6em;
+            color: #777;
+        }
+
+        .element-card.metal {
+            border-color: #3498db;
+            background: #ebf5fb;
+        }
+
+        .element-card.nonmetal {
+            border-color: #e74c3c;
+            background: #fef5f5;
+        }
+
+        .element-card.noble {
+            border-color: #9b59b6;
+            background: #f5eef8;
+        }
+
+        /* Equation */
+        .equation {
+            text-align: center;
+            font-size: 1.3em;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .equation .arrow {
+            color: var(--accent);
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        /* Lists */
+        .styled-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .styled-list li {
+            padding: 10px 15px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .styled-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 12px;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Final quiz */
+        .final-score {
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header h1 {
+                font-size: 2em;
+            }
+
+            .topic-body {
+                padding: 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.8em;
+                padding: 8px 12px;
+            }
+
+            .styled-table {
+                font-size: 0.85em;
+            }
+
+            .styled-table th,
+            .styled-table td {
+                padding: 8px 6px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2980b9;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 0;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            background: #eee;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--secondary);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 0 10px 10px 10px;
+            border: 1px solid #eee;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Sub-highlight colors for elements */
+        .s-electron { color: #e74c3c; font-weight: bold; }
+        .p-electron { color: #3498db; font-weight: bold; }
+        .d-electron { color: #f39c12; font-weight: bold; }
+
+        /* Animated bond */
+        .bond-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 20px;
+            font-size: 1.5em;
+        }
+
+        .atom-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .bond-line {
+            width: 40px;
+            height: 4px;
+            background: #333;
+            position: relative;
+        }
+
+        .bond-double {
+            width: 40px;
+            height: 12px;
+            border-top: 4px solid #333;
+            border-bottom: 4px solid #333;
+        }
+
+        .electron-dot {
+            width: 8px;
+            height: 8px;
+            background: red;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Scheme */
+        .scheme {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .scheme-box {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .scheme-arrow {
+            font-size: 1.5em;
+            color: var(--secondary);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <span class="atom-icon">⚛️</span>
+    <h1>ХИМИЯ</h1>
+    <p class="subtitle">Полный курс: от атома до расчётов по уравнениям</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="nav-container">
+    <div class="nav-links">
+        <a href="#topic1">⚛️ Строение атома</a>
+        <a href="#topic2">🔗 Химические связи</a>
+        <a href="#topic3">🧪 Классы веществ</a>
+        <a href="#topic4">⚡ Типы реакций</a>
+        <a href="#topic5">📐 Моль и расчёты</a>
+        <a href="#final-test">📝 Итоговый тест</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- PROGRESS -->
+    <div class="progress-bar-container">
+        <div class="progress-label">
+            <span>📊 Прогресс изучения</span>
+            <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ТЕМА 1: СТРОЕНИЕ АТОМА ==================== -->
+    <section class="topic-section" id="topic1">
+        <div class="topic-header" style="background: var(--gradient1);">
+            <h2><span class="topic-number">1</span> Строение атома. Периодический закон и таблица Менделеева</h2>
+        </div>
+        <div class="topic-body">
+
+            <!-- ЗАПИСАТЬ В ТЕТРАДЬ -->
+            <div class="notebook">
+                <h3>📝 Запиши в тетрадь</h3>
+                
+                <div class="notebook-line">
+                    <strong>Атом</strong> — мельчайшая химически неделимая частица вещества.
+                </div>
+                <div class="notebook-line">
+                    <strong>Состав атома:</strong>
+                    <br>• <strong>Протоны (p⁺)</strong> — положительный заряд, в ядре. Число = порядковый номер.
+                    <br>• <strong>Нейтроны (n⁰)</strong> — без заряда, в ядре. Число = A − Z (массовое число − число протонов).
+                    <br>• <strong>Электроны (e⁻)</strong> — отрицательный заряд, вокруг ядра. Число = числу протонов (для нейтрального атома).
+                </div>
+                <div class="notebook-line">
+                    <strong>Порядковый номер (Z)</strong> = число протонов = число электронов = заряд ядра.
+                </div>
+                <div class="notebook-line">
+                    <strong>Массовое число (A)</strong> = число протонов + число нейтронов.
+                </div>
+                <div class="notebook-line">
+                    <strong>Периодический закон Менделеева:</strong> Свойства химических элементов и их соединений находятся в периодической зависимости от зарядов ядер атомов.
+                </div>
+                <div class="notebook-line">
+                    <strong>Период</strong> — горизонтальный ряд элементов. Номер периода = число энергетических уровней (электронных слоёв).
+                </div>
+                <div class="notebook-line">
+                    <strong>Группа</strong> — вертикальный столбец. Номер группы (для главных подгрупп А) = число электронов на внешнем уровне.
+                </div>
+                <div class="notebook-line">
+                    <strong>Распределение электронов по уровням:</strong>
+                    <br>1-й уровень — максимум 2 e⁻
+                    <br>2-й уровень — максимум 8 e⁻
+                    <br>3-й уровень — максимум 18 e⁻ (но на внешнем — не более 8)
+                </div>
+                <div class="notebook-line">
+                    <strong>Электронные конфигурации (примеры):</strong>
+                    <br>H (Z=1): 1s¹
+                    <br>C (Z=6): 1s² 2s² 2p²
+                    <br>Na (Z=11): 1s² 2s² 2p⁶ 3s¹
+                    <br>Cl (Z=17): 1s² 2s² 2p⁶ 3s² 3p⁵
+                </div>
+            </div>
+
+            <!-- ОПРЕДЕЛЕНИЕ -->
+            <div class="definition">
+                <strong>Закономерности в периоде (→ слева направо):</strong> 
+                увеличивается заряд ядра, увеличивается число электронов на внешнем уровне, уменьшается радиус атома, увеличивается электроотрицательность, усиливаются неметаллические свойства.
+            </div>
+
+            <div class="definition">
+                <strong>Закономерности в группе (↓ сверху вниз):</strong>
+                увеличивается число электронных слоёв, увеличивается радиус атома, уменьшается электроотрицательность, усиливаются металлические свойства.
+            </div>
+
+            <!-- Мини-таблица -->
+            <h4>🔬 Первые 20 элементов и распределение электронов:</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Символ</th>
+                        <th>Название</th>
+                        <th>Период</th>
+                        <th>Группа</th>
+                        <th>Электроны по уровням</th>
+                        <th>Электронная формула</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>H</td><td>Водород</td><td>1</td><td>IA</td><td>1</td><td>1s¹</td></tr>
+                    <tr><td>2</td><td>He</td><td>Гелий</td><td>1</td><td>VIIIA</td><td>2</td><td>1s²</td></tr>
+                    <tr><td>3</td><td>Li</td><td>Литий</td><td>2</td><td>IA</td><td>2, 1</td><td>1s² 2s¹</td></tr>
+                    <tr><td>6</td><td>C</td><td>Углерод</td><td>2</td><td>IVA</td><td>2, 4</td><td>1s² 2s² 2p²</td></tr>
+                    <tr><td>7</td><td>N</td><td>Азот</td><td>2</td><td>VA</td><td>2, 5</td><td>1s² 2s² 2p³</td></tr>
+                    <tr><td>8</td><td>O</td><td>Кислород</td><td>2</td><td>VIA</td><td>2, 6</td><td>1s² 2s² 2p⁴</td></tr>
+                    <tr><td>11</td><td>Na</td><td>Натрий</td><td>3</td><td>IA</td><td>2, 8, 1</td><td>1s² 2s² 2p⁶ 3s¹</td></tr>
+                    <tr><td>12</td><td>Mg</td><td>Магний</td><td>3</td><td>IIA</td><td>2, 8, 2</td><td>1s² 2s² 2p⁶ 3s²</td></tr>
+                    <tr><td>13</td><td>Al</td><td>Алюминий</td><td>3</td><td>IIIA</td><td>2, 8, 3</td><td>1s² 2s² 2p⁶ 3s² 3p¹</td></tr>
+                    <tr><td>17</td><td>Cl</td><td>Хлор</td><td>3</td><td>VIIA</td><td>2, 8, 7</td><td>1s² 2s² 2p⁶ 3s² 3p⁵</td></tr>
+                    <tr><td>19</td><td>K</td><td>Калий</td><td>4</td><td>IA</td><td>2, 8, 8, 1</td><td>...3s² 3p⁶ 4s¹</td></tr>
+                    <tr><td>20</td><td>Ca</td><td>Кальций</td><td>4</td><td>IIA</td><td>2, 8, 8, 2</td><td>...3s² 3p⁶ 4s²</td></tr>
+                </tbody>
+            </table>
+
+            <div class="mnemonic">
+                Чтобы запомнить порядок заполнения подуровней: 1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p. Правило Клечковского: сначала заполняется подуровень с меньшей суммой (n + l).
+            </div>
+
+            <!-- ЗАДАЧИ С РЕШЕНИЕМ -->
+            <div class="practice">
+                <h3>✏️ Порешаем</h3>
+
+                <div class="task">
+                    <div class="task-title">Задача 1</div>
+                    <p>Определите число протонов, нейтронов и электронов в атоме фосфора ³¹₁₅P.</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol1-1')">Показать решение</button>
+                    <div class="solution" id="sol1-1">
+                        <div class="step"><span class="step-number">1</span> Порядковый номер Z = 15, значит <strong>протонов = 15</strong></div>
+                        <div class="step"><span class="step-number">2</span> Атом нейтральный, значит <strong>электронов = 15</strong></div>
+                        <div class="step"><span class="step-number">3</span> Массовое число A = 31. Нейтроны = A − Z = 31 − 15 = <strong>16 нейтронов</strong></div>
+                        <div class="step"><span class="step-number">4</span> <strong>Ответ:</strong> 15 протонов, 16 нейтронов, 15 электронов</div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 2</div>
+                    <p>Запишите электронную конфигурацию и распределение электронов по уровням для атома серы (S, Z=16).</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol1-2')">Показать решение</button>
+                    <div class="solution" id="sol1-2">
+                        <div class="step"><span class="step-number">1</span> Z = 16 → 16 электронов</div>
+                        <div class="step"><span class="step-number">2</span> Заполняем по порядку: 1s² 2s² 2p⁶ 3s² 3p⁴</div>
+                        <div class="step"><span class="step-number">3</span> Проверка: 2+2+6+2+4 = 16 ✓</div>
+                        <div class="step"><span class="step-number">4</span> По уровням: 2, 8, 6</div>
+                        <div class="step"><span class="step-number">5</span> Сера в 3-м периоде (3 уровня) ✓, в VIA группе (6 электронов на внешнем уровне) ✓</div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 3</div>
+                    <p>Расположите элементы в порядке увеличения электроотрицательности: N, C, O, F</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol1-3')">Показать решение</button>
+                    <div class="solution" id="sol1-3">
+                        <div class="step"><span class="step-number">1</span> Все элементы находятся во 2-м периоде</div>
+                        <div class="step"><span class="step-number">2</span> В периоде слева направо электроотрицательность увеличивается</div>
+                        <div class="step"><span class="step-number">3</span> Порядок: C (Z=6) → N (Z=7) → O (Z=8) → F (Z=9)</div>
+                        <div class="step"><span class="step-number">4</span> <strong>Ответ:</strong> C < N < O < F</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВИДЕОМАТЕРИАЛЫ -->
+            <div class="video-section">
+                <h3>🎬 Видеоматериалы</h3>
+                <a href="https://www.youtube.com/watch?v=VR8gty2bXKo" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Строение атома | Химия ОГЭ</div>
+                        <div class="video-desc">Основные понятия: протоны, нейтроны, электроны — Умскул</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=2ANhxOF1jRg" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Периодический закон и таблица Менделеева</div>
+                        <div class="video-desc">Периоды, группы, закономерности — TutorOnline</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=d44GASbbsn4" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Электронная конфигурация атомов</div>
+                        <div class="video-desc">Как записывать электронные формулы — простое объяснение</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ТЕСТ -->
+            <div class="quiz-section" id="quiz1">
+                <h3>🧠 Интерактивный тест: Строение атома</h3>
+
+                <div class="quiz-question">
+                    <p>1. Сколько протонов в атоме кислорода (O, Z=8)?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1_1" value="a"> 16</label>
+                        <label><input type="radio" name="q1_1" value="b"> 8</label>
+                        <label><input type="radio" name="q1_1" value="c"> 6</label>
+                        <label><input type="radio" name="q1_1" value="d"> 2</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q1_1', 'b', 'result1_1')">Проверить</button>
+                    <div class="quiz-result" id="result1_1"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2. Номер периода элемента показывает:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1_2" value="a"> Число электронов на внешнем уровне</label>
+                        <label><input type="radio" name="q1_2" value="b"> Число энергетических уровней</label>
+                        <label><input type="radio" name="q1_2" value="c"> Число нейтронов</label>
+                        <label><input type="radio" name="q1_2" value="d"> Массовое число</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q1_2', 'b', 'result1_2')">Проверить</button>
+                    <div class="quiz-result" id="result1_2"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3. Электронная конфигурация 1s² 2s² 2p⁶ 3s² 3p³ соответствует элементу:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1_3" value="a"> Кремний (Si)</label>
+                        <label><input type="radio" name="q1_3" value="b"> Фосфор (P)</label>
+                        <label><input type="radio" name="q1_3" value="c"> Сера (S)</label>
+                        <label><input type="radio" name="q1_3" value="d"> Хлор (Cl)</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q1_3', 'b', 'result1_3')">Проверить</button>
+                    <div class="quiz-result" id="result1_3"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4. В каком направлении в периоде увеличивается электроотрицательность?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1_4" value="a"> Слева направо →</label>
+                        <label><input type="radio" name="q1_4" value="b"> Справа налево ←</label>
+                        <label><input type="radio" name="q1_4" value="c"> Сверху вниз ↓</label>
+                        <label><input type="radio" name="q1_4" value="d"> Не изменяется</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q1_4', 'a', 'result1_4')">Проверить</button>
+                    <div class="quiz-result" id="result1_4"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5. Сколько нейтронов в атоме натрия ²³₁₁Na?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1_5" value="a"> 23</label>
+                        <label><input type="radio" name="q1_5" value="b"> 11</label>
+                        <label><input type="radio" name="q1_5" value="c"> 12</label>
+                        <label><input type="radio" name="q1_5" value="d"> 34</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q1_5', 'c', 'result1_5')">Проверить</button>
+                    <div class="quiz-result" id="result1_5"></div>
+                </div>
+            </div>
+
+            <button class="solution-toggle" onclick="markComplete(1)" style="background: var(--secondary);">✅ Тема изучена!</button>
+        </div>
+    </section>
+
+    <!-- ==================== ТЕМА 2: ХИМИЧЕСКИЕ СВЯЗИ ==================== -->
+    <section class="topic-section" id="topic2">
+        <div class="topic-header" style="background: var(--gradient2);">
+            <h2><span class="topic-number">2</span> Типы химических связей</h2>
+        </div>
+        <div class="topic-body">
+
+            <div class="notebook">
+                <h3>📝 Запиши в тетрадь</h3>
+                
+                <div class="notebook-line">
+                    <strong>Химическая связь</strong> — взаимодействие атомов, приводящее к образованию молекул или кристаллов.
+                </div>
+                <div class="notebook-line">
+                    <strong>Электроотрицательность (ЭО)</strong> — способность атома притягивать к себе общие электронные пары.
+                    <br>Ряд ЭО (по Полингу): F > O > N > Cl > Br > S > C > H > металлы
+                </div>
+            </div>
+
+            <!-- TABS для типов связей -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('bond', 0)">Ковалентная неполярная</button>
+                <button class="tab-btn" onclick="switchTab('bond', 1)">Ковалентная полярная</button>
+                <button class="tab-btn" onclick="switchTab('bond', 2)">Ионная</button>
+                <button class="tab-btn" onclick="switchTab('bond', 3)">Металлическая</button>
+            </div>
+
+            <div class="tab-content active" id="bond-tab-0">
+                <h4>Ковалентная неполярная связь</h4>
+                <div class="definition">
+                    <strong>Образуется между одинаковыми неметаллами</strong> (ΔЭО = 0). Общие электронные пары расположены симметрично.
+                </div>
+                <div class="bond-visual">
+                    <div class="atom-circle" style="background: #e74c3c;">H</div>
+                    <div class="bond-line"></div>
+                    <div class="atom-circle" style="background: #e74c3c;">H</div>
+                </div>
+                <p style="text-align:center; color:#888;">H:H → H₂</p>
+                
+                <h4>Примеры:</h4>
+                <ul class="styled-list">
+                    <li>H₂ (H — H)</li>
+                    <li>O₂ (O = O)</li>
+                    <li>N₂ (N ≡ N)</li>
+                    <li>Cl₂ (Cl — Cl)</li>
+                    <li>F₂, Br₂, I₂</li>
+                </ul>
+
+                <div class="important">
+                    Ковалентная неполярная связь — это ВСЕГДА простые вещества неметаллов: H₂, O₂, N₂, F₂, Cl₂ и т.д.
+                </div>
+            </div>
+
+            <div class="tab-content" id="bond-tab-1">
+                <h4>Ковалентная полярная связь</h4>
+                <div class="definition">
+                    <strong>Образуется между РАЗНЫМИ неметаллами</strong> (0 < ΔЭО < 1.7). Общая электронная пара смещена к более электроотрицательному атому.
+                </div>
+                <div class="bond-visual">
+                    <div class="atom-circle" style="background: #3498db;">H</div>
+                    <div class="bond-line" style="background: linear-gradient(to right, #3498db, #e74c3c);"></div>
+                    <div class="atom-circle" style="background: #e74c3c;">Cl</div>
+                </div>
+                <p style="text-align:center; color:#888;">δ⁺ H — Cl δ⁻ (электронная пара смещена к Cl)</p>
+                
+                <h4>Примеры:</h4>
+                <ul class="styled-list">
+                    <li>HCl, HBr, HF</li>
+                    <li>H₂O</li>
+                    <li>NH₃</li>
+                    <li>CO₂, SO₂, SO₃</li>
+                    <li>Большинство соединений неметаллов друг с другом</li>
+                </ul>
+
+                <div class="important">
+                    Это самый распространённый тип связи! Если в формуле два разных неметалла — скорее всего, связь ковалентная полярная.
+                </div>
+            </div>
+
+            <div class="tab-content" id="bond-tab-2">
+                <h4>Ионная связь</h4>
+                <div class="definition">
+                    <strong>Образуется между металлом и неметаллом</strong> (ΔЭО > 1.7). Металл отдаёт электроны → катион (+), неметалл принимает → анион (−). Связь за счёт электростатического притяжения.
+                </div>
+                <div class="bond-visual">
+                    <div class="atom-circle" style="background: #3498db;">Na⁺</div>
+                    <span style="font-size: 1.5em; color: #e74c3c;">⚡</span>
+                    <div class="atom-circle" style="background: #e74c3c;">Cl⁻</div>
+                </div>
+                <p style="text-align:center; color:#888;">Na⁰ − 1e⁻ → Na⁺ ; Cl⁰ + 1e⁻ → Cl⁻</p>
+                
+                <h4>Примеры:</h4>
+                <ul class="styled-list">
+                    <li>NaCl — поваренная соль</li>
+                    <li>KBr, CaF₂, MgO</li>
+                    <li>Na₂O, K₂S</li>
+                    <li>Все соли, все основания (щёлочи)</li>
+                </ul>
+
+                <div class="mnemonic">
+                    Металл + Неметалл = Ионная связь. Запомни: «Металл отДАёт, неметалл заБИРает».
+                </div>
+            </div>
+
+            <div class="tab-content" id="bond-tab-3">
+                <h4>Металлическая связь</h4>
+                <div class="definition">
+                    <strong>Образуется между атомами металлов</strong> в чистом металле. Атомы металлов отдают валентные электроны в общее «электронное облако» (электронный газ), которое связывает положительные ионы металлов.
+                </div>
+                <div class="bond-visual">
+                    <div class="atom-circle" style="background: #95a5a6; font-size: 0.7em;">Fe⁺</div>
+                    <div class="atom-circle" style="background: #bdc3c7; width: 15px; height: 15px; font-size: 0;">e</div>
+                    <div class="atom-circle" style="background: #95a5a6; font-size: 0.7em;">Fe⁺</div>
+                    <div class="atom-circle" style="background: #bdc3c7; width: 15px; height: 15px; font-size: 0;">e</div>
+                    <div class="atom-circle" style="background: #95a5a6; font-size: 0.7em;">Fe⁺</div>
+                </div>
+                <p style="text-align:center; color:#888;">Катионы металла в «море» свободных электронов</p>
+                
+                <h4>Свойства металлической связи объясняют:</h4>
+                <ul class="styled-list">
+                    <li>Электропроводность</li>
+                    <li>Теплопроводность</li>
+                    <li>Металлический блеск</li>
+                    <li>Пластичность (ковкость)</li>
+                </ul>
+
+                <h4>Примеры:</h4>
+                <ul class="styled-list">
+                    <li>Fe, Cu, Al, Na, K — все простые вещества металлов</li>
+                    <li>Сплавы: бронза, сталь, латунь</li>
+                </ul>
+            </div>
+
+            <!-- Сводная таблица -->
+            <h4 style="margin-top: 30px;">📊 Сводная таблица типов связей (запиши в тетрадь!):</h4>
+            <div class="notebook" style="padding: 20px;">
+                <h3>📝 Таблица в тетрадь</h3>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Тип связи</th>
+                            <th>Между чем</th>
+                            <th>Механизм</th>
+                            <th>Примеры</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ковалентная неполярная</strong></td>
+                            <td>Одинаковые неметаллы</td>
+                            <td>Общие электронные пары, ΔЭО = 0</td>
+                            <td>H₂, O₂, N₂, Cl₂</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ковалентная полярная</strong></td>
+                            <td>Разные неметаллы</td>
+                            <td>Общие пары смещены к более ЭО атому</td>
+                            <td>HCl, H₂O, CO₂, NH₃</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ионная</strong></td>
+                            <td>Металл + неметалл</td>
+                            <td>Полный перенос электронов</td>
+                            <td>NaCl, KBr, CaO, MgF₂</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Металлическая</strong></td>
+                            <td>Металл + металл</td>
+                            <td>Общее электронное облако</td>
+                            <td>Fe, Cu, Al, Na, сплавы</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- АЛГОРИТМ -->
+            <div class="important">
+                <strong>Алгоритм определения типа связи:</strong><br>
+                1) Определи, металлы или неметаллы в формуле<br>
+                2) Если оба металла → <strong>металлическая</strong><br>
+                3) Если металл + неметалл → <strong>ионная</strong><br>
+                4) Если оба неметалла, одинаковые → <strong>ковалентная неполярная</strong><br>
+                5) Если оба неметалла, разные → <strong>ковалентная полярная</strong>
+            </div>
+
+            <!-- ЗАДАЧИ -->
+            <div class="practice">
+                <h3>✏️ Порешаем</h3>
+
+                <div class="task">
+                    <div class="task-title">Задача 1</div>
+                    <p>Определите тип химической связи в веществах: KCl, H₂, CO₂, Fe, CaBr₂, N₂, H₂S</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol2-1')">Показать решение</button>
+                    <div class="solution" id="sol2-1">
+                        <div class="step"><span class="step-number">1</span> <strong>KCl</strong> — K (металл) + Cl (неметалл) → <strong>ионная</strong></div>
+                        <div class="step"><span class="step-number">2</span> <strong>H₂</strong> — одинаковые неметаллы → <strong>ковалентная неполярная</strong></div>
+                        <div class="step"><span class="step-number">3</span> <strong>CO₂</strong> — C и O — разные неметаллы → <strong>ковалентная полярная</strong></div>
+                        <div class="step"><span class="step-number">4</span> <strong>Fe</strong> — чистый металл → <strong>металлическая</strong></div>
+                        <div class="step"><span class="step-number">5</span> <strong>CaBr₂</strong> — Ca (металл) + Br (неметалл) → <strong>ионная</strong></div>
+                        <div class="step"><span class="step-number">6</span> <strong>N₂</strong> — одинаковые неметаллы → <strong>ковалентная неполярная</strong></div>
+                        <div class="step"><span class="step-number">7</span> <strong>H₂S</strong> — H и S — разные неметаллы → <strong>ковалентная полярная</strong></div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 2</div>
+                    <p>Составьте электронную схему образования ионной связи в NaCl.</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol2-2')">Показать решение</button>
+                    <div class="solution" id="sol2-2">
+                        <div class="step"><span class="step-number">1</span> Na (Z=11): 2, 8, 1 — на внешнем уровне 1 электрон</div>
+                        <div class="step"><span class="step-number">2</span> Cl (Z=17): 2, 8, 7 — на внешнем уровне 7 электронов (не хватает 1)</div>
+                        <div class="step"><span class="step-number">3</span> Na отдаёт 1 электрон → Na⁺ (2, 8)</div>
+                        <div class="step"><span class="step-number">4</span> Cl принимает 1 электрон → Cl⁻ (2, 8, 8)</div>
+                        <div class="step"><span class="step-number">5</span> Na⁺ и Cl⁻ притягиваются → NaCl</div>
+                        <div class="step"><span class="step-number">6</span> Схема: Na⁰ − 1e⁻ → Na⁺ ;  Cl⁰ + 1e⁻ → Cl⁻</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="video-section">
+                <h3>🎬 Видеоматериалы</h3>
+                <a href="https://www.youtube.com/watch?v=OZI5uBZdqZE" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Типы химических связей — за 10 минут</div>
+                        <div class="video-desc">Все 4 типа связей простым языком — INTENSIV</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=MFdWH6msfQo" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Ковалентная и ионная связь | Химия ОГЭ</div>
+                        <div class="video-desc">Подробный разбор с примерами — Умскул</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=Izqb9yMJ_BI" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Химические связи | Вся теория</div>
+                        <div class="video-desc">Полный разбор — Thinkland</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ТЕСТ -->
+            <div class="quiz-section" id="quiz2">
+                <h3>🧠 Интерактивный тест: Химические связи</h3>
+
+                <div class="quiz-question">
+                    <p>1. Какой тип связи в молекуле HBr?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2_1" value="a"> Ионная</label>
+                        <label><input type="radio" name="q2_1" value="b"> Ковалентная неполярная</label>
+                        <label><input type="radio" name="q2_1" value="c"> Ковалентная полярная</label>
+                        <label><input type="radio" name="q2_1" value="d"> Металлическая</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q2_1', 'c', 'result2_1')">Проверить</button>
+                    <div class="quiz-result" id="result2_1"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2. В каком веществе ковалентная неполярная связь?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2_2" value="a"> H₂O</label>
+                        <label><input type="radio" name="q2_2" value="b"> NaCl</label>
+                        <label><input type="radio" name="q2_2" value="c"> Cl₂</label>
+                        <label><input type="radio" name="q2_2" value="d"> HCl</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q2_2', 'c', 'result2_2')">Проверить</button>
+                    <div class="quiz-result" id="result2_2"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3. Ионная связь характерна для:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2_3" value="a"> CO₂</label>
+                        <label><input type="radio" name="q2_3" value="b"> MgO</label>
+                        <label><input type="radio" name="q2_3" value="c"> N₂</label>
+                        <label><input type="radio" name="q2_3" value="d"> Cu</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q2_3', 'b', 'result2_3')">Проверить</button>
+                    <div class="quiz-result" id="result2_3"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4. Металлическая связь — это связь в:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2_4" value="a"> H₂</label>
+                        <label><input type="radio" name="q2_4" value="b"> NaCl</label>
+                        <label><input type="radio" name="q2_4" value="c"> Fe</label>
+                        <label><input type="radio" name="q2_4" value="d"> CO₂</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q2_4', 'c', 'result2_4')">Проверить</button>
+                    <div class="quiz-result" id="result2_4"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5. В каком ряду все вещества с ковалентной полярной связью?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2_5" value="a"> H₂O, NH₃, HF</label>
+                        <label><input type="radio" name="q2_5" value="b"> NaCl, KBr, CaO</label>
+                        <label><input type="radio" name="q2_5" value="c"> H₂, O₂, N₂</label>
+                        <label><input type="radio" name="q2_5" value="d"> Fe, Cu, Al</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q2_5', 'a', 'result2_5')">Проверить</button>
+                    <div class="quiz-result" id="result2_5"></div>
+                </div>
+            </div>
+
+            <button class="solution-toggle" onclick="markComplete(2)" style="background: var(--secondary);">✅ Тема изучена!</button>
+        </div>
+    </section>
+
+    <!-- ==================== ТЕМА 3: КЛАССЫ НЕОРГАНИЧЕСКИХ ВЕЩЕСТВ ==================== -->
+    <section class="topic-section" id="topic3">
+        <div class="topic-header" style="background: var(--gradient3);">
+            <h2><span class="topic-number">3</span> Классы неорганических веществ</h2>
+        </div>
+        <div class="topic-body">
+
+            <div class="scheme">
+                <div class="scheme-box" style="border-color: #e74c3c;">Неорганические вещества</div>
+                <div class="scheme-arrow">→</div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="scheme-box" style="border-color: #e67e22; font-size: 0.9em;">Оксиды</div>
+                    <div class="scheme-box" style="border-color: #27ae60; font-size: 0.9em;">Кислоты</div>
+                    <div class="scheme-box" style="border-color: #3498db; font-size: 0.9em;">Основания</div>
+                    <div class="scheme-box" style="border-color: #9b59b6; font-size: 0.9em;">Соли</div>
+                </div>
+            </div>
+
+            <!-- ОКСИДЫ -->
+            <div class="collapsible">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    🟠 ОКСИДЫ
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="notebook">
+                        <h3>📝 Запиши в тетрадь</h3>
+                        <div class="notebook-line">
+                            <strong>Оксиды</strong> — сложные вещества, состоящие из двух элементов, один из которых кислород в степени окисления −2.
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Общая формула:</strong> Э<sub>x</sub>O<sub>y</sub>
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Номенклатура:</strong> оксид + название элемента (+ валентность, если переменная)
+                            <br>CaO — оксид кальция
+                            <br>Fe₂O₃ — оксид железа (III)
+                            <br>SO₃ — оксид серы (VI)
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Классификация:</strong>
+                            <br>• <strong>Основные</strong> (оксиды металлов с малой валентностью): Na₂O, CaO, MgO, FeO → реагируют с кислотами, образуют основания
+                            <br>• <strong>Кислотные</strong> (оксиды неметаллов и металлов с высокой валентностью): CO₂, SO₃, P₂O₅, CrO₃ → реагируют с щёлочами, образуют кислоты
+                            <br>• <strong>Амфотерные</strong>: Al₂O₃, ZnO, Fe₂O₃ → реагируют и с кислотами, и с щёлочами
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Свойства основных оксидов:</strong>
+                            <br>1) Основной оксид + кислота → соль + вода: CaO + 2HCl → CaCl₂ + H₂O
+                            <br>2) Основной оксид + вода → щёлочь (только для активных Ме!): Na₂O + H₂O → 2NaOH
+                            <br>3) Основной оксид + кислотный оксид → соль: CaO + CO₂ → CaCO₃
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Свойства кислотных оксидов:</strong>
+                            <br>1) Кислотный оксид + щёлочь → соль + вода: CO₂ + 2NaOH → Na₂CO₃ + H₂O
+                            <br>2) Кислотный оксид + вода → кислота: SO₃ + H₂O → H₂SO₄
+                            <br>3) Кислотный оксид + основной оксид → соль: SO₃ + Na₂O → Na₂SO₄
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- КИСЛОТЫ -->
+            <div class="collapsible">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    🟢 КИСЛОТЫ
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="notebook">
+                        <h3>📝 Запиши в тетрадь</h3>
+                        <div class="notebook-line">
+                            <strong>Кислоты</strong> — сложные вещества, состоящие из атомов водорода и кислотного остатка.
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Общая формула:</strong> H<sub>n</sub>A (где A — кислотный остаток)
+                        </div>
+                    </div>
+
+                    <h4>Основные кислоты (ВЫУЧИТЬ!):</h4>
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Формула</th>
+                                <th>Название</th>
+                                <th>Кислотный остаток</th>
+                                <th>Название остатка</th>
+                                <th>Соответствующий оксид</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>HCl</td><td>Соляная (хлороводородная)</td><td>Cl⁻</td><td>Хлорид</td><td>—</td></tr>
+                            <tr><td>HBr</td><td>Бромоводородная</td><td>Br⁻</td><td>Бромид</td><td>—</td></tr>
+                            <tr><td>HF</td><td>Фтороводородная</td><td>F⁻</td><td>Фторид</td><td>—</td></tr>
+                            <tr><td>HNO₃</td><td>Азотная</td><td>NO₃⁻</td><td>Нитрат</td><td>N₂O₅</td></tr>
+                            <tr><td>H₂SO₄</td><td>Серная</td><td>SO₄²⁻</td><td>Сульфат</td><td>SO₃</td></tr>
+                            <tr><td>H₂SO₃</td><td>Сернистая</td><td>SO₃²⁻</td><td>Сульфит</td><td>SO₂</td></tr>
+                            <tr><td>H₂CO₃</td><td>Угольная</td><td>CO₃²⁻</td><td>Карбонат</td><td>CO₂</td></tr>
+                            <tr><td>H₃PO₄</td><td>Фосфорная</td><td>PO₄³⁻</td><td>Фосфат</td><td>P₂O₅</td></tr>
+                            <tr><td>H₂SiO₃</td><td>Кремниевая</td><td>SiO₃²⁻</td><td>Силикат</td><td>SiO₂</td></tr>
+                            <tr><td>H₂S</td><td>Сероводородная</td><td>S²⁻</td><td>Сульфид</td><td>—</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="notebook" style="margin-top: 20px;">
+                        <h3>📝 Свойства кислот (в тетрадь)</h3>
+                        <div class="notebook-line">1) Кислота + металл (до H в ряду) → соль + H₂↑
+                            <br>&nbsp;&nbsp;&nbsp;Zn + 2HCl → ZnCl₂ + H₂↑</div>
+                        <div class="notebook-line">2) Кислота + основной оксид → соль + вода
+                            <br>&nbsp;&nbsp;&nbsp;CuO + H₂SO₄ → CuSO₄ + H₂O</div>
+                        <div class="notebook-line">3) Кислота + основание → соль + вода (нейтрализация)
+                            <br>&nbsp;&nbsp;&nbsp;NaOH + HCl → NaCl + H₂O</div>
+                        <div class="notebook-line">4) Кислота + соль → новая соль + новая кислота
+                            <br>&nbsp;&nbsp;&nbsp;Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑</div>
+                    </div>
+
+                    <div class="mnemonic">
+                        Ряд активности металлов: Li K Ba Ca Na Mg Al Zn Fe Ni Sn Pb <strong>[H₂]</strong> Cu Hg Ag Pt Au.
+                        Мнемоника: <em>«Лина Купила Барана, Кот Набрал Маги, Алюминий Цинку Ферзя Нинке Сунул, Подло Головой Кусая Ртуть, Серебро, Платину, Аура.»</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ОСНОВАНИЯ -->
+            <div class="collapsible">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    🔵 ОСНОВАНИЯ
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="notebook">
+                        <h3>📝 Запиши в тетрадь</h3>
+                        <div class="notebook-line">
+                            <strong>Основания</strong> — сложные вещества, состоящие из катиона металла и гидроксогруппы (OH⁻).
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Общая формула:</strong> Ме(OH)<sub>n</sub>, где n — валентность металла
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Классификация:</strong>
+                            <br>• <strong>Растворимые (щёлочи)</strong>: NaOH, KOH, Ca(OH)₂, Ba(OH)₂, LiOH
+                            <br>• <strong>Нерастворимые</strong>: Cu(OH)₂, Fe(OH)₃, Al(OH)₃, Mg(OH)₂, Fe(OH)₂
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Свойства щелочей:</strong>
+                            <br>1) Щёлочь + кислота → соль + вода (нейтрализация)
+                            <br>&nbsp;&nbsp;&nbsp;NaOH + HCl → NaCl + H₂O
+                            <br>2) Щёлочь + кислотный оксид → соль + вода
+                            <br>&nbsp;&nbsp;&nbsp;2NaOH + CO₂ → Na₂CO₃ + H₂O
+                            <br>3) Щёлочь + соль → новое основание + новая соль
+                            <br>&nbsp;&nbsp;&nbsp;2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Свойства нерастворимых оснований:</strong>
+                            <br>1) Нераств. основание + кислота → соль + вода
+                            <br>&nbsp;&nbsp;&nbsp;Cu(OH)₂ + 2HCl → CuCl₂ + 2H₂O
+                            <br>2) Нераств. основание → (при нагревании) оксид + вода
+                            <br>&nbsp;&nbsp;&nbsp;Cu(OH)₂ →<sup>t°</sup> CuO + H₂O
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СОЛИ -->
+            <div class="collapsible">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    🟣 СОЛИ
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="notebook">
+                        <h3>📝 Запиши в тетрадь</h3>
+                        <div class="notebook-line">
+                            <strong>Соли</strong> — сложные вещества, состоящие из катиона металла (или NH₄⁺) и аниона кислотного остатка.
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Номенклатура:</strong> название кислотного остатка + название металла (+ валентность)
+                            <br>NaCl — хлорид натрия
+                            <br>CaCO₃ — карбонат кальция
+                            <br>FeSO₄ — сульфат железа (II)
+                            <br>Fe₂(SO₄)₃ — сульфат железа (III)
+                            <br>K₃PO₄ — фосфат калия
+                        </div>
+                        <div class="notebook-line">
+                            <strong>Свойства солей:</strong>
+                            <br>1) Соль + металл (более активный) → новая соль + новый металл
+                            <br>&nbsp;&nbsp;&nbsp;CuSO₄ + Fe → FeSO₄ + Cu↓
+                            <br>2) Соль + кислота → новая соль + новая кислота
+                            <br>&nbsp;&nbsp;&nbsp;BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl
+                            <br>3) Соль + щёлочь → новая соль + новое основание
+                            <br>&nbsp;&nbsp;&nbsp;CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄
+                            <br>4) Соль + соль → две новые соли
+                            <br>&nbsp;&nbsp;&nbsp;AgNO₃ + NaCl → AgCl↓ + NaNO₃
+                        </div>
+                    </div>
+
+                    <div class="important">
+                        Реакции обмена идут до конца, если образуется: ↓ осадок, ↑ газ, или вода (H₂O)!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Генетические связи -->
+            <h4 style="margin-top: 30px;">🔗 Генетическая связь между классами:</h4>
+            <div class="scheme" style="flex-direction: column;">
+                <div style="display: flex; gap: 50px; flex-wrap: wrap; justify-content: center;">
+                    <div style="text-align: center;">
+                        <div class="scheme-box" style="border-color: #3498db;">Металл</div>
+                        <div class="scheme-arrow">↓</div>
+                        <div class="scheme-box" style="border-color: #e67e22;">Основный оксид</div>
+                        <div class="scheme-arrow">↓</div>
+                        <div class="scheme-box" style="border-color: #3498db;">Основание</div>
+                        <div class="scheme-arrow">↓</div>
+                        <div class="scheme-box" style="border-color: #9b59b6;">Соль</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="scheme-box" style="border-color: #e74c3c;">Неметалл</div>
+                        <div class="scheme-arrow">↓</div>
+                        <div class="scheme-box" style="border-color: #e67e22;">Кислотный оксид</div>
+                        <div class="scheme-arrow">↓</div>
+                        <div class="scheme-box" style="border-color: #27ae60;">Кислота</div>
+                        <div class="scheme-arrow">↓</div>
+                        <div class="scheme-box" style="border-color: #9b59b6;">Соль</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЗАДАЧИ -->
+            <div class="practice">
+                <h3>✏️ Порешаем</h3>
+
+                <div class="task">
+                    <div class="task-title">Задача 1</div>
+                    <p>Определите класс каждого вещества и дайте название: K₂O, H₃PO₄, Fe(OH)₃, Na₂SO₄, SO₂, Ba(OH)₂, HNO₃, CaCO₃</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol3-1')">Показать решение</button>
+                    <div class="solution" id="sol3-1">
+                        <div class="step"><span class="step-number">1</span> <strong>K₂O</strong> — оксид (основный) — оксид калия</div>
+                        <div class="step"><span class="step-number">2</span> <strong>H₃PO₄</strong> — кислота — фосфорная кислота</div>
+                        <div class="step"><span class="step-number">3</span> <strong>Fe(OH)₃</strong> — основание (нерастворимое) — гидроксид железа (III)</div>
+                        <div class="step"><span class="step-number">4</span> <strong>Na₂SO₄</strong> — соль — сульфат натрия</div>
+                        <div class="step"><span class="step-number">5</span> <strong>SO₂</strong> — оксид (кислотный) — оксид серы (IV)</div>
+                        <div class="step"><span class="step-number">6</span> <strong>Ba(OH)₂</strong> — основание (щёлочь) — гидроксид бария</div>
+                        <div class="step"><span class="step-number">7</span> <strong>HNO₃</strong> — кислота — азотная кислота</div>
+                        <div class="step"><span class="step-number">8</span> <strong>CaCO₃</strong> — соль — карбонат кальция</div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 2</div>
+                    <p>Напишите уравнения реакций генетической цепочки: Ca → CaO → Ca(OH)₂ → CaCO₃</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol3-2')">Показать решение</button>
+                    <div class="solution" id="sol3-2">
+                        <div class="step"><span class="step-number">1</span> <strong>Ca → CaO:</strong> 2Ca + O₂ → 2CaO (горение в кислороде)</div>
+                        <div class="step"><span class="step-number">2</span> <strong>CaO → Ca(OH)₂:</strong> CaO + H₂O → Ca(OH)₂ (оксид + вода → щёлочь)</div>
+                        <div class="step"><span class="step-number">3</span> <strong>Ca(OH)₂ → CaCO₃:</strong> Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O (щёлочь + кислотный оксид → соль + вода)</div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 3</div>
+                    <p>С какими из перечисленных веществ реагирует соляная кислота HCl: NaOH, CO₂, Zn, CuO, Au, AgNO₃?</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol3-3')">Показать решение</button>
+                    <div class="solution" id="sol3-3">
+                        <div class="step"><span class="step-number">1</span> <strong>NaOH</strong> — ДА (нейтрализация): NaOH + HCl → NaCl + H₂O</div>
+                        <div class="step"><span class="step-number">2</span> <strong>CO₂</strong> — НЕТ (кислота не реагирует с кислотным оксидом)</div>
+                        <div class="step"><span class="step-number">3</span> <strong>Zn</strong> — ДА (Zn стоит до H в ряду активности): Zn + 2HCl → ZnCl₂ + H₂↑</div>
+                        <div class="step"><span class="step-number">4</span> <strong>CuO</strong> — ДА (основной оксид + кислота): CuO + 2HCl → CuCl₂ + H₂O</div>
+                        <div class="step"><span class="step-number">5</span> <strong>Au</strong> — НЕТ (Au стоит после H, не реагирует с обычными кислотами)</div>
+                        <div class="step"><span class="step-number">6</span> <strong>AgNO₃</strong> — ДА (соль + кислота): AgNO₃ + HCl → AgCl↓ + HNO₃</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="video-section">
+                <h3>🎬 Видеоматериалы</h3>
+                <a href="https://www.youtube.com/watch?v=Z5BhnDU-WNc" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Классы неорганических соединений — полный разбор</div>
+                        <div class="video-desc">Оксиды, кислоты, основания, соли — Химия с нуля</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=6RIBvV-7u2k" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Свойства кислот, оснований, оксидов и солей</div>
+                        <div class="video-desc">Химические свойства всех классов — TutorOnline</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=MnkNFjI_bv0" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Генетическая связь между классами | ОГЭ Химия</div>
+                        <div class="video-desc">Цепочки превращений — разбор и практика</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ТЕСТ -->
+            <div class="quiz-section" id="quiz3">
+                <h3>🧠 Интерактивный тест: Классы веществ</h3>
+
+                <div class="quiz-question">
+                    <p>1. К какому классу относится вещество Ca(OH)₂?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3_1" value="a"> Оксид</label>
+                        <label><input type="radio" name="q3_1" value="b"> Кислота</label>
+                        <label><input type="radio" name="q3_1" value="c"> Основание</label>
+                        <label><input type="radio" name="q3_1" value="d"> Соль</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q3_1', 'c', 'result3_1')">Проверить</button>
+                    <div class="quiz-result" id="result3_1"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2. Какая формула соответствует сульфату калия?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3_2" value="a"> KCl</label>
+                        <label><input type="radio" name="q3_2" value="b"> K₂SO₄</label>
+                        <label><input type="radio" name="q3_2" value="c"> K₂SO₃</label>
+                        <label><input type="radio" name="q3_2" value="d"> KNO₃</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q3_2', 'b', 'result3_2')">Проверить</button>
+                    <div class="quiz-result" id="result3_2"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3. Какой оксид является кислотным?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3_3" value="a"> Na₂O</label>
+                        <label><input type="radio" name="q3_3" value="b"> CaO</label>
+                        <label><input type="radio" name="q3_3" value="c"> SO₃</label>
+                        <label><input type="radio" name="q3_3" value="d"> MgO</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q3_3', 'c', 'result3_3')">Проверить</button>
+                    <div class="quiz-result" id="result3_3"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4. Реакция нейтрализации — это реакция между:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3_4" value="a"> Двумя солями</label>
+                        <label><input type="radio" name="q3_4" value="b"> Кислотой и основанием</label>
+                        <label><input type="radio" name="q3_4" value="c"> Металлом и кислотой</label>
+                        <label><input type="radio" name="q3_4" value="d"> Двумя оксидами</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q3_4', 'b', 'result3_4')">Проверить</button>
+                    <div class="quiz-result" id="result3_4"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5. Кислотный остаток NO₃⁻ соответствует кислоте:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3_5" value="a"> H₂SO₄</label>
+                        <label><input type="radio" name="q3_5" value="b"> HCl</label>
+                        <label><input type="radio" name="q3_5" value="c"> HNO₃</label>
+                        <label><input type="radio" name="q3_5" value="d"> H₃PO₄</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q3_5', 'c', 'result3_5')">Проверить</button>
+                    <div class="quiz-result" id="result3_5"></div>
+                </div>
+            </div>
+
+            <button class="solution-toggle" onclick="markComplete(3)" style="background: var(--secondary);">✅ Тема изучена!</button>
+        </div>
+    </section>
+
+    <!-- ==================== ТЕМА 4: ТИПЫ РЕАКЦИЙ ==================== -->
+    <section class="topic-section" id="topic4">
+        <div class="topic-header" style="background: var(--gradient4);">
+            <h2><span class="topic-number">4</span> Типы химических реакций и ОВР</h2>
+        </div>
+        <div class="topic-body">
+
+            <div class="notebook">
+                <h3>📝 Запиши в тетрадь</h3>
+                
+                <div class="notebook-line">
+                    <strong>1. Реакция СОЕДИНЕНИЯ</strong> — из нескольких простых или сложных веществ образуется одно сложное.
+                    <br>A + B → AB
+                </div>
+                <div class="notebook-line">
+                    <strong>2. Реакция РАЗЛОЖЕНИЯ</strong> — одно сложное вещество распадается на несколько более простых.
+                    <br>AB → A + B
+                </div>
+                <div class="notebook-line">
+                    <strong>3. Реакция ЗАМЕЩЕНИЯ</strong> — атомы простого вещества замещают атомы одного из элементов в сложном веществе.
+                    <br>A + BC → AC + B
+                </div>
+                <div class="notebook-line">
+                    <strong>4. Реакция ОБМЕНА</strong> — два сложных вещества обмениваются своими составными частями.
+                    <br>AB + CD → AD + CB
+                </div>
+            </div>
+
+            <h4>Примеры каждого типа:</h4>
+            
+            <div class="task" style="border-left-color: #e67e22;">
+                <div class="task-title" style="color: #e67e22;">🔶 Реакция соединения</div>
+                <div class="equation">2Mg + O₂ <span class="arrow">→</span> 2MgO</div>
+                <div class="equation">CaO + H₂O <span class="arrow">→</span> Ca(OH)₂</div>
+                <div class="equation">SO₃ + H₂O <span class="arrow">→</span> H₂SO₄</div>
+            </div>
+
+            <div class="task" style="border-left-color: #e74c3c;">
+                <div class="task-title" style="color: #e74c3c;">🔴 Реакция разложения</div>
+                <div class="equation">2H₂O <span class="arrow">→<sup>эл.ток</sup></span> 2H₂↑ + O₂↑</div>
+                <div class="equation">CaCO₃ <span class="arrow">→<sup>t°</sup></span> CaO + CO₂↑</div>
+                <div class="equation">2KMnO₄ <span class="arrow">→<sup>t°</sup></span> K₂MnO₄ + MnO₂ + O₂↑</div>
+            </div>
+
+            <div class="task" style="border-left-color: #3498db;">
+                <div class="task-title" style="color: #3498db;">🔵 Реакция замещения</div>
+                <div class="equation">Zn + 2HCl <span class="arrow">→</span> ZnCl₂ + H₂↑</div>
+                <div class="equation">Fe + CuSO₄ <span class="arrow">→</span> FeSO₄ + Cu↓</div>
+                <div class="equation">2Na + 2H₂O <span class="arrow">→</span> 2NaOH + H₂↑</div>
+            </div>
+
+            <div class="task" style="border-left-color: #9b59b6;">
+                <div class="task-title" style="color: #9b59b6;">🟣 Реакция обмена</div>
+                <div class="equation">NaOH + HCl <span class="arrow">→</span> NaCl + H₂O</div>
+                <div class="equation">AgNO₃ + NaCl <span class="arrow">→</span> AgCl↓ + NaNO₃</div>
+                <div class="equation">Na₂CO₃ + 2HCl <span class="arrow">→</span> 2NaCl + H₂O + CO₂↑</div>
+            </div>
+
+            <!-- ОВР -->
+            <div class="notebook" style="border-color: #9b59b6;">
+                <h3>📝 ОВР — Окислительно-восстановительные реакции (базовый уровень)</h3>
+                <div class="notebook-line">
+                    <strong>Степень окисления (СО)</strong> — условный заряд атома, если считать все связи ионными.
+                </div>
+                <div class="notebook-line">
+                    <strong>Правила определения СО:</strong>
+                    <br>• У простых веществ СО = 0 (H₂⁰, O₂⁰, Fe⁰)
+                    <br>• У кислорода СО = −2 (кроме OF₂ и пероксидов)
+                    <br>• У водорода СО = +1 (кроме гидридов металлов: NaH → −1)
+                    <br>• У металлов I группы: +1, II группы: +2
+                    <br>• Сумма всех СО в молекуле = 0
+                </div>
+                <div class="notebook-line">
+                    <strong>Окисление</strong> — процесс отдачи электронов (СО повышается). Вещество — <strong>восстановитель</strong>.
+                </div>
+                <div class="notebook-line">
+                    <strong>Восстановление</strong> — процесс принятия электронов (СО понижается). Вещество — <strong>окислитель</strong>.
+                </div>
+                <div class="notebook-line">
+                    <strong>ОВР</strong> — реакции, в которых изменяются степени окисления элементов.
+                    <br>Реакции соединения, разложения и замещения — чаще всего ОВР.
+                    <br>Реакции обмена — НИКОГДА не ОВР!
+                </div>
+            </div>
+
+            <div class="mnemonic">
+                «Отдал — Окислился — Восстановитель» и «Принял — Восстановился — Окислитель». Запомни: ОВ — как слово «ОВЦА»: Отдаёт — Восстановитель.
+            </div>
+
+            <h4>Пример разбора ОВР:</h4>
+            <div class="task">
+                <div class="task-title">Пример: Zn + 2HCl → ZnCl₂ + H₂↑</div>
+                <div class="equation">
+                    Zn⁰ + 2H⁺¹Cl⁻¹ → Zn⁺²Cl₂⁻¹ + H₂⁰
+                </div>
+                <p><strong>Изменились СО у:</strong></p>
+                <p>Zn: 0 → +2 (отдал 2e⁻, окислился) — <strong>восстановитель</strong></p>
+                <p>H: +1 → 0 (принял 1e⁻, восстановился) — <strong>окислитель</strong></p>
+                <p>Cl: −1 → −1 (не изменилась)</p>
+                <div class="equation">
+                    Zn⁰ − 2e⁻ → Zn⁺² (окисление)<br>
+                    2H⁺¹ + 2e⁻ → H₂⁰ (восстановление)
+                </div>
+            </div>
+
+            <!-- ЗАДАЧИ -->
+            <div class="practice">
+                <h3>✏️ Порешаем</h3>
+
+                <div class="task">
+                    <div class="task-title">Задача 1</div>
+                    <p>Определите тип каждой реакции:
+                    <br>а) 2Fe + 3Cl₂ → 2FeCl₃
+                    <br>б) 2KClO₃ → 2KCl + 3O₂↑
+                    <br>в) CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄
+                    <br>г) Fe + CuCl₂ → FeCl₂ + Cu</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol4-1')">Показать решение</button>
+                    <div class="solution" id="sol4-1">
+                        <div class="step"><span class="step-number">а</span> 2Fe + 3Cl₂ → 2FeCl₃ — два простых → одно сложное = <strong>соединение</strong>, ОВР</div>
+                        <div class="step"><span class="step-number">б</span> 2KClO₃ → 2KCl + 3O₂ — одно → несколько = <strong>разложение</strong>, ОВР</div>
+                        <div class="step"><span class="step-number">в</span> CuSO₄ + 2NaOH → Cu(OH)₂ + Na₂SO₄ — два сложных обмениваются = <strong>обмен</strong>, НЕ ОВР</div>
+                        <div class="step"><span class="step-number">г</span> Fe + CuCl₂ → FeCl₂ + Cu — простое замещает в сложном = <strong>замещение</strong>, ОВР</div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 2</div>
+                    <p>Определите степени окисления всех элементов в H₂SO₄ и расставьте коэффициенты методом электронного баланса:
+                    <br>Mg + HCl → MgCl₂ + H₂↑</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol4-2')">Показать решение</button>
+                    <div class="solution" id="sol4-2">
+                        <div class="step"><span class="step-number">1</span> <strong>СО в H₂SO₄:</strong> H = +1, O = −2, S = x. 
+                        <br>2(+1) + x + 4(−2) = 0 → x = +6. Итого: H⁺¹₂S⁺⁶O⁻²₄</div>
+                        <div class="step"><span class="step-number">2</span> <strong>Электронный баланс для Mg + HCl → MgCl₂ + H₂:</strong></div>
+                        <div class="step"><span class="step-number">3</span> Mg⁰ − 2e⁻ → Mg⁺² (окисление, восстановитель) | ×1</div>
+                        <div class="step"><span class="step-number">4</span> 2H⁺¹ + 2e⁻ → H₂⁰ (восстановление, окислитель) | ×1</div>
+                        <div class="step"><span class="step-number">5</span> Баланс: отдано 2e⁻ = принято 2e⁻ ✓</div>
+                        <div class="step"><span class="step-number">6</span> Расставляем: <strong>Mg + 2HCl → MgCl₂ + H₂↑</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="video-section">
+                <h3>🎬 Видеоматериалы</h3>
+                <a href="https://www.youtube.com/watch?v=1J0LOvF-0WU" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">4 типа химических реакций | Химия с нуля</div>
+                        <div class="video-desc">Соединение, разложение, замещение, обмен — понятно и с примерами</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=QwV8g3U4mHQ" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">ОВР — окислительно-восстановительные реакции для начинающих</div>
+                        <div class="video-desc">Степени окисления, окислитель, восстановитель — простое объяснение</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=Zi-Gc4zGJ70" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Как расставить коэффициенты | Метод электронного баланса</div>
+                        <div class="video-desc">Пошаговый алгоритм расстановки коэффициентов</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ТЕСТ -->
+            <div class="quiz-section" id="quiz4">
+                <h3>🧠 Интерактивный тест: Типы реакций</h3>
+
+                <div class="quiz-question">
+                    <p>1. Реакция 2H₂ + O₂ → 2H₂O — это реакция:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4_1" value="a"> Разложения</label>
+                        <label><input type="radio" name="q4_1" value="b"> Замещения</label>
+                        <label><input type="radio" name="q4_1" value="c"> Соединения</label>
+                        <label><input type="radio" name="q4_1" value="d"> Обмена</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q4_1', 'c', 'result4_1')">Проверить</button>
+                    <div class="quiz-result" id="result4_1"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2. Какой тип реакции: CaCO₃ → CaO + CO₂?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4_2" value="a"> Соединения</label>
+                        <label><input type="radio" name="q4_2" value="b"> Разложения</label>
+                        <label><input type="radio" name="q4_2" value="c"> Замещения</label>
+                        <label><input type="radio" name="q4_2" value="d"> Обмена</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q4_2', 'b', 'result4_2')">Проверить</button>
+                    <div class="quiz-result" id="result4_2"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3. В какой реакции степени окисления НЕ изменяются (НЕ является ОВР)?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4_3" value="a"> Zn + 2HCl → ZnCl₂ + H₂</label>
+                        <label><input type="radio" name="q4_3" value="b"> NaOH + HCl → NaCl + H₂O</label>
+                        <label><input type="radio" name="q4_3" value="c"> 2Mg + O₂ → 2MgO</label>
+                        <label><input type="radio" name="q4_3" value="d"> 2KClO₃ → 2KCl + 3O₂</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q4_3', 'b', 'result4_3')">Проверить</button>
+                    <div class="quiz-result" id="result4_3"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4. В реакции Fe + CuSO₄ → FeSO₄ + Cu восстановителем является:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4_4" value="a"> Cu</label>
+                        <label><input type="radio" name="q4_4" value="b"> Fe</label>
+                        <label><input type="radio" name="q4_4" value="c"> S</label>
+                        <label><input type="radio" name="q4_4" value="d"> O</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q4_4', 'b', 'result4_4')">Проверить</button>
+                    <div class="quiz-result" id="result4_4"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5. Реакция Fe + CuCl₂ → FeCl₂ + Cu — это:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4_5" value="a"> Соединения</label>
+                        <label><input type="radio" name="q4_5" value="b"> Обмена</label>
+                        <label><input type="radio" name="q4_5" value="c"> Разложения</label>
+                        <label><input type="radio" name="q4_5" value="d"> Замещения</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q4_5', 'd', 'result4_5')">Проверить</button>
+                    <div class="quiz-result" id="result4_5"></div>
+                </div>
+            </div>
+
+            <button class="solution-toggle" onclick="markComplete(4)" style="background: var(--secondary);">✅ Тема изучена!</button>
+        </div>
+    </section>
+
+    <!-- ==================== ТЕМА 5: МОЛЬ И РАСЧЁТЫ ==================== -->
+    <section class="topic-section" id="topic5">
+        <div class="topic-header" style="background: var(--gradient5);">
+            <h2><span class="topic-number">5</span> Моль, молярная масса и расчёты по уравнениям</h2>
+        </div>
+        <div class="topic-body">
+
+            <div class="notebook">
+                <h3>📝 Запиши в тетрадь — КЛЮЧЕВЫЕ ФОРМУЛЫ</h3>
+                
+                <div class="notebook-line">
+                    <strong>Моль (n)</strong> — количество вещества, содержащее 6,022 × 10²³ частиц (число Авогадро, N<sub>A</sub>).
+                </div>
+                <div class="notebook-line">
+                    <strong>Молярная масса (M)</strong> — масса 1 моля вещества (г/моль). Численно равна относительной молекулярной массе M<sub>r</sub>.
+                </div>
+            </div>
+
+            <div class="formula-box">
+                <p><strong>Основные формулы:</strong></p>
+                <div class="formula">n = m / M</div>
+                <p>n — количество вещества (моль), m — масса (г), M — молярная масса (г/моль)</p>
+            </div>
+
+            <div class="formula-box">
+                <div class="formula">m = n × M</div>
+                <p>Масса = количество вещества × молярная масса</p>
+            </div>
+
+            <div class="formula-box">
+                <div class="formula">n = N / N<sub>A</sub></div>
+                <p>n — моли, N — число частиц, N<sub>A</sub> = 6,022 × 10²³ моль⁻¹</p>
+            </div>
+
+            <div class="formula-box">
+                <div class="formula">n = V / V<sub>m</sub></div>
+                <p>Для газов (н.у.): V<sub>m</sub> = 22,4 л/моль</p>
+            </div>
+
+            <!-- Как считать молярную массу -->
+            <div class="notebook">
+                <h3>📝 Как вычислить молярную массу</h3>
+                <div class="notebook-line">
+                    <strong>Алгоритм:</strong>
+                    <br>1) Посмотри атомные массы элементов в таблице Менделеева (округли до целых)
+                    <br>2) Умножь атомную массу каждого элемента на число его атомов в формуле
+                    <br>3) Сложи все
+                </div>
+                <div class="notebook-line">
+                    <strong>Пример:</strong> M(H₂SO₄) = 2×1 + 1×32 + 4×16 = 2 + 32 + 64 = <strong>98 г/моль</strong>
+                </div>
+                <div class="notebook-line">
+                    <strong>Пример:</strong> M(Ca(OH)₂) = 40 + 2×(16+1) = 40 + 34 = <strong>74 г/моль</strong>
+                </div>
+                <div class="notebook-line">
+                    <strong>Пример:</strong> M(Al₂O₃) = 2×27 + 3×16 = 54 + 48 = <strong>102 г/моль</strong>
+                </div>
+            </div>
+
+            <div class="important">
+                Основные атомные массы (выучи!): H = 1, C = 12, N = 14, O = 16, Na = 23, Mg = 24, Al = 27, S = 32, Cl = 35.5, K = 39, Ca = 40, Fe = 56, Cu = 64, Zn = 65, Ag = 108, Ba = 137.
+            </div>
+
+            <!-- ЗАДАЧИ -->
+            <div class="practice">
+                <h3>✏️ Порешаем — Простейшие задачи</h3>
+
+                <div class="task">
+                    <div class="task-title">Задача 1. Найти количество вещества</div>
+                    <p>Какое количество вещества (моль) содержится в 49 г серной кислоты H₂SO₄?</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol5-1')">Показать решение</button>
+                    <div class="solution" id="sol5-1">
+                        <div class="step"><span class="step-number">1</span> <strong>Дано:</strong> m(H₂SO₄) = 49 г</div>
+                        <div class="step"><span class="step-number">2</span> <strong>Найти:</strong> n = ?</div>
+                        <div class="step"><span class="step-number">3</span> <strong>Решение:</strong> Вычислим M(H₂SO₄) = 2×1 + 32 + 4×16 = 2 + 32 + 64 = 98 г/моль</div>
+                        <div class="step"><span class="step-number">4</span> n = m / M = 49 / 98 = <strong>0,5 моль</strong></div>
+                        <div class="step"><span class="step-number">5</span> <strong>Ответ: 0,5 моль</strong></div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 2. Найти массу</div>
+                    <p>Какова масса 3 моль оксида кальция CaO?</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol5-2')">Показать решение</button>
+                    <div class="solution" id="sol5-2">
+                        <div class="step"><span class="step-number">1</span> <strong>Дано:</strong> n(CaO) = 3 моль</div>
+                        <div class="step"><span class="step-number">2</span> <strong>Найти:</strong> m = ?</div>
+                        <div class="step"><span class="step-number">3</span> M(CaO) = 40 + 16 = 56 г/моль</div>
+                        <div class="step"><span class="step-number">4</span> m = n × M = 3 × 56 = <strong>168 г</strong></div>
+                        <div class="step"><span class="step-number">5</span> <strong>Ответ: 168 г</strong></div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 3. Расчёт по уравнению реакции</div>
+                    <p>Какая масса соли образуется при взаимодействии 4 г гидроксида натрия NaOH с избытком соляной кислоты HCl?
+                    <br>NaOH + HCl → NaCl + H₂O</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol5-3')">Показать решение</button>
+                    <div class="solution" id="sol5-3">
+                        <div class="step"><span class="step-number">1</span> <strong>Дано:</strong> m(NaOH) = 4 г; HCl — в избытке</div>
+                        <div class="step"><span class="step-number">2</span> <strong>Найти:</strong> m(NaCl) = ?</div>
+                        <div class="step"><span class="step-number">3</span> <strong>Уравнение:</strong> NaOH + HCl → NaCl + H₂O</div>
+                        <div class="step"><span class="step-number">4</span> По уравнению: 1 моль NaOH → 1 моль NaCl (соотношение 1:1)</div>
+                        <div class="step"><span class="step-number">5</span> M(NaOH) = 23 + 16 + 1 = 40 г/моль</div>
+                        <div class="step"><span class="step-number">6</span> n(NaOH) = m / M = 4 / 40 = 0,1 моль</div>
+                        <div class="step"><span class="step-number">7</span> По уравнению: n(NaCl) = n(NaOH) = 0,1 моль</div>
+                        <div class="step"><span class="step-number">8</span> M(NaCl) = 23 + 35,5 = 58,5 г/моль</div>
+                        <div class="step"><span class="step-number">9</span> m(NaCl) = n × M = 0,1 × 58,5 = <strong>5,85 г</strong></div>
+                        <div class="step"><span class="step-number">✓</span> <strong>Ответ: 5,85 г NaCl</strong></div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 4. Расчёт по уравнению (посложнее)</div>
+                    <p>Какой объём водорода (н.у.) выделится при растворении 13 г цинка в избытке соляной кислоты?
+                    <br>Zn + 2HCl → ZnCl₂ + H₂↑</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol5-4')">Показать решение</button>
+                    <div class="solution" id="sol5-4">
+                        <div class="step"><span class="step-number">1</span> <strong>Дано:</strong> m(Zn) = 13 г; HCl — избыток</div>
+                        <div class="step"><span class="step-number">2</span> <strong>Найти:</strong> V(H₂) = ?</div>
+                        <div class="step"><span class="step-number">3</span> M(Zn) = 65 г/моль</div>
+                        <div class="step"><span class="step-number">4</span> n(Zn) = 13 / 65 = 0,2 моль</div>
+                        <div class="step"><span class="step-number">5</span> По уравнению: 1 моль Zn → 1 моль H₂, значит n(H₂) = 0,2 моль</div>
+                        <div class="step"><span class="step-number">6</span> V(H₂) = n × V<sub>m</sub> = 0,2 × 22,4 = <strong>4,48 л</strong></div>
+                        <div class="step"><span class="step-number">✓</span> <strong>Ответ: 4,48 л H₂</strong></div>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <div class="task-title">Задача 5. С коэффициентами</div>
+                    <p>Какая масса оксида магния образуется при сгорании 12 г магния?
+                    <br>2Mg + O₂ → 2MgO</p>
+                    <button class="solution-toggle" onclick="toggleSolution('sol5-5')">Показать решение</button>
+                    <div class="solution" id="sol5-5">
+                        <div class="step"><span class="step-number">1</span> <strong>Дано:</strong> m(Mg) = 12 г</div>
+                        <div class="step"><span class="step-number">2</span> <strong>Найти:</strong> m(MgO) = ?</div>
+                        <div class="step"><span class="step-number">3</span> M(Mg) = 24 г/моль → n(Mg) = 12/24 = 0,5 моль</div>
+                        <div class="step"><span class="step-number">4</span> По уравнению: 2 моль Mg → 2 моль MgO, т.е. соотношение 1:1</div>
+                        <div class="step"><span class="step-number">5</span> n(MgO) = 0,5 моль</div>
+                        <div class="step"><span class="step-number">6</span> M(MgO) = 24 + 16 = 40 г/моль</div>
+                        <div class="step"><span class="step-number">7</span> m(MgO) = 0,5 × 40 = <strong>20 г</strong></div>
+                        <div class="step"><span class="step-number">✓</span> <strong>Ответ: 20 г MgO</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Алгоритм расчётов -->
+            <div class="notebook" style="border-color: var(--success);">
+                <h3>📝 АЛГОРИТМ расчётов по уравнению (выучи!)</h3>
+                <div class="notebook-line">
+                    <strong>Шаг 1:</strong> Запиши «Дано» и «Найти»
+                </div>
+                <div class="notebook-line">
+                    <strong>Шаг 2:</strong> Напиши уравнение реакции, расставь коэффициенты
+                </div>
+                <div class="notebook-line">
+                    <strong>Шаг 3:</strong> Найди количество вещества того, что дано: n = m/M (или n = V/Vm)
+                </div>
+                <div class="notebook-line">
+                    <strong>Шаг 4:</strong> По коэффициентам уравнения найди n того, что нужно найти
+                </div>
+                <div class="notebook-line">
+                    <strong>Шаг 5:</strong> Вычисли массу (или объём) искомого: m = n × M (или V = n × Vm)
+                </div>
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="video-section">
+                <h3>🎬 Видеоматериалы</h3>
+                <a href="https://www.youtube.com/watch?v=lkNpXM2J3UM" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Моль и молярная масса | Химия с нуля</div>
+                        <div class="video-desc">Что такое моль, как считать молярную массу — простым языком</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=mvgirkDt-yY" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Расчёты по уравнениям реакций | ОГЭ Химия</div>
+                        <div class="video-desc">Пошаговый алгоритм решения задач — Умскул</div>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=3J0BFGP8U0w" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <div class="video-title">Задачи на моль — разбор типовых заданий</div>
+                        <div class="video-desc">10 задач с подробным решением — TutorOnline</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ТЕСТ -->
+            <div class="quiz-section" id="quiz5">
+                <h3>🧠 Интерактивный тест: Моль и расчёты</h3>
+
+                <div class="quiz-question">
+                    <p>1. Молярная масса воды H₂O равна:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5_1" value="a"> 16 г/моль</label>
+                        <label><input type="radio" name="q5_1" value="b"> 18 г/моль</label>
+                        <label><input type="radio" name="q5_1" value="c"> 20 г/моль</label>
+                        <label><input type="radio" name="q5_1" value="d"> 2 г/моль</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q5_1', 'b', 'result5_1')">Проверить</button>
+                    <div class="quiz-result" id="result5_1"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2. Какое количество вещества составляют 80 г NaOH (M = 40 г/моль)?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5_2" value="a"> 0,5 моль</label>
+                        <label><input type="radio" name="q5_2" value="b"> 1 моль</label>
+                        <label><input type="radio" name="q5_2" value="c"> 2 моль</label>
+                        <label><input type="radio" name="q5_2" value="d"> 4 моль</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q5_2', 'c', 'result5_2')">Проверить</button>
+                    <div class="quiz-result" id="result5_2"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3. Масса 0,5 моль углекислого газа CO₂ (M = 44 г/моль) равна:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5_3" value="a"> 44 г</label>
+                        <label><input type="radio" name="q5_3" value="b"> 88 г</label>
+                        <label><input type="radio" name="q5_3" value="c"> 22 г</label>
+                        <label><input type="radio" name="q5_3" value="d"> 11 г</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q5_3', 'c', 'result5_3')">Проверить</button>
+                    <div class="quiz-result" id="result5_3"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4. Объём 2 моль любого газа при н.у. равен:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5_4" value="a"> 22,4 л</label>
+                        <label><input type="radio" name="q5_4" value="b"> 44,8 л</label>
+                        <label><input type="radio" name="q5_4" value="c"> 11,2 л</label>
+                        <label><input type="radio" name="q5_4" value="d"> 67,2 л</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q5_4', 'b', 'result5_4')">Проверить</button>
+                    <div class="quiz-result" id="result5_4"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5. По уравнению 2Na + 2H₂O → 2NaOH + H₂↑, при участии 2 моль Na выделится:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5_5" value="a"> 2 моль H₂</label>
+                        <label><input type="radio" name="q5_5" value="b"> 1 моль H₂</label>
+                        <label><input type="radio" name="q5_5" value="c"> 0,5 моль H₂</label>
+                        <label><input type="radio" name="q5_5" value="d"> 4 моль H₂</label>
+                    </div>
+                    <button class="quiz-btn" onclick="checkAnswer('q5_5', 'b', 'result5_5')">Проверить</button>
+                    <div class="quiz-result" id="result5_5"></div>
+                </div>
+            </div>
+
+            <button class="solution-toggle" onclick="markComplete(5)" style="background: var(--secondary);">✅ Тема изучена!</button>
+        </div>
+    </section>
+
+    <!-- ==================== ИТОГОВЫЙ ТЕСТ ==================== -->
+    <section class="topic-section" id="final-test">
+        <div class="topic-header" style="background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);">
+            <h2><span class="topic-number">🏆</span> ИТОГОВЫЙ ТЕСТ по всем темам</h2>
+        </div>
+        <div class="topic-body">
+
+            <div class="quiz-section" style="border-color: #24243e; background: linear-gradient(135deg, #f5f5ff 0%, #eeeeff 100%);">
+                <h3 style="color: #302b63;">📋 15 вопросов — проверь свои знания!</h3>
+
+                <div class="quiz-question">
+                    <p>1. Число электронов в атоме определяется по:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_1" value="a"> Массовому числу</label>
+                        <label><input type="radio" name="qf_1" value="b"> Номеру группы</label>
+                        <label><input type="radio" name="qf_1" value="c"> Порядковому номеру</label>
+                        <label><input type="radio" name="qf_1" value="d"> Номеру периода</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2. Ковалентная полярная связь в:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_2" value="a"> Cl₂</label>
+                        <label><input type="radio" name="qf_2" value="b"> NaCl</label>
+                        <label><input type="radio" name="qf_2" value="c"> HCl</label>
+                        <label><input type="radio" name="qf_2" value="d"> Na</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3. K₂O — это:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_3" value="a"> Кислота</label>
+                        <label><input type="radio" name="qf_3" value="b"> Основание</label>
+                        <label><input type="radio" name="qf_3" value="c"> Основный оксид</label>
+                        <label><input type="radio" name="qf_3" value="d"> Соль</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4. Реакция NaOH + HNO₃ → NaNO₃ + H₂O — это реакция:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_4" value="a"> Соединения</label>
+                        <label><input type="radio" name="qf_4" value="b"> Замещения</label>
+                        <label><input type="radio" name="qf_4" value="c"> Обмена</label>
+                        <label><input type="radio" name="qf_4" value="d"> Разложения</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5. Молярная масса CaCO₃ равна:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_5" value="a"> 60 г/моль</label>
+                        <label><input type="radio" name="qf_5" value="b"> 84 г/моль</label>
+                        <label><input type="radio" name="qf_5" value="c"> 100 г/моль</label>
+                        <label><input type="radio" name="qf_5" value="d"> 120 г/моль</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>6. Элемент с электронной конфигурацией 2, 8, 1 — это:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_6" value="a"> Mg</label>
+                        <label><input type="radio" name="qf_6" value="b"> Na</label>
+                        <label><input type="radio" name="qf_6" value="c"> Al</label>
+                        <label><input type="radio" name="qf_6" value="d"> K</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>7. Формула серной кислоты:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_7" value="a"> H₂SO₃</label>
+                        <label><input type="radio" name="qf_7" value="b"> H₂S</label>
+                        <label><input type="radio" name="qf_7" value="c"> H₂SO₄</label>
+                        <label><input type="radio" name="qf_7" value="d"> HNO₃</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>8. С соляной кислотой НЕ реагирует:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_8" value="a"> Zn</label>
+                        <label><input type="radio" name="qf_8" value="b"> Cu</label>
+                        <label><input type="radio" name="qf_8" value="c"> Mg</label>
+                        <label><input type="radio" name="qf_8" value="d"> Fe</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>9. Вещество NaOH — это:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_9" value="a"> Оксид</label>
+                        <label><input type="radio" name="qf_9" value="b"> Щёлочь (основание)</label>
+                        <label><input type="radio" name="qf_9" value="c"> Кислота</label>
+                        <label><input type="radio" name="qf_9" value="d"> Соль</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>10. В реакции замещения:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_10" value="a"> Два сложных обмениваются частями</label>
+                        <label><input type="radio" name="qf_10" value="b"> Одно вещество распадается</label>
+                        <label><input type="radio" name="qf_10" value="c"> Простое вещество вытесняет элемент из сложного</label>
+                        <label><input type="radio" name="qf_10" value="d"> Несколько веществ соединяются в одно</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>11. Сколько молей в 5,6 г железа Fe (M = 56 г/моль)?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_11" value="a"> 0,01 моль</label>
+                        <label><input type="radio" name="qf_11" value="b"> 0,1 моль</label>
+                        <label><input type="radio" name="qf_11" value="c"> 1 моль</label>
+                        <label><input type="radio" name="qf_11" value="d"> 10 моль</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>12. Ионная связь в веществе:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_12" value="a"> O₂</label>
+                        <label><input type="radio" name="qf_12" value="b"> H₂O</label>
+                        <label><input type="radio" name="qf_12" value="c"> KBr</label>
+                        <label><input type="radio" name="qf_12" value="d"> NH₃</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>13. Название соли FeCl₃:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_13" value="a"> Хлорид железа (II)</label>
+                        <label><input type="radio" name="qf_13" value="b"> Хлорид железа (III)</label>
+                        <label><input type="radio" name="qf_13" value="c"> Оксид железа (III)</label>
+                        <label><input type="radio" name="qf_13" value="d"> Сульфат железа (III)</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>14. Реакция обмена НИКОГДА не является:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_14" value="a"> Экзотермической</label>
+                        <label><input type="radio" name="qf_14" value="b"> ОВР</label>
+                        <label><input type="radio" name="qf_14" value="c"> Реакцией нейтрализации</label>
+                        <label><input type="radio" name="qf_14" value="d"> Обратимой</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>15. Объём 1 моль любого газа при н.у. равен:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="qf_15" value="a"> 11,2 л</label>
+                        <label><input type="radio" name="qf_15" value="b"> 22,4 л</label>
+                        <label><input type="radio" name="qf_15" value="c"> 44,8 л</label>
+                        <label><input type="radio" name="qf_15" value="d"> 6,022 × 10²³ л</label>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="quiz-btn" style="font-size: 1.2em; padding: 15px 40px; background: linear-gradient(135deg, #0f0c29, #302b63);" onclick="checkFinalTest()">
+                        🏆 Проверить все ответы
+                    </button>
+                </div>
+
+                <div class="final-score" id="final-score"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ШПАРГАЛКА -->
+    <section class="topic-section">
+        <div class="topic-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <h2><span class="topic-number">📋</span> Краткая шпаргалка (распечатай!)</h2>
+        </div>
+        <div class="topic-body">
+            <div style="columns: 2; column-gap: 30px;">
+                <div style="break-inside: avoid; margin-bottom: 20px;">
+                    <h4>⚛️ Атом:</h4>
+                    <p>Протоны = Электроны = Порядковый №<br>
+                    Нейтроны = Масса − Порядковый №<br>
+                    Период = число уровней<br>
+                    Группа(А) = внешние электроны</p>
+                </div>
+                <div style="break-inside: avoid; margin-bottom: 20px;">
+                    <h4>🔗 Связи:</h4>
+                    <p>Неметалл + Неметалл (одинак.) → КНП<br>
+                    Неметалл + Неметалл (разные) → КП<br>
+                    Металл + Неметалл → Ионная<br>
+                    Металл + Металл → Металлическая</p>
+                </div>
+                <div style="break-inside: avoid; margin-bottom: 20px;">
+                    <h4>🧪 Классы:</h4>
+                    <p>Э₂O₃ → Оксиды<br>
+                    H₂SO₄ → Кислоты (Н + к.о.)<br>
+                    NaOH → Основания (Ме + OH)<br>
+                    NaCl → Соли (Ме + к.о.)</p>
+                </div>
+                <div style="break-inside: avoid; margin-bottom: 20px;">
+                    <h4>⚡ Реакции:</h4>
+                    <p>A + B → AB — соединение<br>
+                    AB → A + B — разложение<br>
+                    A + BC → AC + B — замещение<br>
+                    AB + CD → AD + CB — обмен</p>
+                </div>
+                <div style="break-inside: avoid; margin-bottom: 20px;">
+                    <h4>📐 Формулы:</h4>
+                    <p>n = m/M<br>
+                    m = n × M<br>
+                    n = V/22,4 (для газов)<br>
+                    N<sub>A</sub> = 6,022 × 10²³</p>
+                </div>
+                <div style="break-inside: avoid; margin-bottom: 20px;">
+                    <h4>🔥 Ключевые M:</h4>
+                    <p>H=1, C=12, N=14, O=16<br>
+                    Na=23, Mg=24, Al=27<br>
+                    S=32, Cl=35,5, K=39<br>
+                    Ca=40, Fe=56, Cu=64, Zn=65</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>⚛️ <strong>Химия — полный курс подготовки</strong> ⚛️</p>
+    <p>Создано для эффективного изучения химии | 2025</p>
+    <p style="margin-top: 10px; opacity: 0.7;">Все видеоматериалы принадлежат их авторам на YouTube</p>
+</footer>
+
+<script>
+    // Toggle solution visibility
+    function toggleSolution(id) {
+        const el = document.getElementById(id);
+        el.classList.toggle('active');
+    }
+
+    // Check quiz answer
+    function checkAnswer(name, correct, resultId) {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const resultEl = document.getElementById(resultId);
+        
+        if (!selected) {
+            resultEl.className = 'quiz-result incorrect';
+            resultEl.textContent = '❌ Выберите ответ!';
+            resultEl.style.display = 'block';
+            return;
+        }
+        
+        if (selected.value === correct) {
+            resultEl.className = 'quiz-result correct';
+            resultEl.textContent = '✅ Правильно! Молодец!';
+        } else {
+            resultEl.className = 'quiz-result incorrect';
+            const correctLabels = {
+                'a': 'А', 'b': 'Б', 'c': 'В', 'd': 'Г'
+            };
+            resultEl.textContent = '❌ Неправильно. Правильный ответ: ' + correctLabels[correct];
+        }
+        resultEl.style.display = 'block';
+    }
+
+    // Switch tabs
+    function switchTab(prefix, index) {
+        const tabs = document.querySelectorAll(`[id^="${prefix}-tab-"]`);
+        const buttons = tabs[0].parentElement.previousElementSibling.children;
+        
+        tabs.forEach((tab, i) => {
+            tab.classList.toggle('active', i === index);
+        });
+        
+        Array.from(buttons).forEach((btn, i) => {
+            btn.classList.toggle('active', i === index);
+        });
+    }
+
+    // Toggle collapsible
+    function toggleCollapsible(header) {
+        header.classList.toggle('active');
+        const content = header.nextElementSibling;
+        content.classList.toggle('active');
+    }
+
+    // Progress tracking
+    let completedTopics = new Set();
+    
+    function markComplete(topicNum) {
+        completedTopics.add(topicNum);
+        updateProgress();
+        
+        const btn = event.target;
+        btn.textContent = '✅ Тема отмечена как изученная!';
+        btn.style.background = '#27ae60';
+        btn.disabled = true;
+    }
+
+    function updateProgress() {
+        const total = 5;
+        const completed = completedTopics.size;
+        const percent = Math.round((completed / total) * 100);
+        
+        document.getElementById('progress-percent').textContent = percent + '%';
+        document.getElementById('progress-fill').style.width = percent + '%';
+    }
+
+    // Final test
+    function checkFinalTest() {
+        const answers = {
+            'qf_1': 'c',
+            'qf_2': 'c',
+            'qf_3': 'c',
+            'qf_4': 'c',
+            'qf_5': 'c',
+            'qf_6': 'b',
+            'qf_7': 'c',
+            'qf_8': 'b',
+            'qf_9': 'b',
+            'qf_10': 'c',
+            'qf_11': 'b',
+            'qf_12': 'c',
+            'qf_13': 'b',
+            'qf_14': 'b',
+            'qf_15': 'b'
+        };
+
+        let correct = 0;
+        let total = Object.keys(answers).length;
+        let unanswered = 0;
+
+        for (const [name, answer] of Object.entries(answers)) {
+            const selected = document.querySelector(`input[name="${name}"]:checked`);
+            const questionDiv = document.querySelector(`input[name="${name}"]`).closest('.quiz-question');
+            
+            // Reset styles
+            questionDiv.style.borderLeft = '';
+            
+            if (!selected) {
+                unanswered++;
+                questionDiv.style.borderLeft = '4px solid orange';
+                continue;
+            }
+            
+            if (selected.value === answer) {
+                correct++;
+                questionDiv.style.borderLeft = '4px solid #27ae60';
+                questionDiv.style.background = '#f0fff0';
+            } else {
+                questionDiv.style.borderLeft = '4px solid #e74c3c';
+                questionDiv.style.background = '#fff5f5';
+            }
+        }
+
+        const scoreEl = document.getElementById('final-score');
+        const percent = Math.round((correct / total) * 100);
+        
+        let emoji, message, color;
+        
+        if (percent >= 90) {
+            emoji = '🏆';
+            message = 'Отлично! Ты отлично знаешь химию!';
+            color = '#27ae60';
+        } else if (percent >= 70) {
+            emoji = '👍';
+            message = 'Хорошо! Но есть что повторить.';
+            color = '#3498db';
+        } else if (percent >= 50) {
+            emoji = '📚';
+            message = 'Неплохо, но нужно ещё поработать!';
+            color = '#f39c12';
+        } else {
+            emoji = '💪';
+            message = 'Нужно повторить материал. Не сдавайся!';
+            color = '#e74c3c';
+        }
+
+        scoreEl.style.display = 'block';
+        scoreEl.style.background = `linear-gradient(135deg, ${color}20, ${color}10)`;
+        scoreEl.style.border = `2px solid ${color}`;
+        scoreEl.style.color = color;
+        scoreEl.innerHTML = `
+            ${emoji} ${correct} из ${total} (${percent}%)
+            <br><span style="font-size: 0.5em; color: #666;">${message}</span>
+            ${unanswered > 0 ? `<br><span style="font-size: 0.4em; color: orange;">⚠️ Не отвечено на ${unanswered} вопрос(ов)</span>` : ''}
+        `;
+
+        scoreEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Open all collapsibles on page load after a short delay
+    // (so users see the structure but can collapse them)
+    // Actually, let's keep them closed by default for cleaner look
+</script>
+
+</body>
+</html>

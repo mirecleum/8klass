@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обществознание - Духовная культура</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 30px; text-align: center;
+        }
+        header h1 { font-size: 2em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        
+        nav {
+            background: #fff; padding: 15px; display: flex;
+            justify-content: center; gap: 10px; flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav a {
+            padding: 8px 16px; background: #667eea; color: white;
+            border-radius: 20px; text-decoration: none; font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        nav a:hover { background: #764ba2; transform: translateY(-2px); }
+        
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        
+        .topic-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; padding: 20px 30px; border-radius: 15px 15px 0 0;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .topic-header .emoji { font-size: 2.5em; }
+        .topic-header h2 { font-size: 1.8em; }
+        
+        .section {
+            background: white; border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .section-content { padding: 25px; }
+        
+        /* Блок для тетради */
+        .notebook {
+            background: #fffde7; border-left: 5px solid #f9a825;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+            position: relative;
+        }
+        .notebook::before {
+            content: '📓 ЗАПИСАТЬ В ТЕТРАДЬ';
+            display: block; font-weight: bold; color: #f57f17;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .notebook .lines { 
+            background: repeating-linear-gradient(
+                transparent, transparent 27px, #e3f2fd 27px, #e3f2fd 28px
+            );
+            padding: 10px 10px 10px 15px; border-radius: 5px;
+            line-height: 28px;
+        }
+        
+        /* Блок задач */
+        .tasks {
+            background: #e8f5e9; border-left: 5px solid #43a047;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .tasks::before {
+            content: '✏️ ЗАДАНИЯ С ОБЪЯСНЕНИЕМ';
+            display: block; font-weight: bold; color: #2e7d32;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        
+        .task-item {
+            background: white; border-radius: 10px; padding: 15px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .task-item .task-q { font-weight: bold; margin-bottom: 10px; color: #1b5e20; }
+        .task-item .task-a {
+            display: none; background: #f1f8e9; padding: 12px;
+            border-radius: 8px; margin-top: 10px; border-left: 3px solid #76c442;
+        }
+        .task-item .task-a.show { display: block; }
+        .show-btn {
+            background: #43a047; color: white; border: none;
+            padding: 8px 18px; border-radius: 20px; cursor: pointer;
+            font-size: 0.9em; transition: all 0.3s;
+        }
+        .show-btn:hover { background: #2e7d32; }
+        
+        /* Видео блок */
+        .videos {
+            background: #fce4ec; border-left: 5px solid #e91e63;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .videos::before {
+            content: '🎬 ВИДЕОМАТЕРИАЛЫ';
+            display: block; font-weight: bold; color: #880e4f;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .video-link {
+            display: flex; align-items: center; gap: 12px;
+            background: white; padding: 12px 15px; border-radius: 10px;
+            margin-bottom: 10px; text-decoration: none; color: #333;
+            transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .video-link:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .video-link .play-btn {
+            background: #ff0000; color: white; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.2em; flex-shrink: 0;
+        }
+        .video-link .video-info .title { font-weight: bold; font-size: 0.95em; }
+        .video-link .video-info .desc { font-size: 0.82em; color: #666; margin-top: 3px; }
+        
+        /* Тест */
+        .test-section {
+            background: #e3f2fd; border-left: 5px solid #1976d2;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .test-section::before {
+            content: '🧪 ИНТЕРАКТИВНЫЙ ТЕСТ';
+            display: block; font-weight: bold; color: #0d47a1;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .question-block { 
+            background: white; border-radius: 10px; padding: 18px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .question-block p { font-weight: bold; margin-bottom: 12px; color: #0d47a1; }
+        .options label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 12px; margin: 5px 0; border-radius: 8px;
+            cursor: pointer; transition: background 0.2s; border: 2px solid transparent;
+        }
+        .options label:hover { background: #e3f2fd; }
+        .options input[type="radio"] { display: none; }
+        .options .opt-circle {
+            width: 24px; height: 24px; border: 2px solid #1976d2;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; transition: all 0.2s;
+        }
+        .options input[type="radio"]:checked + .opt-circle {
+            background: #1976d2; border-color: #1976d2;
+        }
+        .options input[type="radio"]:checked + .opt-circle::after {
+            content: '✓'; color: white; font-size: 0.8em; font-weight: bold;
+        }
+        .options label.selected { border-color: #1976d2; background: #e3f2fd; }
+        .options label.correct { border-color: #43a047; background: #e8f5e9; }
+        .options label.wrong { border-color: #e53935; background: #ffebee; }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; cursor: pointer; font-size: 1em;
+            font-weight: bold; transition: all 0.3s; margin-top: 10px;
+        }
+        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.5); }
+        
+        .result-box {
+            display: none; padding: 15px; border-radius: 10px;
+            margin-top: 15px; text-align: center; font-size: 1.1em;
+            font-weight: bold;
+        }
+        .result-box.show { display: block; }
+        .result-box.good { background: #e8f5e9; color: #2e7d32; border: 2px solid #43a047; }
+        .result-box.bad { background: #ffebee; color: #b71c1c; border: 2px solid #e53935; }
+        .result-box.mid { background: #fff3e0; color: #e65100; border: 2px solid #ff9800; }
+        
+        /* Карточки понятий */
+        .concepts-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px; margin: 15px 0;
+        }
+        .concept-card {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border: 1px solid #667eea40; border-radius: 12px;
+            padding: 15px; cursor: pointer; transition: all 0.3s;
+        }
+        .concept-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(102,126,234,0.2); }
+        .concept-card .term { font-weight: bold; color: #667eea; margin-bottom: 8px; font-size: 1em; }
+        .concept-card .definition { font-size: 0.88em; color: #555; line-height: 1.5; }
+        
+        .subtopic {
+            background: #f8f9ff; border-radius: 12px; padding: 20px;
+            margin: 15px 0; border: 1px solid #e0e0ff;
+        }
+        .subtopic h3 { color: #667eea; margin-bottom: 12px; font-size: 1.1em; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th { background: #667eea; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+        tr:nth-child(even) { background: #f8f9ff; }
+        tr:hover { background: #ede7f6; }
+        
+        .highlight { 
+            background: linear-gradient(120deg, #a18cd1 0%, #fbc2eb 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        ul li { margin: 8px 0; padding-left: 5px; }
+        ul { padding-left: 20px; }
+        
+        .breadcrumb {
+            background: white; padding: 12px 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-size: 0.9em; color: #666;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0; border-radius: 10px; height: 8px;
+            margin: 10px 0; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; border-radius: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.5s;
+        }
+        
+        .part-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            background: white; padding: 15px 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .part-nav span { font-weight: bold; color: #667eea; }
+        
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4em; }
+            .concepts-grid { grid-template-columns: 1fr; }
+            nav { gap: 5px; }
+            nav a { font-size: 0.8em; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Обществознание</h1>
+    <p>Полный курс подготовки | Часть 1 из 4</p>
+    <div style="margin-top: 15px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <span>🎯 Тема 1: Духовная культура</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#">🎭 Духовная культура</a>
+    <a href="#">💰 Экономика</a>
+    <a href="#">👥 Социальная сфера</a>
+    <a href="#">⚖️ Право</a>
+</nav>
+
+<div class="container">
+    
+    <div class="breadcrumb">
+        🏠 Обществознание → <strong>Тема 1: Сфера духовной культуры</strong>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 25%"></div>
+        </div>
+        Прогресс курса: 25%
+    </div>
+
+    <!-- ТЕМА 1: ДУХОВНАЯ КУЛЬТУРА -->
+    <div class="section">
+        <div class="topic-header">
+            <span class="emoji">🎭</span>
+            <div>
+                <h2>Сфера духовной культуры</h2>
+                <p style="opacity:0.85; font-size:0.9em;">Мораль • Образование • Наука • Религия</p>
+            </div>
+        </div>
+        
+        <div class="section-content">
+
+            <!-- ЧТО ЗАПИСАТЬ В ТЕТРАДЬ -->
+            <div class="notebook">
+                <div class="lines">
+                    <strong>Духовная культура</strong> — совокупность нематериальных элементов культуры: 
+                    нормы, правила, образцы, эталоны, модели поведения, законы, ценности, 
+                    ритуалы, символы, мифы, знания, идеи, обычаи, традиции.<br><br>
+                    
+                    <strong>Функции духовной культуры:</strong><br>
+                    1. Познавательная — изучение мира<br>
+                    2. Информационная — передача опыта между поколениями<br>
+                    3. Коммуникативная — общение людей<br>
+                    4. Регулятивная — регулирование поведения<br>
+                    5. Ценностная — формирование ценностей<br><br>
+                    
+                    <strong>Элементы духовной культуры:</strong> мораль, религия, наука, искусство, образование
+                </div>
+            </div>
+
+            <!-- ПОНЯТИЯ -->
+            <div class="subtopic">
+                <h3>🔑 Основные понятия</h3>
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="term">Мораль</div>
+                        <div class="definition">Система норм и правил поведения людей, основанная на представлениях о добре и зле, регулируемая общественным мнением</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Нравственность</div>
+                        <div class="definition">Внутренняя установка индивида действовать согласно своей совести; практическое воплощение моральных идеалов</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Образование</div>
+                        <div class="definition">Целенаправленный процесс воспитания и обучения; передача знаний, умений, ценностей от поколения к поколению</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Наука</div>
+                        <div class="definition">Сфера деятельности по получению новых знаний о природе, обществе и человеке; система знаний об окружающем мире</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Религия</div>
+                        <div class="definition">Мировоззрение и поведение людей, основанное на вере в сверхъестественные силы (Бога или богов), которые влияют на мир</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Искусство</div>
+                        <div class="definition">Творческое отражение действительности в художественных образах; специфический способ познания и отражения мира</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- МОРАЛЬ -->
+            <div class="subtopic">
+                <h3>⚖️ 1. Мораль</h3>
+                
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Мораль</strong> — форма общественного сознания, включающая совокупность норм и правил поведения.<br><br>
+                        
+                        <strong>Категории морали:</strong><br>
+                        • <strong>Добро</strong> — всё положительное, полезное для человека и общества<br>
+                        • <strong>Зло</strong> — всё отрицательное, вредное<br>
+                        • <strong>Долг</strong> — моральная обязанность перед обществом<br>
+                        • <strong>Совесть</strong> — внутренний контролёр поведения<br>
+                        • <strong>Честь и достоинство</strong> — положительная репутация, самоуважение<br>
+                        • <strong>Справедливость</strong> — соответствие между заслугами и вознаграждением<br><br>
+                        
+                        <strong>Особенности морали:</strong><br>
+                        ✓ Регулируется общественным мнением (а не законом)<br>
+                        ✓ Опирается на внутреннее убеждение человека<br>
+                        ✓ Носит исторический характер (меняется со временем)<br>
+                        ✓ Носит универсальный характер
+                    </div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Критерий сравнения</th>
+                        <th>Мораль</th>
+                        <th>Право</th>
+                    </tr>
+                    <tr>
+                        <td>Регулятор</td>
+                        <td>Общественное мнение, совесть</td>
+                        <td>Государство</td>
+                    </tr>
+                    <tr>
+                        <td>Форма существования</td>
+                        <td>Нормы в сознании людей</td>
+                        <td>Нормативные правовые акты</td>
+                    </tr>
+                    <tr>
+                        <td>Ответственность</td>
+                        <td>Моральное осуждение</td>
+                        <td>Юридическая ответственность</td>
+                    </tr>
+                    <tr>
+                        <td>Сфера действия</td>
+                        <td>Все сферы жизни</td>
+                        <td>Только в правовом поле</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ОБРАЗОВАНИЕ -->
+            <div class="subtopic">
+                <h3>🎓 2. Образование</h3>
+                
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Образование в РФ (по закону «Об образовании» 2012 г.):</strong><br><br>
+                        
+                        <strong>Уровни образования:</strong><br>
+                        1. Дошкольное образование<br>
+                        2. Начальное общее (1-4 кл.)<br>
+                        3. Основное общее (5-9 кл.) — <u>обязательное</u><br>
+                        4. Среднее общее (10-11 кл.)<br>
+                        5. Среднее профессиональное (колледж, техникум)<br>
+                        6. Высшее образование (бакалавриат, специалитет, магистратура)<br>
+                        7. Аспирантура, докторантура<br><br>
+                        
+                        <strong>Формы образования:</strong><br>
+                        • Очная • Заочная • Очно-заочная<br>
+                        • Самообразование • Семейное образование<br><br>
+                        
+                        <strong>Функции образования:</strong><br>
+                        — Экономическая (подготовка кадров)<br>
+                        — Социальная (социализация личности)<br>
+                        — Культурная (передача культуры)<br>
+                        — Политическая (формирование гражданина)
+                    </div>
+                </div>
+            </div>
+
+            <!-- НАУКА -->
+            <div class="subtopic">
+                <h3>🔬 3. Наука</h3>
+                
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Наука</strong> — особый вид познавательной деятельности, направленный на выработку 
+                        объективных, системно организованных и обоснованных знаний о мире.<br><br>
+                        
+                        <strong>Признаки науки:</strong><br>
+                        ✓ Объективность (независимость от желаний исследователя)<br>
+                        ✓ Системность (знания организованы в систему)<br>
+                        ✓ Доказательность (основана на фактах)<br>
+                        ✓ Воспроизводимость (результаты можно проверить)<br>
+                        ✓ Прогрессивность (постоянно развивается)<br><br>
+                        
+                        <strong>Классификация наук:</strong><br>
+                        • <strong>Естественные</strong>: физика, химия, биология, география<br>
+                        • <strong>Гуманитарные</strong>: история, философия, психология<br>
+                        • <strong>Общественные</strong>: социология, политология, экономика<br>
+                        • <strong>Технические</strong>: информатика, архитектура<br><br>
+                        
+                        <strong>Методы науки:</strong><br>
+                        Наблюдение → Гипотеза → Эксперимент → Теория
+                    </div>
+                </div>
+            </div>
+
+            <!-- РЕЛИГИЯ -->
+            <div class="subtopic">
+                <h3>🕌 4. Религия</h3>
+                
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Религия</strong> — мировоззрение, основанное на вере в существование 
+                        сверхъестественного (Бога, богов, духов).<br><br>
+                        
+                        <strong>Структура религии:</strong><br>
+                        1. <strong>Религиозное сознание</strong> (вера, чувства)<br>
+                        2. <strong>Религиозная деятельность</strong> (обряды, культ, молитвы)<br>
+                        3. <strong>Религиозные организации</strong> (церковь, секты)<br><br>
+                        
+                        <strong>Мировые религии:</strong><br>
+                        🕌 <strong>Ислам</strong> — возник в VII в., основатель Мухаммад, священная книга — Коран<br>
+                        ✝️ <strong>Христианство</strong> — возникло в I в., основатель Иисус Христос, книга — Библия<br>
+                        ☸️ <strong>Буддизм</strong> — возник в VI-V вв. до н.э., основатель Сиддхартха Гаутама, книга — Типитака<br><br>
+                        
+                        <strong>Функции религии:</strong><br>
+                        — Мировоззренческая<br>
+                        — Регулятивная (нормы поведения)<br>
+                        — Компенсаторная (утешение, успокоение)<br>
+                        — Коммуникативная (объединение людей)<br>
+                        — Культурная (сохранение культуры)
+                    </div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Религия</th>
+                        <th>Число верующих</th>
+                        <th>Распространение</th>
+                        <th>Священная книга</th>
+                    </tr>
+                    <tr>
+                        <td>Христианство</td>
+                        <td>~2,4 млрд</td>
+                        <td>Европа, Америка, Россия</td>
+                        <td>Библия</td>
+                    </tr>
+                    <tr>
+                        <td>Ислам</td>
+                        <td>~1,9 млрд</td>
+                        <td>Ближний Восток, Азия, Африка</td>
+                        <td>Коран</td>
+                    </tr>
+                    <tr>
+                        <td>Буддизм</td>
+                        <td>~500 млн</td>
+                        <td>Юго-Восточная Азия</td>
+                        <td>Типитака</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ЗАДАНИЯ -->
+            <div class="tasks">
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 1. Определите, является ли следующее действие нарушением морали или права (или того и другого): «Иван обманул своего друга, не вернув долг».
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Ответ:</strong> Данное действие нарушает <u>и мораль, и право</u>.<br><br>
+                        <strong>Нарушение морали:</strong> Обман друга противоречит нормам честности, дружбы, справедливости. Иван будет осуждён общественным мнением.<br><br>
+                        <strong>Нарушение права:</strong> Невозврат долга — это нарушение гражданского права (договор займа, ст. 807 ГК РФ). Кредитор вправе обратиться в суд.<br><br>
+                        <em>Вывод: нормы морали и права нередко совпадают, но их регуляторы разные.</em>
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 2. Заполните таблицу: к какой сфере духовной культуры относятся следующие явления?<br>
+                        а) молитва; б) школьный урок; в) физический опыт; г) чувство стыда; д) церковный хор
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>а) Молитва</strong> → <span style="color:#e91e63">Религия</span> (обращение к Богу, религиозная деятельность)<br>
+                        <strong>б) Школьный урок</strong> → <span style="color:#1976d2">Образование</span> (передача знаний, учебный процесс)<br>
+                        <strong>в) Физический опыт</strong> → <span style="color:#43a047">Наука</span> (метод научного познания — эксперимент)<br>
+                        <strong>г) Чувство стыда</strong> → <span style="color:#f57f17">Мораль</span> (совесть — элемент морального сознания)<br>
+                        <strong>д) Церковный хор</strong> → <span style="color:#e91e63">Религия</span> + <span style="color:#9c27b0">Искусство</span> (религиозная деятельность, музыкальное искусство)
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 3. Прочитайте высказывание и объясните его смысл с точки зрения обществознания: «Образование — это то, что остаётся, когда всё выученное забыто» (Б. Ф. Скиннер).
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Смысл высказывания:</strong> Автор подчёркивает, что <u>истинное образование</u> — это не просто набор фактов и дат, которые можно забыть. Образование формирует <strong>личность</strong>: умение мыслить, анализировать, решать проблемы, нравственные качества.<br><br>
+                        <strong>С точки зрения обществознания:</strong><br>
+                        — Образование выполняет <em>социализирующую функцию</em> — формирует гражданина<br>
+                        — Образование — это процесс <em>воспитания</em>, а не только обучения<br>
+                        — Ключевой результат — <em>компетентности и ценности</em>, а не механическая память<br><br>
+                        <strong>Вывод:</strong> Автор выступает за гуманистический подход к образованию.
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 4 (ЕГЭ-формат). Установите соответствие между функцией и сферой духовной культуры:<br>
+                        1) Объяснение мира через веру в сверхъестественное<br>
+                        2) Получение нового знания через эксперимент<br>
+                        3) Регуляция поведения через понятия добра и зла<br>
+                        4) Передача знаний от учителя к ученику<br>
+                        А) Наука  Б) Мораль  В) Религия  Г) Образование
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Правильные ответы:</strong><br>
+                        1 → <strong>В) Религия</strong> (объяснение мира через веру)<br>
+                        2 → <strong>А) Наука</strong> (эксперимент — метод научного познания)<br>
+                        3 → <strong>Б) Мораль</strong> (добро и зло — категории морали)<br>
+                        4 → <strong>Г) Образование</strong> (передача знаний — главная функция образования)<br><br>
+                        <em>Совет: Запомните ключевые слова каждой сферы: религия → вера, наука → эксперимент/доказательство, мораль → добро/зло/совесть, образование → обучение/воспитание</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="videos">
+                <a class="video-link" href="https://www.youtube.com/watch?v=dQhqFCxs8kM" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Духовная культура общества — Обществознание ЕГЭ</div>
+                        <div class="desc">Канал «Умскул» | Разбор всей темы с примерами</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=WQENgQ6MJHE" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Мораль и нравственность — различия и особенности</div>
+                        <div class="desc">Обществознание | Подготовка к ОГЭ и ЕГЭ</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=Uf3sGJZwKEQ" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Религия как элемент культуры</div>
+                        <div class="desc">Мировые религии: ислам, христианство, буддизм</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=pF9_GLMQ0eE" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Образование и наука в системе духовной культуры</div>
+                        <div class="desc">Канал «ЕГЭ Лаба» | Теория и примеры</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=3rZPEt0nUaI" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Наука: признаки, функции, методы познания</div>
+                        <div class="desc">Обществознание 8-9 класс | ОГЭ подготовка</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ИНТЕРАКТИВНЫЙ ТЕСТ -->
+            <div class="test-section">
+                <h3 style="color:#0d47a1; margin-bottom:15px;">📋 Тест по теме «Духовная культура» (10 вопросов)</h3>
+
+                <div class="question-block">
+                    <p>1. Что из перечисленного является главным регулятором морали?</p>
+                    <div class="options" id="q1">
+                        <label onclick="selectOption(this, 'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> А) Государственные законы</label>
+                        <label onclick="selectOption(this, 'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Б) Общественное мнение и совесть</label>
+                        <label onclick="selectOption(this, 'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> В) Судебные решения</label>
+                        <label onclick="selectOption(this, 'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Г) Научные теории</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>2. Какая из мировых религий является самой многочисленной по числу верующих?</p>
+                    <div class="options" id="q2">
+                        <label onclick="selectOption(this, 'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> А) Буддизм</label>
+                        <label onclick="selectOption(this, 'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Б) Ислам</label>
+                        <label onclick="selectOption(this, 'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> В) Христианство</label>
+                        <label onclick="selectOption(this, 'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Г) Индуизм</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>3. Какой уровень образования является обязательным в России?</p>
+                    <div class="options" id="q3">
+                        <label onclick="selectOption(this, 'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> А) Дошкольное</label>
+                        <label onclick="selectOption(this, 'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Б) Основное общее (9 классов)</label>
+                        <label onclick="selectOption(this, 'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> В) Среднее общее (11 классов)</label>
+                        <label onclick="selectOption(this, 'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Г) Высшее</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>4. Что отличает науку от других форм познания мира?</p>
+                    <div class="options" id="q4">
+                        <label onclick="selectOption(this, 'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> А) Опирается на веру</label>
+                        <label onclick="selectOption(this, 'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Б) Использует художественные образы</label>
+                        <label onclick="selectOption(this, 'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> В) Объективность и доказательность знаний</label>
+                        <label onclick="selectOption(this, 'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Г) Основана на традициях</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>5. Священной книгой мусульман является:</p>
+                    <div class="options" id="q5">
+                        <label onclick="selectOption(this, 'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> А) Библия</label>
+                        <label onclick="selectOption(this, 'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Б) Типитака</label>
+                        <label onclick="selectOption(this, 'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> В) Тора</label>
+                        <label onclick="selectOption(this, 'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Г) Коран</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>6. Совесть в морали — это:</p>
+                    <div class="options" id="q6">
+                        <label onclick="selectOption(this, 'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> А) Внешний контроль государства</label>
+                        <label onclick="selectOption(this, 'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Б) Внутренний регулятор поведения человека</label>
+                        <label onclick="selectOption(this, 'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> В) Вид юридической ответственности</label>
+                        <label onclick="selectOption(this, 'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Г) Религиозный ритуал</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>7. Какая из перечисленных наук относится к гуманитарным?</p>
+                    <div class="options" id="q7">
+                        <label onclick="selectOption(this, 'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> А) Физика</label>
+                        <label onclick="selectOption(this, 'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Б) Химия</label>
+                        <label onclick="selectOption(this, 'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> В) История</label>
+                        <label onclick="selectOption(this, 'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Г) Информатика</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>8. Что НЕ является функцией образования?</p>
+                    <div class="options" id="q8">
+                        <label onclick="selectOption(this, 'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> А) Социализация личности</label>
+                        <label onclick="selectOption(this, 'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Б) Передача культуры</label>
+                        <label onclick="selectOption(this, 'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> В) Получение прибыли</label>
+                        <label onclick="selectOption(this, 'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Г) Подготовка профессионалов</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>9. Что является отличительным признаком религиозного мировоззрения?</p>
+                    <div class="options" id="q9">
+                        <label onclick="selectOption(this, 'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> А) Опора на научные факты и эксперименты</label>
+                        <label onclick="selectOption(this, 'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Б) Вера в сверхъестественное</label>
+                        <label onclick="selectOption(this, 'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> В) Логические доказательства</label>
+                        <label onclick="selectOption(this, 'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Г) Изучение природных явлений</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>10. Категория морали «долг» означает:</p>
+                    <div class="options" id="q10">
+                        <label onclick="selectOption(this, 'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> А) Денежные обязательства</label>
+                        <label onclick="selectOption(this, 'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Б) Нарушение закона</label>
+                        <label onclick="selectOption(this, 'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> В) Моральную обязанность человека перед обществом</label>
+                        <label onclick="selectOption(this, 'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Г) Религиозный обряд</label>
+                    </div>
+                </div>
+
+                <button class="check-btn" onclick="checkTest()">✅ Проверить ответы</button>
+                
+                <div class="result-box" id="result"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div style="text-align:center; padding: 20px; color: #666; font-size: 0.9em;">
+        📚 Часть 1 из 4 | Следующая тема: <strong>💰 Экономика</strong>
+    </div>
+
+</div>
+
+<script>
+    // Правильные ответы
+    const answers = {
+        q1: 'Б', q2: 'В', q3: 'Б', q4: 'В', q5: 'Г',
+        q6: 'Б', q7: 'В', q8: 'В', q9: 'Б', q10: 'В'
+    };
+
+    const selected = {};
+
+    function selectOption(label, qId) {
+        const container = document.getElementById(qId);
+        container.querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+        selected[qId] = label.textContent.trim().charAt(0);
+    }
+
+    function toggleAnswer(btn) {
+        const answerDiv = btn.nextElementSibling;
+        if (answerDiv.classList.contains('show')) {
+            answerDiv.classList.remove('show');
+            btn.textContent = 'Показать ответ';
+        } else {
+            answerDiv.classList.add('show');
+            btn.textContent = 'Скрыть ответ';
+        }
+    }
+
+    function checkTest() {
+        let score = 0;
+        const total = Object.keys(answers).length;
+
+        Object.keys(answers).forEach(qId => {
+            const container = document.getElementById(qId);
+            const labels = container.querySelectorAll('label');
+            
+            labels.forEach(label => {
+                label.classList.remove('correct', 'wrong', 'selected');
+                const letter = label.textContent.trim().charAt(0);
+                if (letter === answers[qId]) {
+                    label.classList.add('correct');
+                }
+            });
+
+            if (selected[qId]) {
+                if (selected[qId] === answers[qId]) {
+                    score++;
+                } else {
+                    labels.forEach(label => {
+                        const letter = label.textContent.trim().charAt(0);
+                        if (letter === selected[qId]) {
+                            label.classList.add('wrong');
+                        }
+                    });
+                }
+            }
+        });
+
+        const resultBox = document.getElementById('result');
+        resultBox.classList.add('show');
+        
+        const percent = Math.round((score / total) * 100);
+        
+        if (percent >= 80) {
+            resultBox.className = 'result-box show good';
+            resultBox.innerHTML = `🏆 Отлично! Результат: ${score}/${total} (${percent}%)<br><small>Вы отлично знаете тему "Духовная культура"!</small>`;
+        } else if (percent >= 60) {
+            resultBox.className = 'result-box show mid';
+            resultBox.innerHTML = `📖 Неплохо! Результат: ${score}/${total} (${percent}%)<br><small>Повторите выделенные темы и попробуйте снова.</small>`;
+        } else {
+            resultBox.className = 'result-box show bad';
+            resultBox.innerHTML = `📚 Нужно повторить! Результат: ${score}/${total} (${percent}%)<br><small>Перечитайте теорию и посмотрите видеоматериалы.</small>`;
+        }
+        
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>

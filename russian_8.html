@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Русский язык — Полный курс подготовки</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --primary: #e11d48;
+            --primary-light: #fb7185;
+            --primary-dark: #be123c;
+            --secondary: #7c3aed;
+            --accent: #0891b2;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg: #0d0a14;
+            --bg-secondary: #130f1e;
+            --bg-card: #1a1528;
+            --bg-card-hover: #221b34;
+            --text: #ede9fe;
+            --text-secondary: #a78bfa;
+            --text-muted: #6d5d8a;
+            --border: #2d2145;
+            --glow: rgba(225, 29, 72, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 10% 30%, rgba(225,29,72,0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 90% 15%, rgba(124,58,237,0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 85%, rgba(8,145,178,0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Линованный фон — отсылка к тетради */
+        .lined-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 39px,
+                rgba(124,58,237,0.04) 39px,
+                rgba(124,58,237,0.04) 40px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Левое поле тетради */
+        .lined-bg::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 72px;
+            width: 2px; height: 100%;
+            background: rgba(225,29,72,0.08);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(225,29,72,0.12);
+            border: 1px solid rgba(225,29,72,0.3);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 45%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Декоративная строка с пунктуацией */
+        .punct-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .punct-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            font-family: 'Merriweather', serif;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--primary-light);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .punct-item:hover {
+            transform: translateY(-4px) rotate(5deg);
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(225,29,72,0.2);
+        }
+
+        /* ── Progress ── */
+        .progress-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 30px;
+            margin-bottom: 48px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-header span { font-weight: 600; font-size: 0.93rem; }
+        .progress-percent { color: var(--primary-light); font-family: 'JetBrains Mono', monospace; }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(225,29,72,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* ── Nav ── */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .nav-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px 18px;
+            color: var(--text);
+            font-size: 0.87rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(225,29,72,0.12);
+        }
+
+        .nav-icon { font-size: 1.15rem; }
+
+        /* ── Sections ── */
+        .section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            font-family: 'Merriweather', serif;
+            flex-shrink: 0;
+        }
+
+        .s1 { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+        .s2 { background: linear-gradient(135deg, #7c3aed, #9333ea); }
+        .s3 { background: linear-gradient(135deg, #0891b2, #0ea5e9); }
+        .s4 { background: linear-gradient(135deg, #059669, #10b981); }
+        .s5 { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+        .section-header h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 small {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 30px;
+            margin-bottom: 18px;
+            transition: border-color 0.3s;
+        }
+
+        .card:hover { border-color: rgba(225,29,72,0.2); }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #fff;
+            flex-wrap: wrap;
+        }
+
+        .card-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 11px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .label-notebook { background: rgba(225,29,72,0.12); color: var(--primary-light); border: 1px solid rgba(225,29,72,0.28); }
+        .label-practice { background: rgba(5,150,105,0.12); color: #34d399; border: 1px solid rgba(5,150,105,0.28); }
+        .label-video { background: rgba(220,38,38,0.12); color: #f87171; border: 1px solid rgba(220,38,38,0.28); }
+        .label-test { background: rgba(217,119,6,0.12); color: #fbbf24; border: 1px solid rgba(217,119,6,0.28); }
+
+        /* ── Notebook ── */
+        .notebook {
+            background: rgba(225,29,72,0.04);
+            border: 1px dashed rgba(225,29,72,0.25);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin: 14px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '✏️';
+            position: absolute;
+            top: -11px; left: 16px;
+            background: var(--bg-card);
+            padding: 0 7px;
+            font-size: 1rem;
+        }
+
+        .notebook h4 {
+            color: var(--primary-light);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .notebook ul, .notebook ol { padding-left: 20px; }
+        .notebook li { margin: 5px 0; color: var(--text-secondary); font-size: 0.93rem; }
+
+        /* ── Definition / Rule / Example ── */
+        .definition {
+            background: rgba(8,145,178,0.05);
+            border: 1px solid rgba(8,145,178,0.22);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 14px 0;
+            position: relative;
+        }
+
+        .definition::before {
+            content: '📖 Определение';
+            position: absolute;
+            top: -10px; left: 14px;
+            background: var(--bg-card);
+            padding: 0 9px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #22d3ee;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .rule-box {
+            background: rgba(124,58,237,0.06);
+            border: 1px solid rgba(124,58,237,0.22);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 14px 0;
+            position: relative;
+        }
+
+        .rule-box::before {
+            content: '📌 Правило';
+            position: absolute;
+            top: -10px; left: 14px;
+            background: var(--bg-card);
+            padding: 0 9px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #a78bfa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Example sentences ── */
+        .example-sentence {
+            background: rgba(0,0,0,0.25);
+            border-left: 3px solid var(--primary);
+            padding: 12px 18px;
+            margin: 10px 0;
+            border-radius: 0 10px 10px 0;
+            font-family: 'Merriweather', serif;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .example-sentence .highlight-main {
+            color: #fbbf24;
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: rgba(251,191,36,0.4);
+            text-decoration-style: wavy;
+        }
+
+        .example-sentence .highlight-dep {
+            color: #5eead4;
+            font-style: italic;
+        }
+
+        .example-sentence .highlight-obs {
+            color: #f9a8d4;
+            border-bottom: 2px dashed rgba(249,168,212,0.5);
+        }
+
+        .example-sentence .punct-mark {
+            color: var(--primary-light);
+            font-weight: 900;
+            font-size: 1.1em;
+        }
+
+        .example-label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ── Formula/Rule box ── */
+        .formula-box {
+            background: linear-gradient(135deg, rgba(225,29,72,0.08), rgba(124,58,237,0.05));
+            border: 1px solid rgba(225,29,72,0.2);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula-box::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .formula-label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .formula-big { font-size: 1.05rem; font-weight: 600; color: #e0f2fe; }
+
+        /* ── Warning ── */
+        .warning-box {
+            background: rgba(217,119,6,0.07);
+            border: 1px solid rgba(217,119,6,0.22);
+            border-radius: 12px;
+            padding: 13px 17px;
+            margin: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            font-size: 0.9rem;
+        }
+
+        .warn-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+        .tip {
+            background: rgba(225,29,72,0.06);
+            border-left: 3px solid var(--primary);
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.88rem;
+        }
+
+        .tip strong { color: var(--primary-light); }
+
+        /* ── Table ── */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        .styled-table th {
+            background: rgba(225,29,72,0.12);
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-light);
+        }
+
+        .styled-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .styled-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* ── Practice ── */
+        .practice {
+            background: rgba(5,150,105,0.04);
+            border: 1px solid rgba(5,150,105,0.18);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 14px 0;
+        }
+
+        .problem {
+            background: rgba(0,0,0,0.18);
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin: 10px 0;
+        }
+
+        .problem-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .problem-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: #34d399;
+            font-size: 0.8rem;
+        }
+
+        .problem-difficulty {
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .diff-easy { background: rgba(5,150,105,0.18); color: #34d399; }
+        .diff-medium { background: rgba(217,119,6,0.18); color: #fbbf24; }
+        .diff-hard { background: rgba(220,38,38,0.18); color: #f87171; }
+
+        .problem-text { font-size: 0.96rem; margin-bottom: 8px; }
+
+        .sentence-task {
+            font-family: 'Merriweather', serif;
+            background: rgba(124,58,237,0.07);
+            border: 1px solid rgba(124,58,237,0.2);
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .solution-toggle {
+            background: rgba(225,29,72,0.1);
+            border: 1px solid rgba(225,29,72,0.25);
+            color: var(--primary-light);
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .solution-toggle:hover { background: rgba(225,29,72,0.2); }
+
+        .solution {
+            display: none;
+            margin-top: 12px;
+            padding: 14px;
+            background: rgba(225,29,72,0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .solution.show { display: block; animation: slideDown 0.3s ease; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step {
+            margin: 7px 0;
+            padding-left: 10px;
+            border-left: 2px solid rgba(225,29,72,0.25);
+            font-size: 0.91rem;
+        }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.77rem;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .answer {
+            margin-top: 10px;
+            padding: 9px 14px;
+            background: rgba(5,150,105,0.1);
+            border: 1px solid rgba(5,150,105,0.25);
+            border-radius: 8px;
+            color: #34d399;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ── Video ── */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 13px;
+            margin: 13px 0;
+        }
+
+        .video-card {
+            background: rgba(220,38,38,0.04);
+            border: 1px solid rgba(220,38,38,0.17);
+            border-radius: 12px;
+            padding: 17px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .video-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(220,38,38,0.35);
+            box-shadow: 0 8px 25px rgba(220,38,38,0.08);
+        }
+
+        .video-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(220,38,38,0.12);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .video-info h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 3px; }
+        .video-info p { font-size: 0.77rem; color: var(--text-muted); }
+        .channel { color: #f87171!important; font-weight: 500; }
+
+        /* ── Tests ── */
+        .test-container {
+            background: rgba(217,119,6,0.04);
+            border: 1px solid rgba(217,119,6,0.17);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 13px 0;
+        }
+
+        .test-question {
+            margin-bottom: 16px;
+            padding: 16px;
+            background: rgba(0,0,0,0.18);
+            border-radius: 12px;
+        }
+
+        .test-question p { font-weight: 600; margin-bottom: 10px; font-size: 0.96rem; }
+
+        .test-sentence {
+            font-family: 'Merriweather', serif;
+            background: rgba(124,58,237,0.07);
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 0.93rem;
+            line-height: 1.8;
+            border: 1px solid rgba(124,58,237,0.15);
+        }
+
+        .test-options { display: grid; gap: 7px; }
+
+        .test-option {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .test-option:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(217,119,6,0.28);
+        }
+
+        .test-option input[type="radio"] {
+            appearance: none;
+            width: 17px;
+            height: 17px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .test-option input[type="radio"]:checked { border-color: var(--primary); background: var(--primary); }
+        .test-option.correct { background: rgba(5,150,105,0.12); border-color: #059669; }
+        .test-option.incorrect { background: rgba(220,38,38,0.12); border-color: var(--danger); }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--warning), #f97316);
+            color: #000;
+            border: none;
+            padding: 11px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(217,119,6,0.28); }
+
+        .test-result {
+            margin-top: 13px;
+            padding: 13px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .test-result.show { display: block; animation: slideDown 0.3s ease; }
+        .test-result.success { background: rgba(5,150,105,0.12); border: 1px solid rgba(5,150,105,0.28); color: #34d399; }
+        .test-result.error { background: rgba(220,38,38,0.12); border: 1px solid rgba(220,38,38,0.28); color: #f87171; }
+
+        /* ── Type cards grid ── */
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 13px;
+            margin: 14px 0;
+        }
+
+        .type-card {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 17px;
+            transition: all 0.3s;
+        }
+
+        .type-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+        .type-card h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .type-tag {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .type-card .example {
+            font-family: 'Merriweather', serif;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            padding: 7px 10px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 7px;
+            line-height: 1.7;
+        }
+
+        .type-card ul { padding-left: 16px; }
+        .type-card li { font-size: 0.83rem; color: var(--text-muted); margin: 4px 0; }
+
+        /* ── Схема пунктуации ── */
+        .punct-scheme {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 12px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+        }
+
+        .punct-scheme .scheme-line {
+            margin: 6px 0;
+            color: var(--text-secondary);
+        }
+
+        .punct-scheme .bracket { color: var(--primary-light); font-weight: 700; }
+        .punct-scheme .comma { color: #fbbf24; font-weight: 900; font-size: 1.1em; }
+        .punct-scheme .word { color: var(--text); }
+        .punct-scheme .comment { color: var(--text-muted); font-size: 0.8rem; }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* ── Back to top ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 48px; height: 48px;
+            background: var(--primary);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(225,29,72,0.4);
+        }
+
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+        /* ── Badge colors ── */
+        .badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-red { background: rgba(225,29,72,0.15); color: var(--primary-light); }
+        .badge-purple { background: rgba(124,58,237,0.15); color: #a78bfa; }
+        .badge-cyan { background: rgba(8,145,178,0.15); color: #22d3ee; }
+        .badge-green { background: rgba(5,150,105,0.15); color: #34d399; }
+        .badge-yellow { background: rgba(217,119,6,0.15); color: #fbbf24; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-grid { grid-template-columns: 1fr 1fr; }
+            .card { padding: 18px; }
+            .video-grid { grid-template-columns: 1fr; }
+            .type-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.75rem; }
+            .section-header h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="lined-bg"></div>
+
+<div class="container">
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+    <div class="hero-badge">📚 Полный курс подготовки</div>
+    <h1>Русский язык</h1>
+    <p>Конспекты, правила, разбор предложений, видеоуроки и интерактивные тесты — всё в одном месте</p>
+
+    <div class="punct-row">
+        <div class="punct-item">,</div>
+        <div class="punct-item">—</div>
+        <div class="punct-item">;</div>
+        <div class="punct-item">:</div>
+        <div class="punct-item">«»</div>
+        <div class="punct-item">…</div>
+        <div class="punct-item">!</div>
+        <div class="punct-item">?</div>
+    </div>
+</div>
+
+<!-- ══════════ PROGRESS ══════════ -->
+<div class="progress-container">
+    <div class="progress-header">
+        <span>📊 Прогресс изучения</span>
+        <span class="progress-percent" id="progressText">0%</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<div class="nav-grid">
+    <a href="#section1" class="nav-btn"><span class="nav-icon">📋</span>Односоставные предложения</a>
+    <a href="#section2" class="nav-btn"><span class="nav-icon">〔〕</span>Обособленные члены</a>
+    <a href="#section3" class="nav-btn"><span class="nav-icon">💬</span>Вводные слова</a>
+    <a href="#section4" class="nav-btn"><span class="nav-icon">≡</span>Однородные члены</a>
+    <a href="#section5" class="nav-btn"><span class="nav-icon">🔗</span>Типы связи в словосочетании</a>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 1: ОДНОСОСТАВНЫЕ ПРЕДЛОЖЕНИЯ -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section1">
+    <div class="section-header">
+        <div class="section-number s1">1</div>
+        <h2>Односоставные предложения <small>Определённо-личные, неопределённо-личные, безличные, назывные</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>📝</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;"><strong>Односоставное предложение</strong> — предложение, грамматическая основа которого состоит только из <strong>одного главного члена</strong> (только подлежащего или только сказуемого). Второй главный член не нужен для понимания смысла.</p>
+        </div>
+
+        <div class="notebook">
+            <h4>Сравнение: двусоставное vs односоставное</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Тип</th><th>Грамматическая основа</th><th>Пример</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Двусоставное</td><td>Подлежащее + Сказуемое</td><td><em>Я читаю книгу.</em></td></tr>
+                    <tr><td>Односоставное</td><td>Только один главный член</td><td><em>Читаю книгу. Вечер. Темнеет.</em></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 4 типа -->
+        <div class="type-grid" style="margin-top:20px;">
+            <div class="type-card">
+                <h4><span class="type-tag badge badge-red">ОЛ</span> Определённо-личное</h4>
+                <ul>
+                    <li>Главный член — сказуемое</li>
+                    <li>Глагол 1-го или 2-го лица ед./мн. числа</li>
+                    <li>Деятель известен — это «я», «ты», «мы», «вы»</li>
+                    <li>Подлежащее легко восстановить</li>
+                </ul>
+                <div class="example" style="margin-top:8px;">
+                    <em>Люблю грозу в начале мая.<br>Не шуми, не волнуйся.<br>Идём в кино!</em>
+                </div>
+            </div>
+            <div class="type-card">
+                <h4><span class="type-tag badge badge-purple">НЛ</span> Неопределённо-личное</h4>
+                <ul>
+                    <li>Главный член — сказуемое</li>
+                    <li>Глагол 3-го лица мн. числа (наст./буд.) или мн. числа прош. вр.</li>
+                    <li>Деятель неизвестен или не важен</li>
+                    <li>Подлежащее нельзя восстановить</li>
+                </ul>
+                <div class="example" style="margin-top:8px;">
+                    <em>В дверь постучали.<br>Говорят, дождь будет.<br>Его назначили директором.</em>
+                </div>
+            </div>
+            <div class="type-card">
+                <h4><span class="type-tag badge badge-cyan">Б</span> Безличное</h4>
+                <ul>
+                    <li>Главный член — сказуемое</li>
+                    <li>Действие без деятеля (природа, состояние)</li>
+                    <li>Безличный глагол / глагол в форме 3 л. ед.ч. / краткое прич.</li>
+                    <li>Нельзя поставить подлежащее «он/она»</li>
+                </ul>
+                <div class="example" style="margin-top:8px;">
+                    <em>Темнеет. Мне не спится.<br>Дорогу замело снегом.<br>Нельзя опаздывать.</em>
+                </div>
+            </div>
+            <div class="type-card">
+                <h4><span class="type-tag badge badge-yellow">Н</span> Назывное</h4>
+                <ul>
+                    <li>Главный член — подлежащее (существительное)</li>
+                    <li>Утверждается существование предмета/явления</li>
+                    <li>Только в настоящем времени</li>
+                    <li>Нет и не может быть сказуемого</li>
+                </ul>
+                <div class="example" style="margin-top:8px;">
+                    <em>Ночь. Улица. Фонарь.<br>Зима! Тишина.<br>Вот и утро.</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="notebook" style="margin-top:20px;">
+            <h4>Алгоритм определения типа односоставного предложения</h4>
+            <ol>
+                <li>Найди грамматическую основу. Сколько членов? Если один — предложение односоставное.</li>
+                <li>Чем выражен единственный главный член?
+                    <ul>
+                        <li>Существительное → <strong>назывное</strong></li>
+                        <li>Глагол → определяй лицо и число:</li>
+                    </ul>
+                </li>
+                <li>1-е / 2-е лицо → <strong>определённо-личное</strong></li>
+                <li>3-е лицо мн. числа (деятель неизвестен) → <strong>неопределённо-личное</strong></li>
+                <li>Безличный глагол / нет деятеля → <strong>безличное</strong></li>
+            </ol>
+        </div>
+
+        <div class="warning-box">
+            <span class="warn-icon">⚠️</span>
+            <div><strong>Частая ошибка!</strong> «Говорят правду» — НЛ (говорят = 3 л., мн.ч., деятель неизвестен). Но «Они говорят правду» — уже двусоставное (есть подлежащее)! Наличие подлежащего меняет тип предложения.</div>
+        </div>
+
+        <!-- Примеры с разбором -->
+        <div style="margin-top:20px;">
+            <h4 style="margin-bottom:12px; color: var(--primary-light);">Примеры с грамматическим разбором</h4>
+
+            <div class="example-sentence">
+                <span class="example-label">Определённо-личное (1-е лицо ед.ч.)</span>
+                <span class="highlight-main">Пишу</span> письмо домой.
+                <br><small style="color:var(--text-muted);">Сказуемое «пишу» — глагол 1-го лица ед.ч. Деятель ясен: «я».</small>
+            </div>
+
+            <div class="example-sentence">
+                <span class="example-label">Неопределённо-личное (3-е лицо мн.ч.)</span>
+                В газете <span class="highlight-main">написали</span> о новом законе.
+                <br><small style="color:var(--text-muted);">Сказуемое «написали» — мн.ч. прош.вр. Кто написал — неважно.</small>
+            </div>
+
+            <div class="example-sentence">
+                <span class="example-label">Безличное</span>
+                За окном <span class="highlight-main">смеркается</span><span class="punct-mark">.</span> Мне <span class="highlight-main">не спится</span><span class="punct-mark">.</span>
+                <br><small style="color:var(--text-muted);">Безличные глаголы — нельзя подставить «он/она».</small>
+            </div>
+
+            <div class="example-sentence">
+                <span class="example-label">Назывное</span>
+                <span class="highlight-main">Осень</span><span class="punct-mark">.</span> <span class="highlight-main">Дождь</span><span class="punct-mark">.</span> <span class="highlight-main">Тишина</span><span class="punct-mark">.</span>
+                <br><small style="color:var(--text-muted);">Только подлежащие — существительные. Называют явление.</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Определите тип односоставного предложения:</p>
+                <div class="sentence-task">«Люблю тебя, Петра творенье!» (А.С. Пушкин)</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Грамматическая основа:</span> «люблю» — один главный член, это сказуемое.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Форма глагола:</span> «люблю» — 1-е лицо, единственное число.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Вывод:</span> Деятель известен — это «я» (автор). Подлежащее можно подставить.
+                    </div>
+                    <div class="answer">✅ Определённо-личное предложение</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Определите тип:</p>
+                <div class="sentence-task">«По улицам слона водили.» (И.А. Крылов)</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Грамматическая основа:</span> «водили» — один главный член, сказуемое.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Форма глагола:</span> «водили» — множественное число, прошедшее время.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Вывод:</span> Кто водил — неважно, деятель неизвестен.
+                    </div>
+                    <div class="answer">✅ Неопределённо-личное предложение</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 3</span>
+                    <span class="problem-difficulty diff-medium">Среднее</span>
+                </div>
+                <p class="problem-text">Определите тип и найдите главный член:</p>
+                <div class="sentence-task">«Светает. Пора в дорогу.»</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Предложение 1 — «Светает»:</span><br>
+                        Главный член: «светает» — безличный глагол, 3-е лицо ед.ч. Нельзя сказать «*оно светает» (в смысле деятеля). → <strong>Безличное</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Предложение 2 — «Пора в дорогу»:</span><br>
+                        Главный член: «пора» — предикативное наречие в функции сказуемого, деятель не назван. → <strong>Безличное</strong>
+                    </div>
+                    <div class="answer">✅ Оба предложения — безличные</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 4</span>
+                    <span class="problem-difficulty diff-hard">Сложное</span>
+                </div>
+                <p class="problem-text">Найдите среди предложений назывные:</p>
+                <div class="sentence-task">А) Ночь. Б) Ночью тихо. В) Была ночь. Г) Тёмная ночь. Д) Вот и ночь.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">А) «Ночь»</span> — существительное в именительном падеже, нет сказуемого → <strong>Назывное ✓</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Б) «Ночью тихо»</span> — сказуемое «тихо» (безличное наречие) + обстоятельство «ночью» → <strong>Безличное ✗</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">В) «Была ночь»</span> — подлежащее «ночь» + сказуемое «была» → <strong>Двусоставное ✗</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Г) «Тёмная ночь»</span> — существительное + определение, нет сказуемого → <strong>Назывное ✓</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Д) «Вот и ночь»</span> — частица «вот» + существительное → <strong>Назывное ✓</strong>
+                    </div>
+                    <div class="answer">✅ Назывные: А, Г, Д</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=HvFHgPn5X8Q" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Односоставные предложения — все типы</h4>
+                    <p class="channel">Русский язык Просто</p>
+                    <p>Полный разбор 4 типов с примерами</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=VEpQhSx3o7Q" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Безличные предложения — детально</h4>
+                    <p class="channel">Грамотей</p>
+                    <p>Виды, способы выражения, задачи ОГЭ</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=R8yFmf3XBKE" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>ОГЭ: типы односоставных предложений</h4>
+                    <p class="channel">Умскул</p>
+                    <p>Задания ОГЭ с пошаговым разбором</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 1 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test1">
+
+            <div class="test-question">
+                <p>1. Укажите тип предложения: «Не шуми!»</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_1" value="a"> Назывное</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="b"> Определённо-личное</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="c"> Неопределённо-личное</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="d"> Безличное</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>2. Укажите тип: «За дверью слышались голоса.»</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_2" value="a"> Определённо-личное</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="b"> Безличное</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="c"> Неопределённо-личное</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="d"> Назывное</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>3. Укажите тип: «Морозная ночь. Звёзды.»</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_3" value="a"> Безличное</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="b"> Неопределённо-личное</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="c"> Назывное</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="d"> Определённо-личное</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>4. В каком предложении главный член выражен безличным глаголом?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_4" value="a"> Читаем вслух.</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="b"> Вечер. Тишина.</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="c"> Темнеет. Холодает.</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="d"> Принесли письмо.</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>5. «Ему не спалось в эту ночь.» — тип предложения:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_5" value="a"> Определённо-личное</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="b"> Неопределённо-личное</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="c"> Назывное</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="d"> Безличное</label>
+                </div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest('test1',{q1_1:'b',q1_2:'c',q1_3:'c',q1_4:'c',q1_5:'d'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test1-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 2: ОБОСОБЛЕННЫЕ ЧЛЕНЫ -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section2">
+    <div class="section-header">
+        <div class="section-number s2">2</div>
+        <h2>Обособленные члены предложения <small>Причастные обороты, деепричастные обороты, приложения</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>📝</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;"><strong>Обособление</strong> — смысловое и интонационное выделение члена предложения, оформляемое на письме запятыми (реже — тире).</p>
+        </div>
+
+        <!-- ПРИЧАСТНЫЙ ОБОРОТ -->
+        <div style="margin-top:22px;">
+            <h3 style="color: var(--primary-light); font-size:1.05rem; margin-bottom:12px;">〔 〕 Причастный оборот (ПО)</h3>
+            <div class="definition">
+                <p style="margin-top:8px;"><strong>Причастный оборот</strong> = причастие + зависимые слова. Отвечает на вопросы: <em>какой? какая? какое? какие?</em></p>
+            </div>
+
+            <div class="rule-box">
+                <p style="margin-top:8px;"><strong>Правило обособления ПО:</strong></p>
+                <div class="punct-scheme">
+                    <div class="scheme-line"><span class="comment">// ПО стоит ПОСЛЕ определяемого слова — ВСЕГДА обособляется:</span></div>
+                    <div class="scheme-line"><span class="word">Студент</span><span class="comma">,</span> <span class="bracket">[читающий книгу]</span><span class="comma">,</span> <span class="word">не слышал звонка.</span></div>
+                    <div class="scheme-line" style="margin-top:8px;"><span class="comment">// ПО стоит ПЕРЕД определяемым словом — НЕ обособляется (обычно):</span></div>
+                    <div class="scheme-line"><span class="bracket">[Читающий книгу]</span> <span class="word">студент не слышал звонка.</span></div>
+                    <div class="scheme-line" style="margin-top:8px;"><span class="comment">// Но: ПО перед словом + обстоятельственный оттенок — обособляется!</span></div>
+                    <div class="scheme-line"><span class="bracket">[Уставший от долгой дороги]</span><span class="comma">,</span> <span class="word">он лёг спать.</span></div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <span class="warn-icon">⚠️</span>
+                <div><strong>Исключение!</strong> ПО обособляется перед определяемым словом, если имеет обстоятельственный оттенок (причины, условия, уступки) или если определяемое слово — личное местоимение: «<em>Расстроенный неудачей, он молчал.</em>»</div>
+            </div>
+        </div>
+
+        <!-- ДЕЕПРИЧАСТНЫЙ ОБОРОТ -->
+        <div style="margin-top:22px; padding-top:22px; border-top:1px solid var(--border);">
+            <h3 style="color: #a78bfa; font-size:1.05rem; margin-bottom:12px;">〔 〕 Деепричастный оборот (ДО)</h3>
+            <div class="definition">
+                <p style="margin-top:8px;"><strong>Деепричастный оборот</strong> = деепричастие + зависимые слова. Отвечает на вопросы: <em>что делая? что сделав?</em> Обозначает добавочное действие.</p>
+            </div>
+
+            <div class="rule-box">
+                <p style="margin-top:8px;"><strong>Правило: деепричастный оборот (и одиночное деепричастие) ВСЕГДА обособляется!</strong></p>
+                <div class="punct-scheme">
+                    <div class="scheme-line"><span class="word">Она пела</span><span class="comma">,</span> <span class="bracket">[закрыв глаза]</span><span class="comma">.</span></div>
+                    <div class="scheme-line"><span class="bracket">[Улыбаясь]</span><span class="comma">,</span> <span class="word">он протянул руку.</span></div>
+                    <div class="scheme-line"><span class="word">Мальчик</span><span class="comma">,</span> <span class="bracket">[не обращая внимания на дождь]</span><span class="comma">,</span> <span class="word">бежал вперёд.</span></div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <span class="warn-icon">⚠️</span>
+                <div><strong>НЕ обособляются:</strong> деепричастия в составе фразеологизмов («работать спустя рукава», «мчаться сломя голову»), а также одиночные деепричастия со значением наречия образа действия («Он читал лёжа» — лёжа = как? = наречие).</div>
+            </div>
+        </div>
+
+        <!-- ПРИЛОЖЕНИЕ -->
+        <div style="margin-top:22px; padding-top:22px; border-top:1px solid var(--border);">
+            <h3 style="color: #22d3ee; font-size:1.05rem; margin-bottom:12px;">— Приложение</h3>
+            <div class="definition">
+                <p style="margin-top:8px;"><strong>Приложение</strong> — определение, выраженное существительным, которое даёт второе название предмету. Согласуется с определяемым словом в падеже.</p>
+            </div>
+
+            <div class="notebook">
+                <h4>Когда приложение обособляется?</h4>
+                <ul>
+                    <li>Если относится к <strong>личному местоимению</strong>: «<em>Мы<span class="punct-mark">,</span> студенты первого курса<span class="punct-mark">,</span> приехали на олимпиаду.</em>»</li>
+                    <li>Если относится к имени собственному и стоит <strong>после</strong> него: «<em>Пушкин<span class="punct-mark">,</span> великий русский поэт<span class="punct-mark">,</span> родился в Москве.</em>»</li>
+                    <li>Если распространённое и стоит <strong>после</strong> нарицательного существительного: «<em>Брат<span class="punct-mark">,</span> студент педагогического института<span class="punct-mark">,</span> вернулся домой.</em>»</li>
+                    <li>Если присоединяется союзами «как», «или», «то есть»: «<em>Как педагог<span class="punct-mark">,</span> он требовал дисциплины.</em>»</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Общая схема -->
+        <div class="notebook" style="margin-top:20px;">
+            <h4>Схема: позиция обособленного члена в предложении</h4>
+            <div class="punct-scheme">
+                <div class="scheme-line"><span class="comment">// В начале предложения:</span></div>
+                <div class="scheme-line"><span class="bracket">[ОБ. ЧЛЕН]</span><span class="comma">,</span> <span class="word">主语 + сказуемое...</span></div>
+                <div class="scheme-line" style="margin-top:6px;"><span class="comment">// В середине предложения:</span></div>
+                <div class="scheme-line"><span class="word">...подлежащее</span><span class="comma">,</span> <span class="bracket">[ОБ. ЧЛЕН]</span><span class="comma">,</span> <span class="word">сказуемое...</span></div>
+                <div class="scheme-line" style="margin-top:6px;"><span class="comment">// В конце предложения:</span></div>
+                <div class="scheme-line"><span class="word">...подлежащее + сказуемое</span><span class="comma">,</span> <span class="bracket">[ОБ. ЧЛЕН]</span><span class="comma">.</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Расставьте запятые. Определите вид обособленного члена:</p>
+                <div class="sentence-task">Листья тихо падавшие с деревьев покрывали землю золотом.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Находим ПО:</span> «тихо падавшие с деревьев» — причастие «падавшие» + зависимые слова.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Позиция:</span> ПО стоит ПОСЛЕ определяемого слова «листья» → обособляется!
+                    </div>
+                    <div class="answer">✅ Листья, тихо падавшие с деревьев, покрывали землю золотом.<br><em>(Причастный оборот, стоит после определяемого слова)</em></div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Расставьте запятые:</p>
+                <div class="sentence-task">Вернувшись домой он долго сидел у окна смотря на ночное небо.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">ДО 1:</span> «Вернувшись домой» — деепричастный оборот в начале предложения → выделяется запятой.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">ДО 2:</span> «смотря на ночное небо» — деепричастный оборот в конце → выделяется запятой.
+                    </div>
+                    <div class="answer">✅ Вернувшись домой, он долго сидел у окна, смотря на ночное небо.</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 3</span>
+                    <span class="problem-difficulty diff-medium">Среднее</span>
+                </div>
+                <p class="problem-text">Нужна ли запятая? Объясните:</p>
+                <div class="sentence-task">Бегущий по дорожке мальчик оглянулся.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">ПО:</span> «бегущий по дорожке» стоит ПЕРЕД определяемым словом «мальчик».
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Вывод:</span> ПО перед определяемым словом (не местоимением, без обстоятельственного оттенка) → НЕ обособляется.
+                    </div>
+                    <div class="answer">✅ Запятая не нужна: «Бегущий по дорожке мальчик оглянулся.»</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 4</span>
+                    <span class="problem-difficulty diff-hard">Сложное</span>
+                </div>
+                <p class="problem-text">Расставьте знаки препинания, объясните:</p>
+                <div class="sentence-task">Татьяна русская душою сама не зная почему с её холодною красою любила русскую зиму. (А.С. Пушкин)</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">«русская душою»</span> — приложение, стоит после имени собственного? Нет, после нарицательного — но «Татьяна» здесь — имя. Распространённое? Нет. Но ПО: «сама не зная почему» — ДО, обособляется.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">«русская душою»</span> — обособленное приложение (уточняет «Татьяна»).
+                    </div>
+                    <div class="step">
+                        <span class="step-num">«сама не зная почему»</span> — ДО → обособляется с обеих сторон.
+                    </div>
+                    <div class="answer">✅ Татьяна, русская душою, сама не зная почему, с её холодною красою любила русскую зиму.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=yNF6h9_KtX4" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Причастный оборот — запятые</h4>
+                    <p class="channel">Русский язык Просто</p>
+                    <p>Все случаи обособления и необособления</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=fBJcRL27KGc" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Деепричастный оборот — знаки препинания</h4>
+                    <p class="channel">Грамотей</p>
+                    <p>Правила и исключения с примерами</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=uuT4Rp6fFnA" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Обособленные приложения — ОГЭ/ЕГЭ</h4>
+                    <p class="channel">Умскул</p>
+                    <p>Разбор приложений, тире и запятые</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 2 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test2">
+
+            <div class="test-question">
+                <p>1. В каком предложении причастный оборот НЕ обособляется?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_1" value="a"> Девушка, читающая книгу, улыбалась.</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="b"> Он, уставший от работы, лёг спать.</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="c"> Принесённые цветы украсили стол.</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="d"> Книга, написанная автором, стала бестселлером.</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>2. Деепричастный оборот НЕ обособляется в предложении:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_2" value="a"> Он работал не покладая рук.</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="b"> Прочитав письмо, она заплакала.</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="c"> Улыбаясь, она протянула руку.</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="d"> Он ушёл, не прощаясь.</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>3. Найдите предложение с обособленным приложением:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_3" value="a"> Красивый город Москва.</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="b"> Пушкин, великий поэт, жил в XIX веке.</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="c"> Он читал стихи поэта Пушкина.</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="d"> Поэт написал много стихов.</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>4. Сколько запятых нужно в предложении: «Студент прочитавший книгу сдал её в библиотеку»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_4" value="a"> 0</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="b"> 1</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="c"> 2</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="d"> 3</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>5. Причастный оборот обособляется в предложении:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_5" value="a"> Бегущий мальчик споткнулся.</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="b"> Он обернулся на зовущий его голос.</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="c"> Она, уставшая от дороги, присела отдохнуть.</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="d"> Упавший лист лежал у дороги.</label>
+                </div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest('test2',{q2_1:'c',q2_2:'a',q2_3:'b',q2_4:'c',q2_5:'c'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test2-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 3: ВВОДНЫЕ СЛОВА -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section3">
+    <div class="section-header">
+        <div class="section-number s3">3</div>
+        <h2>Вводные слова и вставные конструкции <small>Группы по значению, знаки препинания</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>📝</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;"><strong>Вводные слова</strong> — слова и словосочетания, которые выражают отношение говорящего к высказыванию, не являются членами предложения, не связаны с другими словами грамматически. Можно удалить без потери смысла!</p>
+        </div>
+
+        <div class="rule-box">
+            <p style="margin-top:8px;"><strong>Знаки препинания:</strong> вводные слова выделяются запятыми с обеих сторон (в середине предложения) или одной запятой (в начале/конце).</p>
+        </div>
+
+        <div class="notebook" style="margin-top:16px;">
+            <h4>Группы вводных слов по значению (ВСЕ нужно знать!)</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Значение</th><th>Вводные слова</th><th>Пример</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-red">Уверенность</span></td>
+                        <td>конечно, несомненно, разумеется, безусловно, бесспорно, действительно</td>
+                        <td><em>Конечно, он прав.</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-purple">Неуверенность</span></td>
+                        <td>кажется, наверное, пожалуй, вероятно, возможно, по-видимому, видимо, должно быть</td>
+                        <td><em>Кажется, будет дождь.</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-cyan">Источник</span></td>
+                        <td>по-моему, по-твоему, по словам, говорят, по мнению, как известно</td>
+                        <td><em>По-моему, это неверно.</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-green">Порядок мыслей</span></td>
+                        <td>во-первых, во-вторых, наконец, итак, следовательно, таким образом, значит</td>
+                        <td><em>Итак, начнём урок.</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-yellow">Чувства</span></td>
+                        <td>к счастью, к сожалению, к удивлению, к радости, к несчастью</td>
+                        <td><em>К сожалению, опоздал.</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-red">Привлечение внимания</span></td>
+                        <td>видишь ли, понимаешь, знаешь, послушайте, скажем, допустим</td>
+                        <td><em>Видишь ли, дело в том…</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-purple">Оговорки</span></td>
+                        <td>вернее, точнее, иначе говоря, собственно, иными словами</td>
+                        <td><em>Иначе говоря, отказал.</em></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="warning-box">
+            <span class="warn-icon">⚠️</span>
+            <div>
+                <strong>ВАЖНО! НЕ являются вводными (запятые не ставятся):</strong><br>
+                <em>авось, буквально, вдобавок, вдруг, ведь, вот, всё-таки, даже, именно, как будто, как раз, к тому же, между тем, примерно, просто, решительно, якобы</em>
+            </div>
+        </div>
+
+        <div class="tip" style="margin-top:12px;">
+            <strong>💡 Как проверить?</strong> Попробуй убрать слово из предложения. Если смысл остался — вводное (ставь запятые). Если смысл изменился — член предложения (запятые не нужны).<br>
+            «Кажется, он устал» → «Он устал» (смысл тот же → <strong>вводное</strong>).<br>
+            «Погода казалась хорошей» → нельзя убрать «казалась» → <strong>сказуемое, не вводное</strong>.
+        </div>
+
+        <!-- Вставные конструкции -->
+        <div style="margin-top:22px; padding-top:22px; border-top:1px solid var(--border);">
+            <h3 style="color: #22d3ee; font-size:1.05rem; margin-bottom:10px;">( ) Вставные конструкции</h3>
+            <div class="definition">
+                <p style="margin-top:8px;"><strong>Вставная конструкция</strong> — слово, словосочетание или предложение, которое вставляется в основной текст для дополнительного пояснения. В отличие от вводных слов, содержит дополнительную информацию.</p>
+            </div>
+            <div class="rule-box">
+                <p style="margin-top:8px;"><strong>Знаки:</strong> выделяются скобками или тире.</p>
+                <div class="punct-scheme">
+                    <div class="scheme-line"><span class="word">Мой брат</span> <span class="bracket">(он живёт в Москве)</span> <span class="word">позвонил вчера.</span></div>
+                    <div class="scheme-line"><span class="word">Это решение — </span><span class="bracket">я уверен в этом</span><span class="word"> — было верным.</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Расставьте запятые при вводных словах:</p>
+                <div class="sentence-task">Конечно я знал что он прав но к сожалению не мог с ним согласиться.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">«Конечно»</span> — вводное (уверенность), стоит в начале → запятая после.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">«к сожалению»</span> — вводное (чувства), стоит в середине → запятые с обеих сторон.
+                    </div>
+                    <div class="answer">✅ Конечно, я знал, что он прав, но, к сожалению, не мог с ним согласиться.</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-difficulty diff-medium">Среднее</span>
+                </div>
+                <p class="problem-text">Является ли слово вводным? Докажите:</p>
+                <div class="sentence-task">А) Казалось, всё идёт хорошо. Б) Небо казалось тёмным и тревожным.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">А) «Казалось»</span> — убираем: «Всё идёт хорошо» — смысл сохранился. → <strong>Вводное слово</strong>, запятая нужна.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Б) «казалось»</span> — убираем: «Небо тёмным и тревожным» — непонятно! → <strong>Сказуемое</strong>, запятая не нужна.
+                    </div>
+                    <div class="answer">✅ А — вводное (запятая), Б — сказуемое (без запятой)</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 3</span>
+                    <span class="problem-difficulty diff-hard">Сложное</span>
+                </div>
+                <p class="problem-text">Определите значение вводных слов и расставьте знаки:</p>
+                <div class="sentence-task">Во-первых он был умён во-вторых образован и наконец очень трудолюбив.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">«во-первых», «во-вторых», «наконец»</span> — вводные слова со значением «порядок мыслей», выделяются запятыми.
+                    </div>
+                    <div class="answer">✅ Во-первых, он был умён, во-вторых, образован и, наконец, очень трудолюбив.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=7j8YzmNVpEo" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Вводные слова — все группы</h4>
+                    <p class="channel">Русский язык Просто</p>
+                    <p>Классификация, знаки препинания, задачи</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=NnS3REDl7EU" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Вводные слова и НЕ вводные — разбор</h4>
+                    <p class="channel">Грамотей</p>
+                    <p>Как отличить вводное от члена предложения</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=H8zWpM10Vhk" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Вставные конструкции — знаки препинания</h4>
+                    <p class="channel">Умскул</p>
+                    <p>Скобки, тире, запятые при вставках</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 3 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test3">
+
+            <div class="test-question">
+                <p>1. К какой группе относится вводное слово «к счастью»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_1" value="a"> Уверенность</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="b"> Источник мысли</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="c"> Чувства и эмоции</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="d"> Порядок мыслей</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>2. В каком предложении слово «однако» является вводным?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_2" value="a"> Однако он всё же пришёл (в начале предложения).</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="b"> Он устал, однако продолжал работать.</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="c"> Он, однако, не сдался.</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="d"> Во всех случаях.</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>3. Какое слово НЕ является вводным?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_3" value="a"> конечно</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="b"> наверное</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="c"> вдруг</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="d"> кажется</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>4. Расставьте знаки: «По словам очевидцев пожар начался ночью»</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_4" value="a"> Запятые не нужны</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="b"> По словам очевидцев, пожар начался ночью.</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="c"> По, словам очевидцев, пожар начался ночью.</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="d"> По словам, очевидцев пожар начался ночью.</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>5. Вводные слова «во-первых, во-вторых» выражают:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_5" value="a"> Неуверенность</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="b"> Порядок мыслей</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="c"> Чувства</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="d"> Источник информации</label>
+                </div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest('test3',{q3_1:'c',q3_2:'c',q3_3:'c',q3_4:'b',q3_5:'b'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test3-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 4: ОДНОРОДНЫЕ ЧЛЕНЫ -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section4">
+    <div class="section-header">
+        <div class="section-number s4">4</div>
+        <h2>Однородные члены предложения <small>Знаки препинания, обобщающие слова</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>📝</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;"><strong>Однородные члены</strong> — члены предложения, которые: 1) отвечают на один и тот же вопрос, 2) относятся к одному и тому же слову, 3) являются одинаковым членом предложения, 4) произносятся с перечислительной интонацией.</p>
+        </div>
+
+        <div class="notebook">
+            <h4>Знаки препинания при однородных членах</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Ситуация</th><th>Знак</th><th>Пример</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Без союзов (бессоюзная связь)</td>
+                        <td>Запятая</td>
+                        <td><em>Светило солнце, пели птицы, цвели цветы.</em></td>
+                    </tr>
+                    <tr>
+                        <td>Союз И (одиночный)</td>
+                        <td>Без запятой</td>
+                        <td><em>Солнце и ветер.</em></td>
+                    </tr>
+                    <tr>
+                        <td>Союзы И, ИЛИ, ДА(=И) повторяются</td>
+                        <td>Запятая перед каждым</td>
+                        <td><em>И солнце, и ветер, и дождь.</em></td>
+                    </tr>
+                    <tr>
+                        <td>Союзы А, НО, ДА(=НО), ЗАТО, ОДНАКО</td>
+                        <td>Запятая</td>
+                        <td><em>Маленький, но крепкий.</em></td>
+                    </tr>
+                    <tr>
+                        <td>Союзы НЕ ТОЛЬКО…НО И, КАК…ТАК И</td>
+                        <td>Запятая перед второй частью</td>
+                        <td><em>Не только умный, но и добрый.</em></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Схемы -->
+        <div class="notebook">
+            <h4>Схемы однородных членов</h4>
+            <div class="punct-scheme">
+                <div class="scheme-line"><span class="comment">// Без союзов:</span> <span class="word">О</span><span class="comma">,</span> <span class="word">О</span><span class="comma">,</span> <span class="word">О</span></div>
+                <div class="scheme-line"><span class="comment">// Одиночный союз И/ИЛИ:</span> <span class="word">О</span> <span class="bracket">и</span> <span class="word">О</span></div>
+                <div class="scheme-line"><span class="comment">// Повторяющийся И:</span> <span class="bracket">и</span> <span class="word">О</span><span class="comma">,</span> <span class="bracket">и</span> <span class="word">О</span><span class="comma">,</span> <span class="bracket">и</span> <span class="word">О</span></div>
+                <div class="scheme-line"><span class="comment">// Противительный союз:</span> <span class="word">О</span><span class="comma">,</span> <span class="bracket">но</span> <span class="word">О</span></div>
+                <div class="scheme-line"><span class="comment">// Двойной союз:</span> <span class="bracket">не только</span> <span class="word">О</span><span class="comma">,</span> <span class="bracket">но и</span> <span class="word">О</span></div>
+            </div>
+        </div>
+
+        <!-- Обобщающие слова -->
+        <div style="margin-top:22px; padding-top:22px; border-top:1px solid var(--border);">
+            <h3 style="color: #34d399; font-size:1.05rem; margin-bottom:12px;">⊙ Обобщающие слова</h3>
+            <div class="definition">
+                <p style="margin-top:8px;"><strong>Обобщающее слово</strong> — слово, которое обозначает общее понятие для всех однородных членов. Является тем же членом предложения, что и однородные члены.</p>
+            </div>
+
+            <div class="rule-box">
+                <p style="margin-top:8px;"><strong>Знаки препинания с обобщающим словом:</strong></p>
+                <div class="punct-scheme">
+                    <div class="scheme-line"><span class="comment">// Обобщающее слово ПЕРЕД однородными → двоеточие:</span></div>
+                    <div class="scheme-line"><span class="bracket">Обобщ. слово</span><span class="comma">:</span> <span class="word">О</span><span class="comma">,</span> <span class="word">О</span><span class="comma">,</span> <span class="word">О.</span></div>
+                    <div class="scheme-line"><span class="comment">// Пример:</span> <span class="word">Везде: в лесу, на поле, у реки — слышалось пение птиц.</span></div>
+                    <div class="scheme-line" style="margin-top:10px;"><span class="comment">// Обобщающее слово ПОСЛЕ однородных → тире:</span></div>
+                    <div class="scheme-line"><span class="word">О</span><span class="comma">,</span> <span class="word">О</span><span class="comma">,</span> <span class="word">О</span> <span class="comma">—</span> <span class="bracket">обобщ. слово.</span></div>
+                    <div class="scheme-line"><span class="comment">// Пример:</span> <span class="word">В лесу, на поле, у реки — везде слышалось пение.</span></div>
+                    <div class="scheme-line" style="margin-top:10px;"><span class="comment">// Обобщающее слово ПЕРЕД + предложение продолжается → тире после однородных:</span></div>
+                    <div class="scheme-line"><span class="bracket">Обобщ.</span><span class="comma">:</span> <span class="word">О</span><span class="comma">,</span> <span class="word">О</span><span class="comma">,</span> <span class="word">О</span> <span class="comma">—</span> <span class="word">продолжение.</span></div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <span class="warn-icon">⚠️</span>
+                <div><strong>Не путайте!</strong> Неоднородные определения запятыми не разделяются: «большой красный мяч» (разные признаки: размер + цвет). Однородные: «красный, синий, зелёный мяч».</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Расставьте знаки препинания:</p>
+                <div class="sentence-task">Он читал газеты журналы книги и всё что попадалось под руку.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">ОЧ:</span> «газеты», «журналы», «книги», «всё» — однородные дополнения.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Связь:</span> первые три — без союзов (запятые), перед «и» — одиночный союз (без запятой).
+                    </div>
+                    <div class="answer">✅ Он читал газеты, журналы, книги и всё, что попадалось под руку.</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-difficulty diff-medium">Среднее</span>
+                </div>
+                <p class="problem-text">Расставьте знаки. Найдите обобщающее слово:</p>
+                <div class="sentence-task">Всё природа и люди и звери и деревья встречало утро радостно.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">«Всё»</span> — обобщающее слово, стоит перед ОЧ → двоеточие.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">ОЧ:</span> «природа», «люди», «звери», «деревья» — с повторяющимся союзом И → запятые перед каждым И.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">После ОЧ</span> предложение продолжается → тире.
+                    </div>
+                    <div class="answer">✅ Всё: и природа, и люди, и звери, и деревья — встречало утро радостно.</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 3</span>
+                    <span class="problem-difficulty diff-hard">Сложное</span>
+                </div>
+                <p class="problem-text">Расставьте знаки. Объясните пунктуацию:</p>
+                <div class="sentence-task">Не только дождь но и снег и мороз не остановили путников.</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">«Не только…но и»</span> — двойной союз, запятая перед «но».
+                    </div>
+                    <div class="step">
+                        <span class="step-num">«и снег, и мороз»</span> — повторяющийся союз И, запятая перед вторым И.
+                    </div>
+                    <div class="answer">✅ Не только дождь, но и снег, и мороз не остановили путников.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=YBfb9bvFLMs" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Однородные члены — знаки препинания</h4>
+                    <p class="channel">Русский язык Просто</p>
+                    <p>Все случаи с союзами и без</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=tW5iw3loqm8" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Обобщающие слова при однородных</h4>
+                    <p class="channel">Грамотей</p>
+                    <p>Двоеточие и тире, схемы и задачи</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=wZBY3dN2b5M" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Однородные и неоднородные определения</h4>
+                    <p class="channel">Умскул</p>
+                    <p>Как отличить и расставить запятые</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 4 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test4">
+
+            <div class="test-question">
+                <p>1. Нужна ли запятая: «Он купил хлеб и молоко»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_1" value="a"> Да, перед «и»</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="b"> Нет, одиночный союз И — запятая не нужна</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="c"> Да, после «хлеб»</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="d"> Нет, это не однородные члены</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>2. Какой знак препинания нужен: «На столе книги тетради ручки»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_2" value="a"> Точка с запятой между всеми</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="b"> Запятые: книги, тетради, ручки</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="c"> Двоеточие после «столе»</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="d"> Тире между ОЧ</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>3. Найдите схему с правильной пунктуацией (О = однородный член, Обобщ = обобщающее слово):</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_3" value="a"> О, О, О — Обобщ.</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="b"> Обобщ, О, О, О.</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="c"> Обобщ: О, О, О.</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="d"> О; О; О — Обобщ.</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>4. Нужна ли запятая: «Он не только умный но и добрый»?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_4" value="a"> Нет</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="b"> Да, перед «но»</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="c"> Да, перед «не»</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="d"> Да, после «добрый»</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>5. Запятая НЕ ставится в предложении:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_5" value="a"> Дул ветер и шёл дождь.</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="b"> Он устал но не сдался.</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="c"> И волки сыты и овцы целы.</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="d"> Бежать прыгать играть — вот его любимые занятия.</label>
+                </div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest('test4',{q4_1:'b',q4_2:'b',q4_3:'c',q4_4:'b',q4_5:'a'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test4-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 5: ТИПЫ СВЯЗИ В СЛОВОСОЧЕТАНИИ -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section" id="section5">
+    <div class="section-header">
+        <div class="section-number s5">5</div>
+        <h2>Типы связи в словосочетании <small>Согласование, управление, примыкание</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>📝</span> Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition">
+            <p style="margin-top:8px;"><strong>Словосочетание</strong> — сочетание двух или более самостоятельных слов, связанных грамматически и по смыслу. Состоит из <em>главного</em> слова и <em>зависимого</em> (или нескольких зависимых).</p>
+        </div>
+
+        <div class="warning-box">
+            <span class="warn-icon">⚠️</span>
+            <div><strong>НЕ являются словосочетаниями:</strong> грамматическая основа (подлежащее + сказуемое), однородные члены, сочетания служебного слова с самостоятельным («на столе» в составе предложения), фразеологизмы.</div>
+        </div>
+
+        <!-- 3 типа -->
+        <div class="type-grid" style="margin-top:20px;">
+
+            <div class="type-card" style="border-color: rgba(225,29,72,0.3);">
+                <h4><span class="type-tag badge badge-red">СОГ</span> Согласование</h4>
+                <ul>
+                    <li>Зависимое слово принимает ту же форму (род, число, падеж), что и главное</li>
+                    <li>При изменении главного слова — зависимое тоже изменяется</li>
+                    <li><strong>Зависимое:</strong> прилагательное, причастие, порядковое числительное, местоимение-прилагательное</li>
+                </ul>
+                <div class="example" style="margin-top:10px;">
+                    <em>красивый цветок → красивого цветка<br>
+                    бегущий мальчик<br>
+                    третий ряд<br>
+                    каждый день</em>
+                </div>
+                <div class="formula-box" style="margin-top:10px; font-size:0.85rem;">
+                    <span class="formula-label">Проверка</span>
+                    изменяй главное → зависимое меняется тоже
+                </div>
+            </div>
+
+            <div class="type-card" style="border-color: rgba(124,58,237,0.3);">
+                <h4><span class="type-tag badge badge-purple">УПР</span> Управление</h4>
+                <ul>
+                    <li>Главное слово требует зависимое в определённом падеже (с предлогом или без)</li>
+                    <li>При изменении главного — падеж зависимого НЕ меняется</li>
+                    <li><strong>Зависимое:</strong> существительное или местоимение (в косвенном падеже)</li>
+                </ul>
+                <div class="example" style="margin-top:10px;">
+                    <em>читать (что?) книгу<br>
+                    думать (о чём?) о доме<br>
+                    пойти (куда?) в магазин<br>
+                    любовь (к кому?) к родине</em>
+                </div>
+                <div class="formula-box" style="margin-top:10px; font-size:0.85rem;">
+                    <span class="formula-label">Проверка</span>
+                    изменяй главное → падеж зависимого не меняется
+                </div>
+            </div>
+
+            <div class="type-card" style="border-color: rgba(8,145,178,0.3);">
+                <h4><span class="type-tag badge badge-cyan">ПРИ</span> Примыкание</h4>
+                <ul>
+                    <li>Зависимое слово — неизменяемое, связь только по смыслу</li>
+                    <li>Зависимое НЕ изменяется ни при каких условиях</li>
+                    <li><strong>Зависимое:</strong> наречие, деепричастие, инфинитив, неизм. прилагательное (беж, хаки)</li>
+                </ul>
+                <div class="example" style="margin-top:10px;">
+                    <em>говорить (как?) громко<br>
+                    ушёл (как?) не прощаясь<br>
+                    хотеть (что делать?) учиться<br>
+                    цвет (какой?) хаки</em>
+                </div>
+                <div class="formula-box" style="margin-top:10px; font-size:0.85rem;">
+                    <span class="formula-label">Проверка</span>
+                    зависимое вообще не изменяется
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Сводная таблица -->
+        <div class="notebook" style="margin-top:20px;">
+            <h4>Сводная таблица типов связи</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Тип</th><th>Зависимое слово</th><th>Что изменяется</th><th>Вопрос</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-red">Согласование</span></td>
+                        <td>Прилагательное, причастие, порядк. числит., мест.-прилагат.</td>
+                        <td>Род, число, падеж (вместе с главным)</td>
+                        <td>какой? чей? который?</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-purple">Управление</span></td>
+                        <td>Существительное, местоимение</td>
+                        <td>Падеж (определённый, требуемый главным)</td>
+                        <td>кого? чего? кому? чему? кого? что? кем? чем? о ком? о чём?</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-cyan">Примыкание</span></td>
+                        <td>Наречие, деепричастие, инфинитив, неизм. прил.</td>
+                        <td>Ничего (неизменяемое слово)</td>
+                        <td>как? где? когда? зачем? что делать?</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Алгоритм -->
+        <div class="rule-box" style="margin-top:16px;">
+            <p style="margin-top:8px;"><strong>Алгоритм определения типа связи:</strong></p>
+            <ol style="padding-left:20px; color:var(--text-secondary);">
+                <li>Найди главное и зависимое слово (задай вопрос от главного)</li>
+                <li>Определи часть речи зависимого слова</li>
+                <li>Наречие / деепричастие / инфинитив → <strong>Примыкание</strong></li>
+                <li>Существительное/местоимение в косвенном падеже → <strong>Управление</strong></li>
+                <li>Прилагательное / причастие / порядковое числительное → <strong>Согласование</strong></li>
+                <li>Для подтверждения: измени главное слово и проверь, что происходит с зависимым</li>
+            </ol>
+        </div>
+
+        <!-- Примеры с разбором -->
+        <div style="margin-top:16px;">
+            <h4 style="color:var(--primary-light); margin-bottom:10px; font-size:0.95rem;">Разбор примеров</h4>
+
+            <div class="example-sentence">
+                <span class="example-label">Согласование: главное ← зависимое согласуется</span>
+                <span class="highlight-main">новый</span> <span class="highlight-dep">учебник</span><br>
+                <small style="color:var(--text-muted);">новый → нового (Р.п.), нему (Д.п.) — зависимое меняется вместе с главным</small>
+            </div>
+
+            <div class="example-sentence">
+                <span class="example-label">Управление: главное → требует падеж</span>
+                <span class="highlight-main">написать</span> <span class="highlight-dep">письмо</span><br>
+                <small style="color:var(--text-muted);">написать (что?) письмо (В.п.). Напишем → письмо (В.п.) — падеж не меняется!</small>
+            </div>
+
+            <div class="example-sentence">
+                <span class="example-label">Примыкание: зависимое не изменяется</span>
+                <span class="highlight-main">говорить</span> <span class="highlight-dep">тихо</span><br>
+                <small style="color:var(--text-muted);">тихо — наречие, не изменяется никак. Связь только смысловая.</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span>✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Определите тип связи: «читать внимательно»</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Главное:</span> «читать» (глагол)
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Зависимое:</span> «внимательно» — наречие, неизменяемое.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Проверка:</span> «читаешь внимательно», «читал внимательно» — «внимательно» не изменяется.
+                    </div>
+                    <div class="answer">✅ Примыкание</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 2</span>
+                    <span class="problem-difficulty diff-easy">Лёгкое</span>
+                </div>
+                <p class="problem-text">Определите тип связи: «интересная задача»</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Главное:</span> «задача» (существительное, ж.р., ед.ч., И.п.)
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Зависимое:</span> «интересная» — прилагательное, ж.р., ед.ч., И.п.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Проверка:</span> «интересной задачи» (Р.п.) — оба слова изменились вместе.
+                    </div>
+                    <div class="answer">✅ Согласование</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 3</span>
+                    <span class="problem-difficulty diff-medium">Среднее</span>
+                </div>
+                <p class="problem-text">Замените тип связи: «стеклянный стакан» (согласование) → управление</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Исходное:</span> «стеклянный стакан» — прилагательное (согласование).
+                    </div>
+                    <div class="step">
+                        <span class="step-num">При управлении</span> зависимое — существительное в косвенном падеже: «стакан из стекла» (Р.п. с предлогом).
+                    </div>
+                    <div class="answer">✅ Стакан из стекла (управление)</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задание 4</span>
+                    <span class="problem-difficulty diff-hard">Сложное</span>
+                </div>
+                <p class="problem-text">Найдите словосочетания с разными типами связи в предложении: «Он тихо вошёл в тёмную комнату, не снимая шапки.»</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать разбор</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">«вошёл тихо»</span> — вошёл (как?) тихо; тихо — наречие → <strong>Примыкание</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">«вошёл в комнату»</span> — вошёл (куда?) в комнату; комнату — сущ. В.п. → <strong>Управление</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">«тёмную комнату»</span> — комнату (какую?) тёмную; тёмную — прилагат. → <strong>Согласование</strong>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">«не снимая шапки»</span> — не снимая (чего?) шапки; шапки — сущ. Р.п. → <strong>Управление</strong>
+                    </div>
+                    <div class="answer">✅ В одном предложении — все три типа связи!</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span>🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=pZl_X3jnqGI" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Типы связи в словосочетании — полный разбор</h4>
+                    <p class="channel">Русский язык Просто</p>
+                    <p>СОГ, УПР, ПРИ с алгоритмом и задачами</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=mWpIVb8oV34" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Согласование, управление, примыкание — ОГЭ</h4>
+                    <p class="channel">Умскул</p>
+                    <p>Как не ошибиться в задании ОГЭ</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=kXzKlCTCRiU" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Замена типов связи в словосочетании</h4>
+                    <p class="channel">Грамотей</p>
+                    <p>Как менять СОГ↔УПР↔ПРИ (задание ОГЭ)</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 5 -->
+    <div class="card">
+        <div class="card-title"><span>🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test5">
+
+            <div class="test-question">
+                <p>1. Определите тип связи: «любить родину»</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_1" value="a"> Согласование</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="b"> Примыкание</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="c"> Управление</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="d"> Не является словосочетанием</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>2. Определите тип связи: «второй этаж»</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_2" value="a"> Управление</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="b"> Примыкание</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="c"> Согласование</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="d"> Нет связи</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>3. В каком словосочетании тип связи — примыкание?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_3" value="a"> пение птиц</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="b"> синее небо</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="c"> говорить шёпотом</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="d"> идти быстро</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>4. «Книга друга» → замените на согласование:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_4" value="a"> книга о друге</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="b"> дружеская книга</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="c"> читать книгу</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="d"> книга про друга</label>
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>5. Что НЕ является словосочетанием?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_5" value="a"> красивая осень</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="b"> птицы поют</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="c"> идти быстро</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="d"> любить природу</label>
+                </div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest('test5',{q5_1:'c',q5_2:'c',q5_3:'d',q5_4:'b',q5_5:'b'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test5-result"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════ ШПАРГАЛКА ══════════ -->
+<div class="section" id="summary">
+    <div class="card" style="border-color:rgba(225,29,72,0.28); background:linear-gradient(135deg,rgba(225,29,72,0.06),rgba(124,58,237,0.04));">
+        <div class="card-title"><span>🏆</span>Шпаргалка — Всё самое важное</div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:14px; margin-top:10px;">
+            <div class="formula-box">
+                <span class="formula-label">Типы односоставных предложений</span>
+                <div style="font-size:0.88rem; text-align:left; color:var(--text-secondary);">
+                    ОЛ: гл. 1/2 л. → «я, ты, мы, вы»<br>
+                    НЛ: гл. 3 л. мн.ч. → деятель неизв.<br>
+                    Б: безличный гл. / нет деятеля<br>
+                    Н: только существительное
+                </div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Обособление ПО</span>
+                <div style="font-size:0.88rem; text-align:left; color:var(--text-secondary);">
+                    После опред. слова → ВСЕГДА запятые<br>
+                    Перед опред. словом → обычно НЕТ<br>
+                    Перед местоимением → ВСЕГДА
+                </div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Вводные слова — проверка</span>
+                <div style="font-size:0.88rem; text-align:left; color:var(--text-secondary);">
+                    Убери из предложения:<br>
+                    Смысл сохранился → ВВОДНОЕ (запятые)<br>
+                    Смысл изменился → ЧЛЕН предл. (без)
+                </div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Обобщающее слово</span>
+                <div style="font-size:0.88rem; text-align:left; color:var(--text-secondary);">
+                    Обобщ.: О, О, О — <br>
+                    Обобщ.: О, О, О.<br>
+                    О, О, О — обобщ.
+                </div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Типы связи в словосочетании</span>
+                <div style="font-size:0.88rem; text-align:left; color:var(--text-secondary);">
+                    СОГ: прилаг./прич. → меняется вместе<br>
+                    УПР: сущ. в падеже → падеж не меняется<br>
+                    ПРИ: наречие/деепр./инф. → не меняется
+                </div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">ДО — исключения (без запятой)</span>
+                <div style="font-size:0.88rem; text-align:left; color:var(--text-secondary);">
+                    Фразеологизмы: спустя рукава<br>
+                    Наречие образа д.: читал лёжа
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>📚 Русский язык — 5 тем, конспекты, схемы, разборы, видео, тесты</p>
+    <p style="margin-top:8px; color:var(--text-muted);">Пиши грамотно! ✍️</p>
+</div>
+
+</div><!-- /container -->
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    function toggleSolution(btn) {
+        const sol = btn.nextElementSibling;
+        if (sol.classList.contains('show')) {
+            sol.classList.remove('show');
+            btn.innerHTML = '👁 Показать разбор';
+        } else {
+            sol.classList.add('show');
+            btn.innerHTML = '🙈 Скрыть разбор';
+        }
+    }
+
+    let completedTests = new Set();
+
+    function checkTest(testId, answers) {
+        const container = document.getElementById(testId);
+        const resultDiv = document.getElementById(testId + '-result');
+        let correct = 0;
+        const total = Object.keys(answers).length;
+
+        container.querySelectorAll('.test-option').forEach(o => o.classList.remove('correct','incorrect'));
+
+        for (const [name, correctVal] of Object.entries(answers)) {
+            const selected = container.querySelector(`input[name="${name}"]:checked`);
+            const correctEl = container.querySelector(`input[name="${name}"][value="${correctVal}"]`);
+            if (correctEl) correctEl.closest('.test-option').classList.add('correct');
+            if (selected) {
+                if (selected.value === correctVal) correct++;
+                else selected.closest('.test-option').classList.add('incorrect');
+            }
+        }
+
+        const pct = Math.round(correct / total * 100);
+        resultDiv.classList.add('show');
+
+        if (pct >= 80) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `🎉 Отлично! ${correct} из ${total} (${pct}%)`;
+            completedTests.add(testId);
+        } else if (pct >= 50) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `👍 Хорошо! ${correct} из ${total} (${pct}%). Повтори ошибки.`;
+            completedTests.add(testId);
+        } else {
+            resultDiv.className = 'test-result show error';
+            resultDiv.innerHTML = `📖 ${correct} из ${total} (${pct}%). Перечитай конспект!`;
+        }
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const pct = Math.round(completedTests.size / 5 * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = pct + '%';
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.07 });
+
+    document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+    window.addEventListener('scroll', () => {
+        document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(btn.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.querySelectorAll('.section').forEach((s, i) => {
+                setTimeout(() => s.classList.add('visible'), i * 80);
+            });
+        }, 200);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информатика - Системы счисления</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: #e0e0e0; }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #00d4ff;
+        }
+        .header h1 { font-size: 2.5em; color: #00d4ff; text-shadow: 0 0 20px #00d4ff; }
+        .header p { color: #a0c4ff; margin-top: 10px; font-size: 1.1em; }
+        
+        .nav {
+            background: #1a1a2e;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 2px solid #0f3460;
+        }
+        .nav a {
+            background: #0f3460;
+            color: #00d4ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            border: 1px solid #00d4ff33;
+        }
+        .nav a:hover { background: #00d4ff; color: #0f0f1a; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+        
+        .section {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #0f3460;
+            box-shadow: 0 4px 20px rgba(0,212,255,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0f3460;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notebook {
+            background: linear-gradient(135deg, #1e3a1e, #0d2b0d);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .notebook::before {
+            content: '📓 В ТЕТРАДЬ';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #4caf50;
+            color: #000;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .notebook h3 { color: #81c784; margin-bottom: 15px; }
+        .notebook p, .notebook li { color: #c8e6c9; line-height: 1.8; }
+        .notebook ul, .notebook ol { padding-left: 25px; }
+        
+        .practice {
+            background: linear-gradient(135deg, #1a1a3e, #0d0d2b);
+            border: 2px solid #7c4dff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .practice::before {
+            content: '✏️ РЕШАЕМ';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #7c4dff;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .video-block {
+            background: linear-gradient(135deg, #1a0d0d, #2b1515);
+            border: 2px solid #ff5252;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .video-block::before {
+            content: '🎬 ВИДЕО';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #ff5252;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #2b1515;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #ff525233;
+        }
+        .video-link:hover { background: #3d1a1a; border-color: #ff5252; transform: translateX(5px); }
+        .video-thumb { font-size: 2em; }
+        .video-info { flex: 1; }
+        .video-title { color: #ff8a80; font-weight: bold; }
+        .video-desc { color: #ffcdd2; font-size: 0.85em; margin-top: 3px; }
+        
+        .step-box {
+            background: #0d1b2e;
+            border-left: 4px solid #00d4ff;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .step-box .step-num {
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .formula {
+            background: #0a0a1a;
+            border: 1px solid #00d4ff44;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .table-custom th {
+            background: #0f3460;
+            color: #00d4ff;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #00d4ff33;
+        }
+        .table-custom td {
+            padding: 8px 12px;
+            border: 1px solid #0f3460;
+            text-align: center;
+            color: #c0c0c0;
+        }
+        .table-custom tr:nth-child(even) { background: #0f0f1e; }
+        .table-custom tr:hover { background: #1a2a4a; }
+        
+        .highlight { color: #00ff88; font-weight: bold; }
+        .highlight-yellow { color: #ffeb3b; font-weight: bold; }
+        .highlight-red { color: #ff5252; font-weight: bold; }
+        .highlight-purple { color: #ce93d8; font-weight: bold; }
+        
+        /* КАЛЬКУЛЯТОР */
+        .calculator {
+            background: #0d0d1e;
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .calc-title { color: #00d4ff; font-size: 1.3em; margin-bottom: 20px; text-align: center; }
+        .calc-input-group { margin-bottom: 15px; }
+        .calc-input-group label { color: #a0c4ff; display: block; margin-bottom: 5px; }
+        .calc-input {
+            width: 100%;
+            background: #1a1a2e;
+            border: 1px solid #0f3460;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        .calc-select {
+            background: #1a1a2e;
+            border: 1px solid #0f3460;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 1em;
+            width: 100%;
+        }
+        .calc-btn {
+            background: linear-gradient(135deg, #00d4ff, #0080ff);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        .calc-btn:hover { transform: scale(1.02); box-shadow: 0 4px 15px rgba(0,212,255,0.4); }
+        .calc-result {
+            background: #0a1a0a;
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #00ff88;
+            font-family: monospace;
+            font-size: 1.1em;
+            min-height: 50px;
+        }
+        .calc-steps {
+            background: #0a0a1a;
+            border: 1px solid #7c4dff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            color: #ce93d8;
+            font-family: monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+        }
+        
+        /* ТЕСТ */
+        .test-container {
+            background: #0d0d1e;
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .test-title {
+            color: #ff9800;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .question {
+            background: #1a1a2e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #0f3460;
+        }
+        .question-text {
+            color: #e0e0e0;
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option {
+            background: #0f0f1e;
+            border: 2px solid #0f3460;
+            border-radius: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+            color: #c0c0c0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .option:hover { border-color: #ff9800; background: #1a1505; color: #fff; }
+        .option.correct { border-color: #4caf50; background: #0d2b0d; color: #81c784; }
+        .option.wrong { border-color: #ff5252; background: #2b0d0d; color: #ff8a80; }
+        .option-letter {
+            background: #0f3460;
+            color: #00d4ff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .explanation {
+            background: #0a1a0a;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            color: #81c784;
+            font-size: 0.9em;
+            display: none;
+        }
+        .test-submit {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: #000;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+            transition: all 0.3s;
+        }
+        .test-submit:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(255,152,0,0.4); }
+        .test-result {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+        }
+        .score-excellent { background: #0d2b0d; border: 2px solid #4caf50; color: #81c784; }
+        .score-good { background: #1a1505; border: 2px solid #ff9800; color: #ffcc80; }
+        .score-bad { background: #2b0d0d; border: 2px solid #ff5252; color: #ff8a80; }
+        
+        .example-box {
+            background: #0a0f1a;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .example-title { color: #ffeb3b; margin-bottom: 10px; font-weight: bold; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin: 3px;
+        }
+        .badge-blue { background: #0f3460; color: #00d4ff; }
+        .badge-green { background: #0d2b0d; color: #4caf50; }
+        .badge-purple { background: #1a0d2b; color: #ce93d8; }
+        .badge-orange { background: #1a0d00; color: #ff9800; }
+        
+        .info-box {
+            background: #0f1a2e;
+            border-left: 4px solid #00d4ff;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 10px 0;
+            color: #a0c4ff;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>💻 ИНФОРМАТИКА</h1>
+    <p>Тема 1: Системы счисления</p>
+    <p style="margin-top:8px; color:#00ff88; font-size:0.9em;">Перевод чисел между различными системами счисления</p>
+</div>
+
+<div class="nav">
+    <a href="#theory">📖 Теория</a>
+    <a href="#notebook">📓 В тетрадь</a>
+    <a href="#binary">🔢 Десятичная → Двоичная</a>
+    <a href="#octal">8️⃣ Восьмеричная</a>
+    <a href="#hex">🔡 Шестнадцатеричная</a>
+    <a href="#reverse">🔄 Обратный перевод</a>
+    <a href="#calculator">🧮 Калькулятор</a>
+    <a href="#videos">🎬 Видео</a>
+    <a href="#test">✅ Тест</a>
+</div>
+
+<div class="container">
+
+    <!-- ВВЕДЕНИЕ -->
+    <div class="section" id="theory">
+        <div class="section-title">📖 Что такое система счисления?</div>
+        
+        <p style="color:#c0c0c0; line-height:1.8; margin-bottom:15px;">
+            <strong style="color:#00d4ff;">Система счисления</strong> — это способ записи чисел с помощью символов (цифр). 
+            Главная характеристика — <span class="highlight">основание</span> (количество различных цифр).
+        </p>
+        
+        <div class="grid-2">
+            <div class="info-box">
+                <strong style="color:#00d4ff;">Десятичная (10)</strong><br>
+                Цифры: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9<br>
+                Используется людьми в повседневной жизни
+            </div>
+            <div class="info-box">
+                <strong style="color:#00ff88;">Двоичная (2)</strong><br>
+                Цифры: 0, 1<br>
+                Используется в компьютерах (сигналы: есть/нет тока)
+            </div>
+            <div class="info-box">
+                <strong style="color:#ffeb3b;">Восьмеричная (8)</strong><br>
+                Цифры: 0, 1, 2, 3, 4, 5, 6, 7<br>
+                Применяется в программировании
+            </div>
+            <div class="info-box">
+                <strong style="color:#ce93d8;">Шестнадцатеричная (16)</strong><br>
+                Цифры: 0–9, A, B, C, D, E, F<br>
+                Применяется в программировании, цвета в CSS
+            </div>
+        </div>
+        
+        <div class="formula">
+            Число = d₍ₙ₎ × Rⁿ + d₍ₙ₋₁₎ × Rⁿ⁻¹ + ... + d₁ × R¹ + d₀ × R⁰
+        </div>
+        <p style="text-align:center; color:#a0c4ff; font-size:0.9em;">где R — основание системы, d — цифра</p>
+    </div>
+
+    <!-- В ТЕТРАДЬ -->
+    <div class="section" id="notebook">
+        <div class="section-title">📓 Что записать в тетрадь</div>
+        
+        <div class="notebook">
+            <h3>📌 Определения и таблица</h3>
+            <p><strong>Система счисления</strong> — совокупность правил записи чисел с помощью набора символов (цифр).</p>
+            <p style="margin-top:10px;"><strong>Основание системы</strong> — количество различных цифр в системе.</p>
+            
+            <div style="margin-top:15px; overflow-x:auto;">
+                <table class="table-custom">
+                    <tr>
+                        <th>Система</th><th>Основание</th><th>Используемые цифры</th><th>Обозначение</th>
+                    </tr>
+                    <tr><td>Двоичная</td><td>2</td><td>0, 1</td><td>₂ или 0b</td></tr>
+                    <tr><td>Восьмеричная</td><td>8</td><td>0, 1, 2, 3, 4, 5, 6, 7</td><td>₈ или 0o</td></tr>
+                    <tr><td>Десятичная</td><td>10</td><td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</td><td>₁₀</td></tr>
+                    <tr><td>Шестнадцатеричная</td><td>16</td><td>0–9, A, B, C, D, E, F</td><td>₁₆ или 0x</td></tr>
+                </table>
+            </div>
+            
+            <p style="margin-top:15px;"><strong>Алгоритм перевода из десятичной в другую систему:</strong></p>
+            <ol style="margin-top:8px;">
+                <li>Делить число на основание новой системы</li>
+                <li>Записывать остатки от деления</li>
+                <li>Повторять до тех пор, пока частное не станет 0</li>
+                <li>Записать остатки <strong>снизу вверх</strong></li>
+            </ol>
+            
+            <p style="margin-top:15px;"><strong>Алгоритм перевода из другой системы в десятичную:</strong></p>
+            <ol style="margin-top:8px;">
+                <li>Умножить каждую цифру на основание в степени её позиции</li>
+                <li>Сложить все произведения</li>
+            </ol>
+            
+            <p style="margin-top:15px;"><strong>Таблица шестнадцатеричных цифр:</strong></p>
+            <div style="overflow-x:auto; margin-top:8px;">
+                <table class="table-custom">
+                    <tr>
+                        <th>Десятичная</th><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td>
+                    </tr>
+                    <tr>
+                        <th>16-ная</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <p style="margin-top:15px;"><strong>Быстрый перевод двоичной ↔ восьмеричной:</strong></p>
+            <p>Группировать по <strong>3 бита</strong> справа налево, каждую группу перевести отдельно.</p>
+            
+            <p style="margin-top:10px;"><strong>Быстрый перевод двоичной ↔ шестнадцатеричной:</strong></p>
+            <p>Группировать по <strong>4 бита</strong> справа налево, каждую группу перевести отдельно.</p>
+        </div>
+    </div>
+
+    <!-- ДЕСЯТИЧНАЯ → ДВОИЧНАЯ -->
+    <div class="section" id="binary">
+        <div class="section-title">🔢 Десятичная → Двоичная (основание 2)</div>
+        
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Пример 1: Перевести 13₁₀ в двоичную</h3>
+            
+            <div class="step-box">
+                <div class="step-num">Шаг 1–4: Делим на 2</div>
+                <div style="font-family:monospace; color:#c0c0c0; margin-top:8px;">
+                    13 ÷ 2 = 6, остаток <span class="highlight">1</span><br>
+                     6 ÷ 2 = 3, остаток <span class="highlight">0</span><br>
+                     3 ÷ 2 = 1, остаток <span class="highlight">1</span><br>
+                     1 ÷ 2 = 0, остаток <span class="highlight">1</span>
+                </div>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-num">Результат: читаем остатки снизу вверх</div>
+                <div style="color:#00ff88; font-size:1.3em; margin-top:8px; text-align:center; font-family:monospace;">
+                    13₁₀ = <span style="letter-spacing:5px;">1101</span>₂
+                </div>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-num">✅ Проверка: переводим обратно</div>
+                <div style="font-family:monospace; color:#c0c0c0; margin-top:8px;">
+                    1×2³ + 1×2² + 0×2¹ + 1×2⁰<br>
+                    = 8 + 4 + 0 + 1 = <span class="highlight">13</span> ✓
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Пример 2: Перевести 45₁₀ в двоичную</h3>
+            
+            <div style="overflow-x:auto;">
+                <table class="table-custom">
+                    <tr><th>Число</th><th>÷ 2</th><th>Частное</th><th>Остаток</th></tr>
+                    <tr><td>45</td><td>÷ 2</td><td>22</td><td class="highlight">1</td></tr>
+                    <tr><td>22</td><td>÷ 2</td><td>11</td><td class="highlight">0</td></tr>
+                    <tr><td>11</td><td>÷ 2</td><td>5</td><td class="highlight">1</td></tr>
+                    <tr><td>5</td><td>÷ 2</td><td>2</td><td class="highlight">1</td></tr>
+                    <tr><td>2</td><td>÷ 2</td><td>1</td><td class="highlight">0</td></tr>
+                    <tr><td>1</td><td>÷ 2</td><td>0</td><td class="highlight">1</td></tr>
+                </table>
+            </div>
+            
+            <div class="formula">45₁₀ = 101101₂</div>
+            <p style="text-align:center; color:#a0c4ff;">Читаем остатки СНИЗУ ВВЕРХ: 1, 0, 1, 1, 0, 1</p>
+        </div>
+
+        <div class="info-box" style="margin-top:15px;">
+            💡 <strong>Лайфхак:</strong> Запомните степени двойки: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024...
+            Это ускорит перевод!
+        </div>
+    </div>
+
+    <!-- ВОСЬМЕРИЧНАЯ -->
+    <div class="section" id="octal">
+        <div class="section-title">8️⃣ Десятичная → Восьмеричная (основание 8)</div>
+        
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Пример: Перевести 156₁₀ в восьмеричную</h3>
+            
+            <div style="overflow-x:auto;">
+                <table class="table-custom">
+                    <tr><th>Число</th><th>÷ 8</th><th>Частное</th><th>Остаток</th></tr>
+                    <tr><td>156</td><td>÷ 8</td><td>19</td><td class="highlight-yellow">4</td></tr>
+                    <tr><td>19</td><td>÷ 8</td><td>2</td><td class="highlight-yellow">3</td></tr>
+                    <tr><td>2</td><td>÷ 8</td><td>0</td><td class="highlight-yellow">2</td></tr>
+                </table>
+            </div>
+            
+            <div class="formula">156₁₀ = 234₈</div>
+            <p style="text-align:center; color:#a0c4ff;">Читаем снизу вверх: 2, 3, 4</p>
+            
+            <div class="step-box">
+                <div class="step-num">✅ Проверка</div>
+                <div style="font-family:monospace; color:#c0c0c0; margin-top:8px;">
+                    2×8² + 3×8¹ + 4×8⁰ = 2×64 + 3×8 + 4×1 = 128 + 24 + 4 = <span class="highlight">156</span> ✓
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">⚡ Быстрый способ: двоичная → восьмеричная</h3>
+            <p style="color:#c0c0c0; margin-bottom:15px;">Группируем биты по 3 справа налево:</p>
+            
+            <div class="example-box">
+                <div class="example-title">Пример: 101110₂ → ?₈</div>
+                <div style="font-family:monospace; color:#c0c0c0;">
+                    101 110 → разбиваем на группы по 3<br>
+                    <span class="highlight-yellow">101</span> = 1×4 + 0×2 + 1×1 = <span class="highlight-yellow">5</span><br>
+                    <span class="highlight">110</span> = 1×4 + 1×2 + 0×1 = <span class="highlight">6</span><br><br>
+                    <strong style="color:#00ff88; font-size:1.2em;">101110₂ = 56₈</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ШЕСТНАДЦАТЕРИЧНАЯ -->
+    <div class="section" id="hex">
+        <div class="section-title">🔡 Десятичная → Шестнадцатеричная (основание 16)</div>
+        
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Пример: Перевести 255₁₀ в шестнадцатеричную</h3>
+            
+            <div style="overflow-x:auto;">
+                <table class="table-custom">
+                    <tr><th>Число</th><th>÷ 16</th><th>Частное</th><th>Остаток (десятичный)</th><th>Остаток (16-й)</th></tr>
+                    <tr><td>255</td><td>÷ 16</td><td>15</td><td>15</td><td class="highlight-purple">F</td></tr>
+                    <tr><td>15</td><td>÷ 16</td><td>0</td><td>15</td><td class="highlight-purple">F</td></tr>
+                </table>
+            </div>
+            
+            <div class="formula">255₁₀ = FF₁₆</div>
+        </div>
+
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Пример 2: Перевести 2748₁₀ в шестнадцатеричную</h3>
+            
+            <div style="overflow-x:auto;">
+                <table class="table-custom">
+                    <tr><th>Число</th><th>÷ 16</th><th>Частное</th><th>Остаток</th><th>16-й</th></tr>
+                    <tr><td>2748</td><td>÷ 16</td><td>171</td><td>12</td><td class="highlight-purple">C</td></tr>
+                    <tr><td>171</td><td>÷ 16</td><td>10</td><td>11</td><td class="highlight-purple">B</td></tr>
+                    <tr><td>10</td><td>÷ 16</td><td>0</td><td>10</td><td class="highlight-purple">A</td></tr>
+                </table>
+            </div>
+            
+            <div class="formula">2748₁₀ = ABC₁₆</div>
+            
+            <div class="step-box">
+                <div class="step-num">✅ Проверка</div>
+                <div style="font-family:monospace; color:#c0c0c0; margin-top:8px;">
+                    A×16² + B×16¹ + C×16⁰<br>
+                    = 10×256 + 11×16 + 12×1<br>
+                    = 2560 + 176 + 12 = <span class="highlight">2748</span> ✓
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">⚡ Быстрый способ: двоичная → шестнадцатеричная</h3>
+            <p style="color:#c0c0c0; margin-bottom:15px;">Группируем биты по 4 справа налево:</p>
+            
+            <div class="example-box">
+                <div class="example-title">Пример: 10111100₂ → ?₁₆</div>
+                <div style="font-family:monospace; color:#c0c0c0;">
+                    1011 1100 → группы по 4<br>
+                    <span class="highlight-purple">1011</span> = 8+2+1 = 11 = <span class="highlight-purple">B</span><br>
+                    <span class="highlight">1100</span> = 8+4 = 12 = <span class="highlight">C</span><br><br>
+                    <strong style="color:#00ff88; font-size:1.2em;">10111100₂ = BC₁₆</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОБРАТНЫЙ ПЕРЕВОД -->
+    <div class="section" id="reverse">
+        <div class="section-title">🔄 Перевод в десятичную систему</div>
+        
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Из двоичной: 11010₂ → ?₁₀</h3>
+            
+            <div class="step-box">
+                <div class="step-num">Позиции (нумерация справа налево, начиная с 0):</div>
+                <div style="font-family:monospace; color:#c0c0c0; margin-top:8px; font-size:1.1em;">
+                    <div style="display:grid; grid-template-columns: repeat(5,1fr); text-align:center; gap:5px; margin:10px 0;">
+                        <div style="color:#ce93d8;">1</div>
+                        <div style="color:#ce93d8;">1</div>
+                        <div style="color:#ce93d8;">0</div>
+                        <div style="color:#ce93d8;">1</div>
+                        <div style="color:#ce93d8;">0</div>
+                    </div>
+                    <div style="display:grid; grid-template-columns: repeat(5,1fr); text-align:center; gap:5px; color:#7c4dff;">
+                        <div>поз.4</div>
+                        <div>поз.3</div>
+                        <div>поз.2</div>
+                        <div>поз.1</div>
+                        <div>поз.0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="formula">
+                1×2⁴ + 1×2³ + 0×2² + 1×2¹ + 0×2⁰<br>
+                = 16 + 8 + 0 + 2 + 0 = <span style="color:#00d4ff;">26</span>
+            </div>
+            
+            <div class="formula" style="color:#00ff88;">11010₂ = 26₁₀</div>
+        </div>
+
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Из восьмеричной: 347₈ → ?₁₀</h3>
+            
+            <div class="formula">
+                3×8² + 4×8¹ + 7×8⁰<br>
+                = 3×64 + 4×8 + 7×1<br>
+                = 192 + 32 + 7 = <span style="color:#00d4ff;">231</span>
+            </div>
+            <div class="formula" style="color:#00ff88;">347₈ = 231₁₀</div>
+        </div>
+
+        <div class="practice">
+            <h3 style="color:#ce93d8; margin-bottom:15px;">Из шестнадцатеричной: 2F₁₆ → ?₁₀</h3>
+            
+            <div class="formula">
+                2×16¹ + F×16⁰<br>
+                = 2×16 + 15×1<br>
+                = 32 + 15 = <span style="color:#00d4ff;">47</span>
+            </div>
+            <div class="formula" style="color:#00ff88;">2F₁₆ = 47₁₀</div>
+        </div>
+    </div>
+
+    <!-- КАЛЬКУЛЯТОР -->
+    <div class="section" id="calculator">
+        <div class="section-title">🧮 Интерактивный калькулятор</div>
+        
+        <div class="calculator">
+            <div class="calc-title">⚙️ Перевод числа между системами счисления</div>
+            
+            <div class="calc-input-group">
+                <label>Введите число:</label>
+                <input type="text" class="calc-input" id="calcInput" placeholder="Например: 255">
+            </div>
+            
+            <div class="grid-2">
+                <div class="calc-input-group">
+                    <label>Из системы:</label>
+                    <select class="calc-select" id="fromBase">
+                        <option value="10">10 — Десятичная</option>
+                        <option value="2">2 — Двоичная</option>
+                        <option value="8">8 — Восьмеричная</option>
+                        <option value="16">16 — Шестнадцатеричная</option>
+                    </select>
+                </div>
+                <div class="calc-input-group">
+                    <label>В систему:</label>
+                    <select class="calc-select" id="toBase">
+                        <option value="2">2 — Двоичная</option>
+                        <option value="8">8 — Восьмеричная</option>
+                        <option value="16">16 — Шестнадцатеричная</option>
+                        <option value="10">10 — Десятичная</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="calc-btn" onclick="convertNumber()">🔄 Перевести</button>
+            
+            <div class="calc-result" id="calcResult">Результат появится здесь...</div>
+            <div class="calc-steps" id="calcSteps" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="section" id="videos">
+        <div class="section-title">🎬 Видеоматериалы</div>
+        
+        <div class="video-block">
+            <a href="https://www.youtube.com/watch?v=2oSy7H1Mxuo" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Системы счисления — полный курс</div>
+                    <div class="video-desc">Подробное объяснение перевода чисел между всеми системами • YouTube</div>
+                </div>
+            </a>
+            
+            <a href="https://www.youtube.com/results?search_query=перевод+чисел+двоичная+система+счисления+информатика+9+класс" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Двоичная система счисления — урок информатики</div>
+                    <div class="video-desc">Понятное объяснение для школьников • YouTube поиск</div>
+                </div>
+            </a>
+            
+            <a href="https://www.youtube.com/results?search_query=шестнадцатеричная+система+счисления+информатика" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Шестнадцатеричная система счисления</div>
+                    <div class="video-desc">Объяснение HEX системы с примерами • YouTube поиск</div>
+                </div>
+            </a>
+            
+            <a href="https://www.youtube.com/results?search_query=системы+счисления+егэ+информатика+решение+задач" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Задачи на перевод чисел — подготовка к ЕГЭ</div>
+                    <div class="video-desc">Разбор задач из экзаменов • YouTube поиск</div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="info-box">
+            💡 <strong>Совет:</strong> Также рекомендуем сайт <strong style="color:#00d4ff;">Яндекс.Учебник</strong> 
+            и <strong style="color:#00d4ff;">Stepik.org</strong> — бесплатные интерактивные курсы по информатике.
+        </div>
+    </div>
+
+    <!-- ТЕСТ -->
+    <div class="section" id="test">
+        <div class="section-title">✅ Проверь себя — Тест</div>
+        
+        <div class="test-container">
+            <div class="test-title">🎯 Системы счисления — 8 вопросов</div>
+            
+            <!-- Вопрос 1 -->
+            <div class="question" id="q1">
+                <div class="question-text">1. Чему равно число 1010₂ в десятичной системе?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 1)">
+                        <div class="option-letter">А</div> 8
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 1)">
+                        <div class="option-letter">Б</div> 10
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 1)">
+                        <div class="option-letter">В</div> 12
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 1)">
+                        <div class="option-letter">Г</div> 1010
+                    </div>
+                </div>
+                <div class="explanation" id="exp1">
+                    1×2³ + 0×2² + 1×2¹ + 0×2⁰ = 8 + 0 + 2 + 0 = <strong>10</strong>
+                </div>
+            </div>
+            
+            <!-- Вопрос 2 -->
+            <div class="question" id="q2">
+                <div class="question-text">2. Число 13₁₀ в двоичной системе записывается как:</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 2)">
+                        <div class="option-letter">А</div> 1011₂
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 2)">
+                        <div class="option-letter">Б</div> 1101₂
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 2)">
+                        <div class="option-letter">В</div> 1110₂
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 2)">
+                        <div class="option-letter">Г</div> 1001₂
+                    </div>
+                </div>
+                <div class="explanation" id="exp2">
+                    13 ÷ 2 = 6 ост. 1 | 6 ÷ 2 = 3 ост. 0 | 3 ÷ 2 = 1 ост. 1 | 1 ÷ 2 = 0 ост. 1<br>
+                    Читаем снизу вверх: <strong>1101</strong>
+                </div>
+            </div>
+            
+            <!-- Вопрос 3 -->
+            <div class="question" id="q3">
+                <div class="question-text">3. Какие цифры используются в восьмеричной системе?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 3)">
+                        <div class="option-letter">А</div> 0, 1, 2, 3, 4, 5, 6, 7, 8
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 3)">
+                        <div class="option-letter">Б</div> 0, 1, 2, 3, 4, 5, 6, 7
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 3)">
+                        <div class="option-letter">В</div> 1, 2, 3, 4, 5, 6, 7, 8
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 3)">
+                        <div class="option-letter">Г</div> 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+                    </div>
+                </div>
+                <div class="explanation" id="exp3">
+                    В восьмеричной системе основание = 8, поэтому используются цифры от 0 до 7 (всего 8 символов).
+                </div>
+            </div>
+            
+            <!-- Вопрос 4 -->
+            <div class="question" id="q4">
+                <div class="question-text">4. Число FF₁₆ в десятичной системе равно:</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 4)">
+                        <div class="option-letter">А</div> 240
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 4)">
+                        <div class="option-letter">Б</div> 250
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 4)">
+                        <div class="option-letter">В</div> 255
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 4)">
+                        <div class="option-letter">Г</div> 256
+                    </div>
+                </div>
+                <div class="explanation" id="exp4">
+                    F = 15 в десятичной.<br>
+                    F×16¹ + F×16⁰ = 15×16 + 15×1 = 240 + 15 = <strong>255</strong>
+                </div>
+            </div>
+            
+            <!-- Вопрос 5 -->
+            <div class="question" id="q5">
+                <div class="question-text">5. Число 100₁₀ в восьмеричной системе равно:</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 5)">
+                        <div class="option-letter">А</div> 140₈
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 5)">
+                        <div class="option-letter">Б</div> 162₈
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 5)">
+                        <div class="option-letter">В</div> 144₈
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 5)">
+                        <div class="option-letter">Г</div> 150₈
+                    </div>
+                </div>
+                <div class="explanation" id="exp5">
+                    100 ÷ 8 = 12, ост. <strong>4</strong><br>
+                    12 ÷ 8 = 1, ост. <strong>4</strong><br>
+                    1 ÷ 8 = 0, ост. <strong>1</strong><br>
+                    Читаем снизу вверх: <strong>144₈</strong>
+                </div>
+            </div>
+            
+            <!-- Вопрос 6 -->
+            <div class="question" id="q6">
+                <div class="question-text">6. При переводе из десятичной в другую систему остатки читаются:</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 6)">
+                        <div class="option-letter">А</div> Сверху вниз (в порядке получения)
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 6)">
+                        <div class="option-letter">Б</div> Снизу вверх (в обратном порядке)
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 6)">
+                        <div class="option-letter">В</div> В любом порядке — результат одинаковый
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 6)">
+                        <div class="option-letter">Г</div> Через один
+                    </div>
+                </div>
+                <div class="explanation" id="exp6">
+                    Правило: при делении остатки записываются <strong>снизу вверх</strong> — первый остаток станет последней (младшей) цифрой результата.
+                </div>
+            </div>
+            
+            <!-- Вопрос 7 -->
+            <div class="question" id="q7">
+                <div class="question-text">7. Какое число в 16-й системе соответствует десятичному числу 26?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 7)">
+                        <div class="option-letter">А</div> 19₁₆
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 7)">
+                        <div class="option-letter">Б</div> 1A₁₆
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 7)">
+                        <div class="option-letter">В</div> 1B₁₆
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 7)">
+                        <div class="option-letter">Г</div> 2A₁₆
+                    </div>
+                </div>
+                <div class="explanation" id="exp7">
+                    26 ÷ 16 = 1, ост. 10 = <strong>A</strong><br>
+                    1 ÷ 16 = 0, ост. <strong>1</strong><br>
+                    Читаем снизу вверх: <strong>1A₁₆</strong><br>
+                    Проверка: 1×16 + 10 = 16 + 10 = 26 ✓
+                </div>
+            </div>
+            
+            <!-- Вопрос 8 -->
+            <div class="question" id="q8">
+                <div class="question-text">8. При быстром переводе двоичного числа в шестнадцатеричное, биты группируются по:</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, false, 8)">
+                        <div class="option-letter">А</div> 2 бита
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 8)">
+                        <div class="option-letter">Б</div> 3 бита
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, true, 8)">
+                        <div class="option-letter">В</div> 4 бита
+                    </div>
+                    <div class="option" onclick="checkAnswer(this, false, 8)">
+                        <div class="option-letter">Г</div> 8 битов
+                    </div>
+                </div>
+                <div class="explanation" id="exp8">
+                    Так как 2⁴ = 16, то каждые 4 бита двоичного числа соответствуют одной шестнадцатеричной цифре.<br>
+                    Для восьмеричной — группы по 3 бита (2³ = 8).
+                </div>
+            </div>
+            
+            <button class="test-submit" onclick="submitTest()">📊 Проверить результаты</button>
+            <div class="test-result" id="testResult"></div>
+        </div>
+    </div>
+
+    <div style="text-align:center; padding:20px; color:#444; font-size:0.9em;">
+        📚 Информатика | Тема 1: Системы счисления | Следующая тема: Основы логики →
+    </div>
+
+</div>
+
+<script>
+    // ===== КАЛЬКУЛЯТОР =====
+    function convertNumber() {
+        const input = document.getElementById('calcInput').value.trim().toUpperCase();
+        const fromBase = parseInt(document.getElementById('fromBase').value);
+        const toBase = parseInt(document.getElementById('toBase').value);
+        const resultEl = document.getElementById('calcResult');
+        const stepsEl = document.getElementById('calcSteps');
+        
+        if (!input) {
+            resultEl.textContent = '⚠️ Введите число!';
+            stepsEl.style.display = 'none';
+            return;
+        }
+        
+        // Валидация
+        const validChars = {2:'01', 8:'01234567', 10:'0123456789', 16:'0123456789ABCDEF'};
+        for (let ch of input) {
+            if (!validChars[fromBase].includes(ch)) {
+                resultEl.textContent = `⚠️ Недопустимый символ "${ch}" для системы с основанием ${fromBase}`;
+                stepsEl.style.display = 'none';
+                return;
+            }
+        }
+        
+        // Перевод в десятичную
+        const decimal = parseInt(input, fromBase);
+        
+        if (isNaN(decimal)) {
+            resultEl.textContent = '⚠️ Некорректное число!';
+            stepsEl.style.display = 'none';
+            return;
+        }
+        
+        // Перевод в целевую систему
+        const result = decimal.toString(toBase).toUpperCase();
+        
+        resultEl.innerHTML = `
+            <strong>${input}</strong><sub style="color:#aaa">${fromBase}</sub> 
+            = <strong style="color:#00ff88; font-size:1.3em;">${result}</strong><sub style="color:#aaa">${toBase}</sub>
+            <br><span style="color:#aaa; font-size:0.85em;">(Десятичное: ${decimal})</span>
+        `;
+        
+        // Шаги
+        let steps = '';
+        if (fromBase !== 10) {
+            steps += `=== Шаг 1: Перевод ${input}₍${fromBase}₎ → десятичная ===\n`;
+            const digits = input.split('').reverse();
+            let sum = 0;
+            let parts = [];
+            digits.forEach((d, i) => {
+                const digitVal = parseInt(d, 16);
+                const power = Math.pow(fromBase, i);
+                const contribution = digitVal * power;
+                sum += contribution;
+                parts.push(`${d}×${fromBase}^${i} = ${digitVal}×${power} = ${contribution}`);
+            });
+            steps += parts.reverse().join('\n');
+            steps += `\nИтого: ${sum}\n\n`;
+        }
+        
+        if (toBase !== 10) {
+            steps += `=== Шаг 2: Перевод ${decimal} → система ${toBase} ===\n`;
+            let num = decimal;
+            let remainders = [];
+            if (num === 0) {
+                remainders.push(0);
+            }
+            while (num > 0) {
+                const rem = num % toBase;
+                const remStr = rem.toString(toBase).toUpperCase();
+                steps += `${num} ÷ ${toBase} = ${Math.floor(num/toBase)}, остаток ${rem}${rem !== parseInt(remStr,16) ? '' : (rem >= 10 ? ` (${remStr})` : '')}\n`;
+                remainders.push(remStr);
+                num = Math.floor(num / toBase);
+            }
+            steps += `\nЧитаем остатки снизу вверх: ${remainders.reverse().join('')}`;
+        }
+        
+        if (steps) {
+            stepsEl.textContent = steps;
+            stepsEl.style.display = 'block';
+        }
+    }
+    
+    // Enter для калькулятора
+    document.getElementById('calcInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') convertNumber();
+    });
+    
+    // ===== ТЕСТ =====
+    let answers = {};
+    let questionAnswered = {};
+    
+    function checkAnswer(el, isCorrect, qNum) {
+        if (questionAnswered[qNum]) return;
+        questionAnswered[qNum] = true;
+        answers[qNum] = isCorrect;
+        
+        const options = el.parentElement.querySelectorAll('.option');
+        options.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+        });
+        
+        if (isCorrect) {
+            el.classList.add('correct');
+            el.innerHTML += ' ✓';
+        } else {
+            el.classList.add('wrong');
+            el.innerHTML += ' ✗';
+            // Показать правильный
+            options.forEach(opt => {
+                if (opt.onclick && opt.onclick.toString().includes('true')) {
+                    opt.classList.add('correct');
+                }
+            });
+        }
+        
+        const exp = document.getElementById('exp' + qNum);
+        if (exp) exp.style.display = 'block';
+    }
+    
+    function submitTest() {
+        const total = 8;
+        let correct = 0;
+        
+        for (let i = 1; i <= total; i++) {
+            if (answers[i] === true) correct++;
+        }
+        
+        const resultEl = document.getElementById('testResult');
+        resultEl.style.display = 'block';
+        
+        const percent = Math.round((correct / total) * 100);
+        
+        let emoji, message, cls;
+        if (percent >= 80) {
+            emoji = '🏆'; message = 'Отлично!'; cls = 'score-excellent';
+        } else if (percent >= 50) {
+            emoji = '👍'; message = 'Хорошо, но есть пробелы!'; cls = 'score-good';
+        } else {
+            emoji = '📚'; message = 'Нужно повторить тему!'; cls = 'score-bad';
+        }
+        
+        resultEl.className = 'test-result ' + cls;
+        resultEl.innerHTML = `
+            ${emoji} ${message}<br>
+            <span style="font-size:2em;">${correct}/${total}</span><br>
+            Правильных ответов: ${percent}%<br>
+            <span style="font-size:0.8em; opacity:0.8;">Не отвеченные вопросы считаются неправильными</span>
+        `;
+        
+        resultEl.scrollIntoView({behavior: 'smooth'});
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обществознание - Экономика</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+
+        header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white; padding: 30px; text-align: center;
+        }
+        header h1 { font-size: 2em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+
+        nav {
+            background: #fff; padding: 15px; display: flex;
+            justify-content: center; gap: 10px; flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav a {
+            padding: 8px 16px; background: #11998e; color: white;
+            border-radius: 20px; text-decoration: none; font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        nav a:hover { background: #0d7a6e; transform: translateY(-2px); }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+
+        .topic-header {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white; padding: 20px 30px; border-radius: 15px 15px 0 0;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .topic-header .emoji { font-size: 2.5em; }
+        .topic-header h2 { font-size: 1.8em; }
+        .topic-header p { opacity: 0.85; font-size: 0.9em; }
+
+        .section {
+            background: white; border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .section-content { padding: 25px; }
+
+        .notebook {
+            background: #fffde7; border-left: 5px solid #f9a825;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .notebook::before {
+            content: '📓 ЗАПИСАТЬ В ТЕТРАДЬ';
+            display: block; font-weight: bold; color: #f57f17;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .notebook .lines {
+            background: repeating-linear-gradient(
+                transparent, transparent 27px, #e3f2fd 27px, #e3f2fd 28px
+            );
+            padding: 10px 10px 10px 15px; border-radius: 5px;
+            line-height: 28px;
+        }
+
+        .tasks {
+            background: #e8f5e9; border-left: 5px solid #43a047;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .tasks::before {
+            content: '✏️ ЗАДАНИЯ С ОБЪЯСНЕНИЕМ';
+            display: block; font-weight: bold; color: #2e7d32;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+
+        .task-item {
+            background: white; border-radius: 10px; padding: 15px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .task-item .task-q { font-weight: bold; margin-bottom: 10px; color: #1b5e20; }
+        .task-item .task-a {
+            display: none; background: #f1f8e9; padding: 12px;
+            border-radius: 8px; margin-top: 10px; border-left: 3px solid #76c442;
+        }
+        .task-item .task-a.show { display: block; }
+        .show-btn {
+            background: #43a047; color: white; border: none;
+            padding: 8px 18px; border-radius: 20px; cursor: pointer;
+            font-size: 0.9em; transition: all 0.3s;
+        }
+        .show-btn:hover { background: #2e7d32; }
+
+        .videos {
+            background: #fce4ec; border-left: 5px solid #e91e63;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .videos::before {
+            content: '🎬 ВИДЕОМАТЕРИАЛЫ';
+            display: block; font-weight: bold; color: #880e4f;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .video-link {
+            display: flex; align-items: center; gap: 12px;
+            background: white; padding: 12px 15px; border-radius: 10px;
+            margin-bottom: 10px; text-decoration: none; color: #333;
+            transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .video-link:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .video-link .play-btn {
+            background: #ff0000; color: white; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.2em; flex-shrink: 0;
+        }
+        .video-link .video-info .title { font-weight: bold; font-size: 0.95em; }
+        .video-link .video-info .desc { font-size: 0.82em; color: #666; margin-top: 3px; }
+
+        .test-section {
+            background: #e3f2fd; border-left: 5px solid #1976d2;
+            border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .test-section::before {
+            content: '🧪 ИНТЕРАКТИВНЫЙ ТЕСТ';
+            display: block; font-weight: bold; color: #0d47a1;
+            font-size: 0.85em; margin-bottom: 15px; letter-spacing: 1px;
+        }
+        .question-block {
+            background: white; border-radius: 10px; padding: 18px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .question-block p { font-weight: bold; margin-bottom: 12px; color: #0d47a1; }
+        .options label {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 12px; margin: 5px 0; border-radius: 8px;
+            cursor: pointer; transition: background 0.2s; border: 2px solid transparent;
+        }
+        .options label:hover { background: #e3f2fd; }
+        .options input[type="radio"] { display: none; }
+        .options .opt-circle {
+            width: 24px; height: 24px; border: 2px solid #1976d2;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; transition: all 0.2s;
+        }
+        .options input[type="radio"]:checked + .opt-circle { background: #1976d2; }
+        .options input[type="radio"]:checked + .opt-circle::after {
+            content: '✓'; color: white; font-size: 0.8em; font-weight: bold;
+        }
+        .options label.correct { border-color: #43a047; background: #e8f5e9; }
+        .options label.wrong { border-color: #e53935; background: #ffebee; }
+        .options label.selected { border-color: #1976d2; background: #e3f2fd; }
+
+        .check-btn {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; cursor: pointer; font-size: 1em;
+            font-weight: bold; transition: all 0.3s; margin-top: 10px;
+        }
+        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(17,153,142,0.5); }
+
+        .result-box {
+            display: none; padding: 15px; border-radius: 10px;
+            margin-top: 15px; text-align: center; font-size: 1.1em; font-weight: bold;
+        }
+        .result-box.show { display: block; }
+        .result-box.good { background: #e8f5e9; color: #2e7d32; border: 2px solid #43a047; }
+        .result-box.bad { background: #ffebee; color: #b71c1c; border: 2px solid #e53935; }
+        .result-box.mid { background: #fff3e0; color: #e65100; border: 2px solid #ff9800; }
+
+        .concepts-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 15px; margin: 15px 0;
+        }
+        .concept-card {
+            background: linear-gradient(135deg, #11998e15, #38ef7d15);
+            border: 1px solid #11998e40; border-radius: 12px;
+            padding: 15px; transition: all 0.3s;
+        }
+        .concept-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(17,153,142,0.2); }
+        .concept-card .term { font-weight: bold; color: #11998e; margin-bottom: 8px; }
+        .concept-card .definition { font-size: 0.88em; color: #555; line-height: 1.5; }
+
+        .subtopic {
+            background: #f8fffc; border-radius: 12px; padding: 20px;
+            margin: 15px 0; border: 1px solid #c8e6c9;
+        }
+        .subtopic h3 { color: #11998e; margin-bottom: 12px; font-size: 1.15em; }
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.93em; }
+        th { background: #11998e; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+        tr:nth-child(even) { background: #f1fff9; }
+        tr:hover { background: #e0f7ef; }
+
+        ul, ol { padding-left: 22px; }
+        ul li, ol li { margin: 7px 0; line-height: 1.6; }
+
+        .breadcrumb {
+            background: white; padding: 12px 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); font-size: 0.9em; color: #666;
+        }
+        .progress-bar { background: #e0e0e0; border-radius: 10px; height: 8px; margin: 10px 0; overflow: hidden; }
+        .progress-fill {
+            height: 100%; border-radius: 10px;
+            background: linear-gradient(135deg, #11998e, #38ef7d); transition: width 0.5s;
+        }
+
+        /* График спроса и предложения */
+        .graph-container {
+            background: white; border-radius: 12px; padding: 20px;
+            margin: 15px 0; text-align: center; border: 1px solid #c8e6c9;
+        }
+        canvas { max-width: 100%; }
+
+        /* Схема типов экономик */
+        .economy-types {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px; margin: 15px 0;
+        }
+        .economy-card {
+            border-radius: 12px; padding: 18px; text-align: center;
+            transition: all 0.3s; cursor: default;
+        }
+        .economy-card:hover { transform: translateY(-5px); }
+        .economy-card .eco-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .economy-card .eco-title { font-weight: bold; font-size: 1em; margin-bottom: 8px; }
+        .economy-card .eco-desc { font-size: 0.83em; line-height: 1.5; }
+        .eco-trad { background: #fff3e0; border: 2px solid #ff9800; color: #e65100; }
+        .eco-cmd  { background: #ffebee; border: 2px solid #f44336; color: #b71c1c; }
+        .eco-mkt  { background: #e8f5e9; border: 2px solid #4caf50; color: #1b5e20; }
+        .eco-mix  { background: #e3f2fd; border: 2px solid #2196f3; color: #0d47a1; }
+
+        /* Инфляция шкала */
+        .inflation-scale {
+            display: flex; border-radius: 10px; overflow: hidden;
+            margin: 15px 0; height: 60px;
+        }
+        .infl-block {
+            flex: 1; display: flex; align-items: center;
+            justify-content: center; font-size: 0.78em; font-weight: bold;
+            text-align: center; padding: 5px; color: white; flex-direction: column;
+        }
+
+        /* Безработица карточки */
+        .unemp-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px; margin: 15px 0;
+        }
+        .unemp-card {
+            border-radius: 10px; padding: 15px;
+            border-left: 4px solid;
+        }
+        .unemp-card .u-title { font-weight: bold; margin-bottom: 6px; font-size: 0.95em; }
+        .unemp-card .u-desc { font-size: 0.83em; line-height: 1.5; }
+
+        /* Интерактивный калькулятор инфляции */
+        .calc-box {
+            background: linear-gradient(135deg, #11998e10, #38ef7d10);
+            border: 2px solid #11998e40; border-radius: 12px;
+            padding: 20px; margin: 15px 0;
+        }
+        .calc-box h4 { color: #11998e; margin-bottom: 15px; font-size: 1em; }
+        .calc-row { display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 15px; }
+        .calc-field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 150px; }
+        .calc-field label { font-size: 0.85em; color: #555; font-weight: bold; }
+        .calc-field input {
+            padding: 10px; border: 2px solid #11998e40; border-radius: 8px;
+            font-size: 1em; outline: none; transition: border 0.2s;
+        }
+        .calc-field input:focus { border-color: #11998e; }
+        .calc-btn {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white; border: none; padding: 10px 25px;
+            border-radius: 20px; cursor: pointer; font-size: 0.95em;
+            font-weight: bold; transition: all 0.3s; align-self: flex-end;
+        }
+        .calc-btn:hover { transform: translateY(-2px); }
+        .calc-result {
+            background: white; border-radius: 8px; padding: 15px;
+            display: none; border-left: 4px solid #11998e;
+        }
+        .calc-result.show { display: block; }
+
+        /* Закон спроса/предложения интерактив */
+        .law-demo {
+            display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0;
+        }
+        .law-card {
+            flex: 1; min-width: 200px; border-radius: 12px; padding: 15px;
+            text-align: center; cursor: pointer; transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .law-demand { background: #e8f5e9; }
+        .law-supply { background: #e3f2fd; }
+        .law-card:hover { transform: scale(1.03); }
+        .law-card .arrow { font-size: 2em; margin: 10px 0; }
+        .law-card .law-title { font-weight: bold; margin-bottom: 8px; }
+        .law-card .law-text { font-size: 0.85em; color: #555; line-height: 1.5; }
+
+        .formula-box {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white; border-radius: 10px; padding: 15px 20px;
+            margin: 12px 0; font-size: 1.05em; text-align: center;
+            font-weight: bold; letter-spacing: 0.5px;
+        }
+
+        .tip-box {
+            background: #fff9c4; border-left: 4px solid #fdd835;
+            border-radius: 8px; padding: 12px 15px; margin: 12px 0;
+            font-size: 0.9em;
+        }
+        .tip-box::before { content: '💡 '; font-size: 1.1em; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4em; }
+            .economy-types { grid-template-columns: 1fr 1fr; }
+            .calc-row { flex-direction: column; }
+            nav a { font-size: 0.8em; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>💰 Обществознание — Экономика</h1>
+    <p>Полный курс подготовки | Часть 2 из 4</p>
+    <div style="margin-top:15px; display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+        <span>📊 Типы систем • Спрос и предложение • Деньги • Инфляция • Безработица</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#">🎭 Духовная культура</a>
+    <a href="#">💰 Экономика</a>
+    <a href="#">👥 Социальная сфера</a>
+    <a href="#">⚖️ Право</a>
+</nav>
+
+<div class="container">
+
+    <div class="breadcrumb">
+        🏠 Обществознание → <strong>Тема 2: Экономика</strong>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:50%"></div>
+        </div>
+        Прогресс курса: 50%
+    </div>
+
+    <div class="section">
+        <div class="topic-header">
+            <span class="emoji">💰</span>
+            <div>
+                <h2>Экономика</h2>
+                <p>Типы экономических систем • Спрос и предложение • Деньги • Инфляция • Безработица</p>
+            </div>
+        </div>
+
+        <div class="section-content">
+
+            <!-- ВВЕДЕНИЕ -->
+            <div class="notebook">
+                <div class="lines">
+                    <strong>Экономика</strong> — наука о том, как люди и общество используют ограниченные ресурсы
+                    для удовлетворения неограниченных потребностей.<br><br>
+                    <strong>Основные вопросы экономики:</strong><br>
+                    1. <strong>Что производить?</strong> (какие товары и услуги)<br>
+                    2. <strong>Как производить?</strong> (какие технологии и ресурсы использовать)<br>
+                    3. <strong>Для кого производить?</strong> (кто получит произведённые блага)<br><br>
+                    <strong>Факторы производства:</strong><br>
+                    🌍 Земля (природные ресурсы) → доход: <em>рента</em><br>
+                    👷 Труд (физические и умственные способности) → доход: <em>зарплата</em><br>
+                    🏭 Капитал (здания, оборудование, деньги) → доход: <em>процент/прибыль</em><br>
+                    💡 Предпринимательство → доход: <em>прибыль</em>
+                </div>
+            </div>
+
+            <!-- КЛЮЧЕВЫЕ ПОНЯТИЯ -->
+            <div class="subtopic">
+                <h3>🔑 Ключевые понятия</h3>
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="term">Спрос</div>
+                        <div class="definition">Желание и способность покупателей приобретать товары/услуги по определённым ценам в определённый период времени</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Предложение</div>
+                        <div class="definition">Желание и способность производителей продавать товары/услуги по определённым ценам в определённый период времени</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Равновесная цена</div>
+                        <div class="definition">Цена, при которой объём спроса равен объёму предложения; цена, «устраивающая» и продавца, и покупателя</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Инфляция</div>
+                        <div class="definition">Устойчивый рост общего уровня цен в экономике, ведущий к снижению покупательной способности денег</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">Безработица</div>
+                        <div class="definition">Социально-экономическое явление: часть экономически активного населения не имеет работы, но активно её ищет</div>
+                    </div>
+                    <div class="concept-card">
+                        <div class="term">ВВП</div>
+                        <div class="definition">Валовой внутренний продукт — стоимость всех конечных товаров и услуг, произведённых в стране за год</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ТИПЫ ЭКОНОМИЧЕСКИХ СИСТЕМ -->
+            <div class="subtopic">
+                <h3>🏛️ 1. Типы экономических систем</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Экономическая система</strong> — способ организации хозяйственной деятельности общества,
+                        определяющий, кто и каким образом принимает экономические решения.<br><br>
+                        <strong>Выделяют 4 типа экономических систем:</strong><br>
+                        1. Традиционная 2. Командная (плановая) 3. Рыночная 4. Смешанная
+                    </div>
+                </div>
+
+                <div class="economy-types">
+                    <div class="economy-card eco-trad">
+                        <div class="eco-icon">🏕️</div>
+                        <div class="eco-title">Традиционная</div>
+                        <div class="eco-desc">
+                            Решения принимаются на основе <strong>традиций и обычаев</strong>.
+                            Характерна для отсталых аграрных стран.<br><br>
+                            ✅ Стабильность<br>
+                            ❌ Нет прогресса
+                        </div>
+                    </div>
+                    <div class="economy-card eco-cmd">
+                        <div class="eco-icon">🏛️</div>
+                        <div class="eco-title">Командная (плановая)</div>
+                        <div class="eco-desc">
+                            Все решения принимает <strong>государство</strong>.
+                            Была в СССР.<br><br>
+                            ✅ Нет безработицы<br>
+                            ❌ Дефицит товаров
+                        </div>
+                    </div>
+                    <div class="economy-card eco-mkt">
+                        <div class="eco-icon">🛒</div>
+                        <div class="eco-title">Рыночная</div>
+                        <div class="eco-desc">
+                            Решения принимают <strong>частные лица</strong> через механизм цен.
+                            США, Великобритания.<br><br>
+                            ✅ Эффективность<br>
+                            ❌ Социальное неравенство
+                        </div>
+                    </div>
+                    <div class="economy-card eco-mix">
+                        <div class="eco-icon">⚖️</div>
+                        <div class="eco-title">Смешанная</div>
+                        <div class="eco-desc">
+                            Сочетает <strong>рынок + государство</strong>.
+                            Большинство современных стран, в т.ч. Россия.<br><br>
+                            ✅ Гибкость<br>
+                            ✅ Соц. защита
+                        </div>
+                    </div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Критерий</th>
+                        <th>Традиционная</th>
+                        <th>Командная</th>
+                        <th>Рыночная</th>
+                        <th>Смешанная</th>
+                    </tr>
+                    <tr>
+                        <td>Кто решает?</td>
+                        <td>Традиции, вожди</td>
+                        <td>Государство</td>
+                        <td>Рынок (спрос/предложение)</td>
+                        <td>Рынок + государство</td>
+                    </tr>
+                    <tr>
+                        <td>Собственность</td>
+                        <td>Общинная</td>
+                        <td>Государственная</td>
+                        <td>Частная</td>
+                        <td>Частная + государственная</td>
+                    </tr>
+                    <tr>
+                        <td>Примеры</td>
+                        <td>Племена Африки, Азии</td>
+                        <td>СССР, КНДР, Куба</td>
+                        <td>Гонконг (исторически)</td>
+                        <td>Россия, Германия, США</td>
+                    </tr>
+                    <tr>
+                        <td>Плюс</td>
+                        <td>Стабильность</td>
+                        <td>Нет безработицы</td>
+                        <td>Эффективность</td>
+                        <td>Гибкость, соц. защита</td>
+                    </tr>
+                    <tr>
+                        <td>Минус</td>
+                        <td>Нет прогресса</td>
+                        <td>Дефицит, нет свободы</td>
+                        <td>Неравенство, кризисы</td>
+                        <td>Сложность управления</td>
+                    </tr>
+                </table>
+
+                <div class="tip-box">
+                    Запомни: Россия — <strong>смешанная</strong> экономика. Государство регулирует, но существует частный бизнес и рынок.
+                </div>
+            </div>
+
+            <!-- СПРОС И ПРЕДЛОЖЕНИЕ -->
+            <div class="subtopic">
+                <h3>📈 2. Спрос и предложение</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Закон спроса:</strong> при росте цены → спрос снижается; при снижении цены → спрос растёт
+                        (обратная зависимость между ценой и количеством покупок).<br><br>
+                        <strong>Закон предложения:</strong> при росте цены → предложение растёт; при снижении цены → предложение снижается
+                        (прямая зависимость между ценой и количеством продаж).<br><br>
+                        <strong>Равновесная (рыночная) цена</strong> — цена, при которой спрос = предложению.<br><br>
+                        <strong>Факторы, влияющие на спрос (неценовые):</strong><br>
+                        • Доходы покупателей<br>
+                        • Вкусы и предпочтения<br>
+                        • Цены на товары-заменители (субституты)<br>
+                        • Число покупателей<br>
+                        • Ожидания (инфляционные)<br><br>
+                        <strong>Факторы, влияющие на предложение (неценовые):</strong><br>
+                        • Цены на ресурсы<br>
+                        • Технологии производства<br>
+                        • Налоги и субсидии<br>
+                        • Число продавцов на рынке
+                    </div>
+                </div>
+
+                <div class="law-demo">
+                    <div class="law-card law-demand">
+                        <div class="law-title">📉 Закон спроса</div>
+                        <div class="arrow">💲↑ → 🛒↓</div>
+                        <div class="law-text">
+                            <strong>Цена растёт</strong> → покупатели покупают <strong>меньше</strong><br><br>
+                            <strong>Цена падает</strong> → покупатели покупают <strong>больше</strong><br><br>
+                            <em>Пример: Если цена на бензин выросла, люди стали реже пользоваться машиной.</em>
+                        </div>
+                    </div>
+                    <div class="law-card law-supply">
+                        <div class="law-title">📊 Закон предложения</div>
+                        <div class="arrow">💲↑ → 🏭↑</div>
+                        <div class="law-text">
+                            <strong>Цена растёт</strong> → продавцы предлагают <strong>больше</strong><br><br>
+                            <strong>Цена падает</strong> → продавцы предлагают <strong>меньше</strong><br><br>
+                            <em>Пример: Если цена на пшеницу выросла, фермеры увеличили посевы.</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Интерактивный график -->
+                <div class="graph-container">
+                    <h4 style="color:#11998e; margin-bottom:15px;">📊 График спроса и предложения</h4>
+                    <canvas id="sdChart" width="500" height="350"></canvas>
+                    <p style="font-size:0.85em; color:#666; margin-top:10px;">
+                        🔵 Кривая спроса (D) — убывающая &nbsp;|&nbsp; 🔴 Кривая предложения (S) — возрастающая &nbsp;|&nbsp; ⭐ Точка равновесия
+                    </p>
+                    <div style="margin-top:15px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <button onclick="shiftDemand(1)" style="padding:8px 15px; background:#4caf50; color:white; border:none; border-radius:20px; cursor:pointer;">📈 Спрос растёт</button>
+                        <button onclick="shiftDemand(-1)" style="padding:8px 15px; background:#f44336; color:white; border:none; border-radius:20px; cursor:pointer;">📉 Спрос падает</button>
+                        <button onclick="shiftSupply(1)" style="padding:8px 15px; background:#2196f3; color:white; border:none; border-radius:20px; cursor:pointer;">📈 Предложение растёт</button>
+                        <button onclick="shiftSupply(-1)" style="padding:8px 15px; background:#ff9800; color:white; border:none; border-radius:20px; cursor:pointer;">📉 Предложение падает</button>
+                        <button onclick="resetChart()" style="padding:8px 15px; background:#9e9e9e; color:white; border:none; border-radius:20px; cursor:pointer;">🔄 Сбросить</button>
+                    </div>
+                    <p id="chartMsg" style="margin-top:12px; font-weight:bold; color:#11998e; min-height:20px;"></p>
+                </div>
+            </div>
+
+            <!-- ДЕНЬГИ -->
+            <div class="subtopic">
+                <h3>💵 3. Деньги</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Деньги</strong> — особый товар, выполняющий роль всеобщего эквивалента при обмене.<br><br>
+                        <strong>Функции денег:</strong><br>
+                        1. <strong>Мера стоимости</strong> — выражение цены товаров (1 кг яблок = 100 руб.)<br>
+                        2. <strong>Средство обращения</strong> — посредник при купле-продаже<br>
+                        3. <strong>Средство накопления</strong> — сбережение богатства<br>
+                        4. <strong>Средство платежа</strong> — уплата долгов, налогов<br>
+                        5. <strong>Мировые деньги</strong> — расчёты между странами<br><br>
+                        <strong>Виды денег:</strong><br>
+                        🥇 Товарные (золото, серебро, скот) → исторически первые<br>
+                        📄 Бумажные (банкноты) → не имеют собственной стоимости<br>
+                        💳 Безналичные (карты, переводы) → современный вид<br>
+                        🔐 Электронные (криптовалюта) → новейший вид<br><br>
+                        <strong>Покупательная способность денег</strong> — количество товаров/услуг,
+                        которые можно купить на единицу денег. При инфляции — снижается.
+                    </div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Вид денег</th>
+                        <th>Пример</th>
+                        <th>Достоинства</th>
+                        <th>Недостатки</th>
+                    </tr>
+                    <tr>
+                        <td>Товарные</td>
+                        <td>Золото, серебро, скот</td>
+                        <td>Имеют реальную стоимость</td>
+                        <td>Неудобны при транспортировке</td>
+                    </tr>
+                    <tr>
+                        <td>Бумажные</td>
+                        <td>Рубли, доллары</td>
+                        <td>Удобны, легки</td>
+                        <td>Подвержены инфляции</td>
+                    </tr>
+                    <tr>
+                        <td>Безналичные</td>
+                        <td>Банковские карты</td>
+                        <td>Безопасность, скорость</td>
+                        <td>Зависимость от технологий</td>
+                    </tr>
+                    <tr>
+                        <td>Электронные</td>
+                        <td>Биткоин, эфириум</td>
+                        <td>Децентрализованность</td>
+                        <td>Высокая волатильность</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ИНФЛЯЦИЯ -->
+            <div class="subtopic">
+                <h3>🔥 4. Инфляция</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Инфляция</strong> — устойчивый рост общего уровня цен в экономике.<br><br>
+                        <strong>Причины инфляции:</strong><br>
+                        • Избыток денег в обращении (государство «печатает» деньги)<br>
+                        • Рост государственных расходов<br>
+                        • Монополизация рынков<br>
+                        • Рост издержек производства<br>
+                        • Внешние факторы (рост цен на нефть)<br><br>
+                        <strong>Виды инфляции по темпу роста цен:</strong><br>
+                        🟢 <strong>Умеренная (ползучая)</strong> — до 10% в год (норма для рыночной экономики)<br>
+                        🟡 <strong>Галопирующая</strong> — 10–200% в год (опасна для экономики)<br>
+                        🔴 <strong>Гиперинфляция</strong> — свыше 200% в год (экономический коллапс)<br><br>
+                        <strong>Последствия инфляции:</strong><br>
+                        (-) Обесценивание сбережений<br>
+                        (-) Снижение реальных доходов населения<br>
+                        (-) Неопределённость в бизнесе<br>
+                        (+) При умеренной — стимулирует производство<br><br>
+                        <strong>Формула реального дохода:</strong><br>
+                        Реальный доход = Номинальный доход − Инфляция (%)
+                    </div>
+                </div>
+
+                <div class="inflation-scale">
+                    <div class="infl-block" style="background:#4caf50; flex:2;">
+                        🟢 Умеренная<br><small>до 10%/год</small>
+                    </div>
+                    <div class="infl-block" style="background:#ff9800; flex:2;">
+                        🟡 Галопирующая<br><small>10–200%/год</small>
+                    </div>
+                    <div class="infl-block" style="background:#f44336; flex:2;">
+                        🔴 Гиперинфляция<br><small>свыше 200%/год</small>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    📐 Реальный доход = Номинальный доход × (100% − уровень инфляции) / 100%
+                </div>
+
+                <!-- Калькулятор инфляции -->
+                <div class="calc-box">
+                    <h4>🧮 Калькулятор реального дохода</h4>
+                    <p style="font-size:0.85em; color:#555; margin-bottom:12px;">
+                        Рассчитай, как инфляция влияет на твои реальные доходы
+                    </p>
+                    <div class="calc-row">
+                        <div class="calc-field">
+                            <label>Номинальный доход (руб.)</label>
+                            <input type="number" id="nomIncome" placeholder="Например: 50000" min="0">
+                        </div>
+                        <div class="calc-field">
+                            <label>Уровень инфляции (%)</label>
+                            <input type="number" id="inflRate" placeholder="Например: 8" min="0" max="1000">
+                        </div>
+                        <button class="calc-btn" onclick="calcInflation()">Рассчитать</button>
+                    </div>
+                    <div class="calc-result" id="inflResult"></div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>Дефляция</strong> — противоположность инфляции, снижение цен. Тоже опасна: потребители откладывают покупки, ожидая ещё большего снижения цен → падает производство.
+                </div>
+            </div>
+
+            <!-- БЕЗРАБОТИЦА -->
+            <div class="subtopic">
+                <h3>👷 5. Безработица</h3>
+
+                <div class="notebook">
+                    <div class="lines">
+                        <strong>Безработица</strong> — состояние, при котором часть экономически активного населения
+                        не имеет работы, но активно её ищет и готова приступить к ней.<br><br>
+                        <strong>Безработный</strong> — человек, который:<br>
+                        1) Не имеет работы<br>
+                        2) Ищет работу<br>
+                        3) Готов приступить к работе<br><br>
+                        <strong>Уровень безработицы</strong> = (Число безработных / Экономически активное население) × 100%<br><br>
+                        <strong>Виды безработицы:</strong><br>
+                        🔵 <strong>Фрикционная</strong> — временная, связана со сменой работы<br>
+                        🟡 <strong>Структурная</strong> — из-за изменений в структуре экономики<br>
+                        🔴 <strong>Циклическая</strong> — в период экономического кризиса<br>
+                        🟢 <strong>Сезонная</strong> — в определённые сезоны (с/х, туризм)<br><br>
+                        <strong>Естественный уровень безработицы</strong> (3–5%) — норма для рыночной экономики,
+                        включает фрикционную и структурную безработицу.<br><br>
+                        <strong>Последствия:</strong><br>
+                        (-) Потеря дохода населения (-) Рост преступности (-) Снижение ВВП<br>
+                        (+) Конкуренция за рабочие места → рост квалификации
+                    </div>
+                </div>
+
+                <div class="unemp-grid">
+                    <div class="unemp-card" style="background:#e3f2fd; border-color:#2196f3;">
+                        <div class="u-title" style="color:#1976d2;">🔵 Фрикционная</div>
+                        <div class="u-desc">
+                            Человек <strong>добровольно</strong> меняет работу или ищет первую работу.
+                            Кратковременная.<br><br>
+                            <em>Пример: Выпускник ищет работу после университета.</em>
+                        </div>
+                    </div>
+                    <div class="unemp-card" style="background:#fff3e0; border-color:#ff9800;">
+                        <div class="u-title" style="color:#e65100;">🟡 Структурная</div>
+                        <div class="u-desc">
+                            Связана с изменением <strong>структуры производства</strong>. Профессия устаревает.
+                            Долгосрочная.<br><br>
+                            <em>Пример: Ткачи после появления машинного производства.</em>
+                        </div>
+                    </div>
+                    <div class="unemp-card" style="background:#ffebee; border-color:#f44336;">
+                        <div class="u-title" style="color:#b71c1c;">🔴 Циклическая</div>
+                        <div class="u-desc">
+                            Возникает в период <strong>экономического кризиса</strong> (спада).
+                            Наиболее опасная.<br><br>
+                            <em>Пример: Массовые увольнения во время кризиса 2008 года.</em>
+                        </div>
+                    </div>
+                    <div class="unemp-card" style="background:#e8f5e9; border-color:#4caf50;">
+                        <div class="u-title" style="color:#2e7d32;">🟢 Сезонная</div>
+                        <div class="u-desc">
+                            Зависит от <strong>времени года</strong>. Предсказуема и закономерна.<br><br>
+                            <em>Пример: Строители, аграрии, туристический персонал зимой.</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    📐 Уровень безработицы = (Число безработных ÷ Экономически активное население) × 100%
+                </div>
+
+                <!-- Калькулятор безработицы -->
+                <div class="calc-box">
+                    <h4>🧮 Калькулятор уровня безработицы</h4>
+                    <div class="calc-row">
+                        <div class="calc-field">
+                            <label>Число безработных (чел.)</label>
+                            <input type="number" id="unemployed" placeholder="Например: 5000" min="0">
+                        </div>
+                        <div class="calc-field">
+                            <label>Экономически активное население (чел.)</label>
+                            <input type="number" id="activePopulation" placeholder="Например: 100000" min="1">
+                        </div>
+                        <button class="calc-btn" onclick="calcUnemployment()">Рассчитать</button>
+                    </div>
+                    <div class="calc-result" id="unempResult"></div>
+                </div>
+            </div>
+
+            <!-- ЗАДАНИЯ -->
+            <div class="tasks">
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 1. Цена на смартфоны выросла на 30%. Как изменится спрос? Назовите 2 товара-заменителя для дорогих смартфонов и объясните, как изменится спрос на них.
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>По закону спроса:</strong> При росте цены на смартфоны спрос на них <u>снизится</u>.<br><br>
+                        <strong>Товары-заменители (субституты):</strong><br>
+                        1) <em>Планшеты</em> — часть покупателей переключится на них → спрос на планшеты <strong>вырастет</strong><br>
+                        2) <em>Кнопочные телефоны</em> — часть потребителей выберет более дешёвую альтернативу → спрос <strong>вырастет</strong><br><br>
+                        <strong>Вывод:</strong> Рост цены на смартфоны → снижение спроса на смартфоны, но рост спроса на их заменители. Это называется <em>перекрёстный эффект</em>.
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 2 (Расчётная). Зарплата Алексея — 60 000 руб. Инфляция за год составила 12%. Рассчитайте реальный доход Алексея. На сколько рублей он обеднел?
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Решение:</strong><br>
+                        Реальный доход = Номинальный доход × (100% − инфляция) / 100%<br>
+                        Реальный доход = 60 000 × (100 − 12) / 100 = 60 000 × 0,88 = <strong>52 800 руб.</strong><br><br>
+                        Потеря в доходе = 60 000 − 52 800 = <strong>7 200 руб.</strong><br><br>
+                        <strong>Ответ:</strong> Реальный доход Алексея составил 52 800 руб. Он потерял 7 200 руб. покупательной способности из-за инфляции.
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 3. Определите вид безработицы в каждом случае:<br>
+                        а) Программист ушёл с работы и ищет новую с более высокой зарплатой;<br>
+                        б) Шахтёры потеряли работу, так как уголь заменили возобновляемые источники энергии;<br>
+                        в) Строители не могут найти работу в январе;<br>
+                        г) Рабочие автозавода уволены из-за падения продаж во время кризиса.
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>а)</strong> Программист → <span style="color:#1976d2"><strong>Фрикционная</strong></span><br>
+                        (добровольная смена работы ради лучшего предложения, временная)<br><br>
+                        <strong>б)</strong> Шахтёры → <span style="color:#e65100"><strong>Структурная</strong></span><br>
+                        (устаревшая профессия из-за изменений в структуре экономики)<br><br>
+                        <strong>в)</strong> Строители зимой → <span style="color:#2e7d32"><strong>Сезонная</strong></span><br>
+                        (зависит от времени года, предсказуемая)<br><br>
+                        <strong>г)</strong> Рабочие во время кризиса → <span style="color:#b71c1c"><strong>Циклическая</strong></span><br>
+                        (связана с экономическим спадом, наиболее опасная)
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 4. Определите тип экономической системы по описанию:<br>
+                        а) Государство устанавливает цены, объёмы производства, распределяет ресурсы;<br>
+                        б) Производство и цены определяются на основе обычаев предков;<br>
+                        в) Частные фирмы самостоятельно решают, что производить, цены формируются рынком;<br>
+                        г) Есть и частный бизнес, и государственные предприятия, государство регулирует рынок.
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>а)</strong> → <span style="color:#b71c1c"><strong>Командная (плановая)</strong></span> — все решения принимает государство (пример: СССР)<br><br>
+                        <strong>б)</strong> → <span style="color:#e65100"><strong>Традиционная</strong></span> — основана на обычаях и традициях<br><br>
+                        <strong>в)</strong> → <span style="color:#2e7d32"><strong>Рыночная</strong></span> — решения принимают частные лица, цены через спрос и предложение<br><br>
+                        <strong>г)</strong> → <span style="color:#1976d2"><strong>Смешанная</strong></span> — сочетание рынка и государственного регулирования (современная Россия)
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-q">
+                        📝 Задание 5 (Расчётная). В городе экономически активное население составляет 500 000 чел. Из них 25 000 не имеют работы, но активно её ищут. Рассчитайте уровень безработицы. Является ли он естественным?
+                    </div>
+                    <button class="show-btn" onclick="toggleAnswer(this)">Показать ответ</button>
+                    <div class="task-a">
+                        <strong>Решение:</strong><br>
+                        Уровень безработицы = (25 000 ÷ 500 000) × 100% = <strong>5%</strong><br><br>
+                        <strong>Вывод:</strong> Уровень безработицы составляет 5%, что соответствует <u>естественному уровню</u> (3–5%). Это норма для рыночной экономики и не является кризисным показателем.<br><br>
+                        <em>Если бы уровень был выше 5% — это свидетельствовало бы о циклической безработице и экономических проблемах.</em>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ВИДЕО -->
+            <div class="videos">
+                <a class="video-link" href="https://www.youtube.com/watch?v=G8mMFGMvD8A" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Типы экономических систем — Обществознание ОГЭ/ЕГЭ</div>
+                        <div class="desc">Умскул | Традиционная, командная, рыночная, смешанная</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=5Q5j8JmG4yU" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Спрос и предложение — законы рынка простым языком</div>
+                        <div class="desc">Экономика для школьников | С графиками и примерами</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=49_trd9BSOU" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Инфляция: причины, виды, последствия</div>
+                        <div class="desc">ЕГЭ Лаба | Подробный разбор с примерами из жизни</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=MKpkHmcfmT4" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Безработица: виды и последствия</div>
+                        <div class="desc">Обществознание 8-11 класс | Фрикционная, структурная, циклическая</div>
+                    </div>
+                </a>
+                <a class="video-link" href="https://www.youtube.com/watch?v=HaRQi70NSOQ" target="_blank">
+                    <div class="play-btn">▶</div>
+                    <div class="video-info">
+                        <div class="title">Деньги: функции, виды, история возникновения</div>
+                        <div class="desc">Простая экономика | Доступно для школьников</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ИНТЕРАКТИВНЫЙ ТЕСТ -->
+            <div class="test-section">
+                <h3 style="color:#0d47a1; margin-bottom:15px;">📋 Тест по теме «Экономика» (12 вопросов)</h3>
+
+                <div class="question-block">
+                    <p>1. Какой из основных вопросов экономики определяет, кому достанутся произведённые товары?</p>
+                    <div class="options" id="q1">
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> А) Что производить?</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Б) Как производить?</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> В) Для кого производить?</label>
+                        <label onclick="selectOption(this,'q1')"><input type="radio" name="q1"><span class="opt-circle"></span> Г) Сколько производить?</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>2. По закону спроса, что происходит при снижении цены на товар?</p>
+                    <div class="options" id="q2">
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> А) Спрос снижается</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Б) Предложение растёт</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> В) Спрос растёт</label>
+                        <label onclick="selectOption(this,'q2')"><input type="radio" name="q2"><span class="opt-circle"></span> Г) Предложение снижается</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>3. Какая экономическая система характерна для современной России?</p>
+                    <div class="options" id="q3">
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> А) Командная</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Б) Традиционная</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> В) Рыночная</label>
+                        <label onclick="selectOption(this,'q3')"><input type="radio" name="q3"><span class="opt-circle"></span> Г) Смешанная</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>4. Что такое равновесная цена?</p>
+                    <div class="options" id="q4">
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> А) Цена, установленная государством</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Б) Минимальная цена на рынке</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> В) Цена, при которой спрос равен предложению</label>
+                        <label onclick="selectOption(this,'q4')"><input type="radio" name="q4"><span class="opt-circle"></span> Г) Средняя цена по всем товарам</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>5. Какой вид инфляции считается нормой для рыночной экономики?</p>
+                    <div class="options" id="q5">
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> А) Гиперинфляция (свыше 200%)</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Б) Галопирующая (10–200%)</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> В) Умеренная (до 10%)</label>
+                        <label onclick="selectOption(this,'q5')"><input type="radio" name="q5"><span class="opt-circle"></span> Г) Дефляция</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>6. Выпускник университета ищет свою первую работу — это пример какой безработицы?</p>
+                    <div class="options" id="q6">
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> А) Циклической</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Б) Структурной</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> В) Сезонной</label>
+                        <label onclick="selectOption(this,'q6')"><input type="radio" name="q6"><span class="opt-circle"></span> Г) Фрикционной</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>7. Какую функцию деньги выполняют, когда вы кладёте их на банковский вклад?</p>
+                    <div class="options" id="q7">
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> А) Мера стоимости</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Б) Средство обращения</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> В) Средство накопления</label>
+                        <label onclick="selectOption(this,'q7')"><input type="radio" name="q7"><span class="opt-circle"></span> Г) Средство платежа</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>8. Естественный уровень безработицы в рыночной экономике составляет примерно:</p>
+                    <div class="options" id="q8">
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> А) 0% (безработицы нет совсем)</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Б) 3–5%</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> В) 10–15%</label>
+                        <label onclick="selectOption(this,'q8')"><input type="radio" name="q8"><span class="opt-circle"></span> Г) Свыше 20%</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>9. В командной экономике (СССР) основная проблема — это:</p>
+                    <div class="options" id="q9">
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> А) Высокая безработица</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Б) Дефицит товаров и отсутствие экономической свободы</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> В) Гиперинфляция</label>
+                        <label onclick="selectOption(this,'q9')"><input type="radio" name="q9"><span class="opt-circle"></span> Г) Монополия частных корпораций</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>10. Шахтёры потеряли работу из-за перехода на возобновляемую энергию. Это:</p>
+                    <div class="options" id="q10">
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> А) Фрикционная безработица</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Б) Сезонная безработица</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> В) Структурная безработица</label>
+                        <label onclick="selectOption(this,'q10')"><input type="radio" name="q10"><span class="opt-circle"></span> Г) Циклическая безработица</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>11. Доход от использования фактора «труд» называется:</p>
+                    <div class="options" id="q11">
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> А) Рента</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> Б) Прибыль</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> В) Заработная плата</label>
+                        <label onclick="selectOption(this,'q11')"><input type="radio" name="q11"><span class="opt-circle"></span> Г) Процент</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p>12. Что происходит с покупательной способностью денег во время инфляции?</p>
+                    <div class="options" id="q12">
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> А) Растёт</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> Б) Не изменяется</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> В) Снижается</label>
+                        <label onclick="selectOption(this,'q12')"><input type="radio" name="q12"><span class="opt-circle"></span> Г) Зависит от вида денег</label>
+                    </div>
+                </div>
+
+                <button class="check-btn" onclick="checkTest()">✅ Проверить ответы</button>
+                <div class="result-box" id="result"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div style="text-align:center; padding:20px; color:#666; font-size:0.9em;">
+        📚 Часть 2 из 4 | Следующая тема: <strong>👥 Социальная сфера</strong>
+    </div>
+
+</div>
+
+<script>
+    // ===== ТЕСТ =====
+    const answers = {
+        q1:'В', q2:'В', q3:'Г', q4:'В', q5:'В',
+        q6:'Г', q7:'В', q8:'Б', q9:'Б', q10:'В',
+        q11:'В', q12:'В'
+    };
+    const selected = {};
+
+    function selectOption(label, qId) {
+        document.getElementById(qId).querySelectorAll('label')
+            .forEach(l => l.classList.remove('selected'));
+        label.classList.add('selected');
+        selected[qId] = label.textContent.trim().charAt(0);
+    }
+
+    function toggleAnswer(btn) {
+        const ans = btn.nextElementSibling;
+        if (ans.classList.contains('show')) {
+            ans.classList.remove('show');
+            btn.textContent = 'Показать ответ';
+        } else {
+            ans.classList.add('show');
+            btn.textContent = 'Скрыть ответ';
+        }
+    }
+
+    function checkTest() {
+        let score = 0;
+        const total = Object.keys(answers).length;
+        Object.keys(answers).forEach(qId => {
+            const container = document.getElementById(qId);
+            if (!container) return;
+            container.querySelectorAll('label').forEach(label => {
+                label.classList.remove('correct','wrong','selected');
+                if (label.textContent.trim().charAt(0) === answers[qId])
+                    label.classList.add('correct');
+            });
+            if (selected[qId]) {
+                if (selected[qId] === answers[qId]) {
+                    score++;
+                } else {
+                    container.querySelectorAll('label').forEach(label => {
+                        if (label.textContent.trim().charAt(0) === selected[qId])
+                            label.classList.add('wrong');
+                    });
+                }
+            }
+        });
+        const box = document.getElementById('result');
+        const pct = Math.round(score/total*100);
+        box.classList.add('show');
+        if (pct >= 80) {
+            box.className = 'result-box show good';
+            box.innerHTML = `🏆 Отлично! ${score}/${total} (${pct}%) — Вы отлично знаете экономику!`;
+        } else if (pct >= 60) {
+            box.className = 'result-box show mid';
+            box.innerHTML = `📖 Неплохо! ${score}/${total} (${pct}%) — Повторите отмеченные темы.`;
+        } else {
+            box.className = 'result-box show bad';
+            box.innerHTML = `📚 Нужно повторить! ${score}/${total} (${pct}%) — Перечитайте теорию.`;
+        }
+        box.scrollIntoView({behavior:'smooth'});
+    }
+
+    // ===== КАЛЬКУЛЯТОР ИНФЛЯЦИИ =====
+    function calcInflation() {
+        const nom = parseFloat(document.getElementById('nomIncome').value);
+        const infl = parseFloat(document.getElementById('inflRate').value);
+        const res = document.getElementById('inflResult');
+        if (isNaN(nom) || isNaN(infl) || nom <= 0) {
+            res.className = 'calc-result show';
+            res.innerHTML = '⚠️ Введите корректные значения.';
+            return;
+        }
+        const real = nom * (100 - infl) / 100;
+        const loss = nom - real;
+        res.className = 'calc-result show';
+        res.innerHTML = `
+            <strong>📊 Результаты расчёта:</strong><br><br>
+            💰 Номинальный доход: <strong>${nom.toLocaleString('ru')} руб.</strong><br>
+            📉 Уровень инфляции: <strong>${infl}%</strong><br>
+            ✅ Реальный доход: <strong style="color:#11998e">${real.toLocaleString('ru',{maximumFractionDigits:2})} руб.</strong><br>
+            ❌ Потеря покупательной способности: <strong style="color:#e53935">${loss.toLocaleString('ru',{maximumFractionDigits:2})} руб.</strong><br><br>
+            <em>Вывод: При инфляции ${infl}% ваши деньги "дешевеют" — на ту же сумму вы купите меньше товаров.</em>
+        `;
+    }
+
+    // ===== КАЛЬКУЛЯТОР БЕЗРАБОТИЦЫ =====
+    function calcUnemployment() {
+        const unemployed = parseFloat(document.getElementById('unemployed').value);
+        const active = parseFloat(document.getElementById('activePopulation').value);
+        const res = document.getElementById('unempResult');
+        if (isNaN(unemployed) || isNaN(active) || active <= 0 || unemployed > active) {
+            res.className = 'calc-result show';
+            res.innerHTML = '⚠️ Введите корректные значения (безработных не может быть больше активного населения).';
+            return;
+        }
+        const rate = (unemployed / active * 100).toFixed(2);
+        let verdict = '';
+        if (rate <= 5) verdict = `<span style="color:#4caf50">✅ Естественный уровень (норма для рыночной экономики)</span>`;
+        else if (rate <= 10) verdict = `<span style="color:#ff9800">⚠️ Повышенный уровень (требует внимания государства)</span>`;
+        else verdict = `<span style="color:#f44336">🚨 Высокий уровень (признак экономического кризиса)</span>`;
+
+        res.className = 'calc-result show';
+        res.innerHTML = `
+            <strong>📊 Результаты:</strong><br><br>
+            👥 Экономически активное население: <strong>${active.toLocaleString('ru')} чел.</strong><br>
+            😔 Безработных: <strong>${unemployed.toLocaleString('ru')} чел.</strong><br>
+            📉 Уровень безработицы: <strong style="color:#11998e">${rate}%</strong><br><br>
+            Оценка: ${verdict}
+        `;
+    }
+
+    // ===== ГРАФИК СПРОСА И ПРЕДЛОЖЕНИЯ =====
+    let demandShift = 0;
+    let supplyShift = 0;
+
+    function drawChart() {
+        const canvas = document.getElementById('sdChart');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const pad = 50;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Фон
+        ctx.fillStyle = '#fafffe';
+        ctx.fillRect(0, 0, W, H);
+
+        // Оси
+        ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pad, pad); ctx.lineTo(pad, H - pad);
+        ctx.lineTo(W - pad, H - pad);
+        ctx.stroke();
+
+        // Подписи осей
+        ctx.fillStyle = '#333'; ctx.font = 'bold 13px Segoe UI'; ctx.textAlign = 'center';
+        ctx.fillText('Цена (P)', pad - 5, pad - 10);
+        ctx.fillText('Количество (Q)', W - pad + 5, H - pad + 20);
+
+        const gW = W - 2 * pad, gH = H - 2 * pad;
+
+        // Кривая спроса (D) — убывающая
+        const dShift = demandShift * 40;
+        ctx.strokeStyle = '#1976d2'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(pad + 20 + dShift, pad + 20);
+        ctx.lineTo(pad + gW - 20 + dShift, pad + gH - 20);
+        ctx.stroke();
+        ctx.fillStyle = '#1976d2'; ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'left';
+        ctx.fillText('D' + (demandShift > 0 ? '₁' : demandShift < 0 ? '₂' : ''), pad + gW - 15 + dShift, pad + gH - 15);
+
+        // Кривая предложения (S) — возрастающая
+        const sShift = supplyShift * 40;
+        ctx.strokeStyle = '#e53935'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(pad + 20 + sShift, pad + gH - 20);
+        ctx.lineTo(pad + gW - 20 + sShift, pad + 20);
+        ctx.stroke();
+        ctx.fillStyle = '#e53935'; ctx.textAlign = 'left';
+        ctx.fillText('S' + (supplyShift > 0 ? '₁' : supplyShift < 0 ? '₂' : ''), pad + gW - 15 + sShift, pad + 25);
+
+        // Точка равновесия
+        const eqX = pad + gW / 2 + (dShift + sShift) / 2;
+        const eqY = pad + gH / 2;
+        ctx.fillStyle = '#ff9800';
+        ctx.beginPath();
+        ctx.arc(eqX, eqY, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#333'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'left';
+        ctx.fillText('E (равновесие)', eqX + 12, eqY - 5);
+
+        // Пунктирные линии к осям
+        ctx.strokeStyle = '#aaa'; ctx.lineWidth = 1; ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(eqX, eqY); ctx.lineTo(eqX, H - pad);
+        ctx.moveTo(eqX, eqY); ctx.lineTo(pad, eqY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Подписи P* и Q*
+        ctx.fillStyle = '#666'; ctx.font = '12px Segoe UI'; ctx.textAlign = 'right';
+        ctx.fillText('P*', pad - 5, eqY + 4);
+        ctx.textAlign = 'center';
+        ctx.fillText('Q*', eqX, H - pad + 18);
+    }
+
+    function shiftDemand(dir) {
+        demandShift += dir;
+        drawChart();
+        const msg = document.getElementById('chartMsg');
+        if (dir > 0) msg.textContent = '📈 Спрос вырос → равновесная цена и объём увеличились';
+        else msg.textContent = '📉 Спрос упал → равновесная цена и объём снизились';
+    }
+
+    function shiftSupply(dir) {
+        supplyShift += dir;
+        drawChart();
+        const msg = document.getElementById('chartMsg');
+        if (dir > 0) msg.textContent = '📈 Предложение выросло → цена снизилась, объём вырос';
+        else msg.textContent = '📉 Предложение упало → цена выросла, объём снизился';
+    }
+
+    function resetChart() {
+        demandShift = 0; supplyShift = 0;
+        drawChart();
+        document.getElementById('chartMsg').textContent = '';
+    }
+
+    window.onload = function() { drawChart(); };
+    window.onresize = function() { drawChart(); };
+</script>
+
+</body>
+</html>

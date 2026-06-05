@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Геометрия — Полный курс подготовки</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+        :root {
+            --primary: #14b8a6;
+            --primary-light: #5eead4;
+            --primary-dark: #0f766e;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0a0f1e;
+            --bg-secondary: #0f1729;
+            --bg-card: #111827;
+            --bg-card-hover: #1a2238;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e2d45;
+            --glow: rgba(20, 184, 166, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 15% 40%, rgba(20,184,166,0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 20%, rgba(139,92,246,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 85%, rgba(245,158,11,0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Геометрические декоративные элементы ── */
+        .geo-deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.04;
+        }
+        .geo-deco svg { width: 100%; height: 100%; }
+
+        /* ── Grid lines effect ── */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(20,184,166,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20,184,166,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(20,184,166,0.12);
+            border: 1px solid rgba(20,184,166,0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 45%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto 40px;
+        }
+
+        /* ── SVG Figures Showcase ── */
+        .figures-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .fig-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .fig-item:hover { opacity: 1; }
+
+        .fig-item span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Progress ── */
+        .progress-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 48px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-header span { font-weight: 600; font-size: 0.95rem; }
+        .progress-percent { color: var(--primary-light); font-family: 'JetBrains Mono', monospace; }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(20,184,166,0.12);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* ── Nav Grid ── */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .nav-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            color: var(--text);
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(20,184,166,0.12);
+        }
+
+        .nav-icon { font-size: 1.2rem; }
+
+        /* ── Sections ── */
+        .section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        .s1 { background: linear-gradient(135deg, #14b8a6, #0ea5e9); }
+        .s2 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+        .s3 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        .s4 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+        .s5 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 small {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .card:hover { border-color: rgba(20,184,166,0.25); }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+            flex-wrap: wrap;
+        }
+
+        .card-title .icon { font-size: 1.3rem; }
+
+        .card-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 11px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .label-notebook { background: rgba(20,184,166,0.12); color: var(--primary-light); border: 1px solid rgba(20,184,166,0.3); }
+        .label-practice { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+        .label-video { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+        .label-test { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+
+        /* ── Notebook block ── */
+        .notebook {
+            background: rgba(20,184,166,0.04);
+            border: 1px dashed rgba(20,184,166,0.28);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '📝';
+            position: absolute;
+            top: -12px; left: 18px;
+            background: var(--bg-card);
+            padding: 0 8px;
+            font-size: 1.1rem;
+        }
+
+        .notebook h4 {
+            color: var(--primary-light);
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+        }
+
+        .notebook ul, .notebook ol { padding-left: 20px; }
+        .notebook li { margin: 6px 0; color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* ── Formula boxes ── */
+        .formula-box {
+            background: linear-gradient(135deg, rgba(20,184,166,0.08), rgba(139,92,246,0.05));
+            border: 1px solid rgba(20,184,166,0.22);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 14px 0;
+            font-family: 'JetBrains Mono', monospace;
+            text-align: center;
+            color: #e0f2fe;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula-box::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .formula-label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .formula-big { font-size: 1.25rem; font-weight: 600; }
+        .formula-medium { font-size: 1.05rem; }
+
+        /* ── Theorem / Definition ── */
+        .theorem {
+            background: rgba(139,92,246,0.06);
+            border: 1px solid rgba(139,92,246,0.22);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .theorem::before {
+            content: '📐 Теорема';
+            position: absolute;
+            top: -10px; left: 16px;
+            background: var(--bg-card);
+            padding: 0 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .definition {
+            background: rgba(6,182,212,0.05);
+            border: 1px solid rgba(6,182,212,0.22);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .definition::before {
+            content: '📖 Определение';
+            position: absolute;
+            top: -10px; left: 16px;
+            background: var(--bg-card);
+            padding: 0 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #22d3ee;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-box {
+            background: rgba(245,158,11,0.07);
+            border: 1px solid rgba(245,158,11,0.22);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.92rem;
+        }
+
+        .warn-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+
+        .tip {
+            background: rgba(20,184,166,0.07);
+            border-left: 3px solid var(--primary);
+            padding: 13px 18px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .tip strong { color: var(--primary-light); }
+
+        /* ── SVG Figures in content ── */
+        .figure-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .figure-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .figure-item svg {
+            filter: drop-shadow(0 0 8px rgba(20,184,166,0.2));
+        }
+
+        .figure-item .fig-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Tables ── */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.92rem;
+        }
+
+        .styled-table th {
+            background: rgba(20,184,166,0.12);
+            padding: 11px 14px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-light);
+        }
+
+        .styled-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .styled-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* ── Practice ── */
+        .practice {
+            background: rgba(16,185,129,0.04);
+            border: 1px solid rgba(16,185,129,0.18);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 16px 0;
+        }
+
+        .problem {
+            background: rgba(0,0,0,0.18);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 12px 0;
+        }
+
+        .problem-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .problem-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--success);
+            font-size: 0.82rem;
+        }
+
+        .problem-difficulty {
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .diff-easy { background: rgba(16,185,129,0.18); color: #34d399; }
+        .diff-medium { background: rgba(245,158,11,0.18); color: #fbbf24; }
+        .diff-hard { background: rgba(239,68,68,0.18); color: #f87171; }
+
+        .problem-text { font-size: 1rem; margin-bottom: 8px; }
+
+        .solution-toggle {
+            background: rgba(20,184,166,0.12);
+            border: 1px solid rgba(20,184,166,0.28);
+            color: var(--primary-light);
+            padding: 7px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .solution-toggle:hover { background: rgba(20,184,166,0.22); }
+
+        .solution {
+            display: none;
+            margin-top: 12px;
+            padding: 16px;
+            background: rgba(20,184,166,0.06);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .solution.show { display: block; animation: slideDown 0.3s ease; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 12px;
+            border-left: 2px solid rgba(20,184,166,0.25);
+            font-size: 0.93rem;
+        }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.78rem;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .answer {
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.28);
+            border-radius: 8px;
+            color: #34d399;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* ── Video ── */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 14px 0;
+        }
+
+        .video-card {
+            background: rgba(239,68,68,0.04);
+            border: 1px solid rgba(239,68,68,0.18);
+            border-radius: 12px;
+            padding: 18px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .video-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(239,68,68,0.38);
+            box-shadow: 0 8px 25px rgba(239,68,68,0.08);
+        }
+
+        .video-icon {
+            width: 46px;
+            height: 46px;
+            background: rgba(239,68,68,0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .video-info h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 3px; }
+        .video-info p { font-size: 0.78rem; color: var(--text-muted); }
+        .channel { color: #f87171!important; font-weight: 500; }
+
+        /* ── Tests ── */
+        .test-container {
+            background: rgba(245,158,11,0.04);
+            border: 1px solid rgba(245,158,11,0.18);
+            border-radius: 16px;
+            padding: 26px;
+            margin: 14px 0;
+        }
+
+        .test-question {
+            margin-bottom: 18px;
+            padding: 18px;
+            background: rgba(0,0,0,0.18);
+            border-radius: 12px;
+        }
+
+        .test-question p { font-weight: 600; margin-bottom: 12px; font-size: 1rem; }
+
+        .test-options { display: grid; gap: 8px; }
+
+        .test-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.93rem;
+        }
+
+        .test-option:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(245,158,11,0.28);
+        }
+
+        .test-option input[type="radio"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .test-option input[type="radio"]:checked { border-color: var(--primary); background: var(--primary); }
+
+        .test-option.correct { background: rgba(16,185,129,0.12); border-color: var(--success); }
+        .test-option.incorrect { background: rgba(239,68,68,0.12); border-color: var(--danger); }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--warning), #f97316);
+            color: #000;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.93rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,158,11,0.28); }
+
+        .test-result {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .test-result.show { display: block; animation: slideDown 0.3s ease; }
+        .test-result.success { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28); color: #34d399; }
+        .test-result.error { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.28); color: #f87171; }
+
+        .math { font-family: 'JetBrains Mono', monospace; color: #a5f3fc; }
+
+        /* ── Property grid ── */
+        .prop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin: 14px 0;
+        }
+
+        .prop-card {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: all 0.3s;
+        }
+
+        .prop-card:hover { border-color: var(--primary); }
+
+        .prop-card h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prop-card ul { padding-left: 16px; }
+        .prop-card li { font-size: 0.85rem; color: var(--text-secondary); margin: 5px 0; }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ── Back to top ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 48px; height: 48px;
+            background: var(--primary);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(20,184,166,0.4);
+        }
+
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+        /* ── Accordion ── */
+        .accordion-trigger {
+            width: 100%;
+            background: rgba(0,0,0,0.18);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 18px;
+            color: var(--text);
+            font-size: 0.93rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            margin-bottom: 6px;
+        }
+
+        .accordion-trigger:hover { border-color: var(--primary); background: rgba(20,184,166,0.05); }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-body.open { max-height: 5000px; }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-grid { grid-template-columns: 1fr 1fr; }
+            .card { padding: 20px; }
+            .video-grid { grid-template-columns: 1fr; }
+            .formula-big { font-size: 1rem; }
+            .figure-wrap { gap: 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.8rem; }
+            .section-header h2 { font-size: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="container">
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+    <div class="hero-badge">📐 Полный курс подготовки</div>
+    <h1>Геометрия</h1>
+    <p>Конспекты, теоремы, разбор задач, видеоуроки и интерактивные тесты — всё в одном месте</p>
+
+    <!-- Декоративные SVG фигуры -->
+    <div class="figures-row">
+        <div class="fig-item">
+            <svg width="70" height="60" viewBox="0 0 70 60">
+                <polygon points="5,55 65,55 65,5 5,5" fill="none" stroke="#14b8a6" stroke-width="2" opacity="0.7"/>
+                <line x1="5" y1="5" x2="65" y2="55" stroke="#14b8a6" stroke-width="1" opacity="0.35" stroke-dasharray="4,3"/>
+                <line x1="65" y1="5" x2="5" y2="55" stroke="#14b8a6" stroke-width="1" opacity="0.35" stroke-dasharray="4,3"/>
+            </svg>
+            <span>Параллелограмм</span>
+        </div>
+        <div class="fig-item">
+            <svg width="70" height="60" viewBox="0 0 70 60">
+                <polygon points="35,5 65,30 35,55 5,30" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.7"/>
+                <line x1="35" y1="5" x2="35" y2="55" stroke="#8b5cf6" stroke-width="1" opacity="0.35" stroke-dasharray="4,3"/>
+                <line x1="5" y1="30" x2="65" y2="30" stroke="#8b5cf6" stroke-width="1" opacity="0.35" stroke-dasharray="4,3"/>
+            </svg>
+            <span>Ромб</span>
+        </div>
+        <div class="fig-item">
+            <svg width="70" height="65" viewBox="0 0 70 65">
+                <polygon points="10,5 60,5 60,55 10,55" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.7"/>
+                <line x1="10" y1="5" x2="60" y2="55" stroke="#f59e0b" stroke-width="1" opacity="0.35" stroke-dasharray="4,3"/>
+            </svg>
+            <span>Прямоугольник</span>
+        </div>
+        <div class="fig-item">
+            <svg width="70" height="60" viewBox="0 0 70 60">
+                <polygon points="15,55 55,55 65,5 5,5" fill="none" stroke="#10b981" stroke-width="2" opacity="0.7"/>
+            </svg>
+            <span>Трапеция</span>
+        </div>
+        <div class="fig-item">
+            <svg width="65" height="65" viewBox="0 0 65 65">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#6366f1" stroke-width="2" opacity="0.7"/>
+                <line x1="4" y1="32" x2="60" y2="32" stroke="#6366f1" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
+                <line x1="32" y1="4" x2="32" y2="60" stroke="#6366f1" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
+                <circle cx="32" cy="32" r="3" fill="#6366f1" opacity="0.7"/>
+            </svg>
+            <span>Окружность</span>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ PROGRESS ══════════ -->
+<div class="progress-container">
+    <div class="progress-header">
+        <span>📊 Прогресс изучения</span>
+        <span class="progress-percent" id="progressText">0%</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<div class="nav-grid">
+    <a href="#section1" class="nav-btn"><span class="nav-icon">▱</span>Четырёхугольники</a>
+    <a href="#section2" class="nav-btn"><span class="nav-icon">📏</span>Площади фигур</a>
+    <a href="#section3" class="nav-btn"><span class="nav-icon">📐</span>Теорема Пифагора</a>
+    <a href="#section4" class="nav-btn"><span class="nav-icon">△</span>Подобие треугольников</a>
+    <a href="#section5" class="nav-btn"><span class="nav-icon">⭕</span>Окружность</a>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 1: ЧЕТЫРЁХУГОЛЬНИКИ -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="section" id="section1">
+    <div class="section-header">
+        <div class="section-number s1">1</div>
+        <h2>Четырёхугольники <small>Параллелограмм, ромб, прямоугольник, трапеция — свойства и признаки</small></h2>
+    </div>
+
+    <!-- КОНСПЕКТ -->
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">📝</span>
+            Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition" style="margin-top:20px;">
+            <p style="margin-top:8px;"><strong>Четырёхугольник</strong> — геометрическая фигура, ограниченная четырьмя отрезками (сторонами). Сумма внутренних углов любого четырёхугольника равна <strong>360°</strong>.</p>
+        </div>
+
+        <!-- Параллелограмм -->
+        <div style="margin-top:24px;">
+            <h3 style="color: var(--primary-light); margin-bottom:12px; font-size:1.1rem;">▱ Параллелограмм</h3>
+            <div class="figure-wrap">
+                <div class="figure-item">
+                    <svg width="200" height="120" viewBox="0 0 200 120">
+                        <polygon points="30,100 170,100 170,20 30,20" fill="rgba(20,184,166,0.08)" stroke="#14b8a6" stroke-width="2"/>
+                        <!-- смещаем для параллелограмма -->
+                        <polygon points="20,105 150,105 180,15 50,15" fill="rgba(20,184,166,0.08)" stroke="#14b8a6" stroke-width="2"/>
+                        <!-- диагонали -->
+                        <line x1="20" y1="105" x2="180" y2="15" stroke="#14b8a6" stroke-width="1" stroke-dasharray="5,4" opacity="0.5"/>
+                        <line x1="150" y1="105" x2="50" y2="15" stroke="#14b8a6" stroke-width="1" stroke-dasharray="5,4" opacity="0.5"/>
+                        <!-- точка пересечения -->
+                        <circle cx="100" cy="60" r="4" fill="#5eead4"/>
+                        <!-- метки -->
+                        <text x="8" y="110" fill="#94a3b8" font-size="12">A</text>
+                        <text x="153" y="113" fill="#94a3b8" font-size="12">B</text>
+                        <text x="183" y="13" fill="#94a3b8" font-size="12">C</text>
+                        <text x="43" y="10" fill="#94a3b8" font-size="12">D</text>
+                        <text x="95" y="55" fill="#5eead4" font-size="10">O</text>
+                        <text x="82" y="118" fill="#f59e0b" font-size="11">a</text>
+                        <text x="160" y="65" fill="#f59e0b" font-size="11">b</text>
+                    </svg>
+                    <span class="fig-label">Параллелограмм ABCD</span>
+                </div>
+            </div>
+            <div class="prop-grid">
+                <div class="prop-card">
+                    <h4>✅ Свойства</h4>
+                    <ul>
+                        <li>Противоположные стороны равны и параллельны: AB = CD, BC = AD</li>
+                        <li>Противоположные углы равны</li>
+                        <li>Сумма смежных углов = 180°</li>
+                        <li>Диагонали пересекаются и делятся пополам в точке пересечения</li>
+                    </ul>
+                </div>
+                <div class="prop-card">
+                    <h4>🔑 Признаки параллелограмма</h4>
+                    <ul>
+                        <li>Если противоположные стороны попарно равны</li>
+                        <li>Если противоположные стороны попарно параллельны</li>
+                        <li>Если диагонали пересекаются и делятся пополам</li>
+                        <li>Если две стороны равны и параллельны</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Прямоугольник -->
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="color: #f59e0b; margin-bottom:12px; font-size:1.1rem;">▭ Прямоугольник</h3>
+            <div class="prop-grid">
+                <div class="prop-card">
+                    <h4>✅ Свойства</h4>
+                    <ul>
+                        <li>Все свойства параллелограмма</li>
+                        <li>Все углы прямые (90°)</li>
+                        <li>Диагонали равны: AC = BD</li>
+                        <li>Диагонали пересекаются и делятся пополам</li>
+                    </ul>
+                </div>
+                <div class="prop-card">
+                    <h4>🔑 Признаки прямоугольника</h4>
+                    <ul>
+                        <li>Параллелограмм с прямым углом</li>
+                        <li>Параллелограмм с равными диагоналями</li>
+                    </ul>
+                    <div class="formula-box" style="margin-top:10px; font-size:0.9rem;">
+                        <span class="formula-label">Диагональ</span>
+                        d = √(a² + b²)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ромб -->
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="color: #8b5cf6; margin-bottom:12px; font-size:1.1rem;">◇ Ромб</h3>
+            <div class="prop-grid">
+                <div class="prop-card">
+                    <h4>✅ Свойства</h4>
+                    <ul>
+                        <li>Все стороны равны: AB = BC = CD = DA</li>
+                        <li>Все свойства параллелограмма</li>
+                        <li>Диагонали перпендикулярны друг другу</li>
+                        <li>Диагонали делят углы ромба пополам</li>
+                    </ul>
+                </div>
+                <div class="prop-card">
+                    <h4>🔑 Признаки ромба</h4>
+                    <ul>
+                        <li>Параллелограмм с двумя равными соседними сторонами</li>
+                        <li>Параллелограмм, у которого диагонали перпендикулярны</li>
+                        <li>Параллелограмм, у которого диагональ делит угол пополам</li>
+                    </ul>
+                    <div class="formula-box" style="margin-top:10px; font-size:0.9rem;">
+                        <span class="formula-label">Сторона через диагонали</span>
+                        a = √(d₁²/4 + d₂²/4)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Квадрат -->
+        <div class="tip" style="margin-top:16px;">
+            <strong>💎 Квадрат</strong> — это ромб с прямыми углами (или прямоугольник с равными сторонами). Обладает всеми свойствами и ромба, и прямоугольника. Диагональ квадрата: <span class="math">d = a√2</span>
+        </div>
+
+        <!-- Трапеция -->
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="color: #10b981; margin-bottom:12px; font-size:1.1rem;">⌂ Трапеция</h3>
+            <div class="definition" style="margin-top:8px;">
+                <p style="margin-top:8px;"><strong>Трапеция</strong> — четырёхугольник, у которого ровно одна пара противоположных сторон параллельна. Параллельные стороны называются <em>основаниями</em> (a и b), непараллельные — <em>боковыми сторонами</em>.</p>
+            </div>
+            <div class="prop-grid">
+                <div class="prop-card">
+                    <h4>✅ Свойства трапеции</h4>
+                    <ul>
+                        <li>Сумма углов при каждой боковой стороне = 180°</li>
+                        <li>Средняя линия = (a + b) / 2</li>
+                        <li>Средняя линия параллельна основаниям</li>
+                    </ul>
+                </div>
+                <div class="prop-card">
+                    <h4>✅ Равнобедренная трапеция</h4>
+                    <ul>
+                        <li>Боковые стороны равны</li>
+                        <li>Углы при основаниях равны</li>
+                        <li>Диагонали равны</li>
+                        <li>Симметрична относительно средины оснований</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Средняя линия трапеции</span>
+                <div class="formula-big">m = (a + b) / 2</div>
+            </div>
+        </div>
+
+        <!-- Сводная таблица -->
+        <div class="notebook" style="margin-top:20px;">
+            <h4>Сводная таблица четырёхугольников</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Фигура</th><th>Стороны</th><th>Углы</th><th>Диагонали</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Параллелограмм</td><td>Противоположные =</td><td>Противоположные =</td><td>Делятся пополам</td></tr>
+                    <tr><td>Прямоугольник</td><td>Противоположные =</td><td>Все 90°</td><td>Равны, делятся пополам</td></tr>
+                    <tr><td>Ромб</td><td>Все равны</td><td>Противоположные =</td><td>⊥, делятся пополам</td></tr>
+                    <tr><td>Квадрат</td><td>Все равны</td><td>Все 90°</td><td>Равны, ⊥, пополам</td></tr>
+                    <tr><td>Трапеция</td><td>1 пара ∥</td><td>У бок. стороны = 180°</td><td>В общем не равны</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">✏️</span>
+            Разбор задач с объяснениями
+            <span class="card-label label-practice">Практика</span>
+        </div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкая</span>
+                </div>
+                <p class="problem-text">В параллелограмме ABCD ∠A = 70°. Найдите остальные углы.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> В параллелограмме противоположные углы равны:<br>
+                        <span class="math">∠C = ∠A = 70°</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> Сумма смежных углов = 180°:<br>
+                        <span class="math">∠B = 180° − 70° = 110°</span><br>
+                        <span class="math">∠D = ∠B = 110°</span>
+                    </div>
+                    <div class="answer">✅ Ответ: ∠A = ∠C = 70°; ∠B = ∠D = 110°</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 2</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Диагонали ромба равны 10 см и 24 см. Найдите сторону ромба.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Диагонали ромба перпендикулярны и делятся пополам. Полудиагонали: <span class="math">d₁/2 = 5, d₂/2 = 12</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> По теореме Пифагора для прямоугольного треугольника, образованного полудиагоналями и стороной:<br>
+                        <span class="math">a² = 5² + 12² = 25 + 144 = 169</span><br>
+                        <span class="math">a = 13 см</span>
+                    </div>
+                    <div class="answer">✅ Ответ: сторона ромба = 13 см</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 3</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Основания трапеции равны 8 и 14 см. Найдите среднюю линию трапеции.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Средняя линия трапеции = полусумма оснований:<br>
+                        <span class="math">m = (a + b) / 2 = (8 + 14) / 2 = 22 / 2 = 11 см</span>
+                    </div>
+                    <div class="answer">✅ Ответ: средняя линия = 11 см</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 4</span>
+                    <span class="problem-difficulty diff-hard">Сложная</span>
+                </div>
+                <p class="problem-text">Диагональ прямоугольника равна 26 см, а одна из сторон — 10 см. Найдите другую сторону и периметр.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Диагональ прямоугольника: <span class="math">d = √(a² + b²)</span><br>
+                        <span class="math">26² = 10² + b²</span><br>
+                        <span class="math">676 = 100 + b²</span><br>
+                        <span class="math">b² = 576 → b = 24 см</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> Периметр:<br>
+                        <span class="math">P = 2(a + b) = 2(10 + 24) = 68 см</span>
+                    </div>
+                    <div class="answer">✅ Ответ: вторая сторона = 24 см, P = 68 см</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=GsLe6cBbEBQ" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Параллелограмм: свойства и признаки</h4>
+                    <p class="channel">Математика Просто</p>
+                    <p>Подробный разбор всех свойств</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=wlAiOxWqfds" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Ромб, прямоугольник, квадрат</h4>
+                    <p class="channel">Валерий Волков</p>
+                    <p>Сравнение частных случаев параллелограмма</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=U_8f3BvE7Dc" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Трапеция — всё о ней</h4>
+                    <p class="channel">MathTutor</p>
+                    <p>Виды трапеций, средняя линия, задачи</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 1 -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test1">
+            <div class="test-question">
+                <p>1. Сумма внутренних углов любого четырёхугольника равна:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_1" value="a"> 180°</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="b"> 270°</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="c"> 360°</label>
+                    <label class="test-option"><input type="radio" name="q1_1" value="d"> 540°</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. В параллелограмме диагонали:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_2" value="a"> Равны</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="b"> Перпендикулярны</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="c"> Пересекаются и делятся пополам</label>
+                    <label class="test-option"><input type="radio" name="q1_2" value="d"> Не пересекаются</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Какое свойство НЕ характерно для ромба?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_3" value="a"> Все стороны равны</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="b"> Диагонали перпендикулярны</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="c"> Все углы прямые</label>
+                    <label class="test-option"><input type="radio" name="q1_3" value="d"> Диагонали делятся пополам</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Средняя линия трапеции с основаниями 6 и 12 равна:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_4" value="a"> 9</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="b"> 18</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="c"> 6</label>
+                    <label class="test-option"><input type="radio" name="q1_4" value="d"> 72</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Квадрат является одновременно:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q1_5" value="a"> Только ромбом</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="b"> Только прямоугольником</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="c"> Ромбом и прямоугольником</label>
+                    <label class="test-option"><input type="radio" name="q1_5" value="d"> Трапецией</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test1',{q1_1:'c',q1_2:'c',q1_3:'c',q1_4:'a',q1_5:'c'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test1-result"></div>
+        </div>
+    </div>
+</div><!-- /section1 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 2: ПЛОЩАДИ ФИГУР -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="section" id="section2">
+    <div class="section-header">
+        <div class="section-number s2">2</div>
+        <h2>Площади фигур <small>Формулы для треугольника и всех четырёхугольников</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">📝</span>
+            Запиши в тетрадь — Все формулы площадей
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="notebook" style="margin-top:20px;">
+            <h4>Треугольник</h4>
+        </div>
+
+        <div class="prop-grid">
+            <div class="formula-box">
+                <span class="formula-label">Основание и высота</span>
+                <div class="formula-big">S = ½ · a · h</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Формула Герона (три стороны)</span>
+                <div class="formula-medium">S = √(p·(p−a)·(p−b)·(p−c))<br><span style="font-size:0.85em; color:var(--text-muted);">p = (a+b+c)/2 — полупериметр</span></div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Две стороны и угол между ними</span>
+                <div class="formula-big">S = ½ · a · b · sin(C)</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Прямоугольный треугольник</span>
+                <div class="formula-big">S = ½ · a · b<br><span style="font-size:0.8em;">(катеты a и b)</span></div>
+            </div>
+        </div>
+
+        <div class="notebook">
+            <h4>Четырёхугольники</h4>
+        </div>
+
+        <div class="prop-grid">
+            <div class="formula-box">
+                <span class="formula-label">Параллелограмм</span>
+                <div class="formula-big">S = a · h</div>
+                <div style="font-size:0.8em; margin-top:4px; color:var(--text-muted);">a — основание, h — высота</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Параллелограмм (через стороны и угол)</span>
+                <div class="formula-big">S = a · b · sin(α)</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Прямоугольник</span>
+                <div class="formula-big">S = a · b</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Ромб (высота)</span>
+                <div class="formula-big">S = a · h</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Ромб (диагонали)</span>
+                <div class="formula-big">S = ½ · d₁ · d₂</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Квадрат</span>
+                <div class="formula-big">S = a²</div>
+                <div style="font-size:0.8em; margin-top:4px; color:var(--text-muted);">или S = ½ · d²</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Трапеция</span>
+                <div class="formula-big">S = ½ · (a + b) · h</div>
+                <div style="font-size:0.8em; margin-top:4px; color:var(--text-muted);">a, b — основания, h — высота</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Произвольный четырёхугольник (диагонали)</span>
+                <div class="formula-big">S = ½ · d₁ · d₂ · sin(φ)</div>
+                <div style="font-size:0.8em; margin-top:4px; color:var(--text-muted);">φ — угол между диагоналями</div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <span class="warn-icon">⚠️</span>
+            <div><strong>Важно!</strong> Высота — это перпендикуляр, опущенный из вершины на основание (или его продолжение). Не путайте высоту со стороной!</div>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Связь формул:</strong> Ромб — частный случай параллелограмма, поэтому <span class="math">S = a·h</span>. Но для ромба удобнее: <span class="math">S = ½·d₁·d₂</span>, когда даны диагонали.
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span class="icon">✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкая</span>
+                </div>
+                <p class="problem-text">Найдите площадь треугольника с основанием 12 см и высотой 8 см.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Формула:</span> <span class="math">S = ½ · a · h = ½ · 12 · 8 = 48 см²</span>
+                    </div>
+                    <div class="answer">✅ Ответ: S = 48 см²</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 2</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Найдите площадь трапеции с основаниями 10 и 16 см и высотой 6 см.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Формула:</span> <span class="math">S = ½ · (a + b) · h = ½ · (10 + 16) · 6 = ½ · 26 · 6 = 78 см²</span>
+                    </div>
+                    <div class="answer">✅ Ответ: S = 78 см²</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 3</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Стороны треугольника равны 5, 12 и 13 см. Найдите площадь по формуле Герона.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Полупериметр:<br>
+                        <span class="math">p = (5 + 12 + 13) / 2 = 30 / 2 = 15</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> По формуле Герона:<br>
+                        <span class="math">S = √(15 · (15−5) · (15−12) · (15−13))</span><br>
+                        <span class="math">= √(15 · 10 · 3 · 2) = √900 = 30 см²</span>
+                    </div>
+                    <div class="tip" style="margin-top:8px;">
+                        <strong>Проверка:</strong> 5² + 12² = 25 + 144 = 169 = 13² → треугольник прямоугольный! Тогда <span class="math">S = ½ · 5 · 12 = 30 см²</span> ✓
+                    </div>
+                    <div class="answer">✅ Ответ: S = 30 см²</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 4</span>
+                    <span class="problem-difficulty diff-hard">Сложная</span>
+                </div>
+                <p class="problem-text">Площадь ромба равна 96 см², а одна из диагоналей — 12 см. Найдите другую диагональ и сторону ромба.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> <span class="math">S = ½ · d₁ · d₂</span> → <span class="math">96 = ½ · 12 · d₂</span> → <span class="math">d₂ = 96·2/12 = 16 см</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> Сторона через полудиагонали (теорема Пифагора):<br>
+                        <span class="math">a = √((d₁/2)² + (d₂/2)²) = √(6² + 8²) = √(36+64) = √100 = 10 см</span>
+                    </div>
+                    <div class="answer">✅ Ответ: d₂ = 16 см, сторона = 10 см</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=kR6Q3-3cbZQ" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Площади фигур — все формулы</h4>
+                    <p class="channel">Математика Просто</p>
+                    <p>Все формулы площадей с наглядными примерами</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=R5UGE4k1JcI" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Формула Герона — объяснение и задачи</h4>
+                    <p class="channel">Валерий Волков</p>
+                    <p>Когда и как применять формулу Герона</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=TNm8PoyiJvw" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Площади четырёхугольников для ОГЭ</h4>
+                    <p class="channel">Wild Math</p>
+                    <p>Разбор задач ОГЭ на площади</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 2 -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test2">
+            <div class="test-question">
+                <p>1. Площадь треугольника с основанием 10 см и высотой 6 см:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_1" value="a"> 60 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="b"> 30 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="c"> 16 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_1" value="d"> 15 см²</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Площадь ромба с диагоналями 8 и 6 см:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_2" value="a"> 48 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="b"> 24 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="c"> 14 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_2" value="d"> 28 см²</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Формула площади трапеции:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_3" value="a"> S = a · h</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="b"> S = (a + b) · h</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="c"> S = ½ · (a + b) · h</label>
+                    <label class="test-option"><input type="radio" name="q2_3" value="d"> S = ½ · a · b</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Площадь квадрата со стороной 7 см:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_4" value="a"> 14 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="b"> 28 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="c"> 49 см²</label>
+                    <label class="test-option"><input type="radio" name="q2_4" value="d"> 21 см²</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Полупериметр треугольника со сторонами 6, 8, 10 равен:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q2_5" value="a"> 24</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="b"> 12</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="c"> 480</label>
+                    <label class="test-option"><input type="radio" name="q2_5" value="d"> 6</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test2',{q2_1:'b',q2_2:'b',q2_3:'c',q2_4:'c',q2_5:'b'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test2-result"></div>
+        </div>
+    </div>
+</div><!-- /section2 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 3: ТЕОРЕМА ПИФАГОРА -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="section" id="section3">
+    <div class="section-header">
+        <div class="section-number s3">3</div>
+        <h2>Теорема Пифагора <small>Прямая и обратная теорема</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">📝</span>
+            Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <!-- Иллюстрация -->
+        <div class="figure-wrap" style="margin-top:20px;">
+            <div class="figure-item">
+                <svg width="220" height="200" viewBox="0 0 220 200">
+                    <!-- Прямоугольный треугольник -->
+                    <polygon points="20,180 20,40 180,180" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="2.5"/>
+                    <!-- Прямой угол -->
+                    <rect x="20" y="160" width="20" height="20" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+                    <!-- Метки -->
+                    <text x="5" y="115" fill="#f87171" font-size="16" font-weight="bold">b</text>
+                    <text x="95" y="198" fill="#f87171" font-size="16" font-weight="bold">a</text>
+                    <text x="95" y="100" fill="#5eead4" font-size="16" font-weight="bold">c</text>
+                    <!-- Вершины -->
+                    <text x="4" y="192" fill="#94a3b8" font-size="13">A</text>
+                    <text x="4" y="38" fill="#94a3b8" font-size="13">B</text>
+                    <text x="183" y="192" fill="#94a3b8" font-size="13">C</text>
+                    <!-- Катеты/гипотенуза подписи -->
+                    <text x="42" y="194" fill="#94a3b8" font-size="10">катет</text>
+                    <text x="100" y="20" fill="#5eead4" font-size="10">гипотенуза</text>
+                    <!-- Квадрат на катете b (слева) -->
+                    <rect x="-120" y="40" width="140" height="140" fill="rgba(239,68,68,0.06)" stroke="#ef4444" stroke-width="1" stroke-dasharray="4,3" transform="rotate(-90, 20, 110)"/>
+                </svg>
+                <span class="fig-label">Прямоугольный △ABC (∠A = 90°)</span>
+            </div>
+        </div>
+
+        <div class="theorem" style="margin-top:16px;">
+            <p style="margin-top:8px;"><strong>Теорема Пифагора:</strong> В прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов.</p>
+            <div class="formula-box" style="margin-top:12px;">
+                <span class="formula-label">Прямая теорема Пифагора</span>
+                <div class="formula-big">c² = a² + b²</div>
+                <div style="font-size:0.8em; margin-top:6px; color:var(--text-muted);">c — гипотенуза, a и b — катеты</div>
+            </div>
+        </div>
+
+        <div class="theorem" style="margin-top:16px;">
+            <p style="margin-top:8px;"><strong>Обратная теорема Пифагора:</strong> Если в треугольнике квадрат наибольшей стороны равен сумме квадратов двух других сторон, то треугольник прямоугольный, причём прямой угол лежит напротив наибольшей стороны.</p>
+        </div>
+
+        <div class="notebook" style="margin-top:20px;">
+            <h4>Пифагоровы тройки (запомнить!)</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Катеты (a, b)</th><th>Гипотенуза (c)</th><th>Проверка</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>3, 4</td><td>5</td><td>9 + 16 = 25 ✓</td></tr>
+                    <tr><td>5, 12</td><td>13</td><td>25 + 144 = 169 ✓</td></tr>
+                    <tr><td>8, 15</td><td>17</td><td>64 + 225 = 289 ✓</td></tr>
+                    <tr><td>7, 24</td><td>25</td><td>49 + 576 = 625 ✓</td></tr>
+                    <tr><td>6, 8</td><td>10</td><td>36 + 64 = 100 ✓</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notebook">
+            <h4>Следствия и частные случаи</h4>
+            <ul>
+                <li>Катет: <span class="math">a = √(c² − b²)</span></li>
+                <li>Равнобедренный прямоугольный △: гипотенуза <span class="math">c = a√2</span></li>
+                <li>Высота в равностороннем △ со стороной a: <span class="math">h = a√3/2</span></li>
+                <li>В прямоугольном △: медиана к гипотенузе = <span class="math">c/2</span></li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <span class="warn-icon">⚠️</span>
+            <div><strong>Внимание!</strong> Теорема Пифагора работает ТОЛЬКО для прямоугольного треугольника. Прежде чем применять, убедись, что в условии есть прямой угол!</div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span class="icon">✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкая</span>
+                </div>
+                <p class="problem-text">Катеты прямоугольного треугольника равны 6 и 8 см. Найдите гипотенузу.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Теорема Пифагора:</span>
+                        <span class="math">c² = 6² + 8² = 36 + 64 = 100</span><br>
+                        <span class="math">c = √100 = 10 см</span>
+                    </div>
+                    <div class="tip" style="margin-top:8px; font-size:0.88rem;">Это пифагорова тройка 6–8–10 (удвоенная 3–4–5)</div>
+                    <div class="answer">✅ Ответ: c = 10 см</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 2</span>
+                    <span class="problem-difficulty diff-easy">Лёгкая</span>
+                </div>
+                <p class="problem-text">Является ли треугольник со сторонами 9, 40, 41 прямоугольным?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Обратная теорема.</span> Проверяем: <span class="math">41² = 1681</span>, <span class="math">9² + 40² = 81 + 1600 = 1681</span><br>
+                        <span class="math">1681 = 1681</span> ✓
+                    </div>
+                    <div class="answer">✅ Ответ: Да, треугольник прямоугольный. Прямой угол напротив стороны 41.</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 3</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Найдите высоту равнобедренного треугольника с основанием 16 см и боковой стороной 17 см.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Высота в равнобедренном △ делит основание пополам. Образуется прямоугольный △ с катетами h и 8, гипотенузой 17.
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> <span class="math">h² = 17² − 8² = 289 − 64 = 225</span><br>
+                        <span class="math">h = 15 см</span>
+                    </div>
+                    <div class="answer">✅ Ответ: высота = 15 см</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 4</span>
+                    <span class="problem-difficulty diff-hard">Сложная</span>
+                </div>
+                <p class="problem-text">Прямоугольник имеет стороны 5 и 12 см. Найдите длину диагонали и площадь прямоугольника.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Диагональ:</span> <span class="math">d = √(5² + 12²) = √(25+144) = √169 = 13 см</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Площадь:</span> <span class="math">S = 5 · 12 = 60 см²</span>
+                    </div>
+                    <div class="answer">✅ Ответ: d = 13 см, S = 60 см²</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 5</span>
+                    <span class="problem-difficulty diff-hard">Сложная</span>
+                </div>
+                <p class="problem-text">В прямоугольном треугольнике гипотенуза 26 см, один катет 10 см. Найдите площадь треугольника.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Второй катет: <span class="math">b = √(26² − 10²) = √(676−100) = √576 = 24 см</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> Площадь: <span class="math">S = ½ · 10 · 24 = 120 см²</span>
+                    </div>
+                    <div class="answer">✅ Ответ: S = 120 см²</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=AA6RfgP-AHU" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Теорема Пифагора — полный разбор</h4>
+                    <p class="channel">Математика Просто</p>
+                    <p>Прямая и обратная теорема, пифагоровы тройки</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=GeDR5Zz5RFU" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Доказательство теоремы Пифагора</h4>
+                    <p class="channel">Валерий Волков</p>
+                    <p>Несколько способов доказательства</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=3NKIGqv0-HA" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Задачи на теорему Пифагора (ОГЭ)</h4>
+                    <p class="channel">Wild Math</p>
+                    <p>Разбор задач с пошаговым решением</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 3 -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test3">
+            <div class="test-question">
+                <p>1. Гипотенуза прямоугольного треугольника с катетами 3 и 4:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_1" value="a"> 7</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="b"> 5</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="c"> 25</label>
+                    <label class="test-option"><input type="radio" name="q3_1" value="d"> √7</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Катет прямоугольного треугольника, если гипотенуза 13, второй катет 5:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_2" value="a"> 8</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="b"> √8</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="c"> 12</label>
+                    <label class="test-option"><input type="radio" name="q3_2" value="d"> 18</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Является ли треугольник со сторонами 6, 8, 11 прямоугольным?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_3" value="a"> Да, т.к. 6²+8²=11²</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="b"> Нет, т.к. 6²+8²≠11²</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="c"> Да, всегда</label>
+                    <label class="test-option"><input type="radio" name="q3_3" value="d"> Определить нельзя</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Диагональ квадрата со стороной 5 равна:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_4" value="a"> 10</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="b"> 5√3</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="c"> 5√2</label>
+                    <label class="test-option"><input type="radio" name="q3_4" value="d"> 25</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Высота равностороннего треугольника со стороной 10:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q3_5" value="a"> 10</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="b"> 5</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="c"> 5√3</label>
+                    <label class="test-option"><input type="radio" name="q3_5" value="d"> 5√2</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test3',{q3_1:'b',q3_2:'c',q3_3:'b',q3_4:'c',q3_5:'c'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test3-result"></div>
+        </div>
+    </div>
+</div><!-- /section3 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 4: ПОДОБИЕ ТРЕУГОЛЬНИКОВ -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="section" id="section4">
+    <div class="section-header">
+        <div class="section-number s4">4</div>
+        <h2>Подобие треугольников <small>Признаки подобия, коэффициент подобия</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">📝</span>
+            Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <div class="definition" style="margin-top:20px;">
+            <p style="margin-top:8px;"><strong>Подобные треугольники</strong> — треугольники, у которых углы попарно равны, а стороны пропорциональны.</p>
+            <div class="formula-box" style="margin-top:12px;">
+                <span class="formula-label">Коэффициент подобия</span>
+                <div class="formula-big">k = a₁/a₂ = b₁/b₂ = c₁/c₂</div>
+            </div>
+        </div>
+
+        <!-- Иллюстрация подобных треугольников -->
+        <div class="figure-wrap" style="margin-top:16px;">
+            <div class="figure-item">
+                <svg width="280" height="160" viewBox="0 0 280 160">
+                    <!-- Большой треугольник -->
+                    <polygon points="10,150 140,150 140,20" fill="rgba(20,184,166,0.08)" stroke="#14b8a6" stroke-width="2"/>
+                    <!-- Маленький треугольник (подобный, k=0.5) -->
+                    <polygon points="155,150 220,150 220,85" fill="rgba(139,92,246,0.08)" stroke="#8b5cf6" stroke-width="2"/>
+                    <!-- Метки больших треугольника -->
+                    <text x="2" y="158" fill="#94a3b8" font-size="11">A</text>
+                    <text x="143" y="158" fill="#94a3b8" font-size="11">B</text>
+                    <text x="143" y="17" fill="#94a3b8" font-size="11">C</text>
+                    <!-- Метки маленького -->
+                    <text x="148" y="158" fill="#c4b5fd" font-size="11">A'</text>
+                    <text x="222" y="158" fill="#c4b5fd" font-size="11">B'</text>
+                    <text x="222" y="82" fill="#c4b5fd" font-size="11">C'</text>
+                    <!-- k = 0.5 -->
+                    <text x="165" y="110" fill="#8b5cf6" font-size="10">k=½</text>
+                    <!-- прямые углы -->
+                    <rect x="120" y="132" width="20" height="20" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+                    <rect x="200" y="132" width="20" height="20" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
+                </svg>
+                <span class="fig-label">△ABC ~ △A'B'C', k = ½</span>
+            </div>
+        </div>
+
+        <div class="notebook" style="margin-top:16px;">
+            <h4>Три признака подобия треугольников (ВСЕ нужно знать!)</h4>
+        </div>
+
+        <div class="prop-grid">
+            <div class="prop-card">
+                <h4>📐 Признак 1 — Угол-Угол (УУ)</h4>
+                <ul>
+                    <li>Если два угла одного треугольника равны двум углам другого треугольника</li>
+                    <li>Тогда треугольники подобны</li>
+                </ul>
+                <div class="formula-box" style="margin-top:10px; font-size:0.88rem;">
+                    ∠A = ∠A', ∠B = ∠B' → △ABC ~ △A'B'C'
+                </div>
+            </div>
+            <div class="prop-card">
+                <h4>📏 Признак 2 — Сторона-Угол-Сторона (СУС)</h4>
+                <ul>
+                    <li>Если два угла треугольников равны</li>
+                    <li>И прилежащие к этим углам стороны пропорциональны</li>
+                </ul>
+                <div class="formula-box" style="margin-top:10px; font-size:0.88rem;">
+                    ∠A = ∠A', AB/A'B' = AC/A'C' → ~
+                </div>
+            </div>
+            <div class="prop-card">
+                <h4>📊 Признак 3 — Три стороны (ССС)</h4>
+                <ul>
+                    <li>Если все три стороны пропорциональны</li>
+                </ul>
+                <div class="formula-box" style="margin-top:10px; font-size:0.88rem;">
+                    a/a' = b/b' = c/c' → △ABC ~ △A'B'C'
+                </div>
+            </div>
+        </div>
+
+        <div class="notebook" style="margin-top:16px;">
+            <h4>Соотношения при подобии (обязательно записать!)</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Величина</th><th>Соотношение</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Стороны</td><td>Отношение = k (коэффициент подобия)</td></tr>
+                    <tr><td>Периметры</td><td>Отношение = k</td></tr>
+                    <tr><td>Высоты, медианы, биссектрисы</td><td>Отношение = k</td></tr>
+                    <tr><td>Площади</td><td>Отношение = k²</td></tr>
+                    <tr><td>Углы</td><td>Равны</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="formula-box">
+            <span class="formula-label">Ключевое соотношение площадей</span>
+            <div class="formula-big">S₁/S₂ = k²</div>
+        </div>
+
+        <div class="theorem" style="margin-top:16px;">
+            <p style="margin-top:8px;"><strong>Теорема о средней линии треугольника:</strong> Средняя линия треугольника параллельна основанию и равна его половине. Она отсекает треугольник, подобный исходному с коэффициентом k = ½.</p>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span class="icon">✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкая</span>
+                </div>
+                <p class="problem-text">Треугольники подобны с коэффициентом k = 3. Сторона меньшего треугольника = 7 см. Найдите соответствующую сторону большего.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">По определению подобия:</span> <span class="math">a₂ = k · a₁ = 3 · 7 = 21 см</span>
+                    </div>
+                    <div class="answer">✅ Ответ: 21 см</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 2</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Стороны треугольника равны 6, 8, 10. Стороны подобного треугольника — 9, x, y. Найдите x и y. Чему равен коэффициент подобия?</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Коэффициент: <span class="math">k = 9/6 = 1,5</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> <span class="math">x = 8 · 1,5 = 12</span><br>
+                        <span class="math">y = 10 · 1,5 = 15</span>
+                    </div>
+                    <div class="answer">✅ Ответ: k = 1,5; x = 12; y = 15</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 3</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Площадь меньшего из подобных треугольников равна 25 см², k = 2. Найдите площадь большего.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Площади подобных фигур:</span> <span class="math">S₂/S₁ = k²</span><br>
+                        <span class="math">S₂ = S₁ · k² = 25 · 4 = 100 см²</span>
+                    </div>
+                    <div class="answer">✅ Ответ: S = 100 см²</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 4</span>
+                    <span class="problem-difficulty diff-hard">Сложная</span>
+                </div>
+                <p class="problem-text">В треугольнике ABC проведена биссектриса BD. Докажите, что △ABD ~ △? Найдите, при каких условиях треугольники ABD и CBD подобны.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Анализ.</span> Треугольники ABD и CBD подобны, если ∠A = ∠C (тогда можно применить ПП 1: равны углы при D — вертикальные нет, значит нужно равенство углов A и C).
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Условие:</span> Если ∠A = ∠C, то △ABD и △CBD имеют ∠A = ∠C и общий угол ∠ADB = 180° − ∠BDC → по признаку 1 (два угла) △ABD ~ △CBD.
+                    </div>
+                    <div class="answer">✅ Треугольники ABD ~ CBD при условии ∠A = ∠C (равнобедренный △ABC)</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=efGnfGDZgUo" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Подобие треугольников — три признака</h4>
+                    <p class="channel">Математика Просто</p>
+                    <p>УУ, СУС, ССС — с примерами задач</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=5z-F8FwlleE" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Коэффициент подобия. Площади подобных фигур</h4>
+                    <p class="channel">Валерий Волков</p>
+                    <p>Соотношение площадей, периметров</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=QkfpXpbT8YI" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Задачи на подобие — разбор ОГЭ</h4>
+                    <p class="channel">Wild Math</p>
+                    <p>Типовые задачи с пошаговым решением</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 4 -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test4">
+            <div class="test-question">
+                <p>1. По какому признаку подобны треугольники, если равны два угла?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_1" value="a"> ССС</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="b"> СУС</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="c"> УУ</label>
+                    <label class="test-option"><input type="radio" name="q4_1" value="d"> Ни по какому</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Коэффициент подобия треугольников со сторонами 3,4,5 и 9,12,15:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_2" value="a"> k = 2</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="b"> k = 4</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="c"> k = 3</label>
+                    <label class="test-option"><input type="radio" name="q4_2" value="d"> k = 1</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Площади подобных треугольников относятся как:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_3" value="a"> k</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="b"> k²</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="c"> k³</label>
+                    <label class="test-option"><input type="radio" name="q4_3" value="d"> √k</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Площадь △ = 16 см². Площадь подобного с k = 3:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_4" value="a"> 48 см²</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="b"> 64 см²</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="c"> 144 см²</label>
+                    <label class="test-option"><input type="radio" name="q4_4" value="d"> 36 см²</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. Средняя линия треугольника отсекает треугольник, подобный исходному с коэффициентом:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q4_5" value="a"> k = 1</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="b"> k = ½</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="c"> k = 2</label>
+                    <label class="test-option"><input type="radio" name="q4_5" value="d"> k = ¼</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test4',{q4_1:'c',q4_2:'c',q4_3:'b',q4_4:'c',q4_5:'b'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test4-result"></div>
+        </div>
+    </div>
+</div><!-- /section4 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 5: ОКРУЖНОСТЬ -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="section" id="section5">
+    <div class="section-header">
+        <div class="section-number s5">5</div>
+        <h2>Окружность <small>Вписанная, описанная, касательная, центральные и вписанные углы</small></h2>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span class="icon">📝</span>
+            Запиши в тетрадь — Конспект
+            <span class="card-label label-notebook">Тетрадь</span>
+        </div>
+
+        <!-- Основные понятия -->
+        <div class="definition" style="margin-top:20px;">
+            <p style="margin-top:8px;"><strong>Окружность</strong> с центром O и радиусом R — множество точек плоскости, равноудалённых от точки O. <strong>Круг</strong> — часть плоскости, ограниченная окружностью.</p>
+        </div>
+
+        <!-- SVG окружности с элементами -->
+        <div class="figure-wrap" style="margin-top:20px;">
+            <div class="figure-item">
+                <svg width="240" height="240" viewBox="0 0 240 240">
+                    <!-- Окружность -->
+                    <circle cx="120" cy="120" r="95" fill="rgba(99,102,241,0.05)" stroke="#6366f1" stroke-width="2"/>
+                    <!-- Центр -->
+                    <circle cx="120" cy="120" r="4" fill="#6366f1"/>
+                    <text x="125" y="117" fill="#a5b4fc" font-size="12" font-weight="bold">O</text>
+                    <!-- Радиус -->
+                    <line x1="120" y1="120" x2="207" y2="92" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5,3"/>
+                    <text x="170" y="103" fill="#a5b4fc" font-size="11">R</text>
+                    <!-- Диаметр -->
+                    <line x1="25" y1="120" x2="215" y2="120" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="5,3"/>
+                    <text x="55" y="113" fill="#5eead4" font-size="11">D=2R</text>
+                    <!-- Хорда -->
+                    <line x1="55" y1="60" x2="195" y2="170" stroke="#f59e0b" stroke-width="1.5"/>
+                    <text x="95" y="90" fill="#f59e0b" font-size="10">хорда</text>
+                    <!-- Касательная -->
+                    <line x1="25" y1="25" x2="215" y2="25" stroke="#ec4899" stroke-width="1.5"/>
+                    <circle cx="120" cy="25" r="3" fill="#ec4899"/>
+                    <line x1="120" y1="25" x2="120" y2="120" stroke="#ec4899" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="130" y="22" fill="#ec4899" font-size="10">касательная</text>
+                    <!-- Дуга -->
+                    <path d="M 207 92 A 95 95 0 0 1 215 120" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+                    <text x="215" y="105" fill="#8b5cf6" font-size="10">дуга</text>
+                </svg>
+                <span class="fig-label">Элементы окружности</span>
+            </div>
+        </div>
+
+        <div class="notebook" style="margin-top:16px;">
+            <h4>Основные понятия и формулы</h4>
+            <table class="styled-table">
+                <thead>
+                    <tr><th>Понятие</th><th>Определение / Формула</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Длина окружности</td><td><span class="math">C = 2πR = πD</span></td></tr>
+                    <tr><td>Площадь круга</td><td><span class="math">S = πR²</span></td></tr>
+                    <tr><td>Длина дуги</td><td><span class="math">l = πRα/180°</span> (α в градусах)</td></tr>
+                    <tr><td>Площадь сектора</td><td><span class="math">S = πR²α/360°</span></td></tr>
+                    <tr><td>Хорда</td><td>Отрезок, соединяющий две точки окружности</td></tr>
+                    <tr><td>Диаметр</td><td>Наибольшая хорда = 2R</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Касательная -->
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="color: #ec4899; margin-bottom:14px; font-size:1.05rem;">💗 Касательная к окружности</h3>
+            <div class="prop-grid">
+                <div class="prop-card">
+                    <h4>✅ Свойства касательной</h4>
+                    <ul>
+                        <li>Касательная перпендикулярна радиусу в точке касания</li>
+                        <li>Из внешней точки можно провести две касательные</li>
+                        <li>Длины двух касательных из одной точки равны</li>
+                    </ul>
+                </div>
+                <div class="prop-card">
+                    <h4>🔑 Признак касательной</h4>
+                    <ul>
+                        <li>Прямая касательна к окружности, если расстояние от центра до прямой равно R</li>
+                    </ul>
+                    <div class="formula-box" style="margin-top:10px; font-size:0.9rem;">
+                        OA ⊥ AT, OA = R → AT — касательная
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Углы -->
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="color: var(--primary-light); margin-bottom:14px; font-size:1.05rem;">📐 Центральные и вписанные углы</h3>
+
+            <div class="figure-wrap">
+                <div class="figure-item">
+                    <svg width="200" height="200" viewBox="0 0 200 200">
+                        <!-- Окружность -->
+                        <circle cx="100" cy="100" r="80" fill="rgba(20,184,166,0.04)" stroke="#14b8a6" stroke-width="1.5"/>
+                        <!-- Центральный угол -->
+                        <line x1="100" y1="100" x2="155" y2="30" stroke="#f59e0b" stroke-width="2"/>
+                        <line x1="100" y1="100" x2="30" y2="55" stroke="#f59e0b" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="4" fill="#f59e0b"/>
+                        <text x="80" y="88" fill="#f59e0b" font-size="11">α (ц.у.)</text>
+                        <!-- Вписанный угол -->
+                        <line x1="100" y1="180" x2="155" y2="30" stroke="#8b5cf6" stroke-width="2"/>
+                        <line x1="100" y1="180" x2="30" y2="55" stroke="#8b5cf6" stroke-width="2"/>
+                        <circle cx="100" cy="180" r="4" fill="#8b5cf6"/>
+                        <text x="60" y="175" fill="#8b5cf6" font-size="11">β (вп.)</text>
+                        <!-- Дуга -->
+                        <path d="M 155 30 A 80 80 0 0 0 30 55" fill="none" stroke="#5eead4" stroke-width="3"/>
+                        <text x="60" y="22" fill="#5eead4" font-size="10">дуга AB</text>
+                        <!-- Точки -->
+                        <text x="158" y="28" fill="#94a3b8" font-size="11">A</text>
+                        <text x="15" y="58" fill="#94a3b8" font-size="11">B</text>
+                        <text x="96" y="197" fill="#94a3b8" font-size="11">C</text>
+                        <text x="96" y="95" fill="#94a3b8" font-size="11">O</text>
+                    </svg>
+                    <span class="fig-label">α = 2β</span>
+                </div>
+            </div>
+
+            <div class="theorem" style="margin-top:16px;">
+                <p style="margin-top:8px;"><strong>Вписанный угол равен половине центрального угла, опирающегося на ту же дугу.</strong></p>
+                <div class="formula-box" style="margin-top:10px;">
+                    <div class="formula-big">∠вписанный = ½ · ∠центральный</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <h4>Следствия из теоремы о вписанном угле</h4>
+                <ul>
+                    <li>Все вписанные углы, опирающиеся на одну дугу, равны между собой</li>
+                    <li>Вписанный угол, опирающийся на диаметр, равен 90° (прямой)</li>
+                    <li>Вписанный угол = половина соответствующей дуги в градусах</li>
+                </ul>
+                <div class="formula-box" style="margin-top:12px;">
+                    <span class="formula-label">Вписанный угол на диаметре</span>
+                    <div class="formula-big">∠ACB = 90°, если AB — диаметр</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вписанная и описанная окружности -->
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="color: var(--secondary); margin-bottom:14px; font-size:1.05rem;">⭕ Вписанная и описанная окружности</h3>
+
+            <div class="prop-grid">
+                <div class="prop-card">
+                    <h4>🔵 Описанная окружность</h4>
+                    <ul>
+                        <li>Проходит через все вершины многоугольника</li>
+                        <li>Центр — точка пересечения серединных перпендикуляров к сторонам</li>
+                        <li>Для любого треугольника существует единственная описанная окружность</li>
+                    </ul>
+                    <div class="formula-box" style="margin-top:10px; font-size:0.88rem;">
+                        <span class="formula-label">Радиус описанной окружности △</span>
+                        R = abc / (4S)
+                    </div>
+                </div>
+                <div class="prop-card">
+                    <h4>🟢 Вписанная окружность</h4>
+                    <ul>
+                        <li>Касается всех сторон многоугольника</li>
+                        <li>Центр — точка пересечения биссектрис углов</li>
+                        <li>Для любого треугольника существует единственная вписанная окружность</li>
+                    </ul>
+                    <div class="formula-box" style="margin-top:10px; font-size:0.88rem;">
+                        <span class="formula-label">Радиус вписанной окружности △</span>
+                        r = S / p &nbsp;(p — полупериметр)
+                    </div>
+                </div>
+            </div>
+
+            <div class="notebook" style="margin-top:14px;">
+                <h4>Условия вписанности и описанности четырёхугольников</h4>
+                <ul>
+                    <li><strong>Четырёхугольник вписан в окружность</strong> (описанная окружность существует), если сумма противоположных углов = 180°: <span class="math">∠A + ∠C = ∠B + ∠D = 180°</span></li>
+                    <li><strong>В четырёхугольник вписана окружность</strong>, если суммы противоположных сторон равны: <span class="math">AB + CD = BC + AD</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box" style="margin-top:14px;">
+            <span class="warn-icon">⚠️</span>
+            <div><strong>Частые ошибки!</strong> Вписанный угол ≠ центральный. Вписанный — вдвое меньше! Не путайте: окружность, вписанная В многоугольник (касается сторон) и описанная ОКОЛО многоугольника (проходит через вершины).</div>
+        </div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="card">
+        <div class="card-title"><span class="icon">✏️</span>Разбор задач с объяснениями<span class="card-label label-practice">Практика</span></div>
+        <div class="practice">
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 1</span>
+                    <span class="problem-difficulty diff-easy">Лёгкая</span>
+                </div>
+                <p class="problem-text">Центральный угол равен 80°. Найдите вписанный угол, опирающийся на ту же дугу.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Теорема:</span> Вписанный угол = ½ · центральный<br>
+                        <span class="math">∠вп = 80°/2 = 40°</span>
+                    </div>
+                    <div class="answer">✅ Ответ: 40°</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 2</span>
+                    <span class="problem-difficulty diff-easy">Лёгкая</span>
+                </div>
+                <p class="problem-text">Найдите длину окружности и площадь круга с радиусом 7 см.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Длина:</span> <span class="math">C = 2πR = 2π · 7 = 14π ≈ 43,96 см</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Площадь:</span> <span class="math">S = πR² = π · 49 = 49π ≈ 153,94 см²</span>
+                    </div>
+                    <div class="answer">✅ Ответ: C = 14π см, S = 49π см²</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 3</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">Из внешней точки проведены две касательные к окружности радиуса 5 см. Расстояние от точки до центра = 13 см. Найдите длину касательной.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Касательная ⊥ радиусу → прямоугольный треугольник:<br>
+                        Гипотенуза = расстояние от точки до центра = 13 см<br>
+                        Один катет = R = 5 см<br>
+                        Другой катет = длина касательной AT
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> По теореме Пифагора:<br>
+                        <span class="math">AT² = 13² − 5² = 169 − 25 = 144</span><br>
+                        <span class="math">AT = 12 см</span>
+                    </div>
+                    <div class="answer">✅ Ответ: длина касательной = 12 см</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 4</span>
+                    <span class="problem-difficulty diff-medium">Средняя</span>
+                </div>
+                <p class="problem-text">В треугольнике со сторонами 6, 8, 10 найдите радиус вписанной окружности.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Шаг 1.</span> Проверка: <span class="math">6² + 8² = 100 = 10²</span> → треугольник прямоугольный<br>
+                        Площадь: <span class="math">S = ½ · 6 · 8 = 24 см²</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 2.</span> Полупериметр: <span class="math">p = (6+8+10)/2 = 12</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">Шаг 3.</span> <span class="math">r = S/p = 24/12 = 2 см</span>
+                    </div>
+                    <div class="tip" style="margin-top:8px; font-size:0.88rem;">
+                        <strong>Для прямоугольного △:</strong> <span class="math">r = (a + b − c)/2 = (6+8−10)/2 = 2</span> ✓
+                    </div>
+                    <div class="answer">✅ Ответ: r = 2 см</div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <div class="problem-header">
+                    <span class="problem-num">Задача 5</span>
+                    <span class="problem-difficulty diff-hard">Сложная</span>
+                </div>
+                <p class="problem-text">В вписанном четырёхугольнике ∠A = 75°. Найдите ∠C.</p>
+                <button class="solution-toggle" onclick="toggleSolution(this)">👁 Показать решение</button>
+                <div class="solution">
+                    <div class="step">
+                        <span class="step-num">Свойство вписанного четырёхугольника:</span><br>
+                        Противоположные углы в сумме = 180°:<br>
+                        <span class="math">∠A + ∠C = 180°</span><br>
+                        <span class="math">∠C = 180° − 75° = 105°</span>
+                    </div>
+                    <div class="answer">✅ Ответ: ∠C = 105°</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🎥</span>Видеоматериалы<span class="card-label label-video">Видео</span></div>
+        <div class="video-grid">
+            <a href="https://www.youtube.com/watch?v=GNaT2HBKPNY" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Окружность — все основные понятия</h4>
+                    <p class="channel">Математика Просто</p>
+                    <p>Хорда, дуга, касательная, секущая</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=4SLwQf1EFMM" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Вписанный и центральный угол</h4>
+                    <p class="channel">Валерий Волков</p>
+                    <p>Теорема, следствия, задачи</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=f9FTyNaSnWk" target="_blank" class="video-card">
+                <div class="video-icon">▶️</div>
+                <div class="video-info">
+                    <h4>Вписанная и описанная окружности</h4>
+                    <p class="channel">MathTutor</p>
+                    <p>Радиусы, условия, задачи ОГЭ</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ТЕСТ 5 -->
+    <div class="card">
+        <div class="card-title"><span class="icon">🧪</span>Интерактивный тест<span class="card-label label-test">Тест</span></div>
+        <div class="test-container" id="test5">
+            <div class="test-question">
+                <p>1. Вписанный угол равен 35°. Чему равен центральный угол на той же дуге?</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_1" value="a"> 35°</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="b"> 17,5°</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="c"> 70°</label>
+                    <label class="test-option"><input type="radio" name="q5_1" value="d"> 140°</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>2. Длина окружности с радиусом 5 равна:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_2" value="a"> 5π</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="b"> 25π</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="c"> 10π</label>
+                    <label class="test-option"><input type="radio" name="q5_2" value="d"> 2π</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>3. Касательная к окружности в точке касания перпендикулярна:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_3" value="a"> Диаметру</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="b"> Хорде</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="c"> Радиусу в точке касания</label>
+                    <label class="test-option"><input type="radio" name="q5_3" value="d"> Другой касательной</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>4. Вписанный угол, опирающийся на диаметр, равен:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_4" value="a"> 45°</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="b"> 180°</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="c"> 90°</label>
+                    <label class="test-option"><input type="radio" name="q5_4" value="d"> 60°</label>
+                </div>
+            </div>
+            <div class="test-question">
+                <p>5. В вписанном четырёхугольнике ∠B = 110°. Найдите ∠D:</p>
+                <div class="test-options">
+                    <label class="test-option"><input type="radio" name="q5_5" value="a"> 110°</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="b"> 70°</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="c"> 55°</label>
+                    <label class="test-option"><input type="radio" name="q5_5" value="d"> 250°</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkTest('test5',{q5_1:'c',q5_2:'c',q5_3:'c',q5_4:'c',q5_5:'b'})">✓ Проверить ответы</button>
+            <div class="test-result" id="test5-result"></div>
+        </div>
+    </div>
+</div><!-- /section5 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- ШПАРГАЛКА -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div class="section" id="summary">
+    <div class="card" style="border-color:rgba(20,184,166,0.3); background:linear-gradient(135deg,rgba(20,184,166,0.06),rgba(139,92,246,0.04));">
+        <div class="card-title"><span class="icon">🏆</span>Шпаргалка — Все формулы геометрии</div>
+
+        <div class="prop-grid">
+            <div class="formula-box">
+                <span class="formula-label">Теорема Пифагора</span>
+                <div class="formula-big">c² = a² + b²</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Площадь треугольника</span>
+                <div>S = ½·a·h &nbsp;|&nbsp; S = ½·a·b·sinC</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Формула Герона</span>
+                <div>S = √(p(p−a)(p−b)(p−c))</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Площади четырёхугольников</span>
+                <div style="font-size:0.9em;">S□ = a·h &nbsp;|&nbsp; S▭ = a·b &nbsp;|&nbsp; S◇ = ½d₁d₂ &nbsp;|&nbsp; S⌂ = ½(a+b)h</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Вписанный угол</span>
+                <div class="formula-big">∠вп = ½·∠цент</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Окружность и круг</span>
+                <div>C = 2πR &nbsp;|&nbsp; S = πR²</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Радиусы окружностей △</span>
+                <div>R = abc/(4S) &nbsp;|&nbsp; r = S/p</div>
+            </div>
+            <div class="formula-box">
+                <span class="formula-label">Площади подобных фигур</span>
+                <div class="formula-big">S₁/S₂ = k²</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>📐 Геометрия — 5 тем, конспекты, SVG-иллюстрации, задачи, видео, тесты</p>
+    <p style="margin-top:8px; color:var(--text-muted);">Удачи на контрольной! 💪</p>
+</div>
+
+</div><!-- /container -->
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    // ── Toggle solution ──
+    function toggleSolution(btn) {
+        const sol = btn.nextElementSibling;
+        if (sol.classList.contains('show')) {
+            sol.classList.remove('show');
+            btn.innerHTML = '👁 Показать решение';
+        } else {
+            sol.classList.add('show');
+            btn.innerHTML = '🙈 Скрыть решение';
+        }
+    }
+
+    // ── Test checking ──
+    let completedTests = new Set();
+
+    function checkTest(testId, answers) {
+        const container = document.getElementById(testId);
+        const resultDiv = document.getElementById(testId + '-result');
+        let correct = 0;
+        const total = Object.keys(answers).length;
+
+        container.querySelectorAll('.test-option').forEach(o => o.classList.remove('correct','incorrect'));
+
+        for (const [name, correctVal] of Object.entries(answers)) {
+            const selected = container.querySelector(`input[name="${name}"]:checked`);
+            const correctEl = container.querySelector(`input[name="${name}"][value="${correctVal}"]`);
+            if (correctEl) correctEl.closest('.test-option').classList.add('correct');
+            if (selected) {
+                if (selected.value === correctVal) {
+                    correct++;
+                } else {
+                    selected.closest('.test-option').classList.add('incorrect');
+                }
+            }
+        }
+
+        const pct = Math.round(correct / total * 100);
+        resultDiv.classList.add('show');
+
+        if (pct >= 80) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `🎉 Отлично! ${correct} из ${total} (${pct}%)`;
+            completedTests.add(testId);
+        } else if (pct >= 50) {
+            resultDiv.className = 'test-result show success';
+            resultDiv.innerHTML = `👍 Неплохо! ${correct} из ${total} (${pct}%). Повтори ошибки.`;
+            completedTests.add(testId);
+        } else {
+            resultDiv.className = 'test-result show error';
+            resultDiv.innerHTML = `📖 ${correct} из ${total} (${pct}%). Перечитай конспект!`;
+        }
+        updateProgress();
+    }
+
+    // ── Progress ──
+    function updateProgress() {
+        const pct = Math.round(completedTests.size / 5 * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = pct + '%';
+    }
+
+    // ── Intersection Observer ──
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+    // ── Back to top ──
+    window.addEventListener('scroll', () => {
+        document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+    });
+
+    // ── Smooth nav scroll ──
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(btn.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // ── Initial section reveal ──
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.querySelectorAll('.section').forEach((s, i) => {
+                setTimeout(() => s.classList.add('visible'), i * 80);
+            });
+        }, 200);
+    });
+</script>
+</body>
+</html>

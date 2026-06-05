@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский язык — Часть 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* HEADER */
+        .main-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 30px;
+        }
+
+        .main-header h1 {
+            font-size: 2.4em;
+            background: linear-gradient(90deg, #f9ca24, #f0932b, #eb4d4b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .part-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f0932b, #eb4d4b);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* NAV */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 11px 18px;
+            background: rgba(255,255,255,0.04);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: #808090;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(135deg, rgba(240,147,43,0.25), rgba(235,77,75,0.25));
+            border-color: #f0932b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS */
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4em;
+            flex-shrink: 0;
+        }
+
+        .icon-orange { background: linear-gradient(135deg, #f0932b, #e55a00); }
+        .icon-red    { background: linear-gradient(135deg, #eb4d4b, #b71c1c); }
+        .icon-teal   { background: linear-gradient(135deg, #00b894, #00796b); }
+        .icon-blue   { background: linear-gradient(135deg, #0984e3, #0052cc); }
+        .icon-purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .icon-green  { background: linear-gradient(135deg, #55efc4, #00b894); }
+        .icon-yellow { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+        .icon-pink   { background: linear-gradient(135deg, #fd79a8, #e84393); }
+
+        .card-title { font-size: 1.3em; font-weight: 700; color: #fff; }
+        .card-subtitle { color: #808090; font-size: 0.88em; margin-top: 3px; }
+
+        /* NOTEBOOK */
+        .notebook {
+            background: linear-gradient(135deg, rgba(249,202,36,0.07), rgba(240,147,43,0.04));
+            border: 2px dashed rgba(249,202,36,0.35);
+            border-radius: 12px;
+            padding: 22px 20px 18px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .notebook::before {
+            content: '📓 Записать в тетрадь';
+            position: absolute;
+            top: -13px; left: 20px;
+            background: linear-gradient(135deg, #f9ca24, #f0932b);
+            color: #000;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: bold;
+        }
+
+        /* FORMULA */
+        .formula {
+            background: linear-gradient(135deg, rgba(240,147,43,0.12), rgba(235,77,75,0.08));
+            border: 1px solid rgba(240,147,43,0.35);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.97em;
+            color: #fdcb6e;
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+        }
+
+        /* EXAMPLE */
+        .example-box {
+            background: rgba(0,184,148,0.08);
+            border-left: 4px solid #00b894;
+            border-radius: 0 8px 8px 0;
+            padding: 11px 15px;
+            margin: 8px 0;
+        }
+
+        .example-en { color: #55efc4; font-weight: 600; font-size: 0.97em; }
+        .example-ru { color: #81ecec; font-size: 0.87em; margin-top: 4px; }
+        .example-note { color: #a29bfe; font-size: 0.82em; margin-top: 3px; font-style: italic; }
+
+        /* SIGNAL WORDS */
+        .signal-words { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+
+        .signal-word {
+            background: rgba(240,147,43,0.13);
+            border: 1px solid rgba(240,147,43,0.35);
+            color: #fdcb6e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.83em;
+            font-weight: 600;
+        }
+
+        /* TABLE */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .grammar-table th {
+            background: linear-gradient(135deg, #f0932b, #e55a00);
+            color: white;
+            padding: 11px 14px;
+            text-align: left;
+            font-size: 0.88em;
+        }
+
+        .grammar-table td {
+            padding: 9px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.88em;
+            color: #ccc;
+        }
+
+        .grammar-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+        .grammar-table tr:hover td { background: rgba(240,147,43,0.08); color: #fff; }
+
+        /* RULE LIST */
+        .rule-list { list-style: none; margin: 10px 0; }
+
+        .rule-list li {
+            padding: 7px 0 7px 28px;
+            position: relative;
+            color: #b0b0c0;
+            font-size: 0.93em;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .rule-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 8px;
+            color: #f0932b;
+        }
+
+        .rule-list li:last-child { border-bottom: none; }
+
+        /* INFO BOX */
+        .info-box {
+            background: rgba(9,132,227,0.08);
+            border: 1px solid rgba(9,132,227,0.25);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 12px 0;
+            color: #a8d8f0;
+            font-size: 0.9em;
+            line-height: 1.75;
+        }
+
+        .info-box strong { color: #74b9ff; }
+
+        .warn-box {
+            background: rgba(235,77,75,0.08);
+            border: 1px solid rgba(235,77,75,0.25);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 12px 0;
+            color: #fab1a0;
+            font-size: 0.9em;
+            line-height: 1.75;
+        }
+
+        .warn-box strong { color: #ff7675; }
+
+        /* COMPARISON GRID */
+        .cond-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .cond-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 13px;
+            padding: 18px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .cond-card h4 { font-size: 1em; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .cond-card p  { color: #aaa; font-size: 0.87em; line-height: 1.65; }
+
+        /* VOCAB CARDS */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .vocab-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+
+        .vocab-en {
+            font-size: 1em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .vocab-transcr {
+            font-size: 0.78em;
+            color: #808090;
+            margin-bottom: 6px;
+            font-style: italic;
+        }
+
+        .vocab-ru {
+            font-size: 0.85em;
+            color: #81ecec;
+            display: none;
+        }
+
+        .vocab-ru.visible { display: block; }
+
+        .vocab-hint {
+            font-size: 0.72em;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        .vocab-tag {
+            position: absolute;
+            top: 8px; right: 8px;
+            font-size: 0.7em;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .tag-eco  { background: rgba(0,184,148,0.2); color: #00b894; }
+        .tag-tech { background: rgba(9,132,227,0.2); color: #74b9ff; }
+        .tag-trav { background: rgba(253,203,110,0.2); color: #fdcb6e; }
+        .tag-hlth { background: rgba(235,77,75,0.2); color: #ff7675; }
+        .tag-cult { background: rgba(162,155,254,0.2); color: #a29bfe; }
+
+        /* VIDEO GRID */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+            margin: 15px 0;
+        }
+
+        .video-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .video-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.4); }
+
+        .video-thumb {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8em;
+            position: relative;
+        }
+
+        .video-thumb::after {
+            content: '▶';
+            position: absolute;
+            width: 46px; height: 46px;
+            background: rgba(255,0,0,0.88);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.45em;
+            padding-left: 4px;
+            box-shadow: 0 4px 15px rgba(255,0,0,0.4);
+        }
+
+        .video-info { padding: 14px; }
+        .video-title { font-weight: 600; color: #e0e0e0; font-size: 0.88em; margin-bottom: 5px; }
+        .video-desc  { color: #606070; font-size: 0.78em; margin-bottom: 10px; }
+
+        .video-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 7px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.82em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .video-btn:hover { filter: brightness(1.2); transform: scale(1.04); }
+
+        /* INTERACTIVE TEST */
+        .test-section {
+            background: linear-gradient(135deg, rgba(240,147,43,0.08), rgba(235,77,75,0.05));
+            border: 1px solid rgba(240,147,43,0.25);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .question-block {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: border-color 0.3s;
+        }
+
+        .question-block:hover { border-color: rgba(240,147,43,0.2); }
+
+        .question-text { color: #e0e0e0; font-size: 0.97em; margin-bottom: 14px; font-weight: 500; line-height: 1.5; }
+        .question-num  { color: #f0932b; font-weight: bold; margin-right: 7px; }
+
+        .options { display: flex; flex-direction: column; gap: 7px; }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #b0b0c0;
+            font-size: 0.92em;
+        }
+
+        .option:hover { background: rgba(240,147,43,0.12); border-color: rgba(240,147,43,0.35); color: #fff; }
+
+        .option.correct { background: rgba(0,184,148,0.15) !important; border-color: #00b894 !important; color: #55efc4 !important; }
+        .option.wrong   { background: rgba(235,77,75,0.15)  !important; border-color: #eb4d4b !important; color: #ff7675   !important; }
+        .option.disabled { pointer-events: none; }
+
+        .option-circle {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.82em; font-weight: bold;
+            flex-shrink: 0; color: #888;
+        }
+
+        .feedback {
+            margin-top: 9px; padding: 9px 14px;
+            border-radius: 8px; font-size: 0.87em;
+            display: none; line-height: 1.5;
+        }
+
+        .feedback.correct-fb { background: rgba(0,184,148,0.1);  border: 1px solid rgba(0,184,148,0.3);  color: #55efc4; }
+        .feedback.wrong-fb   { background: rgba(235,77,75,0.1);  border: 1px solid rgba(235,77,75,0.3);  color: #ff7675; }
+
+        /* EXERCISE */
+        .exercise-section {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .exercise-badge {
+            background: linear-gradient(135deg, #00b894, #00796b);
+            color: #fff;
+            padding: 4px 13px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            font-weight: bold;
+        }
+
+        .fill-blank { background: rgba(255,255,255,0.03); border-radius: 10px; padding: 13px; margin: 7px 0; }
+        .fill-sentence { color: #ccc; font-size: 0.93em; margin-bottom: 7px; line-height: 1.5; }
+
+        .fill-input {
+            background: rgba(255,255,255,0.07);
+            border: 2px solid rgba(255,255,255,0.12);
+            border-radius: 8px; color: #fff;
+            padding: 7px 13px; font-size: 0.88em;
+            width: 220px; outline: none;
+            transition: all 0.3s;
+        }
+
+        .fill-input:focus { border-color: #f0932b; background: rgba(240,147,43,0.08); }
+        .fill-input.correct { border-color: #00b894; background: rgba(0,184,148,0.08); }
+        .fill-input.wrong   { border-color: #eb4d4b; background: rgba(235,77,75,0.08); }
+
+        .check-btn {
+            background: linear-gradient(135deg, #f0932b, #eb4d4b);
+            color: #fff; border: none;
+            padding: 10px 24px; border-radius: 10px;
+            cursor: pointer; font-size: 0.88em;
+            font-weight: 600; margin-top: 14px;
+            transition: all 0.3s;
+        }
+
+        .check-btn:hover { filter: brightness(1.15); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(240,147,43,0.35); }
+
+        .show-btn {
+            background: rgba(255,255,255,0.06);
+            color: #888; border: 1px solid rgba(255,255,255,0.12);
+            padding: 8px 18px; border-radius: 10px;
+            cursor: pointer; font-size: 0.82em;
+            margin-left: 9px; transition: all 0.3s;
+        }
+
+        .show-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+        .answers-reveal {
+            display: none;
+            background: rgba(9,132,227,0.06);
+            border: 1px solid rgba(9,132,227,0.2);
+            border-radius: 10px; padding: 14px;
+            margin-top: 14px;
+        }
+
+        .answers-reveal.visible { display: block; }
+        .answer-item { color: #81ecec; font-size: 0.88em; padding: 3px 0; }
+        .answer-key  { color: #74b9ff; font-weight: bold; }
+
+        /* PROGRESS */
+        .progress-container { background: rgba(255,255,255,0.05); border-radius: 10px; height: 7px; margin: 10px 0 20px; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #f0932b, #eb4d4b); border-radius: 10px; transition: width 0.5s ease; }
+
+        /* SCORE */
+        .score-display { text-align: center; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 12px; margin-top: 20px; display: none; }
+        .score-number { font-size: 3em; font-weight: bold; background: linear-gradient(135deg, #f9ca24, #f0932b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .score-text { color: #808090; font-size: 0.93em; margin-top: 5px; }
+
+        .reset-btn {
+            margin-top: 14px;
+            background: linear-gradient(135deg, #f0932b, #eb4d4b);
+            color: #fff; border: none;
+            padding: 10px 24px; border-radius: 10px;
+            cursor: pointer; font-size: 0.88em; font-weight: 600;
+        }
+
+        /* SECTION DIVIDER */
+        .divider { text-align: center; margin: 22px 0; position: relative; }
+        .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(240,147,43,0.4), transparent); }
+        .divider span { background: #161b22; padding: 0 14px; color: #f0932b; font-size: 0.87em; position: relative; }
+
+        /* RS TABLE */
+        .rs-table { width: 100%; border-collapse: collapse; margin: 14px 0; border-radius: 12px; overflow: hidden; }
+        .rs-table th { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 11px 14px; font-size: 0.87em; text-align: left; }
+        .rs-table td { padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.87em; color: #ccc; }
+        .rs-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+        .rs-table tr:hover td { background: rgba(162,155,254,0.08); color: #fff; }
+
+        /* HIGHLIGHT COLORS */
+        .hl-orange { color: #fdcb6e; font-weight: bold; }
+        .hl-teal   { color: #55efc4; font-weight: bold; }
+        .hl-blue   { color: #74b9ff; font-weight: bold; }
+        .hl-purple { color: #a29bfe; font-weight: bold; }
+        .hl-red    { color: #ff7675; font-weight: bold; }
+
+        /* FOOTER NAV */
+        .footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; gap: 14px; flex-wrap: wrap; }
+
+        .footer-btn {
+            padding: 13px 26px; border-radius: 12px;
+            cursor: pointer; font-size: 0.93em;
+            font-weight: 600; transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-prev { background: rgba(255,255,255,0.07); color: #888; border: 1px solid rgba(255,255,255,0.12); }
+        .btn-prev:hover { background: rgba(255,255,255,0.13); color: #fff; }
+
+        .btn-next { background: linear-gradient(135deg, #f0932b, #eb4d4b); color: #fff; }
+        .btn-next:hover { filter: brightness(1.15); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(240,147,43,0.35); }
+
+        /* FLIP CARD */
+        .flip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+
+        .flip-card { height: 100px; perspective: 800px; cursor: pointer; }
+
+        .flip-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.55s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+        .flip-front, .flip-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 5px;
+            padding: 10px; text-align: center;
+        }
+
+        .flip-front {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; font-weight: 600; font-size: 0.95em;
+        }
+
+        .flip-back {
+            background: linear-gradient(135deg, rgba(0,184,148,0.2), rgba(0,121,107,0.2));
+            border: 1px solid rgba(0,184,148,0.3);
+            color: #55efc4; font-size: 0.85em;
+            transform: rotateY(180deg);
+        }
+
+        .flip-hint { font-size: 0.65em; color: #555; margin-top: 5px; }
+
+        /* TIMELINE */
+        .timeline { position: relative; padding-left: 28px; margin: 14px 0; }
+        .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #f0932b, #eb4d4b); }
+        .timeline-item { position: relative; margin-bottom: 18px; padding-left: 14px; }
+        .timeline-item::before { content: ''; position: absolute; left: -25px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #f0932b; border: 2px solid #eb4d4b; }
+        .timeline-title { color: #fdcb6e; font-weight: 600; font-size: 0.93em; }
+        .timeline-desc  { color: #a0a0b0; font-size: 0.83em; margin-top: 4px; line-height: 1.5; }
+
+        /* TOPIC BADGE */
+        .topic-header {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 18px; padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .topic-emoji { font-size: 1.6em; }
+        .topic-name { font-size: 1.15em; font-weight: 700; color: #fff; }
+        .topic-level { font-size: 0.78em; color: #808090; margin-top: 2px; }
+
+        @media (max-width: 700px) {
+            .cond-grid { grid-template-columns: 1fr; }
+            .main-header h1 { font-size: 1.75em; }
+            .fill-input { width: 100%; }
+            .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="main-header">
+        <div class="part-badge">📚 ЧАСТЬ 2 из 3</div>
+        <h1>🇬🇧 Conditionals · Reported Speech · Vocabulary</h1>
+        <p style="color:#606070; margin-top:8px;">Условные предложения · Косвенная речь · Лексика по темам</p>
+        <p style="color:#404050; font-size:0.82em; margin-top:6px;">Pre-Intermediate / Intermediate</p>
+    </div>
+
+    <!-- NAV -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" onclick="show('cond1')">🔵 Conditional I</div>
+        <div class="nav-tab" onclick="show('cond2')">🟠 Conditional II</div>
+        <div class="nav-tab" onclick="show('condcomp')">⚖️ Сравнение</div>
+        <div class="nav-tab" onclick="show('reported')">💬 Reported Speech</div>
+        <div class="nav-tab" onclick="show('vocab')">📖 Vocabulary</div>
+        <div class="nav-tab" onclick="show('test2')">✏️ Тест 2</div>
+        <div class="nav-tab" onclick="show('videos2')">🎬 Видео</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CONDITIONAL I
+    ═══════════════════════════════════════════ -->
+    <div id="cond1" class="section active">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-blue">🔵</div>
+                <div>
+                    <div class="card-title">Conditional I — Первый тип условных предложений</div>
+                    <div class="card-subtitle">Реальное условие в настоящем/будущем</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#f9ca24; font-size:1.05em;">СТРУКТУРА Conditional I</strong>
+
+                <div class="formula">
+                    If + Present Simple &nbsp;,&nbsp; will + V₁
+                </div>
+                <div class="formula">
+                    will + V₁ &nbsp;,&nbsp; if + Present Simple &nbsp;&nbsp;(порядок можно менять)
+                </div>
+
+                <div class="info-box" style="margin-top:14px;">
+                    <strong>💡 Смысл:</strong> Если условие <strong>реально выполнимо</strong> — результат произойдёт.<br>
+                    Говорим о <strong>реальных, возможных ситуациях</strong> в настоящем или будущем.
+                </div>
+
+                <strong style="color:#f9ca24; display:block; margin-top:14px;">📌 ВАРИАНТЫ ГЛАВНОЙ ЧАСТИ (вместо will):</strong>
+                <ul class="rule-list" style="margin-top:8px;">
+                    <li><span class="hl-teal">will</span> + V — обычный результат: <em>I will call you</em></li>
+                    <li><span class="hl-teal">can / may</span> + V — возможность: <em>you can stay</em></li>
+                    <li><span class="hl-teal">must / should</span> + V — совет/долг: <em>you should see a doctor</em></li>
+                    <li><span class="hl-teal">Imperative</span> — команда: <em>call me if you need help</em></li>
+                </ul>
+
+                <strong style="color:#f9ca24; display:block; margin-top:14px;">⚠️ ВАЖНО — Запятая:</strong>
+                <ul class="rule-list" style="margin-top:8px;">
+                    <li><strong>If</strong> + условие <strong>, запятая</strong> → результат &nbsp;|&nbsp; <em>If it rains, I'll stay home.</em></li>
+                    <li>Результат <strong>без запятой</strong> → <strong>if</strong> + условие &nbsp;|&nbsp; <em>I'll stay home if it rains.</em></li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <div class="example-en">🌿 If we <span class="hl-teal">don't reduce</span> pollution, the planet <span class="hl-orange">will suffer</span>.</div>
+                <div class="example-ru">Если мы не сократим загрязнение, планета пострадает.</div>
+                <div class="example-note">Тема: экология — реальная угроза</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">💻 If you <span class="hl-teal">install</span> the update, your device <span class="hl-orange">will run</span> faster.</div>
+                <div class="example-ru">Если ты установишь обновление, устройство будет работать быстрее.</div>
+                <div class="example-note">Тема: технологии</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">✈️ If we <span class="hl-teal">book</span> the tickets early, we <span class="hl-orange">will save</span> money.</div>
+                <div class="example-ru">Если мы купим билеты заранее, мы сэкономим деньги.</div>
+                <div class="example-note">Тема: путешествия</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">🏥 If you <span class="hl-teal">don't sleep</span> enough, you <span class="hl-orange">may get</span> sick.</div>
+                <div class="example-ru">Если ты не будешь достаточно спать, ты можешь заболеть.</div>
+                <div class="example-note">Тема: здоровье</div>
+            </div>
+
+            <!-- EXERCISE -->
+            <div class="exercise-section">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <span class="exercise-badge">✏️ Упражнение 1</span>
+                    <span style="color:#ccc; font-size:1.05em; font-weight:600;">Conditional I — поставьте глагол в правильную форму</span>
+                </div>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. If it ________ (be) sunny tomorrow, we ________ (go) to the beach.</div>
+                    <input class="fill-input" id="c1_1a" placeholder="is" style="width:120px">
+                    &nbsp;
+                    <input class="fill-input" id="c1_1b" placeholder="will go" style="width:130px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. She ________ (not pass) the exam if she ________ (not study).</div>
+                    <input class="fill-input" id="c1_2a" placeholder="won't pass" style="width:140px">
+                    &nbsp;
+                    <input class="fill-input" id="c1_2b" placeholder="doesn't study" style="width:155px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. If you ________ (touch) that wire, you ________ (get) an electric shock.</div>
+                    <input class="fill-input" id="c1_3a" placeholder="touch" style="width:110px">
+                    &nbsp;
+                    <input class="fill-input" id="c1_3b" placeholder="will get" style="width:120px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. ________ you ________ (help) me if I ________ (ask) you?</div>
+                    <input class="fill-input" id="c1_4a" placeholder="Will / help" style="width:150px">
+                    &nbsp;
+                    <input class="fill-input" id="c1_4b" placeholder="ask" style="width:90px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">5. If the government ________ (invest) in green energy, pollution ________ (decrease).</div>
+                    <input class="fill-input" id="c1_5a" placeholder="invests" style="width:120px">
+                    &nbsp;
+                    <input class="fill-input" id="c1_5b" placeholder="will decrease" style="width:155px">
+                </div>
+
+                <br>
+                <button class="check-btn" onclick="checkC1()">✅ Проверить</button>
+                <button class="show-btn" onclick="toggle('c1-ans')">👁 Ответы</button>
+
+                <div id="c1-ans" class="answers-reveal">
+                    <div class="answer-item">1. <span class="answer-key">is / will go</span></div>
+                    <div class="answer-item">2. <span class="answer-key">won't pass / doesn't study</span></div>
+                    <div class="answer-item">3. <span class="answer-key">touch / will get</span></div>
+                    <div class="answer-item">4. <span class="answer-key">Will / help / ask</span></div>
+                    <div class="answer-item">5. <span class="answer-key">invests / will decrease</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CONDITIONAL II
+    ═══════════════════════════════════════════ -->
+    <div id="cond2" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-orange">🟠</div>
+                <div>
+                    <div class="card-title">Conditional II — Второй тип условных предложений</div>
+                    <div class="card-subtitle">Нереальное / маловероятное условие в настоящем</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#f9ca24; font-size:1.05em;">СТРУКТУРА Conditional II</strong>
+
+                <div class="formula">
+                    If + Past Simple &nbsp;,&nbsp; would + V₁
+                </div>
+                <div class="formula">
+                    would + V₁ &nbsp;,&nbsp; if + Past Simple &nbsp;&nbsp;(порядок можно менять)
+                </div>
+
+                <div class="info-box" style="margin-top:14px;">
+                    <strong>💡 Смысл:</strong> Условие <strong>нереальное или маловероятное</strong> в настоящем/будущем.<br>
+                    Говорим о <strong>воображаемых, гипотетических ситуациях</strong>.<br>
+                    Часто переводится: «если бы... то...»
+                </div>
+
+                <div class="warn-box">
+                    <strong>⚠️ Особый случай — глагол "to be":</strong><br>
+                    В Conditional II после <em>if</em> всегда используется <strong>WERE</strong> для всех лиц:<br>
+                    If I <strong>were</strong> you... &nbsp;|&nbsp; If she <strong>were</strong> here... &nbsp;|&nbsp; If he <strong>were</strong> rich...
+                </div>
+
+                <strong style="color:#f9ca24; display:block; margin-top:14px;">📌 ВАРИАНТЫ ГЛАВНОЙ ЧАСТИ:</strong>
+                <ul class="rule-list" style="margin-top:8px;">
+                    <li><span class="hl-orange">would</span> + V — обычный результат</li>
+                    <li><span class="hl-orange">could</span> + V — возможность (мог бы)</li>
+                    <li><span class="hl-orange">might</span> + V — вероятность (мог бы, возможно)</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <div class="example-en">🌿 If I <span class="hl-blue">were</span> the president, I <span class="hl-orange">would ban</span> plastic bags.</div>
+                <div class="example-ru">Если бы я был президентом, я бы запретил пластиковые пакеты.</div>
+                <div class="example-note">Нереально — я не президент</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">💻 If robots <span class="hl-blue">did</span> all the work, people <span class="hl-orange">would have</span> more free time.</div>
+                <div class="example-ru">Если бы роботы делали всю работу, у людей было бы больше свободного времени.</div>
+                <div class="example-note">Гипотетическая ситуация</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">✈️ If I <span class="hl-blue">had</span> more money, I <span class="hl-orange">would travel</span> around the world.</div>
+                <div class="example-ru">Если бы у меня было больше денег, я бы путешествовал по всему миру.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">🏥 If she <span class="hl-blue">ate</span> more vegetables, she <span class="hl-orange">would feel</span> much healthier.</div>
+                <div class="example-ru">Если бы она ела больше овощей, она бы чувствовала себя намного здоровее.</div>
+            </div>
+
+            <!-- EXERCISE -->
+            <div class="exercise-section">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <span class="exercise-badge">✏️ Упражнение 2</span>
+                    <span style="color:#ccc; font-size:1.05em; font-weight:600;">Conditional II — заполните пропуски</span>
+                </div>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. If I ________ (be) a doctor, I ________ (work) in Africa.</div>
+                    <input class="fill-input" id="c2_1a" placeholder="were" style="width:110px">
+                    &nbsp;
+                    <input class="fill-input" id="c2_1b" placeholder="would work" style="width:140px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. She ________ (travel) more if she ________ (have) holidays.</div>
+                    <input class="fill-input" id="c2_2a" placeholder="would travel" style="width:150px">
+                    &nbsp;
+                    <input class="fill-input" id="c2_2b" placeholder="had" style="width:90px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. If animals ________ (can) talk, what ________ they ________ (say)?</div>
+                    <input class="fill-input" id="c2_3a" placeholder="could" style="width:105px">
+                    &nbsp;
+                    <input class="fill-input" id="c2_3b" placeholder="would / say" style="width:140px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. I ________ (not buy) that car even if I ________ (have) the money.</div>
+                    <input class="fill-input" id="c2_4a" placeholder="wouldn't buy" style="width:155px">
+                    &nbsp;
+                    <input class="fill-input" id="c2_4b" placeholder="had" style="width:90px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">5. What ________ you ________ (do) if you ________ (win) the lottery?</div>
+                    <input class="fill-input" id="c2_5a" placeholder="would / do" style="width:140px">
+                    &nbsp;
+                    <input class="fill-input" id="c2_5b" placeholder="won" style="width:90px">
+                </div>
+
+                <br>
+                <button class="check-btn" onclick="checkC2()">✅ Проверить</button>
+                <button class="show-btn" onclick="toggle('c2-ans')">👁 Ответы</button>
+
+                <div id="c2-ans" class="answers-reveal">
+                    <div class="answer-item">1. <span class="answer-key">were / would work</span></div>
+                    <div class="answer-item">2. <span class="answer-key">would travel / had</span></div>
+                    <div class="answer-item">3. <span class="answer-key">could / would say</span></div>
+                    <div class="answer-item">4. <span class="answer-key">wouldn't buy / had</span></div>
+                    <div class="answer-item">5. <span class="answer-key">would / do / won</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         COMPARISON CONDITIONALS
+    ═══════════════════════════════════════════ -->
+    <div id="condcomp" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-yellow">⚖️</div>
+                <div>
+                    <div class="card-title">Сравнение Conditional I vs Conditional II</div>
+                    <div class="card-subtitle">Как не перепутать — ключевые различия</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#f9ca24; font-size:1.05em;">СВОДНАЯ ТАБЛИЦА — ЗАПИСАТЬ!</strong>
+
+                <table class="grammar-table" style="margin-top:14px;">
+                    <tr>
+                        <th>Критерий</th>
+                        <th>Conditional I</th>
+                        <th>Conditional II</th>
+                    </tr>
+                    <tr>
+                        <td>Реальность</td>
+                        <td style="color:#55efc4;">Реальное, возможное</td>
+                        <td style="color:#fdcb6e;">Нереальное, гипотетическое</td>
+                    </tr>
+                    <tr>
+                        <td>If-часть</td>
+                        <td><span class="hl-teal">Present Simple</span></td>
+                        <td><span class="hl-orange">Past Simple</span></td>
+                    </tr>
+                    <tr>
+                        <td>Главная часть</td>
+                        <td><span class="hl-teal">will + V</span></td>
+                        <td><span class="hl-orange">would + V</span></td>
+                    </tr>
+                    <tr>
+                        <td>To be (if-часть)</td>
+                        <td>is / are / am</td>
+                        <td><strong style="color:#ff7675;">were</strong> (для всех лиц)</td>
+                    </tr>
+                    <tr>
+                        <td>Перевод "если"</td>
+                        <td>если (обычное «если»)</td>
+                        <td>если бы</td>
+                    </tr>
+                    <tr>
+                        <td>Перевод результата</td>
+                        <td>то / (будет)</td>
+                        <td>то / (бы)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="cond-grid" style="margin-top:18px;">
+                <div class="cond-card" style="border-color:rgba(9,132,227,0.3);">
+                    <h4 style="color:#74b9ff;">🔵 Conditional I — Реальность</h4>
+                    <p>
+                        «<em>If it <strong>rains</strong>, I <strong>will</strong> take an umbrella.</em>»<br><br>
+                        Дождь <strong>возможен</strong> — это реальная погодная ситуация.<br>
+                        Я действительно возьму зонт, если будет дождь.
+                    </p>
+                </div>
+                <div class="cond-card" style="border-color:rgba(240,147,43,0.3);">
+                    <h4 style="color:#fdcb6e;">🟠 Conditional II — Фантазия</h4>
+                    <p>
+                        «<em>If it <strong>rained</strong> gold, I <strong>would</strong> be rich.</em>»<br><br>
+                        Золотой дождь <strong>нереален</strong> — это фантазия.<br>
+                        Условие никогда не произойдёт в реальности.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top:10px;">
+                <strong>🔑 Быстрый тест для себя:</strong><br>
+                Задайте вопрос: «Это <em>реально возможно</em>?»<br>
+                ✅ ДА — используй <strong>Conditional I</strong> (if + Present Simple, will)<br>
+                ❌ НЕТ — используй <strong>Conditional II</strong> (if + Past Simple, would)
+            </div>
+
+            <!-- MIXED EXERCISE -->
+            <div class="exercise-section">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <span class="exercise-badge">✏️ Упражнение 3</span>
+                    <span style="color:#ccc; font-size:1.05em; font-weight:600;">I или II? — Выберите и заполните</span>
+                </div>
+                <p style="color:#808090; font-size:0.85em; margin-bottom:14px;">Определите тип (реальное/нереальное) и заполните оба пропуска.</p>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. If I ________ (be) you, I ________ (apologise) immediately. (реально?❌)</div>
+                    <input class="fill-input" id="cm1a" placeholder="were" style="width:110px">
+                    &nbsp;
+                    <input class="fill-input" id="cm1b" placeholder="would apologise" style="width:185px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. If you ________ (press) this button, the alarm ________ (go) off. (реально?✅)</div>
+                    <input class="fill-input" id="cm2a" placeholder="press" style="width:110px">
+                    &nbsp;
+                    <input class="fill-input" id="cm2b" placeholder="will go" style="width:120px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. People ________ (live) longer if medicine ________ (advance) faster. (реально?❌)</div>
+                    <input class="fill-input" id="cm3a" placeholder="would live" style="width:150px">
+                    &nbsp;
+                    <input class="fill-input" id="cm3b" placeholder="advanced" style="width:130px">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. If she ________ (study) hard, she ________ (get) a scholarship. (реально?✅)</div>
+                    <input class="fill-input" id="cm4a" placeholder="studies" style="width:120px">
+                    &nbsp;
+                    <input class="fill-input" id="cm4b" placeholder="will get" style="width:130px">
+                </div>
+
+                <br>
+                <button class="check-btn" onclick="checkMixed()">✅ Проверить</button>
+                <button class="show-btn" onclick="toggle('cm-ans')">👁 Ответы</button>
+
+                <div id="cm-ans" class="answers-reveal">
+                    <div class="answer-item">1. (II) <span class="answer-key">were / would apologise</span></div>
+                    <div class="answer-item">2. (I)  <span class="answer-key">press / will go</span></div>
+                    <div class="answer-item">3. (II) <span class="answer-key">would live / advanced</span></div>
+                    <div class="answer-item">4. (I)  <span class="answer-key">studies / will get</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         REPORTED SPEECH
+    ═══════════════════════════════════════════ -->
+    <div id="reported" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-purple">💬</div>
+                <div>
+                    <div class="card-title">Reported Speech — Косвенная речь</div>
+                    <div class="card-subtitle">Правила согласования времён и другие изменения</div>
+                </div>
+            </div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#f9ca24; font-size:1.05em;">ЧТО ТАКОЕ КОСВЕННАЯ РЕЧЬ?</strong>
+                <div class="info-box" style="margin-top:10px;">
+                    <strong>Direct speech</strong> (прямая речь): She said, "<strong>I am tired.</strong>"<br>
+                    <strong>Reported speech</strong> (косвенная): She said (that) <strong>she was tired.</strong><br><br>
+                    При переводе в косвенную речь времена «сдвигаются назад» (backshift of tenses).
+                </div>
+
+                <strong style="color:#f9ca24; display:block; margin-top:16px;">📌 ТАБЛИЦА СДВИГА ВРЕМЁН (ЗАПИСАТЬ!):</strong>
+
+                <table class="rs-table" style="margin-top:10px;">
+                    <tr>
+                        <th>Прямая речь</th>
+                        <th>→</th>
+                        <th>Косвенная речь</th>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">Present Simple</span><br><em>"I work"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">Past Simple</span><br><em>she said she worked</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">Present Continuous</span><br><em>"I am reading"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">Past Continuous</span><br><em>she said she was reading</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">Present Perfect</span><br><em>"I have finished"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">Past Perfect</span><br><em>she said she had finished</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">Past Simple</span><br><em>"I visited"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">Past Perfect</span><br><em>she said she had visited</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">will</span><br><em>"I will come"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">would</span><br><em>she said she would come</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">can</span><br><em>"I can swim"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">could</span><br><em>she said she could swim</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">may</span><br><em>"It may rain"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">might</span><br><em>she said it might rain</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="hl-teal">must</span><br><em>"You must go"</em></td>
+                        <td style="color:#f0932b; font-size:1.2em; text-align:center;">→</td>
+                        <td><span class="hl-orange">had to</span><br><em>she said I had to go</em></td>
+                    </tr>
+                </table>
+
+                <strong style="color:#f9ca24; display:block; margin-top:16px;">📌 ИЗМЕНЕНИЕ МЕСТОИМЕНИЙ И СЛОВ:</strong>
+                <table class="rs-table" style="margin-top:8px;">
+                    <tr>
+                        <th>Прямая речь</th>
+                        <th>Косвенная речь</th>
+                    </tr>
+                    <tr><td>I / me / my</td><td>he/she / him/her / his/her</td></tr>
+                    <tr><td>we / us / our</td><td>they / them / their</td></tr>
+                    <tr><td>you / your</td><td>I/they / my/their (зависит от контекста)</td></tr>
+                    <tr><td>this / these</td><td>that / those</td></tr>
+                    <tr><td>here</td><td>there</td></tr>
+                    <tr><td>now</td><td>then / at that moment</td></tr>
+                    <tr><td>today</td><td>that day</td></tr>
+                    <tr><td>yesterday</td><td>the day before / the previous day</td></tr>
+                    <tr><td>tomorrow</td><td>the next day / the following day</td></tr>
+                    <tr><td>last week</td><td>the week before / the previous week</td></tr>
+                    <tr><td>ago</td><td>before / previously</td></tr>
+                </table>
+            </div>
+
+            <div class="divider"><span>Типы предложений в косвенной речи</span></div>
+
+            <!-- STATEMENT -->
+            <div class="cond-card" style="margin-bottom:14px; border-color:rgba(162,155,254,0.3);">
+                <h4 style="color:#a29bfe; margin-bottom:10px;">📢 1. Утверждение (Statement)</h4>
+                <p style="color:#aaa; font-size:0.88em; line-height:1.7;">
+                    Вводящий глагол: <span class="hl-purple">said / told + that</span><br><br>
+                    Direct: He said, <em>"<strong>I am</strong> happy."</em><br>
+                    Reported: He said (that) <em>he <strong>was</strong> happy.</em>
+                </p>
+            </div>
+
+            <!-- QUESTION -->
+            <div class="cond-card" style="margin-bottom:14px; border-color:rgba(253,203,110,0.3);">
+                <h4 style="color:#fdcb6e; margin-bottom:10px;">❓ 2. Вопрос (Question)</h4>
+                <p style="color:#aaa; font-size:0.88em; line-height:1.7;">
+                    <strong>Общий вопрос (Yes/No):</strong> вводится через <span class="hl-orange">asked + if / whether</span>, порядок слов — прямой.<br>
+                    Direct: "Do you like coffee?"<br>
+                    Reported: She asked <em>if I liked coffee.</em><br><br>
+                    <strong>Специальный вопрос (Wh-):</strong> вводится через <span class="hl-orange">asked + wh-слово</span>, порядок слов — прямой.<br>
+                    Direct: "Where do you live?"<br>
+                    Reported: He asked <em>where I lived.</em>
+                </p>
+            </div>
+
+            <!-- COMMAND -->
+            <div class="cond-card" style="margin-bottom:14px; border-color:rgba(0,184,148,0.3);">
+                <h4 style="color:#55efc4; margin-bottom:10px;">📣 3. Приказ / Просьба (Command / Request)</h4>
+                <p style="color:#aaa; font-size:0.88em; line-height:1.7;">
+                    Вводящий глагол: <span class="hl-teal">told / asked + to-infinitive</span><br><br>
+                    Direct: "Open the window!" → Reported: She told him <em>to open the window.</em><br>
+                    Direct: "Don't be late!" → Reported: He told her <em>not to be late.</em><br>
+                    Direct: "Please help me." → Reported: She asked him <em>to help her.</em>
+                </p>
+            </div>
+
+            <div class="example-box">
+                <div class="example-en">🌿 "The climate is changing rapidly," the scientist said.</div>
+                <div class="example-ru">→ The scientist said that the climate <span class="hl-orange">was changing</span> rapidly.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">💻 "We have developed a new app," the engineers announced.</div>
+                <div class="example-ru">→ The engineers announced that they <span class="hl-orange">had developed</span> a new app.</div>
+            </div>
+            <div class="example-box">
+                <div class="example-en">✈️ "Where will you travel next year?" she asked.</div>
+                <div class="example-ru">→ She asked where I <span class="hl-orange">would travel</span> the following year.</div>
+            </div>
+
+            <!-- EXERCISE RS -->
+            <div class="exercise-section">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <span class="exercise-badge">✏️ Упражнение 4</span>
+                    <span style="color:#ccc; font-size:1.05em; font-weight:600;">Перефразируйте в косвенную речь</span>
+                </div>
+
+                <div class="fill-blank">
+                    <div class="fill-sentence">1. "I am reading a book," Tom said.<br>→ Tom said that he ________ a book.</div>
+                    <input class="fill-input" id="rs1" placeholder="was reading">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">2. "We will visit Paris tomorrow," they said.<br>→ They said that they ________ Paris the next day.</div>
+                    <input class="fill-input" id="rs2" placeholder="would visit">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">3. "Have you finished your homework?" the teacher asked.<br>→ The teacher asked if I ________ my homework.</div>
+                    <input class="fill-input" id="rs3" placeholder="had finished">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">4. "Don't touch my phone!" she said to him.<br>→ She told him ________ her phone.</div>
+                    <input class="fill-input" id="rs4" placeholder="not to touch">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">5. "I can't come to the party," Mike said.<br>→ Mike said that he ________ to the party.</div>
+                    <input class="fill-input" id="rs5" placeholder="couldn't come">
+                </div>
+                <div class="fill-blank">
+                    <div class="fill-sentence">6. "Where do you work?" Anna asked me.<br>→ Anna asked me where I ________.</div>
+                    <input class="fill-input" id="rs6" placeholder="worked">
+                </div>
+
+                <br>
+                <button class="check-btn" onclick="checkRS()">✅ Проверить</button>
+                <button class="show-btn" onclick="toggle('rs-ans')">👁 Ответы</button>
+
+                <div id="rs-ans" class="answers-reveal">
+                    <div class="answer-item">1. <span class="answer-key">was reading</span></div>
+                    <div class="answer-item">2. <span class="answer-key">would visit</span></div>
+                    <div class="answer-item">3. <span class="answer-key">had finished</span></div>
+                    <div class="answer-item">4. <span class="answer-key">not to touch</span></div>
+                    <div class="answer-item">5. <span class="answer-key">couldn't come</span></div>
+                    <div class="answer-item">6. <span class="answer-key">worked</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         VOCABULARY
+    ═══════════════════════════════════════════ -->
+    <div id="vocab" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-green">📖</div>
+                <div>
+                    <div class="card-title">Vocabulary — Лексика по темам</div>
+                    <div class="card-subtitle">Нажмите на карточку, чтобы увидеть перевод</div>
+                </div>
+            </div>
+
+            <!-- ECOLOGY -->
+            <div class="topic-header" style="margin-top:5px;">
+                <span class="topic-emoji">🌿</span>
+                <div>
+                    <div class="topic-name">Ecology — Экология</div>
+                    <div class="topic-level">15 слов · Pre-Intermediate / Intermediate</div>
+                </div>
+            </div>
+
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">pollution</div>
+                    <div class="vocab-transcr">[pəˈluːʃn]</div>
+                    <div class="vocab-ru">загрязнение</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">greenhouse effect</div>
+                    <div class="vocab-transcr">[ˈɡriːnhaʊs ɪˌfekt]</div>
+                    <div class="vocab-ru">парниковый эффект</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">renewable energy</div>
+                    <div class="vocab-transcr">[rɪˈnjuːəbl ˈenərdʒi]</div>
+                    <div class="vocab-ru">возобновляемая энергия</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">deforestation</div>
+                    <div class="vocab-transcr">[diːˌfɒrɪˈsteɪʃn]</div>
+                    <div class="vocab-ru">вырубка лесов</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">endangered species</div>
+                    <div class="vocab-transcr">[ɪnˈdeɪndʒəd ˈspiːʃiːz]</div>
+                    <div class="vocab-ru">вымирающие виды</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">carbon footprint</div>
+                    <div class="vocab-transcr">[ˈkɑːbən ˈfʊtprɪnt]</div>
+                    <div class="vocab-ru">углеродный след</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">recycle</div>
+                    <div class="vocab-transcr">[ˌriːˈsaɪkl]</div>
+                    <div class="vocab-ru">перерабатывать</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-eco">ECO</span>
+                    <div class="vocab-en">global warming</div>
+                    <div class="vocab-transcr">[ˌɡloʊbl ˈwɔːrmɪŋ]</div>
+                    <div class="vocab-ru">глобальное потепление</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+            </div>
+
+            <div class="divider"><span>Технологии</span></div>
+
+            <!-- TECHNOLOGY -->
+            <div class="topic-header">
+                <span class="topic-emoji">💻</span>
+                <div>
+                    <div class="topic-name">Technology — Технологии</div>
+                    <div class="topic-level">15 слов · Pre-Intermediate / Intermediate</div>
+                </div>
+            </div>
+
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">artificial intelligence</div>
+                    <div class="vocab-transcr">[ˌɑːrtɪˈfɪʃl ɪnˈtelɪdʒəns]</div>
+                    <div class="vocab-ru">искусственный интеллект</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">software</div>
+                    <div class="vocab-transcr">[ˈsɒftweər]</div>
+                    <div class="vocab-ru">программное обеспечение</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">social media</div>
+                    <div class="vocab-transcr">[ˌsoʊʃl ˈmiːdiə]</div>
+                    <div class="vocab-ru">социальные сети</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">cybersecurity</div>
+                    <div class="vocab-transcr">[ˌsaɪbəsɪˈkjʊərɪti]</div>
+                    <div class="vocab-ru">кибербезопасность</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">virtual reality</div>
+                    <div class="vocab-transcr">[ˈvɜːrtʃuəl riˈæləti]</div>
+                    <div class="vocab-ru">виртуальная реальность</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">digital</div>
+                    <div class="vocab-transcr">[ˈdɪdʒɪtl]</div>
+                    <div class="vocab-ru">цифровой</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">download / upload</div>
+                    <div class="vocab-transcr">[ˈdaʊnloʊd / ˈʌploʊd]</div>
+                    <div class="vocab-ru">скачать / загрузить</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-tech">TECH</span>
+                    <div class="vocab-en">innovation</div>
+                    <div class="vocab-transcr">[ˌɪnəˈveɪʃn]</div>
+                    <div class="vocab-ru">инновация, нововведение</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+            </div>
+
+            <div class="divider"><span>Путешествия</span></div>
+
+            <!-- TRAVEL -->
+            <div class="topic-header">
+                <span class="topic-emoji">✈️</span>
+                <div>
+                    <div class="topic-name">Travel — Путешествия</div>
+                    <div class="topic-level">12 слов · Pre-Intermediate / Intermediate</div>
+                </div>
+            </div>
+
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-trav">TRAV</span>
+                    <div class="vocab-en">destination</div>
+                    <div class="vocab-transcr">[ˌdestɪˈneɪʃn]</div>
+                    <div class="vocab-ru">пункт назначения</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-trav">TRAV</span>
+                    <div class="vocab-en">itinerary</div>
+                    <div class="vocab-transcr">[aɪˈtɪnəreri]</div>
+                    <div class="vocab-ru">маршрут, план поездки</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-trav">TRAV</span>
+                    <div class="vocab-en">accommodation</div>
+                    <div class="vocab-transcr">[əˌkɒməˈdeɪʃn]</div>
+                    <div class="vocab-ru">жильё, проживание</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-trav">TRAV</span>
+                    <div class="vocab-en">backpacker</div>
+                    <div class="vocab-transcr">[ˈbækpækər]</div>
+                    <div class="vocab-ru">путешественник с рюкзаком</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-trav">TRAV</span>
+                    <div class="vocab-en">customs / border</div>
+                    <div class="vocab-transcr">[ˈkʌstəmz / ˈbɔːrdər]</div>
+                    <div class="vocab-ru">таможня / граница</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+                <div class="vocab-card" onclick="flipVocab(this)">
+                    <span class="vocab-tag tag-trav">TRAV</span>
+                    <div class="vocab-en">sightseeing</div>
+                    <div class="vocab-transcr">[ˈsaɪtsiːɪŋ]</div>
+                    <div class="vocab-ru">осмотр достопримечательностей</div>
+                    <div class="vocab-hint">👆 нажми</div>
+                </div>
+            </div>
+
+            <div class="divider"><span>Здоровье & Культура</span></div>
+
+            <!-- HEALTH + CULTURE -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                <div>
+                    <div class="topic-header">
+                        <span class="topic-emoji">🏥</span>
+                        <div>
+                            <div class="topic-name">Health — Здоровье</div>
+                        </div>
+                    </div>
+                    <div class="vocab-grid" style="grid-template-columns:1fr;">
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-hlth">HLTH</span>
+                            <div class="vocab-en">immune system</div>
+                            <div class="vocab-transcr">[ɪˈmjuːn ˈsɪstəm]</div>
+                            <div class="vocab-ru">иммунная система</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-hlth">HLTH</span>
+                            <div class="vocab-en">symptom</div>
+                            <div class="vocab-transcr">[ˈsɪmptəm]</div>
+                            <div class="vocab-ru">симптом</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-hlth">HLTH</span>
+                            <div class="vocab-en">well-being</div>
+                            <div class="vocab-transcr">[ˌwel ˈbiːɪŋ]</div>
+                            <div class="vocab-ru">благополучие, самочувствие</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-hlth">HLTH</span>
+                            <div class="vocab-en">vaccination</div>
+                            <div class="vocab-transcr">[ˌvæksɪˈneɪʃn]</div>
+                            <div class="vocab-ru">вакцинация</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-hlth">HLTH</span>
+                            <div class="vocab-en">prescription</div>
+                            <div class="vocab-transcr">[prɪˈskrɪpʃn]</div>
+                            <div class="vocab-ru">рецепт (врача)</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="topic-header">
+                        <span class="topic-emoji">🎭</span>
+                        <div>
+                            <div class="topic-name">Culture — Культура</div>
+                        </div>
+                    </div>
+                    <div class="vocab-grid" style="grid-template-columns:1fr;">
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-cult">CULT</span>
+                            <div class="vocab-en">heritage</div>
+                            <div class="vocab-transcr">[ˈherɪtɪdʒ]</div>
+                            <div class="vocab-ru">наследие</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-cult">CULT</span>
+                            <div class="vocab-en">multicultural</div>
+                            <div class="vocab-transcr">[ˌmʌltiˈkʌltʃərəl]</div>
+                            <div class="vocab-ru">многокультурный</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-cult">CULT</span>
+                            <div class="vocab-en">contemporary art</div>
+                            <div class="vocab-transcr">[kənˈtempəreri ɑːrt]</div>
+                            <div class="vocab-ru">современное искусство</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-cult">CULT</span>
+                            <div class="vocab-en">tradition</div>
+                            <div class="vocab-transcr">[trəˈdɪʃn]</div>
+                            <div class="vocab-ru">традиция</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                        <div class="vocab-card" onclick="flipVocab(this)">
+                            <span class="vocab-tag tag-cult">CULT</span>
+                            <div class="vocab-en">diversity</div>
+                            <div class="vocab-transcr">[daɪˈvɜːrsəti]</div>
+                            <div class="vocab-ru">разнообразие</div>
+                            <div class="vocab-hint">👆 нажми</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLIP CARD GAME -->
+            <div class="divider"><span>Флеш-карточки — быстрое повторение</span></div>
+
+            <div class="notebook">
+                <br>
+                <strong style="color:#f9ca24;">🃏 НАЖМИ НА КАРТОЧКУ — узнай перевод!</strong>
+                <div class="flip-grid" style="margin-top:14px;">
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">🌿 pollution<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">загрязнение</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">💻 software<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">программное обеспечение</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">✈️ itinerary<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">маршрут, план поездки</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">🏥 symptom<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">симптом</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">🎭 heritage<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">наследие</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">🌿 recycle<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">перерабатывать</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">💻 innovation<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">инновация</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">✈️ customs<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">таможня</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">🏥 well-being<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">благополучие</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">🎭 diversity<div class="flip-hint">нажми →</div></div>
+                            <div class="flip-back">разнообразие</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         TEST 2
+    ═══════════════════════════════════════════ -->
+    <div id="test2" class="section">
+
+        <div class="test-section">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+                <div class="card-icon icon-orange">🧠</div>
+                <div>
+                    <div style="font-size:1.2em; font-weight:700; color:#fff;">Тест №2 — Conditionals · Reported Speech · Vocabulary</div>
+                    <div style="color:#808090; font-size:0.85em;">16 вопросов · Один правильный ответ</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="pb2" style="width:0%"></div>
+            </div>
+
+            <!-- Q1 -->
+            <div class="question-block" id="t2q1">
+                <div class="question-text"><span class="question-num">1.</span> If it _____ tomorrow, we will cancel the trip.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q1',false,'Условие реальное → Conditional I: if + Present Simple')"><span class="option-circle">A</span> rained</div>
+                    <div class="option" onclick="ans2(this,'t2q1',true, 'Верно! Conditional I: if + Present Simple (rains)')"><span class="option-circle">B</span> rains</div>
+                    <div class="option" onclick="ans2(this,'t2q1',false,'Условие реальное → Conditional I: if + Present Simple')"><span class="option-circle">C</span> would rain</div>
+                    <div class="option" onclick="ans2(this,'t2q1',false,'Условие реальное → Conditional I: if + Present Simple')"><span class="option-circle">D</span> will rain</div>
+                </div>
+                <div class="feedback" id="t2fb1"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-block" id="t2q2">
+                <div class="question-text"><span class="question-num">2.</span> If I _____ a bird, I would fly around the world.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q2',false,'Нереальное → Conditional II: if + Past Simple. To be → were')"><span class="option-circle">A</span> am</div>
+                    <div class="option" onclick="ans2(this,'t2q2',false,'Нереальное → Conditional II: if + Past Simple. To be → were')"><span class="option-circle">B</span> was</div>
+                    <div class="option" onclick="ans2(this,'t2q2',true, 'Верно! Conditional II: if + were (для всех лиц)')"><span class="option-circle">C</span> were</div>
+                    <div class="option" onclick="ans2(this,'t2q2',false,'Нереальное → Conditional II: if + Past Simple. To be → were')"><span class="option-circle">D</span> would be</div>
+                </div>
+                <div class="feedback" id="t2fb2"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-block" id="t2q3">
+                <div class="question-text"><span class="question-num">3.</span> She said she _____ tired after the long journey.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q3',false,'Reported Speech: Present Simple → Past Simple')"><span class="option-circle">A</span> is</div>
+                    <div class="option" onclick="ans2(this,'t2q3',true, 'Верно! Reported Speech: is → was')"><span class="option-circle">B</span> was</div>
+                    <div class="option" onclick="ans2(this,'t2q3',false,'Reported Speech: Present Simple → Past Simple')"><span class="option-circle">C</span> has been</div>
+                    <div class="option" onclick="ans2(this,'t2q3',false,'Reported Speech: Present Simple → Past Simple')"><span class="option-circle">D</span> will be</div>
+                </div>
+                <div class="feedback" id="t2fb3"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-block" id="t2q4">
+                <div class="question-text"><span class="question-num">4.</span> He told me _____ late to the meeting.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q4',false,'Command в RS: told + not to + V')"><span class="option-circle">A</span> don't be</div>
+                    <div class="option" onclick="ans2(this,'t2q4',false,'Command в RS: told + not to + V')"><span class="option-circle">B</span> to not be</div>
+                    <div class="option" onclick="ans2(this,'t2q4',true, 'Верно! Отрицательный приказ: not to be')"><span class="option-circle">C</span> not to be</div>
+                    <div class="option" onclick="ans2(this,'t2q4',false,'Command в RS: told + not to + V')"><span class="option-circle">D</span> that not be</div>
+                </div>
+                <div class="feedback" id="t2fb4"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-block" id="t2q5">
+                <div class="question-text"><span class="question-num">5.</span> "I have finished the project," Anna said.<br>→ Anna said that she _____ the project.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q5',false,'Present Perfect → Past Perfect в Reported Speech')"><span class="option-circle">A</span> has finished</div>
+                    <div class="option" onclick="ans2(this,'t2q5',false,'Present Perfect → Past Perfect в Reported Speech')"><span class="option-circle">B</span> finished</div>
+                    <div class="option" onclick="ans2(this,'t2q5',true, 'Верно! Present Perfect → Past Perfect: had finished')"><span class="option-circle">C</span> had finished</div>
+                    <div class="option" onclick="ans2(this,'t2q5',false,'Present Perfect → Past Perfect в Reported Speech')"><span class="option-circle">D</span> would finish</div>
+                </div>
+                <div class="feedback" id="t2fb5"></div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question-block" id="t2q6">
+                <div class="question-text"><span class="question-num">6.</span> If people _____ more trees, the air quality would improve. (Conditional II)</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q6',false,'Conditional II: if + Past Simple')"><span class="option-circle">A</span> plant</div>
+                    <div class="option" onclick="ans2(this,'t2q6',true, 'Верно! Conditional II: if + Past Simple (planted)')"><span class="option-circle">B</span> planted</div>
+                    <div class="option" onclick="ans2(this,'t2q6',false,'Conditional II: if + Past Simple')"><span class="option-circle">C</span> will plant</div>
+                    <div class="option" onclick="ans2(this,'t2q6',false,'Conditional II: if + Past Simple')"><span class="option-circle">D</span> would plant</div>
+                </div>
+                <div class="feedback" id="t2fb6"></div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-block" id="t2q7">
+                <div class="question-text"><span class="question-num">7.</span> What does "deforestation" mean?</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q7',false,'Deforestation = вырубка/уничтожение лесов')"><span class="option-circle">A</span> growing new forests</div>
+                    <div class="option" onclick="ans2(this,'t2q7',false,'Deforestation = вырубка/уничтожение лесов')"><span class="option-circle">B</span> protecting wildlife</div>
+                    <div class="option" onclick="ans2(this,'t2q7',true, 'Верно! Deforestation = вырубка лесов')"><span class="option-circle">C</span> cutting down forests</div>
+                    <div class="option" onclick="ans2(this,'t2q7',false,'Deforestation = вырубка/уничтожение лесов')"><span class="option-circle">D</span> cleaning rivers</div>
+                </div>
+                <div class="feedback" id="t2fb7"></div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-block" id="t2q8">
+                <div class="question-text"><span class="question-num">8.</span> She asked me where I _____ the day before.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q8',false,'Reported Question: Past Simple → Past Perfect; yesterday → the day before')"><span class="option-circle">A</span> go</div>
+                    <div class="option" onclick="ans2(this,'t2q8',false,'Reported Question: Past Simple → Past Perfect; yesterday → the day before')"><span class="option-circle">B</span> went</div>
+                    <div class="option" onclick="ans2(this,'t2q8',true, 'Верно! went → had gone; yesterday → the day before')"><span class="option-circle">C</span> had gone</div>
+                    <div class="option" onclick="ans2(this,'t2q8',false,'Reported Question: Past Simple → Past Perfect; yesterday → the day before')"><span class="option-circle">D</span> would go</div>
+                </div>
+                <div class="feedback" id="t2fb8"></div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-block" id="t2q9">
+                <div class="question-text"><span class="question-num">9.</span> "Accommodation" means...</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q9',false,'Accommodation = жильё, место проживания')"><span class="option-circle">A</span> transport for travellers</div>
+                    <div class="option" onclick="ans2(this,'t2q9',true, 'Верно! Accommodation = жильё, место проживания')"><span class="option-circle">B</span> a place to stay</div>
+                    <div class="option" onclick="ans2(this,'t2q9',false,'Accommodation = жильё, место проживания')"><span class="option-circle">C</span> a travel document</div>
+                    <div class="option" onclick="ans2(this,'t2q9',false,'Accommodation = жильё, место проживания')"><span class="option-circle">D</span> a type of food</div>
+                </div>
+                <div class="feedback" id="t2fb9"></div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-block" id="t2q10">
+                <div class="question-text"><span class="question-num">10.</span> If you _____ (study) more, you will pass the exam. (Conditional I)</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q10',true, 'Верно! Conditional I → if + Present Simple: study')"><span class="option-circle">A</span> study</div>
+                    <div class="option" onclick="ans2(this,'t2q10',false,'Conditional I → if + Present Simple')"><span class="option-circle">B</span> studied</div>
+                    <div class="option" onclick="ans2(this,'t2q10',false,'Conditional I → if + Present Simple')"><span class="option-circle">C</span> will study</div>
+                    <div class="option" onclick="ans2(this,'t2q10',false,'Conditional I → if + Present Simple')"><span class="option-circle">D</span> would study</div>
+                </div>
+                <div class="feedback" id="t2fb10"></div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="question-block" id="t2q11">
+                <div class="question-text"><span class="question-num">11.</span> "Will" changes to _____ in Reported Speech.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q11',false,'will → would в Reported Speech')"><span class="option-circle">A</span> shall</div>
+                    <div class="option" onclick="ans2(this,'t2q11',true, 'Верно! will → would')"><span class="option-circle">B</span> would</div>
+                    <div class="option" onclick="ans2(this,'t2q11',false,'will → would в Reported Speech')"><span class="option-circle">C</span> could</div>
+                    <div class="option" onclick="ans2(this,'t2q11',false,'will → would в Reported Speech')"><span class="option-circle">D</span> might</div>
+                </div>
+                <div class="feedback" id="t2fb11"></div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question-block" id="t2q12">
+                <div class="question-text"><span class="question-num">12.</span> Choose the correct word: A person's "carbon _____ " is the amount of CO₂ they produce.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q12',false,'Carbon footprint = углеродный след')"><span class="option-circle">A</span> shadow</div>
+                    <div class="option" onclick="ans2(this,'t2q12',false,'Carbon footprint = углеродный след')"><span class="option-circle">B</span> mark</div>
+                    <div class="option" onclick="ans2(this,'t2q12',true, 'Верно! Carbon footprint = углеродный след')"><span class="option-circle">C</span> footprint</div>
+                    <div class="option" onclick="ans2(this,'t2q12',false,'Carbon footprint = углеродный след')"><span class="option-circle">D</span> trace</div>
+                </div>
+                <div class="feedback" id="t2fb12"></div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question-block" id="t2q13">
+                <div class="question-text"><span class="question-num">13.</span> "Today" changes to _____ in Reported Speech.</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q13',false,'today → that day в Reported Speech')"><span class="option-circle">A</span> this day</div>
+                    <div class="option" onclick="ans2(this,'t2q13',true, 'Верно! today → that day')"><span class="option-circle">B</span> that day</div>
+                    <div class="option" onclick="ans2(this,'t2q13',false,'today → that day в Reported Speech')"><span class="option-circle">C</span> the next day</div>
+                    <div class="option" onclick="ans2(this,'t2q13',false,'today → that day в Reported Speech')"><span class="option-circle">D</span> yesterday</div>
+                </div>
+                <div class="feedback" id="t2fb13"></div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="question-block" id="t2q14">
+                <div class="question-text"><span class="question-num">14.</span> "Vaccination" is connected with the topic of...</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q14',false,'Vaccination — медицинский термин')"><span class="option-circle">A</span> Technology</div>
+                    <div class="option" onclick="ans2(this,'t2q14',false,'Vaccination — медицинский термин')"><span class="option-circle">B</span> Culture</div>
+                    <div class="option" onclick="ans2(this,'t2q14',true, 'Верно! Vaccination связана со здоровьем')"><span class="option-circle">C</span> Health</div>
+                    <div class="option" onclick="ans2(this,'t2q14',false,'Vaccination — медицинский термин')"><span class="option-circle">D</span> Travel</div>
+                </div>
+                <div class="feedback" id="t2fb14"></div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question-block" id="t2q15">
+                <div class="question-text"><span class="question-num">15.</span> If we _____ more electric cars, cities _____ cleaner. (Conditional II)</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q15',false,'Conditional II: used / would become')"><span class="option-circle">A</span> use / will become</div>
+                    <div class="option" onclick="ans2(this,'t2q15',true, 'Верно! Conditional II: used / would become')"><span class="option-circle">B</span> used / would become</div>
+                    <div class="option" onclick="ans2(this,'t2q15',false,'Conditional II: used / would become')"><span class="option-circle">C</span> will use / become</div>
+                    <div class="option" onclick="ans2(this,'t2q15',false,'Conditional II: used / would become')"><span class="option-circle">D</span> would use / become</div>
+                </div>
+                <div class="feedback" id="t2fb15"></div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="question-block" id="t2q16">
+                <div class="question-text"><span class="question-num">16.</span> "Cybersecurity" is best defined as...</div>
+                <div class="options">
+                    <div class="option" onclick="ans2(this,'t2q16',false,'Cybersecurity = защита цифровых систем')"><span class="option-circle">A</span> designing new websites</div>
+                    <div class="option" onclick="ans2(this,'t2q16',false,'Cybersecurity = защита цифровых систем')"><span class="option-circle">B</span> studying computer science</div>
+                    <div class="option" onclick="ans2(this,'t2q16',true, 'Верно! Cybersecurity = защита компьютерных систем от атак')"><span class="option-circle">C</span> protecting computer systems from attacks</div>
+                    <div class="option" onclick="ans2(this,'t2q16',false,'Cybersecurity = защита цифровых систем')"><span class="option-circle">D</span> building hardware devices</div>
+                </div>
+                <div class="feedback" id="t2fb16"></div>
+            </div>
+
+            <!-- SCORE -->
+            <div class="score-display" id="score2">
+                <div class="score-number" id="snum2">0/16</div>
+                <div class="score-text" id="stxt2"></div>
+                <button class="reset-btn" onclick="resetTest2()">🔄 Пройти снова</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         VIDEOS
+    ═══════════════════════════════════════════ -->
+    <div id="videos2" class="section">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon icon-red">🎬</div>
+                <div>
+                    <div class="card-title">Видеоматериалы — Часть 2</div>
+                    <div class="card-subtitle">Conditionals · Reported Speech · Vocabulary</div>
+                </div>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#0052cc,#0984e3);">🔵</div>
+                    <div class="video-info">
+                        <div class="video-title">Conditional I — First Conditional (объяснение на русском)</div>
+                        <div class="video-desc">Реальные условия, структура, примеры и упражнения</div>
+                        <a href="https://www.youtube.com/results?search_query=conditional+1+first+conditional+английский+урок" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#e55a00,#f0932b);">🟠</div>
+                    <div class="video-info">
+                        <div class="video-title">Conditional II — Second Conditional (урок)</div>
+                        <div class="video-desc">Нереальные ситуации, would, were для всех лиц</div>
+                        <a href="https://www.youtube.com/results?search_query=conditional+2+second+conditional+английский" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe);">💬</div>
+                    <div class="video-info">
+                        <div class="video-title">Reported Speech — косвенная речь (полный урок)</div>
+                        <div class="video-desc">Backshift of tenses, местоимения, типы предложений</div>
+                        <a href="https://www.youtube.com/results?search_query=reported+speech+косвенная+речь+английский+урок" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#00796b,#00b894);">🌿</div>
+                    <div class="video-info">
+                        <div class="video-title">Environment Vocabulary — Экологическая лексика</div>
+                        <div class="video-desc">Слова и фразы для темы «Экология» на английском</div>
+                        <a href="https://www.youtube.com/results?search_query=environment+vocabulary+english+intermediate" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#0052cc,#74b9ff);">💻</div>
+                    <div class="video-info">
+                        <div class="video-title">Technology Vocabulary in English</div>
+                        <div class="video-desc">AI, software, cybersecurity и другие слова уровня Intermediate</div>
+                        <a href="https://www.youtube.com/results?search_query=technology+vocabulary+english+intermediate+lesson" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumb" style="background:linear-gradient(135deg,#b71c1c,#eb4d4b);">🇬🇧</div>
+                    <div class="video-info">
+                        <div class="video-title">BBC Learning English — Grammar Challenges</div>
+                        <div class="video-desc">Conditionals и Reported Speech в реальных контекстах</div>
+                        <a href="https://www.youtube.com/@BBCLearningEnglish" target="_blank" class="video-btn">▶ Смотреть</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top:18px;">
+                <strong>🎯 Полезные ресурсы для самостоятельной практики:</strong><br><br>
+                📱 <strong>Приложения:</strong> Duolingo, Anki (карточки), LinguaLeo, Quizlet<br>
+                🌐 <strong>Сайты:</strong>
+                <a href="https://www.perfect-english-grammar.com" target="_blank" style="color:#74b9ff;">perfect-english-grammar.com</a> ·
+                <a href="https://www.british council.org/english" target="_blank" style="color:#74b9ff;">British Council</a> ·
+                <a href="https://learnenglish.britishcouncil.org" target="_blank" style="color:#74b9ff;">learnenglish.britishcouncil.org</a><br>
+                📺 <strong>YouTube:</strong> engVid · BBC Learning English · English with Lucy · mmmEnglish
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER NAV -->
+    <div class="footer-nav">
+        <button class="footer-btn btn-prev" onclick="alert('Вернитесь к Части 1 — Времена Past, Passive Voice')">← Часть 1</button>
+        <div style="color:#404050; font-size:0.85em; text-align:center;">Часть 2 из 3</div>
+        <button class="footer-btn btn-next" onclick="alert('Часть 3 — Итоговый тест, словарный тренажёр, повторение всех тем')">Часть 3 →</button>
+    </div>
+
+</div>
+
+<script>
+/* ─── NAVIGATION ─── */
+function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const map = { cond1:0, cond2:1, condcomp:2, reported:3, vocab:4, test2:5, videos2:6 };
+    if (map[id] !== undefined) document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ─── TOGGLE ANSWERS ─── */
+function toggle(id) {
+    document.getElementById(id).classList.toggle('visible');
+}
+
+/* ─── VOCAB FLIP ─── */
+function flipVocab(card) {
+    const ru = card.querySelector('.vocab-ru');
+    const hint = card.querySelector('.vocab-hint');
+    if (ru) {
+        ru.classList.toggle('visible');
+        hint.textContent = ru.classList.contains('visible') ? '👆 скрыть' : '👆 нажми';
+    }
+}
+
+/* ─── CHECK EXERCISES ─── */
+function chk(id, correct, alts) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const v = el.value.toLowerCase().trim();
+    const c = correct.toLowerCase();
+    const ok = v === c || (alts && alts.some(a => v === a.toLowerCase()));
+    el.classList.remove('correct','wrong');
+    el.classList.add(ok ? 'correct' : 'wrong');
+}
+
+function checkC1() {
+    chk('c1_1a','is'); chk('c1_1b','will go');
+    chk('c1_2a',"won't pass",["will not pass"]); chk('c1_2b',"doesn't study",["does not study"]);
+    chk('c1_3a','touch'); chk('c1_3b','will get');
+    chk('c1_4a','will help',['will / help']); chk('c1_4b','ask');
+    chk('c1_5a','invests'); chk('c1_5b','will decrease');
+}
+
+function checkC2() {
+    chk('c2_1a','were'); chk('c2_1b','would work');
+    chk('c2_2a','would travel'); chk('c2_2b','had');
+    chk('c2_3a','could'); chk('c2_3b','would say',['would / say']);
+    chk('c2_4a',"wouldn't buy",['would not buy']); chk('c2_4b','had');
+    chk('c2_5a','would do',['would / do']); chk('c2_5b','won');
+}
+
+function checkMixed() {
+    chk('cm1a','were'); chk('cm1b','would apologise',['would apologize']);
+    chk('cm2a','press'); chk('cm2b','will go');
+    chk('cm3a','would live'); chk('cm3b','advanced');
+    chk('cm4a','studies'); chk('cm4b','will get');
+}
+
+function checkRS() {
+    chk('rs1','was reading');
+    chk('rs2','would visit');
+    chk('rs3','had finished');
+    chk('rs4','not to touch');
+    chk('rs5',"couldn't come",['could not come']);
+    chk('rs6','worked');
+}
+
+/* ─── TEST 2 ─── */
+let t2score = 0, t2answered = 0;
+const T2_TOTAL = 16;
+
+function ans2(el, qId, isCorrect, explanation) {
+    const block = document.getElementById(qId);
+    if (block.dataset.answered) return;
+    block.dataset.answered = '1';
+
+    block.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+
+    const num = qId.replace('t2q','');
+    const fb  = document.getElementById('t2fb' + num);
+
+    if (isCorrect) {
+        el.classList.add('correct');
+        t2score++;
+        fb.className = 'feedback correct-fb';
+        fb.innerHTML = '✅ ' + explanation;
+    } else {
+        el.classList.add('wrong');
+        fb.className = 'feedback wrong-fb';
+        fb.innerHTML = '❌ Неверно. ' + explanation;
+        block.querySelectorAll('.option').forEach(o => {
+            if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) {
+                o.classList.add('correct');
+            }
+        });
+    }
+    fb.style.display = 'block';
+    t2answered++;
+    document.getElementById('pb2').style.width = (t2answered / T2_TOTAL * 100) + '%';
+    if (t2answered === T2_TOTAL) showScore2();
+}
+
+function showScore2() {
+    const d = document.getElementById('score2');
+    d.style.display = 'block';
+    document.getElementById('snum2').textContent = t2score + '/' + T2_TOTAL;
+    const pct = t2score / T2_TOTAL;
+    let msg = pct >= 0.9 ? '🏆 Отлично! Превосходный результат!'
+            : pct >= 0.7 ? '👍 Хорошо! Повторите слабые места.'
+            : pct >= 0.5 ? '📚 Неплохо, нужно больше практики.'
+            : '💪 Повторите материал и попробуйте снова!';
+    document.getElementById('stxt2').textContent = msg;
+    d.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetTest2() {
+    t2score = 0; t2answered = 0;
+    document.getElementById('pb2').style.width = '0%';
+    document.getElementById('score2').style.display = 'none';
+    document.querySelectorAll('#test2 .question-block').forEach(b => {
+        delete b.dataset.answered;
+    });
+    document.querySelectorAll('#test2 .option').forEach(o => {
+        o.classList.remove('correct','wrong','disabled');
+    });
+    document.querySelectorAll('#test2 .feedback').forEach(f => {
+        f.style.display = 'none';
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОБЖ - Учебные материалы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #e94560, #0f3460);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            color: #ffd700;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .nav {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav a {
+            color: #ffd700;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: 1px solid #ffd700;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .nav a:hover {
+            background: #ffd700;
+            color: #1a1a2e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #ffd700;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e94560;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title .icon {
+            font-size: 1.2em;
+        }
+
+        /* Карточки для записей в тетрадь */
+        .notebook-card {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,165,0,0.05));
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notebook-card::before {
+            content: '📓 ЗАПИСАТЬ В ТЕТРАДЬ';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #ffd700;
+            font-size: 0.75em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        .notebook-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .notebook-card p, .notebook-card li {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .notebook-card ul, .notebook-card ol {
+            padding-left: 20px;
+        }
+
+        /* Карточки теории */
+        .theory-card {
+            background: rgba(255,255,255,0.05);
+            border-left: 5px solid #e94560;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .theory-card h3 {
+            color: #e94560;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        /* Таблицы */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .styled-table thead {
+            background: linear-gradient(90deg, #e94560, #c0392b);
+        }
+
+        .styled-table thead th {
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .styled-table tbody tr {
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.3s;
+        }
+
+        .styled-table tbody tr:hover {
+            background: rgba(233,69,96,0.15);
+        }
+
+        .styled-table tbody td {
+            padding: 12px 15px;
+            color: #e0e0e0;
+        }
+
+        /* Правила поведения */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .rule-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233,69,96,0.3);
+        }
+
+        .rule-card .rule-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .rule-card h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .rule-card ul {
+            padding-left: 20px;
+            color: #ccc;
+        }
+
+        .rule-card ul li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        /* Видео секция */
+        .video-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .video-section h3 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .video-link {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,0,0,0.3);
+        }
+
+        .video-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,0,0,0.5);
+        }
+
+        .video-link .play-icon {
+            font-size: 2em;
+            min-width: 40px;
+        }
+
+        .video-link .video-info h4 {
+            font-size: 0.95em;
+            margin-bottom: 5px;
+        }
+
+        .video-link .video-info p {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        /* Тест */
+        .test-section {
+            background: linear-gradient(135deg, rgba(15,52,96,0.8), rgba(26,26,46,0.9));
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(255,215,0,0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .test-section h2 {
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .question-block {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .question-block h4 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .question-block .question-number {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+        }
+
+        .options label:hover {
+            background: rgba(255,215,0,0.1);
+        }
+
+        .options input[type="radio"] {
+            accent-color: #ffd700;
+            width: 18px;
+            height: 18px;
+        }
+
+        .check-btn {
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 25px auto 0;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.5);
+        }
+
+        .result-box {
+            display: none;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: center;
+            border: 2px solid;
+        }
+
+        .result-box.success {
+            border-color: #2ecc71;
+            background: rgba(46,204,113,0.1);
+        }
+
+        .result-box.partial {
+            border-color: #f39c12;
+            background: rgba(243,156,18,0.1);
+        }
+
+        .result-box.fail {
+            border-color: #e74c3c;
+            background: rgba(231,76,60,0.1);
+        }
+
+        .result-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .result-box p {
+            font-size: 1.1em;
+        }
+
+        .answer-feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+
+        .answer-feedback.correct {
+            background: rgba(46,204,113,0.2);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+        }
+
+        .answer-feedback.incorrect {
+            background: rgba(231,76,60,0.2);
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+
+        /* Задания */
+        .task-card {
+            background: linear-gradient(135deg, rgba(46,204,113,0.1), rgba(39,174,96,0.05));
+            border: 2px solid #2ecc71;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .task-card::before {
+            content: '✏️ ЗАДАНИЕ';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #2ecc71;
+            font-size: 0.75em;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .task-card h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        .task-card .solution {
+            display: none;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid #2ecc71;
+        }
+
+        .show-solution-btn {
+            background: transparent;
+            border: 2px solid #2ecc71;
+            color: #2ecc71;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .show-solution-btn:hover {
+            background: #2ecc71;
+            color: #1a1a2e;
+        }
+
+        /* Alert box */
+        .alert-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .alert-box.danger {
+            background: rgba(231,76,60,0.15);
+            border: 1px solid #e74c3c;
+        }
+
+        .alert-box.warning {
+            background: rgba(243,156,18,0.15);
+            border: 1px solid #f39c12;
+        }
+
+        .alert-box.info {
+            background: rgba(52,152,219,0.15);
+            border: 1px solid #3498db;
+        }
+
+        .alert-box .alert-icon {
+            font-size: 1.5em;
+            min-width: 30px;
+        }
+
+        .alert-box .alert-text {
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Аккордеон */
+        .accordion {
+            margin: 15px 0;
+        }
+
+        .accordion-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .accordion-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffd700;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255,215,0,0.1);
+        }
+
+        .accordion-header .arrow {
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 15px 20px;
+            color: #e0e0e0;
+            line-height: 1.7;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .accordion-content ul {
+            padding-left: 20px;
+        }
+
+        .accordion-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 8px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            animation: fillAnim 1s ease-out;
+        }
+
+        @keyframes fillAnim {
+            from { width: 0; }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.4);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .nav { padding: 10px; }
+            .nav a { padding: 6px 12px; font-size: 0.8em; }
+            .section-title { font-size: 1.5em; }
+        }
+
+        .highlight {
+            background: rgba(255,215,0,0.15);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .highlight strong {
+            color: #ffd700;
+        }
+
+        .definition {
+            border-left: 4px solid #9b59b6;
+            padding: 10px 20px;
+            background: rgba(155,89,182,0.1);
+            border-radius: 0 10px 10px 0;
+            margin: 10px 0;
+        }
+
+        .definition strong {
+            color: #bb8fce;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🛡️ ОБЖ</h1>
+    <p>Основы безопасности жизнедеятельности | Интерактивные учебные материалы</p>
+</div>
+
+<nav class="nav">
+    <a href="#chrezvychajnye-situacii">🌪️ ЧС природные</a>
+    <a href="#tehnogennye">🏭 ЧС техногенные</a>
+    <a href="#zdorovyj-obraz">💪 ЗОЖ</a>
+    <a href="#pervaya-pomoshch">🚑 Первая помощь</a>
+    <a href="#testy">📝 Тесты</a>
+    <a href="#zadaniya">✏️ Задания</a>
+</nav>
+
+<div class="container">
+
+    <!-- ==================== РАЗДЕЛ 1: ЧС природного характера ==================== -->
+    <div class="section" id="chrezvychajnye-situacii">
+        <div class="section-title">
+            <span class="icon">🌪️</span>
+            Раздел 1: ЧС природного характера
+        </div>
+
+        <!-- Определение -->
+        <div class="notebook-card">
+            <h3>📌 Основные определения</h3>
+            <div class="definition">
+                <strong>Чрезвычайная ситуация (ЧС)</strong> — это обстановка на определённой территории, сложившаяся в результате аварии, опасного природного явления, катастрофы, которая может повлечь или повлекла за собой человеческие жертвы, ущерб здоровью людей или природной среде.
+            </div>
+            <div class="definition">
+                <strong>ЧС природного характера (стихийные бедствия)</strong> — чрезвычайные ситуации, возникающие в результате природных явлений (землетрясений, наводнений, ураганов и т.д.)
+            </div>
+            <div class="definition">
+                <strong>Очаг поражения</strong> — территория, на которой произошла ЧС и в пределах которой возникли разрушения, потери среди людей и животных.
+            </div>
+        </div>
+
+        <!-- Классификация природных ЧС -->
+        <div class="notebook-card">
+            <h3>📋 Классификация ЧС природного характера</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Группа</th>
+                        <th>Виды</th>
+                        <th>Примеры</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🏔️ Геологические</td>
+                        <td>Землетрясения, вулканы, оползни, сели, обвалы</td>
+                        <td>Землетрясение в Японии 2011г.</td>
+                    </tr>
+                    <tr>
+                        <td>🌊 Гидрологические</td>
+                        <td>Наводнения, паводки, цунами, подтопления</td>
+                        <td>Наводнение в Оренбурге 2024г.</td>
+                    </tr>
+                    <tr>
+                        <td>🌪️ Метеорологические</td>
+                        <td>Ураганы, смерчи, бури, снежные бури, grad</td>
+                        <td>Ураган «Катрина» 2005г.</td>
+                    </tr>
+                    <tr>
+                        <td>🔥 Природные пожары</td>
+                        <td>Лесные, степные, торфяные пожары</td>
+                        <td>Пожары в Сибири 2019г.</td>
+                    </tr>
+                    <tr>
+                        <td>🦠 Биологические</td>
+                        <td>Эпидемии, эпизоотии, нашествия вредителей</td>
+                        <td>Пандемия COVID-19</td>
+                    </tr>
+                    <tr>
+                        <td>🌡️ Космические</td>
+                        <td>Магнитные бури, метеориты, радиация из космоса</td>
+                        <td>Метеорит в Челябинске 2013г.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Землетрясение -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">🏔️ Землетрясение</h2>
+
+        <div class="notebook-card">
+            <h3>📌 Шкала сейсмической интенсивности (MSK-64)</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Баллы</th>
+                        <th>Название</th>
+                        <th>Проявления</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1-2</td>
+                        <td>Незаметное</td>
+                        <td>Регистрируется только приборами</td>
+                    </tr>
+                    <tr>
+                        <td>3-4</td>
+                        <td>Слабое</td>
+                        <td>Ощущают некоторые люди, дребезжание стёкол</td>
+                    </tr>
+                    <tr>
+                        <td>5-6</td>
+                        <td>Умеренное</td>
+                        <td>Качаются подвешенные предметы, трещины в штукатурке</td>
+                    </tr>
+                    <tr>
+                        <td>7-8</td>
+                        <td>Сильное</td>
+                        <td>Обвалы штукатурки, трещины в стенах, паника</td>
+                    </tr>
+                    <tr>
+                        <td>9-10</td>
+                        <td>Разрушительное</td>
+                        <td>Разрушение зданий, оползни</td>
+                    </tr>
+                    <tr>
+                        <td>11-12</td>
+                        <td>Катастрофическое</td>
+                        <td>Полное разрушение, изменение рельефа</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon">🏠</div>
+                <h4>При землетрясении В здании:</h4>
+                <ul>
+                    <li>Встаньте в дверной проём или у несущей стены</li>
+                    <li>Укройтесь под столом или кроватью</li>
+                    <li>Держитесь подальше от окон и тяжёлой мебели</li>
+                    <li>НЕ пользоваться лифтом</li>
+                    <li>НЕ зажигать огонь (утечка газа!)</li>
+                </ul>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon">🚪</div>
+                <h4>ПОСЛЕ землетрясения:</h4>
+                <ul>
+                    <li>Покиньте здание после окончания толчков</li>
+                    <li>Проверьте себя и близких на травмы</li>
+                    <li>Перекройте газ, воду, электричество</li>
+                    <li>Отойдите от зданий на открытое место</li>
+                    <li>Слушайте сообщения МЧС</li>
+                </ul>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon">🌳</div>
+                <h4>При землетрясении НА УЛИЦЕ:</h4>
+                <ul>
+                    <li>Отойдите от зданий, деревьев, ЛЭП</li>
+                    <li>Лягте на землю, закройте голову руками</li>
+                    <li>В автомобиле — остановитесь вдали от построек</li>
+                    <li>Не заходите в повреждённые здания</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Наводнение -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">🌊 Наводнение</h2>
+
+        <div class="notebook-card">
+            <h3>📌 Виды наводнений</h3>
+            <ul style="padding-left: 20px; line-height: 2;">
+                <li><strong style="color: #ffd700;">Половодье</strong> — ежегодно повторяющийся подъём уровня воды (весенний паводок)</li>
+                <li><strong style="color: #ffd700;">Паводок</strong> — кратковременный подъём уровня воды в результате дождей</li>
+                <li><strong style="color: #ffd700;">Затор</strong> — нагромождение льдин, задерживающих течение реки</li>
+                <li><strong style="color: #ffd700;">Цунами</strong> — гигантские морские волны от подводных землетрясений</li>
+            </ul>
+        </div>
+
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon">⚠️</div>
+                <h4>При угрозе наводнения:</h4>
+                <ul>
+                    <li>Подготовить документы в водонепроницаемом пакете</li>
+                    <li>Запасти еду и воду на 3-5 дней</li>
+                    <li>Перенести ценности на верхние этажи</li>
+                    <li>Отключить электричество, газ</li>
+                    <li>Следить за сигналами оповещения</li>
+                </ul>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon">🚣</div>
+                <h4>Во время наводнения:</h4>
+                <ul>
+                    <li>Немедленно эвакуироваться при сигнале</li>
+                    <li>Подняться на возвышенность</li>
+                    <li>Подавать сигналы спасателям</li>
+                    <li>Не пытаться вброд переходить поток</li>
+                    <li>Использовать плавсредства</li>
+                </ul>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon">🏠</div>
+                <h4>После наводнения:</h4>
+                <ul>
+                    <li>Не пить воду без кипячения</li>
+                    <li>Проверить здание на прочность</li>
+                    <li>Проветрить помещение</li>
+                    <li>Убрать грязь и продезинфицировать</li>
+                    <li>Обратиться в органы власти</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Ураган/Смерч -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">🌪️ Ураган и смерч</h2>
+
+        <div class="notebook-card">
+            <h3>📌 Определения</h3>
+            <div class="highlight">
+                <strong>Ураган</strong> — ветер скоростью более 32 м/с (12 баллов по шкале Бофора). Уничтожает постройки, вырывает деревья.
+            </div>
+            <div class="highlight">
+                <strong>Смерч (торнадо)</strong> — атмосферный вихрь воронкообразной формы. Диаметр от десятков метров до км, скорость ветра до 100 м/с.
+            </div>
+            <div class="highlight">
+                <strong>Шторм</strong> — ветер скоростью 20-32 м/с.
+            </div>
+        </div>
+
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon">🏠</div>
+                <h4>При урагане В помещении:</h4>
+                <ul>
+                    <li>Закрыть окна, двери, ставни</li>
+                    <li>Отойти от окон в глубь комнаты</li>
+                    <li>Укрыться в подвале</li>
+                    <li>Отключить электроприборы</li>
+                    <li>Запастись водой и едой</li>
+                </ul>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon">🌿</div>
+                <h4>При урагане НА УЛИЦЕ:</h4>
+                <ul>
+                    <li>Лечь в канаву, овраг, ров</li>
+                    <li>Укрыться в прочном здании</li>
+                    <li>Держаться подальше от деревьев, столбов, рекламных щитов</li>
+                    <li>Не прятаться под мостами</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Видео материалы - ЧС природные -->
+        <div class="video-section">
+            <h3>▶️ Видеоматериалы по теме: ЧС природного характера</h3>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=ZnQVSCl2Bek" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Классификация ЧС природного характера</h4>
+                        <p>YouTube | ОБЖ | ~10 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=SldKxXGLBvw" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Правила поведения при землетрясении</h4>
+                        <p>YouTube | МЧС России | ~8 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=k0GZLr9VKVU" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Правила поведения при наводнении</h4>
+                        <p>YouTube | МЧС | ~7 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=2M0MBLzCAcE" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Ураган и смерч — правила безопасности</h4>
+                        <p>YouTube | ОБЖ | ~6 мин</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== РАЗДЕЛ 2: ЧС техногенного характера ==================== -->
+    <div class="section" id="tehnogennye">
+        <div class="section-title">
+            <span class="icon">🏭</span>
+            Раздел 2: ЧС техногенного характера
+        </div>
+
+        <div class="notebook-card">
+            <h3>📌 Определение и классификация</h3>
+            <div class="definition">
+                <strong>ЧС техногенного характера</strong> — чрезвычайные ситуации, причиной которых являются аварии и катастрофы на производственных объектах, транспорте, в результате конструктивных недостатков объекта, нарушения технологии производства, правил эксплуатации.
+            </div>
+        </div>
+
+        <div class="notebook-card">
+            <h3>📋 Классификация ЧС техногенного характера</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Вид ЧС</th>
+                        <th>Объекты</th>
+                        <th>Поражающие факторы</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>☢️ Радиационные аварии</td>
+                        <td>АЭС, ядерные объекты</td>
+                        <td>Радиоактивное заражение</td>
+                    </tr>
+                    <tr>
+                        <td>☠️ Химические аварии</td>
+                        <td>Химические предприятия, склады АХОВ</td>
+                        <td>Химическое заражение воздуха, воды</td>
+                    </tr>
+                    <tr>
+                        <td>💥 Взрывы и пожары</td>
+                        <td>Газопроводы, нефтебазы, здания</td>
+                        <td>Взрывная волна, огонь, дым</td>
+                    </tr>
+                    <tr>
+                        <td>🏗️ Обрушение зданий</td>
+                        <td>Жилые дома, промышленные объекты</td>
+                        <td>Завалы, травмы</td>
+                    </tr>
+                    <tr>
+                        <td>🚂 Транспортные катастрофы</td>
+                        <td>ЖД, авиа, авто, водный транспорт</td>
+                        <td>Травмы, пожары, разлив топлива</td>
+                    </tr>
+                    <tr>
+                        <td>⚡ Аварии на КЭС</td>
+                        <td>Электростанции, теплосети, водопровод</td>
+                        <td>Нарушение жизнеобеспечения</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Классификация по масштабу -->
+        <div class="notebook-card">
+            <h3>📌 Классификация ЧС по масштабу (Постановление Правительства РФ №304)</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Уровень</th>
+                        <th>Пострадавших</th>
+                        <th>Зона</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Локальная</td>
+                        <td>До 10 чел.</td>
+                        <td>Территория объекта</td>
+                    </tr>
+                    <tr>
+                        <td>Муниципальная</td>
+                        <td>До 50 чел.</td>
+                        <td>Территория муниципального образования</td>
+                    </tr>
+                    <tr>
+                        <td>Межмуниципальная</td>
+                        <td>До 50 чел.</td>
+                        <td>Несколько муниципальных образований</td>
+                    </tr>
+                    <tr>
+                        <td>Региональная</td>
+                        <td>50-500 чел.</td>
+                        <td>Территория субъекта РФ</td>
+                    </tr>
+                    <tr>
+                        <td>Межрегиональная</td>
+                        <td>50-500 чел.</td>
+                        <td>Несколько субъектов РФ</td>
+                    </tr>
+                    <tr>
+                        <td>Федеральная</td>
+                        <td>Более 500 чел.</td>
+                        <td>Вся территория РФ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- АХОВ -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">☠️ Аварии с выбросом АХОВ</h2>
+
+        <div class="notebook-card">
+            <h3>📌 АХОВ — аварийно химически опасные вещества</h3>
+            <div class="highlight">
+                <strong>АХОВ</strong> — химические соединения, которые при аварийном выбросе способны вызвать массовое поражение людей, животных, заражение окружающей среды.
+            </div>
+            <table class="styled-table" style="margin-top: 15px;">
+                <thead>
+                    <tr>
+                        <th>АХОВ</th>
+                        <th>Запах</th>
+                        <th>Первые признаки поражения</th>
+                        <th>Защита</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🟡 Хлор</td>
+                        <td>Резкий, удушливый, зеленоватый газ</td>
+                        <td>Жжение глаз, кашель, удушье</td>
+                        <td>Укрыться на верхних этажах (газ тяжелее воздуха)</td>
+                    </tr>
+                    <tr>
+                        <td>🔵 Аммиак</td>
+                        <td>Резкий, нашатырный</td>
+                        <td>Слезотечение, кашель, рвота</td>
+                        <td>Укрыться в подвале (газ легче воздуха)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notebook-card">
+            <h3>🛡️ Правила поведения при химической аварии</h3>
+            <ol style="padding-left: 20px; line-height: 2.2; color: #e0e0e0;">
+                <li>Услышав сигнал — немедленно надеть средства защиты (противогаз, ватно-марлевую повязку)</li>
+                <li>Покинуть опасную зону перпендикулярно направлению ветра</li>
+                <li>При невозможности эвакуации — загерметизировать помещение (заклеить щели мокрыми тряпками)</li>
+                <li>Не укрываться в подвалах при выбросе хлора!</li>
+                <li>Позвонить в службы спасения: 112</li>
+                <li>После выхода из зоны — снять одежду, принять душ</li>
+            </ol>
+        </div>
+
+        <!-- Пожар -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">🔥 Пожар в здании</h2>
+
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon">📞</div>
+                <h4>Алгоритм действий при пожаре:</h4>
+                <ul>
+                    <li>1. Вызвать пожарную службу (101)</li>
+                    <li>2. Оповестить людей</li>
+                    <li>3. Эвакуироваться по плану эвакуации</li>
+                    <li>4. Не пользоваться лифтом</li>
+                    <li>5. Двигаться в сторону выхода пригнувшись</li>
+                </ul>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon">🚫</div>
+                <h4>При пожаре НЕЛЬЗЯ:</h4>
+                <ul>
+                    <li>Пользоваться лифтом</li>
+                    <li>Открывать окна (доступ кислорода)</li>
+                    <li>Прятаться под кровати</li>
+                    <li>Поджигать горящее масло водой</li>
+                    <li>Возвращаться за вещами</li>
+                </ul>
+            </div>
+            <div class="rule-card">
+                <div class="rule-icon">🚪</div>
+                <h4>Если отрезан путь к выходу:</h4>
+                <ul>
+                    <li>Закрыть дверь, заткнуть щели мокрой тканью</li>
+                    <li>Выйти на балкон, подавать сигналы</li>
+                    <li>Лечь на пол у окна</li>
+                    <li>Звонить 112 с указанием своего местонахождения</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert-box danger">
+            <div class="alert-icon">🔴</div>
+            <div class="alert-text">
+                <strong>Важно!</strong> Помни три главных номера экстренных служб:<br>
+                📞 <strong>101</strong> — Пожарная охрана<br>
+                📞 <strong>102</strong> — Полиция<br>
+                📞 <strong>103</strong> — Скорая помощь<br>
+                📞 <strong>112</strong> — Единый номер экстренных служб (работает с любого телефона, даже без SIM-карты)
+            </div>
+        </div>
+
+        <!-- Видео материалы - ЧС техногенные -->
+        <div class="video-section">
+            <h3>▶️ Видеоматериалы: ЧС техногенного характера</h3>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=vLiBSNnr8dw" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>ЧС техногенного характера — классификация</h4>
+                        <p>YouTube | ОБЖ | ~12 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=fEe3eFJ0JjM" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Пожарная безопасность — правила поведения</h4>
+                        <p>YouTube | МЧС России | ~9 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=klWZv_Nnll0" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Химические аварии — защита и поведение</h4>
+                        <p>YouTube | ОБЖ | ~8 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=e7vHhRHmyvo" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Действия при радиационной аварии</h4>
+                        <p>YouTube | МЧС | ~10 мин</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== РАЗДЕЛ 3: ЗОЖ ==================== -->
+    <div class="section" id="zdorovyj-obraz">
+        <div class="section-title">
+            <span class="icon">💪</span>
+            Раздел 3: Основы здорового образа жизни
+        </div>
+
+        <div class="notebook-card">
+            <h3>📌 Определение здоровья (ВОЗ)</h3>
+            <div class="definition">
+                <strong>Здоровье</strong> (по ВОЗ) — это состояние полного физического, духовного и социального благополучия, а не только отсутствие болезней или физических дефектов.
+            </div>
+            <div class="highlight">
+                <strong>Компоненты здоровья:</strong>
+                <ul style="padding-left: 20px; margin-top: 10px; line-height: 2;">
+                    <li>🏃 <strong>Физическое</strong> — состояние органов и систем организма</li>
+                    <li>🧠 <strong>Психическое</strong> — состояние психики, эмоций</li>
+                    <li>🤝 <strong>Социальное</strong> — способность жить в обществе</li>
+                    <li>🌟 <strong>Духовное</strong> — наличие жизненных ценностей и смысла</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="notebook-card">
+            <h3>📌 Составляющие ЗОЖ</h3>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon">🍎</div>
+                    <h4>Рациональное питание</h4>
+                    <ul>
+                        <li>3-5 приёмов пищи в день</li>
+                        <li>Баланс белков, жиров, углеводов</li>
+                        <li>Достаточно овощей и фруктов</li>
+                        <li>Ограничение сахара и фастфуда</li>
+                        <li>1,5-2 литра воды в день</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🏋️</div>
+                    <h4>Физическая активность</h4>
+                    <ul>
+                        <li>Минимум 60 мин/день для подростков</li>
+                        <li>Утренняя зарядка</li>
+                        <li>Спорт 3-4 раза в неделю</li>
+                        <li>Прогулки на свежем воздухе</li>
+                        <li>Ограничение сидячего образа жизни</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">😴</div>
+                    <h4>Режим сна и отдыха</h4>
+                    <ul>
+                        <li>Подростки: 8-10 часов сна</li>
+                        <li>Ложиться в одно время</li>
+                        <li>Не использовать гаджеты перед сном</li>
+                        <li>Соблюдать режим дня</li>
+                        <li>Чередовать труд и отдых</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🚭</div>
+                    <h4>Отказ от вредных привычек</h4>
+                    <ul>
+                        <li>Никотин разрушает лёгкие</li>
+                        <li>Алкоголь поражает мозг и печень</li>
+                        <li>Наркотики — необратимые изменения психики</li>
+                        <li>Зависимость от гаджетов</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🧹</div>
+                    <h4>Личная гигиена</h4>
+                    <ul>
+                        <li>Мыть руки до и после еды</li>
+                        <li>Чистить зубы 2 раза в день</li>
+                        <li>Принимать душ ежедневно</li>
+                        <li>Менять нательное бельё</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🧘</div>
+                    <h4>Психологическое здоровье</h4>
+                    <ul>
+                        <li>Справляться со стрессом</li>
+                        <li>Общаться с близкими</li>
+                        <li>Заниматься любимым делом</li>
+                        <li>Позитивное мышление</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Факторы влияния на здоровье -->
+        <div class="notebook-card">
+            <h3>📌 Факторы, влияющие на здоровье человека</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Фактор</th>
+                        <th>Доля влияния</th>
+                        <th>Что включает</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🧬 Наследственность (биология)</td>
+                        <td>~20%</td>
+                        <td>Генетические предрасположенности</td>
+                    </tr>
+                    <tr>
+                        <td>🌍 Окружающая среда</td>
+                        <td>~20%</td>
+                        <td>Экология, климат, загрязнение</td>
+                    </tr>
+                    <tr>
+                        <td>🏥 Медицина</td>
+                        <td>~10%</td>
+                        <td>Доступность мед. помощи, профилактика</td>
+                    </tr>
+                    <tr>
+                        <td>🏃 Образ жизни</td>
+                        <td>~50%</td>
+                        <td>Питание, физактивность, вредные привычки</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Вредные привычки -->
+        <div class="accordion">
+            <h3 style="color: #ffd700; margin-bottom: 15px;">📚 Подробнее о вредных привычках (раскрой)</h3>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    🚬 Курение и его последствия
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Табачный дым содержит более 4000 химических соединений, из которых более 40 являются канцерогенами (вызывают рак).</p>
+                    <ul>
+                        <li><strong>Никотин</strong> — вызывает сильнейшую зависимость, сужает сосуды</li>
+                        <li><strong>Смолы</strong> — оседают в лёгких, вызывают рак</li>
+                        <li><strong>Угарный газ</strong> — нарушает доставку кислорода</li>
+                        <li>Вред: рак лёгких, инфаркт, инсульт, эмфизема</li>
+                        <li>Пассивное курение так же опасно!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    🍺 Алкоголь и его последствия
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>Этиловый спирт — яд для всех клеток организма</li>
+                        <li>Особенно опасен для подростков (незрелая нервная система)</li>
+                        <li>Поражает: печень (цирроз), мозг (деградация), сердце</li>
+                        <li>Алкогольная зависимость формируется быстро</li>
+                        <li>Снижает успеваемость, разрушает социальные связи</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    💊 Наркотики — смертельная опасность
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>Вызывают сильнейшую физическую и психическую зависимость</li>
+                        <li>Необратимые изменения в мозге</li>
+                        <li>Средняя продолжительность жизни наркомана — 7-10 лет</li>
+                        <li>ВИЧ, гепатит через шприцы</li>
+                        <li>Уголовная ответственность с 14 лет за хранение и сбыт</li>
+                        <li>Если предлагают — говори НЕТ и уходи!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Видео ЗОЖ -->
+        <div class="video-section">
+            <h3>▶️ Видеоматериалы: Основы ЗОЖ</h3>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=nkFHYY7vF8Q" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Здоровый образ жизни — основы</h4>
+                        <p>YouTube | ОБЖ | ~11 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=WqBKQoUTVc0" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Правильное питание для подростков</h4>
+                        <p>YouTube | Биология | ~8 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=BwuP3vlGVaA" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Вредные привычки и их последствия</h4>
+                        <p>YouTube | Профилактика | ~14 мин</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== РАЗДЕЛ 4: Первая помощь ==================== -->
+    <div class="section" id="pervaya-pomoshch">
+        <div class="section-title">
+            <span class="icon">🚑</span>
+            Раздел 4: Первая помощь при травмах
+        </div>
+
+        <div class="notebook-card">
+            <h3>📌 Основные понятия</h3>
+            <div class="definition">
+                <strong>Первая помощь</strong> — комплекс экстренных мероприятий, проводимых пострадавшему до прибытия медицинских работников.
+            </div>
+            <div class="alert-box warning">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-text">
+                    <strong>Алгоритм первых действий при любой ЧС:</strong><br>
+                    1️⃣ Убедись в собственной безопасности<br>
+                    2️⃣ Вызови скорую помощь (103 / 112)<br>
+                    3️⃣ Оцени состояние пострадавшего<br>
+                    4️⃣ Окажи первую помощь<br>
+                    5️⃣ Не оставляй пострадавшего до прибытия медиков
+                </div>
+            </div>
+        </div>
+
+        <!-- Кровотечения -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">🩸 Кровотечения</h2>
+
+        <div class="notebook-card">
+            <h3>📋 Виды кровотечений</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Вид</th>
+                        <th>Сосуд</th>
+                        <th>Признаки</th>
+                        <th>Помощь</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Капиллярное</td>
+                        <td>Капилляры</td>
+                        <td>Кровь сочится равномерно, алая</td>
+                        <td>Промыть, стерильная повязка</td>
+                    </tr>
+                    <tr>
+                        <td>Венозное</td>
+                        <td>Вены</td>
+                        <td>Тёмная кровь, вытекает медленно</td>
+                        <td>Давящая повязка, приподнять конечность</td>
+                    </tr>
+                    <tr>
+                        <td>Артериальное ⚠️</td>
+                        <td>Артерии</td>
+                        <td>Ярко-алая, бьёт пульсирующей струёй</td>
+                        <td>Жгут ВЫШЕ раны, вызов 103</td>
+                    </tr>
+                    <tr>
+                        <td>Внутреннее ⚠️</td>
+                        <td>Внутренние органы</td>
+                        <td>Бледность, слабость, боль в животе</td>
+                        <td>Холод на область, срочно 103!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notebook-card">
+            <h3>🩸 Правила наложения жгута</h3>
+            <ol style="padding-left: 20px; color: #e0e0e0; line-height: 2.2;">
+                <li>Накладывать <strong style="color: #ffd700;">ВЫШЕ места ранения</strong> (артериальное кровотечение)</li>
+                <li>Подложить ткань под жгут (не на голую кожу)</li>
+                <li>Первый тур — самый тугой, последующие фиксирующие</li>
+                <li>Обязательно написать <strong style="color: #e94560;">время наложения</strong> (записка!)</li>
+                <li>Летом жгут не более <strong style="color: #e94560;">1,5-2 часов</strong>, зимой не более <strong style="color: #e94560;">1 часа</strong></li>
+                <li>Жгут должен быть виден! Не закрывать одеждой</li>
+            </ol>
+            <div class="alert-box danger">
+                <div class="alert-icon">🔴</div>
+                <div class="alert-text">
+                    При венозном кровотечении жгут НЕ накладывают! Достаточно давящей повязки ниже раны.
+                </div>
+            </div>
+        </div>
+
+        <!-- Переломы -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">🦴 Переломы</h2>
+
+        <div class="notebook-card">
+            <h3>📋 Виды переломов</h3>
+            <div class="highlight">
+                <strong>Перелом</strong> — нарушение целостности кости в результате механического воздействия.
+            </div>
+            <table class="styled-table" style="margin-top: 15px;">
+                <thead>
+                    <tr>
+                        <th>Вид перелома</th>
+                        <th>Признаки</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🟡 Закрытый</td>
+                        <td>Боль, отёк, деформация конечности, невозможность движения. Кожа не повреждена.</td>
+                    </tr>
+                    <tr>
+                        <td>🔴 Открытый (опасен!)</td>
+                        <td>Все признаки закрытого + рана с торчащими обломками кости. Риск инфицирования!</td>
+                    </tr>
+                    <tr>
+                        <td>🟠 Со смещением</td>
+                        <td>Видимая деформация, укорочение конечности, патологическая подвижность</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notebook-card">
+            <h3>🦴 Правила оказания помощи при переломах</h3>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon">🏥</div>
+                    <h4>Общие правила:</h4>
+                    <ul>
+                        <li>Не двигать пострадавшего без необходимости</li>
+                        <li>Наложить шину (иммобилизация)</li>
+                        <li>Холод на место перелома</li>
+                        <li>Вызвать скорую помощь</li>
+                        <li>Обезболивающее по возможности</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">📏</div>
+                    <h4>Правила шинирования:</h4>
+                    <ul>
+                        <li>Фиксировать 2 сустава: выше и ниже перелома</li>
+                        <li>Шина должна быть жёсткой</li>
+                        <li>Подложить мягкий материал</li>
+                        <li>Не снимать обувь при переломе голени</li>
+                        <li>При открытом — сначала остановить кровотечение</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🚫</div>
+                    <h4>При переломе НЕЛЬЗЯ:</h4>
+                    <ul>
+                        <li>Вправлять кости самостоятельно</li>
+                        <li>Давать есть и пить (может понадобиться операция)</li>
+                        <li>Снимать одежду через повреждённую конечность</li>
+                        <li>Переносить без иммобилизации</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ушибы и вывихи -->
+        <h2 style="color: #e94560; margin: 30px 0 20px; font-size: 1.6em;">🤕 Ушибы, вывихи, растяжения</h2>
+
+        <div class="notebook-card">
+            <h3>📋 Травмы суставов и мягких тканей</h3>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Травма</th>
+                        <th>Признаки</th>
+                        <th>Первая помощь</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ушиб</td>
+                        <td>Боль, отёк, кровоподтёк (синяк), движения сохранены</td>
+                        <td>Холод, давящая повязка, покой, возвышенное положение</td>
+                    </tr>
+                    <tr>
+                        <td>Вывих</td>
+                        <td>Сильная боль, изменение формы сустава, невозможность движения</td>
+                        <td>Иммобилизация в удобном положении, холод, вызов врача. НЕ вправлять самому!</td>
+                    </tr>
+                    <tr>
+                        <td>Растяжение</td>
+                        <td>Боль при движении, отёк, кровоподтёк</td>
+                        <td>Покой, холод, эластичная повязка, возвышенное положение</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Правило RICE -->
+        <div class="highlight">
+            <strong style="font-size: 1.2em;">Правило RICE при травмах мягких тканей:</strong>
+            <ul style="padding-left: 20px; margin-top: 10px; line-height: 2.2;">
+                <li>🧊 <strong>R</strong> — Rest (покой) — обездвижить повреждённую часть</li>
+                <li>❄️ <strong>I</strong> — Ice (лёд) — холод на 20 мин каждые 2 часа</li>
+                <li>🩹 <strong>C</strong> — Compression (сдавление) — эластичный бинт</li>
+                <li>⬆️ <strong>E</strong> — Elevation (возвышение) — поднять конечность</li>
+            </ul>
+        </div>
+
+        <!-- Видео Первая помощь -->
+        <div class="video-section">
+            <h3>▶️ Видеоматериалы: Первая помощь</h3>
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=cosVBV96E2g" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Первая помощь при кровотечениях</h4>
+                        <p>YouTube | ОБЖ | ~10 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=3D1m5lkDHiY" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Первая помощь при переломах</h4>
+                        <p>YouTube | Медицина | ~12 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=x1OkEKNMbCE" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Сердечно-лёгочная реанимация (СЛР)</h4>
+                        <p>YouTube | Красный Крест | ~8 мин</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=IKtayFohJUQ" target="_blank" class="video-link">
+                    <div class="play-icon">▶</div>
+                    <div class="video-info">
+                        <h4>Первая помощь — полный курс ОБЖ</h4>
+                        <p>YouTube | ОБЖ | ~25 мин</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ТЕСТЫ ==================== -->
+    <div class="section" id="testy">
+        <div class="section-title">
+            <span class="icon">📝</span>
+            Интерактивные тесты
+        </div>
+
+        <!-- ТЕСТ 1: ЧС природного характера -->
+        <div class="test-section">
+            <h2>🌪️ Тест 1: ЧС природного и техногенного характера</h2>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 1.</span> К ЧС природного характера относится:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> а) Авария на атомной электростанции</label>
+                    <label><input type="radio" name="q1" value="b"> б) Землетрясение</label>
+                    <label><input type="radio" name="q1" value="c"> в) Взрыв на химическом заводе</label>
+                    <label><input type="radio" name="q1" value="d"> г) Транспортная катастрофа</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q1"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 2.</span> При землетрясении, находясь в здании, нужно:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> а) Немедленно бежать по лестнице вниз</label>
+                    <label><input type="radio" name="q2" value="b"> б) Выпрыгнуть из окна</label>
+                    <label><input type="radio" name="q2" value="c"> в) Встать в дверной проём или укрыться под столом у несущей стены</label>
+                    <label><input type="radio" name="q2" value="d"> г) Воспользоваться лифтом</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q2"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 3.</span> Хлор — это АХОВ, которое при аварии:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> а) Поднимается вверх, поэтому нужно укрыться в подвале</label>
+                    <label><input type="radio" name="q3" value="b"> б) Оседает вниз, поэтому нужно укрыться на верхних этажах</label>
+                    <label><input type="radio" name="q3" value="c"> в) Распространяется равномерно по высоте</label>
+                    <label><input type="radio" name="q3" value="d"> г) Мгновенно улетучивается</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q3"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 4.</span> Единый номер экстренных служб в России:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> а) 101</label>
+                    <label><input type="radio" name="q4" value="b"> б) 911</label>
+                    <label><input type="radio" name="q4" value="c"> в) 112</label>
+                    <label><input type="radio" name="q4" value="d"> г) 102</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q4"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 5.</span> При угрозе урагана на улице необходимо:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> а) Спрятаться под деревом</label>
+                    <label><input type="radio" name="q5" value="b"> б) Лечь в канаву или углубление в земле</label>
+                    <label><input type="radio" name="q5" value="c"> в) Встать рядом с рекламным щитом</label>
+                    <label><input type="radio" name="q5" value="d"> г) Спрятаться под мостом</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q5"></div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest1()">Проверить ответы</button>
+
+            <div class="result-box" id="result_test1">
+                <h3 id="result_title1"></h3>
+                <p id="result_score1"></p>
+            </div>
+        </div>
+
+        <!-- ТЕСТ 2: ЗОЖ -->
+        <div class="test-section">
+            <h2>💪 Тест 2: Основы здорового образа жизни</h2>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 1.</span> По данным ВОЗ, образ жизни влияет на здоровье человека примерно на:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="a"> а) 10%</label>
+                    <label><input type="radio" name="q6" value="b"> б) 20%</label>
+                    <label><input type="radio" name="q6" value="c"> в) 50%</label>
+                    <label><input type="radio" name="q6" value="d"> г) 80%</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q6"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 2.</span> Сколько часов сна рекомендуется подросткам?</h4>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="a"> а) 5-6 часов</label>
+                    <label><input type="radio" name="q7" value="b"> б) 6-7 часов</label>
+                    <label><input type="radio" name="q7" value="c"> в) 8-10 часов</label>
+                    <label><input type="radio" name="q7" value="d"> г) 12-14 часов</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q7"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 3.</span> Определение здоровья по ВОЗ включает:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="a"> а) Только отсутствие болезней</label>
+                    <label><input type="radio" name="q8" value="b"> б) Полное физическое, духовное и социальное благополучие</label>
+                    <label><input type="radio" name="q8" value="c"> в) Хорошее физическое состояние</label>
+                    <label><input type="radio" name="q8" value="d"> г) Регулярное занятие спортом</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q8"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 4.</span> Сколько воды рекомендуется выпивать в день взрослому человеку?</h4>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="a"> а) 0,5-1 литр</label>
+                    <label><input type="radio" name="q9" value="b"> б) 1,5-2 литра</label>
+                    <label><input type="radio" name="q9" value="c"> в) 3-4 литра</label>
+                    <label><input type="radio" name="q9" value="d"> г) 5 и более литров</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q9"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 5.</span> К вредным привычкам НЕ относится:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="a"> а) Курение</label>
+                    <label><input type="radio" name="q10" value="b"> б) Занятие спортом</label>
+                    <label><input type="radio" name="q10" value="c"> в) Употребление алкоголя</label>
+                    <label><input type="radio" name="q10" value="d"> г) Игровая зависимость</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q10"></div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest2()">Проверить ответы</button>
+
+            <div class="result-box" id="result_test2">
+                <h3 id="result_title2"></h3>
+                <p id="result_score2"></p>
+            </div>
+        </div>
+
+        <!-- ТЕСТ 3: Первая помощь -->
+        <div class="test-section">
+            <h2>🚑 Тест 3: Первая помощь</h2>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 1.</span> Артериальное кровотечение характеризуется:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="a"> а) Тёмной кровью, вытекающей медленно</label>
+                    <label><input type="radio" name="q11" value="b"> б) Ярко-алой кровью, бьющей пульсирующей струёй</label>
+                    <label><input type="radio" name="q11" value="c"> в) Кровью, равномерно сочащейся из раны</label>
+                    <label><input type="radio" name="q11" value="d"> г) Кровью из носа</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q11"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 2.</span> При артериальном кровотечении жгут накладывается:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="a"> а) Ниже места ранения</label>
+                    <label><input type="radio" name="q12" value="b"> б) Непосредственно на рану</label>
+                    <label><input type="radio" name="q12" value="c"> в) Выше места ранения</label>
+                    <label><input type="radio" name="q12" value="d"> г) В любом месте на конечности</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q12"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 3.</span> При наложении шины при переломе фиксируются:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="a"> а) Только место перелома</label>
+                    <label><input type="radio" name="q13" value="b"> б) Два сустава — выше и ниже места перелома</label>
+                    <label><input type="radio" name="q13" value="c"> в) Вся конечность</label>
+                    <label><input type="radio" name="q13" value="d"> г) Только сустав ниже перелома</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q13"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 4.</span> Что означает буква "I" в правиле RICE при травмах?</h4>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="a"> а) Иммобилизация</label>
+                    <label><input type="radio" name="q14" value="b"> б) Лёд (Ice)</label>
+                    <label><input type="radio" name="q14" value="c"> в) Изоляция</label>
+                    <label><input type="radio" name="q14" value="d"> г) Исследование</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q14"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 5.</span> При вывихе сустава первая помощь включает:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="a"> а) Вправить сустав самостоятельно</label>
+                    <label><input type="radio" name="q15" value="b"> б) Разработать сустав движениями</label>
+                    <label><input type="radio" name="q15" value="c"> в) Иммобилизовать в удобном положении, приложить холод, вызвать врача</label>
+                    <label><input type="radio" name="q15" value="d"> г) Намотать горячий компресс</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q15"></div>
+            </div>
+
+            <div class="question-block">
+                <h4><span class="question-number">Вопрос 6.</span> Максимальное время наложения жгута летом составляет:</h4>
+                <div class="options">
+                    <label><input type="radio" name="q16" value="a"> а) 30 минут</label>
+                    <label><input type="radio" name="q16" value="b"> б) 1-1,5 часа</label>
+                    <label><input type="radio" name="q16" value="c"> в) 1,5-2 часа</label>
+                    <label><input type="radio" name="q16" value="d"> г) 4 часа</label>
+                </div>
+                <div class="answer-feedback" id="feedback_q16"></div>
+            </div>
+
+            <button class="check-btn" onclick="checkTest3()">Проверить ответы</button>
+
+            <div class="result-box" id="result_test3">
+                <h3 id="result_title3"></h3>
+                <p id="result_score3"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЯ ==================== -->
+    <div class="section" id="zadaniya">
+        <div class="section-title">
+            <span class="icon">✏️</span>
+            Практические задания
+        </div>
+
+        <div class="task-card">
+            <h3>Задание 1: Классификация ЧС</h3>
+            <p style="color: #ccc; line-height: 1.7;">Распределите перечисленные события по видам ЧС (природные / техногенные / социальные):</p>
+            <p style="color: #ccc; margin-top: 15px;"><strong style="color: #ffd700;">События:</strong> землетрясение магнитудой 7 баллов, авария на химическом заводе, наводнение в результате таяния снегов, взрыв бытового газа в жилом доме, лесной пожар, пандемия гриппа, авария на атомной станции, смерч над степью.</p>
+
+            <button class="show-solution-btn" onclick="toggleSolution(this)">👁️ Показать решение</button>
+            <div class="solution">
+                <strong style="color: #2ecc71;">Решение:</strong>
+                <ul style="margin-top: 10px; padding-left: 20px; color: #ccc; line-height: 2;">
+                    <li><strong style="color: #ffd700;">Природные ЧС:</strong> землетрясение, наводнение, лесной пожар, смерч</li>
+                    <li><strong style="color: #e94560;">Техногенные ЧС:</strong> авария на химическом заводе, взрыв бытового газа, авария на АЭС</li>
+                    <li><strong style="color: #3498db;">Биолого-социальные ЧС:</strong> пандемия гриппа</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>Задание 2: Алгоритм действий при кровотечении</h3>
+            <p style="color: #ccc; line-height: 1.7;">Расставьте действия при артериальном кровотечении конечности в правильном порядке:</p>
+            <ol style="padding-left: 20px; color: #ccc; line-height: 2.2; margin-top: 10px;">
+                <li style="color: #aaa;">а) Вызвать скорую помощь (103/112)</li>
+                <li style="color: #aaa;">б) Написать записку с временем наложения жгута</li>
+                <li style="color: #aaa;">в) Наложить жгут выше места ранения</li>
+                <li style="color: #aaa;">г) Оценить вид кровотечения</li>
+                <li style="color: #aaa;">д) Подложить ткань под жгут</li>
+            </ol>
+
+            <button class="show-solution-btn" onclick="toggleSolution(this)">👁️ Показать решение</button>
+            <div class="solution">
+                <strong style="color: #2ecc71;">Правильный порядок:</strong>
+                <ol style="padding-left: 20px; margin-top: 10px; color: #ccc; line-height: 2.2;">
+                    <li><strong style="color: #ffd700;">г)</strong> Оценить вид кровотечения — понять, что кровотечение артериальное</li>
+                    <li><strong style="color: #ffd700;">а)</strong> Вызвать скорую помощь — это делается СРАЗУ</li>
+                    <li><strong style="color: #ffd700;">д)</strong> Подложить ткань под жгут — нельзя накладывать на голую кожу</li>
+                    <li><strong style="color: #ffd700;">в)</strong> Наложить жгут выше места ранения — перекрыть артерию</li>
+                    <li><strong style="color: #ffd700;">б)</strong> Написать записку с временем — обязательно! Жгут ≤ 2 часов летом</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>Задание 3: Ситуационная задача — Землетрясение</h3>
+            <p style="color: #ccc; line-height: 1.7;">Вы находитесь дома на 5-м этаже. Внезапно начались сильные толчки — 8 баллов. Дребезжат стёкла, с полок падают вещи. Как вы должны действовать? Опишите свои действия пошагово во время и после землетрясения.</p>
+
+            <button class="show-solution-btn" onclick="toggleSolution(this)">👁️ Показать решение</button>
+            <div class="solution">
+                <strong style="color: #2ecc71;">Правильные действия:</strong>
+                <p style="color: #ccc; margin-top: 10px; font-weight: bold;">ВО ВРЕМЯ ТОЛЧКОВ:</p>
+                <ol style="padding-left: 20px; color: #ccc; line-height: 2;">
+                    <li>Сохраняйте спокойствие, не паникуйте</li>
+                    <li>Встаньте в дверной проём несущей стены или укройтесь под прочным столом</li>
+                    <li>Держитесь подальше от окон (осколки!), шкафов, тяжёлых предметов</li>
+                    <li>НЕ бежать по лестнице — опасно. НЕ прыгать с окна 5-го этажа</li>
+                    <li>НЕ пользоваться лифтом</li>
+                </ol>
+                <p style="color: #ccc; margin-top: 10px; font-weight: bold;">ПОСЛЕ ПРЕКРАЩЕНИЯ ТОЛЧКОВ:</p>
+                <ol style="padding-left: 20px; color: #ccc; line-height: 2;">
+                    <li>Проверьте себя и родных на наличие травм</li>
+                    <li>Перекройте газ, воду, выключите электричество</li>
+                    <li>Не зажигайте огонь (возможна утечка газа)</li>
+                    <li>Осторожно покиньте здание, проверив путь на безопасность</li>
+                    <li>Отойдите от здания на открытое место (не менее высоты здания)</li>
+                    <li>Слушайте сообщения МЧС, позвоните родственникам</li>
+                    <li>Не возвращайтесь в повреждённое здание без разрешения спасателей</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>Задание 4: Составь режим дня по принципам ЗОЖ</h3>
+            <p style="color: #ccc; line-height: 1.7;">Составь правильный режим дня для ученика 8 класса с учётом всех принципов ЗОЖ. Укажи: время подъёма, приёмы пищи, физическую активность, учёбу, отдых, сон. Обоснуй каждый пункт.</p>
+
+            <button class="show-solution-btn" onclick="toggleSolution(this)">👁️ Показать образец</button>
+            <div class="solution">
+                <strong style="color: #2ecc71;">Примерный режим дня (образец):</strong>
+                <table style="width: 100%; margin-top: 15px; border-collapse: collapse;">
+                    <tr style="background: rgba(255,215,0,0.1);">
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">07:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Подъём, зарядка 10-15 мин, гигиенические процедуры</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">07:30</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Завтрак (30-35% суточного рациона)</td>
+                    </tr>
+                    <tr style="background: rgba(255,215,0,0.1);">
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">08:00-14:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Учёба в школе</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">14:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Обед (основной приём пищи)</td>
+                    </tr>
+                    <tr style="background: rgba(255,215,0,0.1);">
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">14:30-16:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Отдых / прогулка на свежем воздухе</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">16:00-18:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Выполнение домашних заданий</td>
+                    </tr>
+                    <tr style="background: rgba(255,215,0,0.1);">
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">18:00-19:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Занятие спортом / секция</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">19:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Ужин (лёгкий, не позже чем за 2 часа до сна)</td>
+                    </tr>
+                    <tr style="background: rgba(255,215,0,0.1);">
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">19:30-21:30</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Свободное время, хобби, чтение</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">21:30</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Гигиенические процедуры, подготовка ко сну</td>
+                    </tr>
+                    <tr style="background: rgba(255,215,0,0.1);">
+                        <td style="padding: 8px; color: #ffd700; border: 1px solid rgba(255,255,255,0.1);">22:00</td>
+                        <td style="padding: 8px; color: #ccc; border: 1px solid rgba(255,255,255,0.1);">Сон (8-10 часов для подростка)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>Задание 5: Определите вид кровотечения</h3>
+            <p style="color: #ccc; line-height: 1.7;">Определите вид кровотечения и опишите первую помощь в каждой ситуации:</p>
+            <p style="color: #ccc; margin-top: 10px;"><strong style="color: #ffd700;">Ситуация А:</strong> Из раны на предплечье тёмная кровь вытекает медленно, равномерно.</p>
+            <p style="color: #ccc; margin-top: 5px;"><strong style="color: #ffd700;">Ситуация Б:</strong> Из раны на бедре ярко-алая кровь бьёт пульсирующей струёй.</p>
+            <p style="color: #ccc; margin-top: 5px;"><strong style="color: #ffd700;">Ситуация В:</strong> Пострадавший бледный, жалуется на боль в животе после удара, кожа покрыта холодным потом.</p>
+
+            <button class="show-solution-btn" onclick="toggleSolution(this)">👁️ Показать решение</button>
+            <div class="solution">
+                <strong style="color: #2ecc71;">Решение:</strong>
+                <div style="margin-top: 10px;">
+                    <p style="color: #ffd700;"><strong>Ситуация А — Венозное кровотечение:</strong></p>
+                    <p style="color: #ccc; padding-left: 15px;">Помощь: давящая повязка НИЖЕ раны, приподнять конечность. Жгут НЕ нужен.</p>
+                </div>
+                <div style="margin-top: 10px;">
+                    <p style="color: #ffd700;"><strong>Ситуация Б — Артериальное кровотечение:</strong></p>
+                    <p style="color: #ccc; padding-left: 15px;">Помощь: срочно! Жгут ВЫШЕ раны на бедре, ткань под жгут, записать время. Вызвать 103.</p>
+                </div>
+                <div style="margin-top: 10px;">
+                    <p style="color: #ffd700;"><strong>Ситуация В — Внутреннее кровотечение:</strong></p>
+                    <p style="color: #ccc; padding-left: 15px;">Помощь: уложить пострадавшего, холод на живот, СРОЧНО вызвать 103! Не давать есть и пить. Не перемещать без необходимости.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>📚 Материалы по ОБЖ | Используйте для подготовки к урокам и экзаменам</p>
+    <p style="margin-top: 10px;">🆘 При реальной ЧС звоните: <strong>112</strong></p>
+</div>
+
+<script>
+    // Аккордеон
+    function toggleAccordion(header) {
+        const content = header.nextElementSibling;
+        header.classList.toggle('active');
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Показать/скрыть решение
+    function toggleSolution(btn) {
+        const solution = btn.nextElementSibling;
+        if (solution.style.display === 'block') {
+            solution.style.display = 'none';
+            btn.textContent = '👁️ Показать решение';
+        } else {
+            solution.style.display = 'block';
+            btn.textContent = '🙈 Скрыть решение';
+        }
+    }
+
+    // Ответы на тест 1
+    const answers1 = {
+        q1: 'b',
+        q2: 'c',
+        q3: 'b',
+        q4: 'c',
+        q5: 'b'
+    };
+
+    const explanations1 = {
+        q1: 'Землетрясение — это стихийное бедствие, природное явление. АЭС, химические заводы и транспорт — техногенные объекты.',
+        q2: 'В дверном проёме или под столом у несущей стены — самые безопасные места. Лифт и лестницы при землетрясении смертельно опасны!',
+        q3: 'Хлор тяжелее воздуха и скапливается внизу — в подвалах, ямах. Поэтому нужно подниматься на верхние этажи.',
+        q4: 'Номер 112 — единый номер экстренных служб, работает со всех телефонов, даже без SIM-карты и баланса.',
+        q5: 'В открытом углублении (канаве, рву) безопаснее всего. Деревья, щиты и мосты — опасные места при урагане.'
+    };
+
+    // Ответы на тест 2
+    const answers2 = {
+        q6: 'c',
+        q7: 'c',
+        q8: 'b',
+        q9: 'b',
+        q10: 'b'
+    };
+
+    const explanations2 = {
+        q6: 'По данным ВОЗ, образ жизни определяет здоровье примерно на 50-55% — это самый важный фактор!',
+        q7: 'Подросткам 12-18 лет необходимо 8-10 часов сна для нормального роста, развития мозга и восстановления.',
+        q8: 'ВОЗ определяет здоровье как "состояние полного физического, духовного и социального благополучия, а не только отсутствие болезней".',
+        q9: 'Норма — 1,5-2 литра чистой воды в сутки. При активных занятиях спортом — больше.',
+        q10: 'Занятие спортом — это полезная привычка, один из важнейших компонентов ЗОЖ, а не вредная привычка!'
+    };
+
+    // Ответы на тест 3
+    const answers3 = {
+        q11: 'b',
+        q12: 'c',
+        q13: 'b',
+        q14: 'b',
+        q15: 'c',
+        q16: 'c'
+    };
+
+    const explanations3 = {
+        q11: 'Артериальная кровь насыщена кислородом, поэтому ярко-алая. Давление в артериях высокое — отсюда пульсирующая струя.',
+        q12: 'Жгут накладывается ВЫШЕ места ранения, чтобы перекрыть приток крови из сердца к ране.',
+        q13: 'Шина фиксирует 2 сустава — выше и ниже перелома — чтобы обломки костей не двигались и не травмировали ткани.',
+        q14: 'RICE: R-Rest (покой), I-Ice (лёд/холод), C-Compression (сдавление), E-Elevation (возвышение).',
+        q15: 'Вправлять вывих самостоятельно НЕЛЬЗЯ — это может усугубить травму, порвать связки, нервы, сосуды.',
+        q16: 'Летом жгут не более 1,5-2 часов, зимой — не более 1 часа. После этого нужно ослабить на 15 мин, прижав рану рукой.'
+    };
+
+    function checkTest(testNum, answers, explanations, questions) {
+        let score = 0;
+        const total = Object.keys(answers).length;
+
+        for (let q in answers) {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            const feedback = document.getElementById(`feedback_${q}`);
+
+            if (selected) {
+                if (selected.value === answers[q]) {
+                    score++;
+                    feedback.className = 'answer-feedback correct';
+                    feedback.innerHTML = `✅ Верно! ${explanations[q]}`;
+                } else {
+                    feedback.className = 'answer-feedback incorrect';
+                    const correctLabel = document.querySelector(`input[name="${q}"][value="${answers[q]}"]`);
+                    const correctText = correctLabel ? correctLabel.parentElement.textContent.trim() : '';
+                    feedback.innerHTML = `❌ Неверно. Правильный ответ: <strong>${correctText}</strong>. ${explanations[q]}`;
+                }
+                feedback.style.display = 'block';
+            } else {
+                feedback.className = 'answer-feedback incorrect';
+                feedback.innerHTML = '⚠️ Вы не выбрали ответ на этот вопрос.';
+                feedback.style.display = 'block';
+            }
+        }
+
+        const resultBox = document.getElementById(`result_test${testNum}`);
+        const resultTitle = document.getElementById(`result_title${testNum}`);
+        const resultScore = document.getElementById(`result_score${testNum}`);
+
+        resultBox.style.display = 'block';
+        resultScore.textContent = `Правильных ответов: ${score} из ${total}`;
+
+        const percent = (score / total) * 100;
+        if (percent >= 80) {
+            resultBox.className = 'result-box success';
+            resultTitle.textContent = `🏆 Отлично! ${score}/${total}`;
+        } else if (percent >= 60) {
+            resultBox.className = 'result-box partial';
+            resultTitle.textContent = `👍 Хорошо! ${score}/${total}`;
+        } else {
+            resultBox.className = 'result-box fail';
+            resultTitle.textContent = `📚 Нужно повторить! ${score}/${total}`;
+        }
+
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function checkTest1() {
+        checkTest(1, answers1, explanations1);
+    }
+
+    function checkTest2() {
+        checkTest(2, answers2, explanations2);
+    }
+
+    function checkTest3() {
+        checkTest(3, answers3, explanations3);
+    }
+
+    // Плавная прокрутка
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

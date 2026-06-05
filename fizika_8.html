@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Физика 8 класс — Полный курс</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: #2c3e50;
+    background: #f0f4f8;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 20px 40px;
+}
+
+header {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    text-align: center;
+    padding: 40px 20px 30px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Навигация / Оглавление */
+#toc {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin: 25px auto;
+    max-width: 960px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+#toc h2 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+#toc ol {
+    padding-left: 20px;
+}
+
+#toc ol li {
+    margin-bottom: 8px;
+}
+
+#toc a {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+#toc a:hover {
+    text-decoration: underline;
+}
+
+/* Прогресс-бар */
+.progress-bar-container {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin: 0 auto 25px;
+    max-width: 960px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.progress-bar-container h3 {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.progress-track {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 24px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s;
+    width: 0%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: bold;
+    min-width: 30px;
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 20px;
+}
+
+.checklist li {
+    font-size: 0.95em;
+}
+
+.checklist label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.checklist input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #27ae60;
+}
+
+/* Разделы */
+.section {
+    background: #fff;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.section h2 {
+    font-size: 1.8em;
+    color: #2c3e50;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.section h3 {
+    font-size: 1.35em;
+    color: #34495e;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.section h4 {
+    font-size: 1.1em;
+    color: #555;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+/* Блок «Запиши в тетрадь» */
+.notebook {
+    background: #fef9e7;
+    border: 2px solid #f0c040;
+    border-left: 6px solid #f39c12;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 18px 0;
+    page-break-inside: avoid;
+}
+
+.notebook h4 {
+    color: #d35400;
+    font-size: 1.15em;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.notebook .formula {
+    background: #fff8dc;
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 1.25em;
+    font-weight: bold;
+    color: #c0392b;
+    margin: 4px 2px;
+    border: 1px solid #f0c040;
+}
+
+.notebook ul, .notebook ol {
+    padding-left: 20px;
+    margin: 6px 0;
+}
+
+.notebook li {
+    margin-bottom: 4px;
+}
+
+/* Блок предупреждения */
+.warning {
+    background: #fdedec;
+    border-left: 5px solid #e74c3c;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.97em;
+}
+
+.warning strong {
+    color: #c0392b;
+}
+
+/* Аналогия */
+.analogy {
+    background: #eaf6ff;
+    border-left: 5px solid #3498db;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+}
+
+/* Задачи */
+.task-card {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 14px 0;
+}
+
+.task-card .level {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.level-easy {
+    background: #d5f5e3;
+    color: #1e8449;
+}
+
+.level-medium {
+    background: #fdebd0;
+    color: #d68910;
+}
+
+.level-hard {
+    background: #fadbd8;
+    color: #c0392b;
+}
+
+details {
+    margin-top: 10px;
+}
+
+details summary {
+    cursor: pointer;
+    color: #2980b9;
+    font-weight: 600;
+    padding: 6px 0;
+    user-select: none;
+}
+
+details summary:hover {
+    color: #1a5276;
+}
+
+details .solution {
+    background: #eafaf1;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    border: 1px solid #a9dfbf;
+}
+
+details .solution .answer {
+    font-weight: bold;
+    color: #27ae60;
+    font-size: 1.05em;
+    margin-top: 8px;
+}
+
+/* Видео */
+.video-block {
+    background: #f5eef8;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 18px 0;
+}
+
+.video-block h4 {
+    color: #7d3c98;
+    margin-top: 0;
+}
+
+.video-block a {
+    display: inline-block;
+    background: #e74c3c;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin: 4px 4px 4px 0;
+    font-size: 0.92em;
+    transition: background 0.2s;
+}
+
+.video-block a:hover {
+    background: #c0392b;
+}
+
+/* Тесты */
+.quiz-block {
+    background: #eaf2f8;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: 20px 0;
+}
+
+.quiz-block h4 {
+    color: #1a5276;
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1.15em;
+}
+
+.quiz-question {
+    background: #fff;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid #d4e6f1;
+}
+
+.quiz-question p {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 4px 0;
+    cursor: pointer;
+}
+
+.quiz-question label:hover {
+    color: #2980b9;
+}
+
+.quiz-question input[type="radio"] {
+    margin-right: 6px;
+    accent-color: #2980b9;
+}
+
+.quiz-btn {
+    background: #2980b9;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1em;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+}
+
+.quiz-btn:hover {
+    background: #1a6da0;
+}
+
+.quiz-result {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.05em;
+    display: none;
+}
+
+.correct-answer {
+    background: #d5f5e3 !important;
+    border-color: #27ae60 !important;
+}
+
+.wrong-answer {
+    background: #fadbd8 !important;
+    border-color: #e74c3c !important;
+}
+
+/* Шпаргалка */
+.cheat-sheet {
+    background: #fff;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.cheat-sheet h2 {
+    text-align: center;
+    color: #c0392b;
+    margin-bottom: 20px;
+}
+
+.formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.formula-table th {
+    background: #2c3e50;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 0.95em;
+}
+
+.formula-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.95em;
+}
+
+.formula-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.formula-table .f {
+    font-weight: bold;
+    color: #c0392b;
+    font-size: 1.05em;
+}
+
+/* Кнопка наверх */
+#toTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5em;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    display: none;
+    z-index: 999;
+    transition: background 0.2s;
+}
+
+#toTopBtn:hover {
+    background: #2471a3;
+}
+
+/* Печать */
+@media print {
+    body { background: #fff; font-size: 12pt; }
+    header, #toc, .progress-bar-container, .video-block, .quiz-block, #toTopBtn, .checklist { display: none !important; }
+    .section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; margin-bottom: 15px; }
+    .notebook { page-break-inside: avoid; }
+    .task-card { page-break-inside: avoid; }
+}
+
+/* Адаптивность */
+@media (max-width: 700px) {
+    .container { padding: 10px 12px 30px; }
+    .section { padding: 18px 16px; }
+    header h1 { font-size: 1.5em; }
+    .checklist { grid-template-columns: 1fr; }
+    .formula-table { font-size: 0.85em; }
+    .formula-table th, .formula-table td { padding: 6px 8px; }
+    .notebook .formula { font-size: 1.05em; }
+}
+
+/* Мелкие утилиты */
+.mt10 { margin-top: 10px; }
+.mb10 { margin-bottom: 10px; }
+p { margin-bottom: 10px; }
+ul, ol { margin-bottom: 10px; padding-left: 22px; }
+strong { color: #2c3e50; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Физика 8 класс</h1>
+    <p>Полный курс для самостоятельного изучения</p>
+    <p style="font-size:0.9em; opacity:0.8; margin-top:6px;">Тепловые явления • Электрический ток • Соединения проводников • Работа и мощность тока • Электромагнитные явления</p>
+</header>
+
+<!-- Оглавление -->
+<nav id="toc">
+    <h2>📋 Оглавление</h2>
+    <ol>
+        <li><a href="#section1">Тепловые явления</a></li>
+        <li><a href="#section2">Электрический ток</a></li>
+        <li><a href="#section3">Соединения проводников</a></li>
+        <li><a href="#section4">Работа и мощность тока. Закон Джоуля–Ленца</a></li>
+        <li><a href="#section5">Электромагнитные явления</a></li>
+        <li><a href="#cheatsheet">Шпаргалка: все формулы</a></li>
+        <li><a href="#examplan">План подготовки к контрольной</a></li>
+    </ol>
+</nav>
+
+<!-- Прогресс -->
+<div class="progress-bar-container">
+    <h3>📊 Твой прогресс</h3>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill">0%</div>
+    </div>
+    <ul class="checklist" id="mainChecklist">
+        <li><label><input type="checkbox" class="prog-check" data-topic="t1"> Тепловые явления</label></li>
+        <li><label><input type="checkbox" class="prog-check" data-topic="t2"> Электрический ток</label></li>
+        <li><label><input type="checkbox" class="prog-check" data-topic="t3"> Соединения проводников</label></li>
+        <li><label><input type="checkbox" class="prog-check" data-topic="t4"> Работа и мощность тока</label></li>
+        <li><label><input type="checkbox" class="prog-check" data-topic="t5"> Электромагнитные явления</label></li>
+    </ul>
+</div>
+
+<div class="container">
+
+<!-- ==================== РАЗДЕЛ 1 ==================== -->
+<div class="section" id="section1">
+<h2>🔥 Раздел 1: Тепловые явления</h2>
+
+<h3>1.1. Теплопередача</h3>
+
+<p>Все тела состоят из молекул, которые непрерывно движутся. Чем быстрее движутся молекулы — тем выше <strong>температура</strong> тела. Когда тела с разной температурой соприкасаются, энергия передаётся от горячего тела к холодному. Это и есть <strong>теплопередача</strong>.</p>
+
+<p>Существует три вида теплопередачи:</p>
+
+<h4>Теплопроводность</h4>
+<p>Передача тепла от молекулы к молекуле внутри тела или при контакте тел. Сами молекулы при этом не перемещаются на большие расстояния — они просто «толкают» соседей.</p>
+<div class="analogy">💡 <strong>Аналогия:</strong> Представь шеренгу людей, передающих ведро с водой. Каждый человек стоит на месте, но ведро перемещается от начала к концу шеренги. Так же и тепло «передаётся» от молекулы к молекуле.</div>
+<p><strong>Примеры из жизни:</strong> Металлическая ложка в горячем чае нагревается. Ручка сковородки горячая. Зимой металлические перила кажутся холоднее деревянных (хотя температура одинаковая!) — потому что металл быстрее отводит тепло от руки.</p>
+
+<h4>Конвекция</h4>
+<p>Передача тепла <strong>потоками</strong> жидкости или газа. Нагретые слои становятся легче и поднимаются вверх, а холодные опускаются вниз.</p>
+<div class="analogy">💡 <strong>Аналогия:</strong> Это как лифт в здании: горячий воздух — пассажир, который едет вверх, а холодный спускается вниз на его место.</div>
+<p><strong>Примеры:</strong> Батареи отопления ставят внизу, а не под потолком — чтобы тёплый воздух поднимался и обогревал всю комнату. Ветер — это конвекция в атмосфере. При варке супа вода циркулирует в кастрюле.</p>
+
+<div class="warning">⚠️ <strong>Внимание!</strong> Конвекция невозможна в твёрдых телах — ведь молекулы в них не могут свободно перемещаться. Также конвекция невозможна в вакууме (пустоте) — там нет вещества.</div>
+
+<h4>Излучение (лучистый теплообмен)</h4>
+<p>Передача тепла электромагнитными волнами (инфракрасным излучением). Не требует вещества — работает даже в вакууме!</p>
+<p><strong>Примеры:</strong> Солнце нагревает Землю через космический вакуум. Тепло от костра чувствуешь на расстоянии. Тёмные предметы нагреваются на солнце быстрее светлых (тёмная поверхность лучше поглощает излучение).</p>
+
+<div class="warning">⚠️ <strong>Типичная ошибка:</strong> Ученики путают конвекцию и теплопроводность. Запомни: при теплопроводности само вещество НЕ перемещается, а при конвекции — перемещается (потоки).</div>
+
+<h3>1.2. Количество теплоты. Удельная теплоёмкость</h3>
+
+<p><strong>Количество теплоты (Q)</strong> — это энергия, которую тело получает или отдаёт при теплопередаче. Измеряется в <strong>джоулях (Дж)</strong>.</p>
+
+<p>Сколько теплоты нужно, чтобы нагреть тело? Это зависит от трёх вещей:</p>
+<ul>
+    <li><strong>Масса тела (m)</strong> — чем больше масса, тем больше энергии нужно</li>
+    <li><strong>Изменение температуры (Δt = t₂ − t₁)</strong> — чем сильнее нагреть, тем больше энергии</li>
+    <li><strong>Вещество</strong> — разные вещества нагреваются по-разному (характеризуется удельной теплоёмкостью)</li>
+</ul>
+
+<p><strong>Удельная теплоёмкость (c)</strong> — это количество теплоты, которое нужно сообщить 1 кг вещества, чтобы нагреть его на 1°C. Единица измерения: <strong>Дж/(кг·°C)</strong>.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Представь, что ты наполняешь вёдра водой. У разных вёдер разный объём (это теплоёмкость). Чтобы наполнить большое ведро (вода — c = 4200), нужно много воды (энергии). А маленькое ведро (железо — c = 460) наполнится быстро.</div>
+
+<p><strong>Интересный факт:</strong> У воды одна из самых больших удельных теплоёмкостей (4200 Дж/(кг·°C)). Поэтому моря и океаны медленно нагреваются летом и медленно остывают зимой, смягчая климат.</p>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Количество теплоты при нагревании/охлаждении:</strong></p>
+    <span class="formula">Q = c · m · Δt</span>
+    <ul>
+        <li><strong>Q</strong> — количество теплоты, Дж</li>
+        <li><strong>c</strong> — удельная теплоёмкость, Дж/(кг·°C)</li>
+        <li><strong>m</strong> — масса тела, кг</li>
+        <li><strong>Δt = t₂ − t₁</strong> — изменение температуры, °C</li>
+    </ul>
+    <p><strong>Запомни значения:</strong> c(воды) = 4200 Дж/(кг·°C), c(железа) = 460 Дж/(кг·°C), c(меди) = 400 Дж/(кг·°C), c(алюминия) = 920 Дж/(кг·°C)</p>
+    <p><strong>🔺 Треугольник формулы Q = cmΔt:</strong> Закрой нужную величину — оставшиеся покажут формулу. Q наверху, c·m·Δt внизу. Нужно найти m? Закрой m → m = Q / (c·Δt).</p>
+</div>
+
+<h3>1.3. Уравнение теплового баланса</h3>
+
+<p>Когда горячее тело соприкасается с холодным, горячее <strong>отдаёт</strong> тепло, а холодное <strong>получает</strong>. Если нет потерь энергии (идеальные условия), то:</p>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Уравнение теплового баланса:</strong></p>
+    <span class="formula">Q<sub>отданное</sub> = Q<sub>полученное</sub></span>
+    <p>Или подробнее для смешивания двух тел:</p>
+    <span class="formula">c₁m₁(t₁ − t<sub>смеси</sub>) = c₂m₂(t<sub>смеси</sub> − t₂)</span>
+    <p>Горячее тело: t₁ > t<sub>смеси</sub>, поэтому (t₁ − t<sub>смеси</sub>) > 0</p>
+    <p>Холодное тело: t<sub>смеси</sub> > t₂, поэтому (t<sub>смеси</sub> − t₂) > 0</p>
+</div>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Два сообщающихся сосуда с водой разного уровня. Вода перетекает из того, где уровень выше, в тот, где ниже, пока уровни не сравняются. Так и тепло — «перетекает» от горячего к холодному до общей температуры.</div>
+
+<h3>1.4. Плавление и кристаллизация</h3>
+
+<p><strong>Плавление</strong> — переход вещества из твёрдого состояния в жидкое при достижении <strong>температуры плавления</strong>.</p>
+<p><strong>Кристаллизация</strong> — обратный процесс: из жидкого в твёрдое при той же температуре.</p>
+
+<p><strong>Важно:</strong> Во время плавления температура НЕ меняется! Вся подводимая энергия идёт на разрушение кристаллической решётки.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Представь, что ты ломаешь стену из кирпичей. Пока ты ломаешь стену (плавление), кирпичи не летят куда-то быстрее — ты тратишь энергию на разрушение связей. Когда стена сломана, кирпичи (молекулы) уже свободно двигаются — это жидкость.</div>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Количество теплоты при плавлении:</strong></p>
+    <span class="formula">Q = λ · m</span>
+    <ul>
+        <li><strong>λ (лямбда)</strong> — удельная теплота плавления, Дж/кг</li>
+        <li><strong>m</strong> — масса тела, кг</li>
+    </ul>
+    <p><strong>Запомни:</strong> λ(льда) = 330 000 Дж/кг = 3,3·10⁵ Дж/кг</p>
+    <p>Температура плавления льда: 0°C. Температура плавления свинца: 327°C. Железа: 1539°C.</p>
+    <p>При кристаллизации выделяется такое же количество теплоты Q = λm.</p>
+</div>
+
+<h3>1.5. Парообразование и кипение</h3>
+
+<p><strong>Парообразование</strong> — переход из жидкости в газ. Бывает двух видов:</p>
+<ul>
+    <li><strong>Испарение</strong> — происходит с поверхности жидкости при любой температуре (бельё сохнет даже зимой!)</li>
+    <li><strong>Кипение</strong> — бурное парообразование по всему объёму жидкости при определённой температуре (для воды — 100°C при нормальном давлении)</li>
+</ul>
+
+<p><strong>Конденсация</strong> — обратный процесс: пар превращается в жидкость (капли на холодном стекле, туман, роса).</p>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Количество теплоты при парообразовании:</strong></p>
+    <span class="formula">Q = L · m</span>
+    <ul>
+        <li><strong>L</strong> — удельная теплота парообразования, Дж/кг</li>
+        <li><strong>m</strong> — масса жидкости, кг</li>
+    </ul>
+    <p><strong>Запомни:</strong> L(воды) = 2 300 000 Дж/кг = 2,3·10⁶ Дж/кг</p>
+    <p>Температура кипения воды при нормальном давлении: 100°C.</p>
+</div>
+
+<div class="warning">⚠️ <strong>Внимание!</strong> Не путай испарение и кипение. Испарение идёт с поверхности при любой температуре, а кипение — по всему объёму при температуре кипения. При кипении температура не меняется!</div>
+
+<h3>1.6. Сгорание топлива</h3>
+
+<p>При сгорании топлива химическая энергия превращается в тепловую.</p>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Количество теплоты при сгорании топлива:</strong></p>
+    <span class="formula">Q = q · m</span>
+    <ul>
+        <li><strong>q</strong> — удельная теплота сгорания топлива, Дж/кг</li>
+        <li><strong>m</strong> — масса топлива, кг</li>
+    </ul>
+    <p><strong>Примеры:</strong> q(дров) ≈ 10·10⁶ Дж/кг, q(бензина) ≈ 46·10⁶ Дж/кг, q(природного газа) ≈ 44·10⁶ Дж/кг</p>
+</div>
+
+<!-- Задачи раздел 1 -->
+<h3>✏️ Решаем задачи</h3>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 1.</strong> Какое количество теплоты нужно для нагревания 3 кг воды от 20°C до 80°C? Удельная теплоёмкость воды c = 4200 Дж/(кг·°C).</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> m = 3 кг, c = 4200 Дж/(кг·°C), t₁ = 20°C, t₂ = 80°C</p>
+            <p><strong>Найти:</strong> Q = ?</p>
+            <p><strong>Решение:</strong></p>
+            <p>Используем формулу: Q = c·m·Δt</p>
+            <p>Δt = t₂ − t₁ = 80 − 20 = 60°C</p>
+            <p>Q = 4200 · 3 · 60 = 756 000 Дж = 756 кДж</p>
+            <p class="answer">Ответ: Q = 756 000 Дж (756 кДж)</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-medium">🟡 Средняя</span>
+    <p><strong>Задача 2.</strong> В стакан с 200 г воды при температуре 20°C долили 100 г кипятка (100°C). Определите установившуюся температуру смеси. Теплоёмкостью стакана пренебречь.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> m₁ = 0,2 кг (холодная), t₁ = 20°C, m₂ = 0,1 кг (горячая), t₂ = 100°C, c = 4200 Дж/(кг·°C)</p>
+            <p><strong>Найти:</strong> t<sub>смеси</sub> = ?</p>
+            <p><strong>Решение:</strong></p>
+            <p>По уравнению теплового баланса: Q<sub>отданное</sub> = Q<sub>полученное</sub></p>
+            <p>c·m₂·(t₂ − t) = c·m₁·(t − t₁)</p>
+            <p>Удельная теплоёмкость c одинаковая (вода + вода), сокращаем:</p>
+            <p>m₂·(t₂ − t) = m₁·(t − t₁)</p>
+            <p>0,1·(100 − t) = 0,2·(t − 20)</p>
+            <p>10 − 0,1t = 0,2t − 4</p>
+            <p>14 = 0,3t</p>
+            <p>t = 14 / 0,3 ≈ 46,7°C</p>
+            <p class="answer">Ответ: t ≈ 46,7°C</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-medium">🟡 Средняя</span>
+    <p><strong>Задача 3.</strong> Какое количество теплоты необходимо для плавления 2 кг льда, взятого при 0°C? Удельная теплота плавления льда λ = 3,3·10⁵ Дж/кг.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> m = 2 кг, λ = 3,3·10⁵ Дж/кг = 330 000 Дж/кг</p>
+            <p><strong>Найти:</strong> Q = ?</p>
+            <p><strong>Решение:</strong></p>
+            <p>Q = λ · m = 330 000 · 2 = 660 000 Дж = 660 кДж</p>
+            <p class="answer">Ответ: Q = 660 000 Дж (660 кДж)</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-hard">🔴 Сложная</span>
+    <p><strong>Задача 4.</strong> Кусок льда массой 500 г при температуре −10°C нужно превратить в воду при температуре 20°C. Какое количество теплоты для этого потребуется? c(льда) = 2100 Дж/(кг·°C), λ = 3,3·10⁵ Дж/кг, c(воды) = 4200 Дж/(кг·°C).</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> m = 0,5 кг, t₁ = −10°C, t₂ = 20°C (конечная для воды)</p>
+            <p><strong>Найти:</strong> Q<sub>полное</sub> = ?</p>
+            <p><strong>Решение:</strong> Процесс идёт в три этапа:</p>
+            <p><strong>Этап 1:</strong> Нагреваем лёд от −10°C до 0°C</p>
+            <p>Q₁ = c(льда)·m·Δt = 2100 · 0,5 · 10 = 10 500 Дж</p>
+            <p><strong>Этап 2:</strong> Плавим лёд при 0°C</p>
+            <p>Q₂ = λ·m = 330 000 · 0,5 = 165 000 Дж</p>
+            <p><strong>Этап 3:</strong> Нагреваем воду от 0°C до 20°C</p>
+            <p>Q₃ = c(воды)·m·Δt = 4200 · 0,5 · 20 = 42 000 Дж</p>
+            <p><strong>Итого:</strong> Q = Q₁ + Q₂ + Q₃ = 10 500 + 165 000 + 42 000 = 217 500 Дж ≈ 217,5 кДж</p>
+            <p class="answer">Ответ: Q = 217 500 Дж (≈ 217,5 кДж)</p>
+        </div>
+    </details>
+</div>
+
+<!-- Видео раздел 1 -->
+<div class="video-block">
+    <h4>🎬 Видеоматериалы по теме «Тепловые явления»</h4>
+    <a href="https://www.youtube.com/results?search_query=теплопроводность+конвекция+излучение+8+класс+физика" target="_blank">🔍 Теплопроводность, конвекция, излучение</a>
+    <a href="https://www.youtube.com/results?search_query=количество+теплоты+удельная+теплоёмкость+8+класс" target="_blank">🔍 Количество теплоты, удельная теплоёмкость</a>
+    <a href="https://www.youtube.com/results?search_query=уравнение+теплового+баланса+8+класс+физика" target="_blank">🔍 Уравнение теплового баланса</a>
+    <a href="https://www.youtube.com/results?search_query=плавление+кристаллизация+парообразование+8+класс" target="_blank">🔍 Плавление, кристаллизация, парообразование</a>
+    <a href="https://www.youtube.com/results?search_query=GetAClass+тепловые+явления" target="_blank">🔍 GetAClass — тепловые явления</a>
+</div>
+
+<!-- Тест раздел 1 -->
+<div class="quiz-block" id="quiz1">
+    <h4>🧪 Проверь себя — Тепловые явления</h4>
+
+    <div class="quiz-question" id="q1_1">
+        <p>1. Какой вид теплопередачи может осуществляться в вакууме?</p>
+        <label><input type="radio" name="q1_1" value="a"> Теплопроводность</label>
+        <label><input type="radio" name="q1_1" value="b"> Конвекция</label>
+        <label><input type="radio" name="q1_1" value="c"> Излучение</label>
+        <label><input type="radio" name="q1_1" value="d"> Все три вида</label>
+    </div>
+
+    <div class="quiz-question" id="q1_2">
+        <p>2. По какой формуле вычисляется количество теплоты при нагревании?</p>
+        <label><input type="radio" name="q1_2" value="a"> Q = λm</label>
+        <label><input type="radio" name="q1_2" value="b"> Q = Lm</label>
+        <label><input type="radio" name="q1_2" value="c"> Q = cmΔt</label>
+        <label><input type="radio" name="q1_2" value="d"> Q = qm</label>
+    </div>
+
+    <div class="quiz-question" id="q1_3">
+        <p>3. Что происходит с температурой вещества во время плавления?</p>
+        <label><input type="radio" name="q1_3" value="a"> Повышается</label>
+        <label><input type="radio" name="q1_3" value="b"> Понижается</label>
+        <label><input type="radio" name="q1_3" value="c"> Не изменяется</label>
+        <label><input type="radio" name="q1_3" value="d"> Сначала повышается, потом понижается</label>
+    </div>
+
+    <div class="quiz-question" id="q1_4">
+        <p>4. Какое количество теплоты нужно для нагревания 2 кг воды на 50°C? (c = 4200)</p>
+        <label><input type="radio" name="q1_4" value="a"> 210 000 Дж</label>
+        <label><input type="radio" name="q1_4" value="b"> 420 000 Дж</label>
+        <label><input type="radio" name="q1_4" value="c"> 84 000 Дж</label>
+        <label><input type="radio" name="q1_4" value="d"> 8 400 Дж</label>
+    </div>
+
+    <div class="quiz-question" id="q1_5">
+        <p>5. Удельная теплота парообразования воды L = 2,3·10⁶ Дж/кг. Что это значит?</p>
+        <label><input type="radio" name="q1_5" value="a"> Столько теплоты нужно для нагревания 1 кг воды на 1°C</label>
+        <label><input type="radio" name="q1_5" value="b"> Столько теплоты выделяется при сгорании 1 кг воды</label>
+        <label><input type="radio" name="q1_5" value="c"> Столько теплоты нужно для превращения 1 кг воды в пар при температуре кипения</label>
+        <label><input type="radio" name="q1_5" value="d"> Столько теплоты нужно для плавления 1 кг льда</label>
+    </div>
+
+    <div class="quiz-question" id="q1_6">
+        <p>6. Почему батареи отопления ставят внизу у пола, а не под потолком?</p>
+        <label><input type="radio" name="q1_6" value="a"> Так удобнее монтировать</label>
+        <label><input type="radio" name="q1_6" value="b"> Тёплый воздух поднимается вверх (конвекция), прогревая всю комнату</label>
+        <label><input type="radio" name="q1_6" value="c"> Внизу теплопроводность воздуха выше</label>
+        <label><input type="radio" name="q1_6" value="d"> Чтобы использовать излучение</label>
+    </div>
+
+    <div class="quiz-question" id="q1_7">
+        <p>7. По какой формуле вычисляется теплота сгорания топлива?</p>
+        <label><input type="radio" name="q1_7" value="a"> Q = cmΔt</label>
+        <label><input type="radio" name="q1_7" value="b"> Q = λm</label>
+        <label><input type="radio" name="q1_7" value="c"> Q = qm</label>
+        <label><input type="radio" name="q1_7" value="d"> Q = Lm</label>
+    </div>
+
+    <button class="quiz-btn" onclick="checkQuiz('quiz1', {q1_1:'c', q1_2:'c', q1_3:'c', q1_4:'b', q1_5:'c', q1_6:'b', q1_7:'c'})">Проверить ответы</button>
+    <div class="quiz-result" id="quiz1-result"></div>
+</div>
+
+</div>
+
+<!-- ==================== РАЗДЕЛ 2 ==================== -->
+<div class="section" id="section2">
+<h2>⚡ Раздел 2: Электрический ток</h2>
+
+<h3>2.1. Что такое электрический ток?</h3>
+
+<p><strong>Электрический ток</strong> — это упорядоченное (направленное) движение заряженных частиц. В металлах ток — это движение свободных электронов. В растворах солей и кислот — движение ионов.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Представь водопровод. Вода в трубах — это электроны. Когда кран закрыт, вода стоит (тока нет). Открыл кран — вода потекла (ток пошёл). Насос, который гонит воду — это источник тока (батарейка).</div>
+
+<p><strong>Чтобы ток тёк непрерывно, нужны:</strong></p>
+<ol>
+    <li><strong>Источник тока</strong> — создаёт и поддерживает электрическое поле (батарейка, аккумулятор, генератор)</li>
+    <li><strong>Замкнутая цепь</strong> — провода, по которым могут двигаться заряды</li>
+    <li><strong>Потребитель</strong> — лампочка, мотор и т.д. (не обязателен для тока, но обычно есть)</li>
+</ol>
+
+<p><strong>Направление тока:</strong> Исторически принято, что ток течёт от «+» к «−» источника (во внешней цепи). На самом деле электроны в металлах движутся наоборот — от «−» к «+». Но в задачах мы используем <strong>условное направление</strong> (от + к −).</p>
+
+<h3>2.2. Сила тока</h3>
+
+<p><strong>Сила тока (I)</strong> — это величина, показывающая, какой заряд проходит через поперечное сечение проводника за единицу времени.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Сила тока — это как «напор воды» в трубе. Чем больше воды протекает за секунду — тем сильнее напор (больше сила тока).</div>
+
+<p>Измеряется в <strong>амперах (А)</strong>. Прибор для измерения — <strong>амперметр</strong>. Включается в цепь <strong>последовательно</strong> (в разрыв провода).</p>
+
+<div class="warning">⚠️ <strong>Внимание!</strong> Амперметр нельзя включать параллельно — он имеет очень маленькое сопротивление и может выйти из строя (по сути, это короткое замыкание)!</div>
+
+<h3>2.3. Напряжение</h3>
+
+<p><strong>Напряжение (U)</strong> — это величина, показывающая, какую работу совершает электрическое поле при перемещении единичного заряда. По сути, напряжение — это «сила», которая заставляет электроны двигаться.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Если ток — это поток воды, то напряжение — это разница высот (перепад), с которой вода падает. Чем больше перепад (напряжение) — тем сильнее поток (ток).</div>
+
+<p>Измеряется в <strong>вольтах (В)</strong>. Прибор — <strong>вольтметр</strong>. Включается <strong>параллельно</strong> тому участку, на котором измеряем напряжение.</p>
+
+<p><strong>Типичные значения:</strong> Батарейка — 1,5 В. Аккумулятор телефона — 3,7 В. Розетка — 220 В. Линия электропередач — до 500 000 В.</p>
+
+<h3>2.4. Сопротивление</h3>
+
+<p><strong>Электрическое сопротивление (R)</strong> — это свойство проводника препятствовать прохождению тока.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Сопротивление — это как узкое место в трубе. Чем у́же труба — тем труднее воде течь (больше сопротивление). Толстая короткая труба — малое сопротивление. Тонкая длинная — большое.</div>
+
+<p>Измеряется в <strong>омах (Ом)</strong>.</p>
+
+<p><strong>От чего зависит сопротивление проводника:</strong></p>
+<ul>
+    <li><strong>Длина (l)</strong> — чем длиннее, тем больше R</li>
+    <li><strong>Площадь поперечного сечения (S)</strong> — чем толще, тем меньше R</li>
+    <li><strong>Материал</strong> — характеризуется удельным сопротивлением ρ (ро)</li>
+</ul>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Сила тока:</strong></p>
+    <span class="formula">I = q / t</span>
+    <p>I — сила тока (А), q — заряд (Кл), t — время (с)</p>
+
+    <p><strong>Напряжение:</strong></p>
+    <span class="formula">U = A / q</span>
+    <p>U — напряжение (В), A — работа (Дж), q — заряд (Кл)</p>
+
+    <p><strong>Сопротивление проводника:</strong></p>
+    <span class="formula">R = ρ · l / S</span>
+    <p>R — сопротивление (Ом), ρ — удельное сопротивление (Ом·мм²/м), l — длина (м), S — площадь сечения (мм²)</p>
+
+    <p><strong>Закон Ома для участка цепи:</strong></p>
+    <span class="formula">I = U / R</span>
+    <p>Это главная формула раздела «Электричество»!</p>
+    <p>Из неё можно выразить: <span class="formula">U = I · R</span> и <span class="formula">R = U / I</span></p>
+
+    <p><strong>🔺 Треугольник закона Ома:</strong> Нарисуй треугольник. Наверху U, внизу слева I, внизу справа R. Между ними внизу — умножение. Закрой нужную величину: I = U/R, U = I·R, R = U/I.</p>
+</div>
+
+<h3>2.5. Закон Ома для участка цепи</h3>
+
+<p><strong>Закон Ома</strong> (1826 г., Георг Ом): Сила тока на участке цепи прямо пропорциональна напряжению на этом участке и обратно пропорциональна его сопротивлению.</p>
+
+<div class="analogy">💡 <strong>Простым языком:</strong> Чем больше «давление» (напряжение) — тем больше ток. Чем больше «сопротивление» — тем меньше ток. Всё логично!</div>
+
+<div class="warning">⚠️ <strong>Типичная ошибка:</strong> Ученики думают, что ток «расходуется» в лампочке. Нет! Ток одинаков на входе и выходе из лампочки. В лампочке расходуется энергия (напряжение «падает»), а не ток.</div>
+
+<!-- Задачи раздел 2 -->
+<h3>✏️ Решаем задачи</h3>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 1.</strong> Напряжение на концах проводника 12 В, его сопротивление 4 Ом. Чему равна сила тока?</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> U = 12 В, R = 4 Ом</p>
+            <p><strong>Найти:</strong> I = ?</p>
+            <p>По закону Ома: I = U / R = 12 / 4 = 3 А</p>
+            <p class="answer">Ответ: I = 3 А</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 2.</strong> Через проводник сопротивлением 10 Ом течёт ток 0,5 А. Определите напряжение на проводнике.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> R = 10 Ом, I = 0,5 А</p>
+            <p><strong>Найти:</strong> U = ?</p>
+            <p>U = I · R = 0,5 · 10 = 5 В</p>
+            <p class="answer">Ответ: U = 5 В</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-medium">🟡 Средняя</span>
+    <p><strong>Задача 3.</strong> Определите сопротивление медного провода длиной 100 м и площадью поперечного сечения 0,5 мм². Удельное сопротивление меди ρ = 0,017 Ом·мм²/м.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> l = 100 м, S = 0,5 мм², ρ = 0,017 Ом·мм²/м</p>
+            <p><strong>Найти:</strong> R = ?</p>
+            <p>R = ρ · l / S = 0,017 · 100 / 0,5 = 1,7 / 0,5 = 3,4 Ом</p>
+            <p class="answer">Ответ: R = 3,4 Ом</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-hard">🔴 Сложная</span>
+    <p><strong>Задача 4.</strong> Нихромовый провод (ρ = 1,1 Ом·мм²/м) длиной 2 м и площадью сечения 0,2 мм² подключён к источнику напряжением 22 В. Какова сила тока в проводе?</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> ρ = 1,1 Ом·мм²/м, l = 2 м, S = 0,2 мм², U = 22 В</p>
+            <p><strong>Найти:</strong> I = ?</p>
+            <p><strong>Решение (два шага):</strong></p>
+            <p>Шаг 1. Найдём сопротивление: R = ρ·l/S = 1,1·2/0,2 = 2,2/0,2 = 11 Ом</p>
+            <p>Шаг 2. По закону Ома: I = U/R = 22/11 = 2 А</p>
+            <p class="answer">Ответ: I = 2 А</p>
+        </div>
+    </details>
+</div>
+
+<!-- Видео раздел 2 -->
+<div class="video-block">
+    <h4>🎬 Видеоматериалы по теме «Электрический ток»</h4>
+    <a href="https://www.youtube.com/results?search_query=электрический+ток+8+класс+физика+объяснение" target="_blank">🔍 Электрический ток — основы</a>
+    <a href="https://www.youtube.com/results?search_query=сила+тока+напряжение+сопротивление+8+класс" target="_blank">🔍 Сила тока, напряжение, сопротивление</a>
+    <a href="https://www.youtube.com/results?search_query=закон+Ома+для+участка+цепи+8+класс" target="_blank">🔍 Закон Ома для участка цепи</a>
+    <a href="https://www.youtube.com/results?search_query=GetAClass+закон+Ома" target="_blank">🔍 GetAClass — Закон Ома</a>
+    <a href="https://www.youtube.com/results?search_query=амперметр+вольтметр+как+включать+8+класс" target="_blank">🔍 Амперметр и вольтметр — как включать</a>
+</div>
+
+<!-- Тест раздел 2 -->
+<div class="quiz-block" id="quiz2">
+    <h4>🧪 Проверь себя — Электрический ток</h4>
+
+    <div class="quiz-question" id="q2_1">
+        <p>1. Электрический ток в металлах — это упорядоченное движение...</p>
+        <label><input type="radio" name="q2_1" value="a"> протонов</label>
+        <label><input type="radio" name="q2_1" value="b"> свободных электронов</label>
+        <label><input type="radio" name="q2_1" value="c"> атомов</label>
+        <label><input type="radio" name="q2_1" value="d"> молекул</label>
+    </div>
+
+    <div class="quiz-question" id="q2_2">
+        <p>2. Как включается амперметр в цепь?</p>
+        <label><input type="radio" name="q2_2" value="a"> Параллельно</label>
+        <label><input type="radio" name="q2_2" value="b"> Последовательно</label>
+        <label><input type="radio" name="q2_2" value="c"> Как угодно</label>
+        <label><input type="radio" name="q2_2" value="d"> Отдельно от цепи</label>
+    </div>
+
+    <div class="quiz-question" id="q2_3">
+        <p>3. По закону Ома сила тока равна...</p>
+        <label><input type="radio" name="q2_3" value="a"> I = U · R</label>
+        <label><input type="radio" name="q2_3" value="b"> I = R / U</label>
+        <label><input type="radio" name="q2_3" value="c"> I = U / R</label>
+        <label><input type="radio" name="q2_3" value="d"> I = U + R</label>
+    </div>
+
+    <div class="quiz-question" id="q2_4">
+        <p>4. Напряжение 6 В, сопротивление 3 Ом. Сила тока равна:</p>
+        <label><input type="radio" name="q2_4" value="a"> 18 А</label>
+        <label><input type="radio" name="q2_4" value="b"> 0,5 А</label>
+        <label><input type="radio" name="q2_4" value="c"> 2 А</label>
+        <label><input type="radio" name="q2_4" value="d"> 9 А</label>
+    </div>
+
+    <div class="quiz-question" id="q2_5">
+        <p>5. Как изменится сопротивление провода, если его длину увеличить в 2 раза?</p>
+        <label><input type="radio" name="q2_5" value="a"> Уменьшится в 2 раза</label>
+        <label><input type="radio" name="q2_5" value="b"> Не изменится</label>
+        <label><input type="radio" name="q2_5" value="c"> Увеличится в 2 раза</label>
+        <label><input type="radio" name="q2_5" value="d"> Увеличится в 4 раза</label>
+    </div>
+
+    <div class="quiz-question" id="q2_6">
+        <p>6. В каких единицах измеряется напряжение?</p>
+        <label><input type="radio" name="q2_6" value="a"> Амперы</label>
+        <label><input type="radio" name="q2_6" value="b"> Омы</label>
+        <label><input type="radio" name="q2_6" value="c"> Вольты</label>
+        <label><input type="radio" name="q2_6" value="d"> Ватты</label>
+    </div>
+
+    <button class="quiz-btn" onclick="checkQuiz('quiz2', {q2_1:'b', q2_2:'b', q2_3:'c', q2_4:'c', q2_5:'c', q2_6:'c'})">Проверить ответы</button>
+    <div class="quiz-result" id="quiz2-result"></div>
+</div>
+
+</div>
+
+<!-- ==================== РАЗДЕЛ 3 ==================== -->
+<div class="section" id="section3">
+<h2>🔗 Раздел 3: Соединения проводников</h2>
+
+<h3>3.1. Последовательное соединение</h3>
+
+<p>При <strong>последовательном соединении</strong> проводники подключены друг за другом, как вагоны в поезде. Ток идёт через каждый проводник по очереди — другого пути у него нет.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Представь водяную горку с несколькими участками. Вода течёт по одному пути, проходя все участки по очереди. Если один участок заблокирован — вода остановится везде.</div>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь — Последовательное соединение</h4>
+    <p><strong>Сила тока</strong> одинакова во всех участках:</p>
+    <span class="formula">I<sub>общ</sub> = I₁ = I₂ = I₃</span>
+    <p><strong>Напряжение</strong> складывается:</p>
+    <span class="formula">U<sub>общ</sub> = U₁ + U₂ + U₃</span>
+    <p><strong>Сопротивление</strong> складывается:</p>
+    <span class="formula">R<sub>общ</sub> = R₁ + R₂ + R₃</span>
+    <p><strong>Мнемоника:</strong> Последовательно = Поезд. Ток один (одна колея). Напряжение и сопротивление складываются (каждый вагон добавляет длину).</p>
+</div>
+
+<div class="warning">⚠️ <strong>Важно:</strong> Если одна лампочка в последовательной цепи перегорит — все остальные погаснут (цепь разорвана). Так были устроены старые ёлочные гирлянды — одна лампочка перегорала, и вся гирлянда не работала!</div>
+
+<h3>3.2. Параллельное соединение</h3>
+
+<p>При <strong>параллельном соединении</strong> проводники подключены к одним и тем же точкам цепи. Ток «разделяется» на несколько путей.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Река разделяется на несколько рукавов, которые потом снова сливаются. Вода течёт по каждому рукаву, и общий поток равен сумме потоков в каждом рукаве.</div>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь — Параллельное соединение</h4>
+    <p><strong>Напряжение</strong> одинаково на всех участках:</p>
+    <span class="formula">U<sub>общ</sub> = U₁ = U₂ = U₃</span>
+    <p><strong>Сила тока</strong> складывается:</p>
+    <span class="formula">I<sub>общ</sub> = I₁ + I₂ + I₃</span>
+    <p><strong>Сопротивление</strong> (для двух проводников):</p>
+    <span class="formula">1/R<sub>общ</sub> = 1/R₁ + 1/R₂</span>
+    <p>Или: <span class="formula">R<sub>общ</sub> = R₁·R₂ / (R₁+R₂)</span></p>
+    <p>Для двух одинаковых: <span class="formula">R<sub>общ</sub> = R / 2</span></p>
+    <p><strong>Мнемоника:</strong> Параллельно = Параллельные дороги. Напряжение одно (одинаковый «перепад высот»). Токи складываются (машины едут по разным дорогам). Общее сопротивление уменьшается (больше дорог — легче проехать).</p>
+</div>
+
+<p><strong>Важный факт:</strong> При параллельном соединении общее сопротивление <strong>меньше</strong>, чем наименьшее из отдельных сопротивлений! Это логично: добавив ещё один путь для тока, мы облегчаем его прохождение.</p>
+
+<h3>3.3. Смешанное соединение</h3>
+
+<p>В реальных цепях часто встречается <strong>смешанное соединение</strong> — комбинация последовательного и параллельного.</p>
+
+<p><strong>Как разбирать смешанное соединение:</strong></p>
+<ol>
+    <li>Найди участки, которые соединены параллельно — замени их одним эквивалентным сопротивлением</li>
+    <li>Найди участки, которые соединены последовательно — сложи их сопротивления</li>
+    <li>Повторяй шаги 1-2, пока не получишь одно общее сопротивление</li>
+    <li>Найди общий ток по закону Ома: I = U / R<sub>общ</sub></li>
+    <li>Затем «раскручивай» цепь обратно, находя токи и напряжения на каждом участке</li>
+</ol>
+
+<!-- Задачи раздел 3 -->
+<h3>✏️ Решаем задачи</h3>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 1.</strong> Два резистора R₁ = 3 Ом и R₂ = 6 Ом соединены последовательно. Найдите общее сопротивление.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p>При последовательном соединении: R<sub>общ</sub> = R₁ + R₂ = 3 + 6 = 9 Ом</p>
+            <p class="answer">Ответ: R<sub>общ</sub> = 9 Ом</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 2.</strong> Два резистора R₁ = 3 Ом и R₂ = 6 Ом соединены параллельно. Найдите общее сопротивление.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p>При параллельном соединении: R<sub>общ</sub> = R₁·R₂/(R₁+R₂) = 3·6/(3+6) = 18/9 = 2 Ом</p>
+            <p><strong>Проверка:</strong> 2 Ом < 3 Ом (меньше наименьшего) — всё верно!</p>
+            <p class="answer">Ответ: R<sub>общ</sub> = 2 Ом</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-medium">🟡 Средняя</span>
+    <p><strong>Задача 3.</strong> Три резистора R₁ = 2 Ом, R₂ = 3 Ом, R₃ = 6 Ом соединены последовательно и подключены к источнику 22 В. Определите силу тока в цепи и напряжение на каждом резисторе.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Шаг 1.</strong> R<sub>общ</sub> = 2 + 3 + 6 = 11 Ом</p>
+            <p><strong>Шаг 2.</strong> I = U/R<sub>общ</sub> = 22/11 = 2 А</p>
+            <p>При последовательном соединении ток одинаков: I₁ = I₂ = I₃ = 2 А</p>
+            <p><strong>Шаг 3.</strong> Напряжение на каждом:</p>
+            <p>U₁ = I·R₁ = 2·2 = 4 В</p>
+            <p>U₂ = I·R₂ = 2·3 = 6 В</p>
+            <p>U₃ = I·R₃ = 2·6 = 12 В</p>
+            <p><strong>Проверка:</strong> U₁ + U₂ + U₃ = 4 + 6 + 12 = 22 В ✓</p>
+            <p class="answer">Ответ: I = 2 А; U₁ = 4 В, U₂ = 6 В, U₃ = 12 В</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-hard">🔴 Сложная (смешанное соединение)</span>
+    <p><strong>Задача 4.</strong> R₁ = 4 Ом соединён последовательно с параллельно соединёнными R₂ = 6 Ом и R₃ = 3 Ом. Напряжение источника 12 В. Найдите общее сопротивление, силу тока от источника, токи через R₂ и R₃.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Шаг 1.</strong> Найдём эквивалентное сопротивление параллельного участка (R₂ ‖ R₃):</p>
+            <p>R<sub>23</sub> = R₂·R₃/(R₂+R₃) = 6·3/(6+3) = 18/9 = 2 Ом</p>
+            <p><strong>Шаг 2.</strong> Общее сопротивление (R₁ последовательно с R<sub>23</sub>):</p>
+            <p>R<sub>общ</sub> = R₁ + R<sub>23</sub> = 4 + 2 = 6 Ом</p>
+            <p><strong>Шаг 3.</strong> Общий ток: I = U/R<sub>общ</sub> = 12/6 = 2 А</p>
+            <p><strong>Шаг 4.</strong> Напряжение на параллельном участке:</p>
+            <p>U₁ = I·R₁ = 2·4 = 8 В</p>
+            <p>U<sub>23</sub> = U − U₁ = 12 − 8 = 4 В (или U<sub>23</sub> = I·R<sub>23</sub> = 2·2 = 4 В)</p>
+            <p><strong>Шаг 5.</strong> Токи через параллельные резисторы:</p>
+            <p>I₂ = U<sub>23</sub>/R₂ = 4/6 ≈ 0,67 А</p>
+            <p>I₃ = U<sub>23</sub>/R₃ = 4/3 ≈ 1,33 А</p>
+            <p><strong>Проверка:</strong> I₂ + I₃ = 0,67 + 1,33 = 2 А = I<sub>общ</sub> ✓</p>
+            <p class="answer">Ответ: R<sub>общ</sub> = 6 Ом, I = 2 А, I₂ ≈ 0,67 А, I₃ ≈ 1,33 А</p>
+        </div>
+    </details>
+</div>
+
+<!-- Видео раздел 3 -->
+<div class="video-block">
+    <h4>🎬 Видеоматериалы по теме «Соединения проводников»</h4>
+    <a href="https://www.youtube.com/results?search_query=последовательное+соединение+проводников+8+класс+физика" target="_blank">🔍 Последовательное соединение</a>
+    <a href="https://www.youtube.com/results?search_query=параллельное+соединение+проводников+8+класс" target="_blank">🔍 Параллельное соединение</a>
+    <a href="https://www.youtube.com/results?search_query=смешанное+соединение+проводников+задачи+8+класс" target="_blank">🔍 Смешанное соединение — задачи</a>
+    <a href="https://www.youtube.com/results?search_query=GetAClass+соединение+проводников" target="_blank">🔍 GetAClass — Соединения</a>
+</div>
+
+<!-- Тест раздел 3 -->
+<div class="quiz-block" id="quiz3">
+    <h4>🧪 Проверь себя — Соединения проводников</h4>
+
+    <div class="quiz-question" id="q3_1">
+        <p>1. При последовательном соединении одинакова(-о) для всех участков:</p>
+        <label><input type="radio" name="q3_1" value="a"> Напряжение</label>
+        <label><input type="radio" name="q3_1" value="b"> Сила тока</label>
+        <label><input type="radio" name="q3_1" value="c"> Сопротивление</label>
+        <label><input type="radio" name="q3_1" value="d"> Мощность</label>
+    </div>
+
+    <div class="quiz-question" id="q3_2">
+        <p>2. Два резистора по 10 Ом каждый соединены параллельно. Общее сопротивление:</p>
+        <label><input type="radio" name="q3_2" value="a"> 20 Ом</label>
+        <label><input type="radio" name="q3_2" value="b"> 10 Ом</label>
+        <label><input type="radio" name="q3_2" value="c"> 5 Ом</label>
+        <label><input type="radio" name="q3_2" value="d"> 100 Ом</label>
+    </div>
+
+    <div class="quiz-question" id="q3_3">
+        <p>3. При параллельном соединении общее сопротивление...</p>
+        <label><input type="radio" name="q3_3" value="a"> больше наибольшего</label>
+        <label><input type="radio" name="q3_3" value="b"> равно сумме</label>
+        <label><input type="radio" name="q3_3" value="c"> меньше наименьшего</label>
+        <label><input type="radio" name="q3_3" value="d"> равно среднему</label>
+    </div>
+
+    <div class="quiz-question" id="q3_4">
+        <p>4. R₁ = 2 Ом и R₂ = 3 Ом соединены последовательно. U = 10 В. Чему равен ток?</p>
+        <label><input type="radio" name="q3_4" value="a"> 5 А</label>
+        <label><input type="radio" name="q3_4" value="b"> 2 А</label>
+        <label><input type="radio" name="q3_4" value="c"> 3,3 А</label>
+        <label><input type="radio" name="q3_4" value="d"> 1 А</label>
+    </div>
+
+    <div class="quiz-question" id="q3_5">
+        <p>5. При параллельном соединении на всех резисторах одинаково(-а):</p>
+        <label><input type="radio" name="q3_5" value="a"> Сила тока</label>
+        <label><input type="radio" name="q3_5" value="b"> Мощность</label>
+        <label><input type="radio" name="q3_5" value="c"> Напряжение</label>
+        <label><input type="radio" name="q3_5" value="d"> Сопротивление</label>
+    </div>
+
+    <div class="quiz-question" id="q3_6">
+        <p>6. Что произойдёт, если одна лампочка в последовательной цепи перегорит?</p>
+        <label><input type="radio" name="q3_6" value="a"> Остальные будут гореть ярче</label>
+        <label><input type="radio" name="q3_6" value="b"> Все лампочки погаснут</label>
+        <label><input type="radio" name="q3_6" value="c"> Ничего не изменится</label>
+        <label><input type="radio" name="q3_6" value="d"> Остальные будут гореть тусклее</label>
+    </div>
+
+    <button class="quiz-btn" onclick="checkQuiz('quiz3', {q3_1:'b', q3_2:'c', q3_3:'c', q3_4:'b', q3_5:'c', q3_6:'b'})">Проверить ответы</button>
+    <div class="quiz-result" id="quiz3-result"></div>
+</div>
+
+</div>
+
+<!-- ==================== РАЗДЕЛ 4 ==================== -->
+<div class="section" id="section4">
+<h2>💡 Раздел 4: Работа и мощность тока. Закон Джоуля–Ленца</h2>
+
+<h3>4.1. Работа электрического тока</h3>
+
+<p><strong>Работа тока</strong> — это энергия, которую электрическое поле передаёт при прохождении тока по цепи. Куда идёт эта энергия? На нагрев, свечение, движение, звук и т.д.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Вода, падающая с водопада, совершает работу — крутит турбину. Чем выше водопад (напряжение), чем больше воды (ток) и чем дольше она падает (время) — тем больше работа.</div>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Работа электрического тока:</strong></p>
+    <span class="formula">A = U · I · t</span>
+    <ul>
+        <li><strong>A</strong> — работа тока, Дж (джоули)</li>
+        <li><strong>U</strong> — напряжение, В</li>
+        <li><strong>I</strong> — сила тока, А</li>
+        <li><strong>t</strong> — время, с (секунды)</li>
+    </ul>
+    <p>Используя закон Ома (U = IR), можно записать:</p>
+    <span class="formula">A = I²·R·t</span> <span class="formula">A = U²·t / R</span>
+    <p><strong>Единица работы:</strong> 1 Дж = 1 В · 1 А · 1 с</p>
+    <p>На практике электроэнергию измеряют в <strong>кВт·ч</strong>: 1 кВт·ч = 3 600 000 Дж</p>
+</div>
+
+<h3>4.2. Мощность электрического тока</h3>
+
+<p><strong>Мощность (P)</strong> — это работа, совершаемая за единицу времени. Показывает, как быстро расходуется энергия.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Работа — это сколько вы переносите за весь день, а мощность — как быстро вы это делаете. Два грузчика могут перенести одинаковое количество ящиков, но тот, кто делает это быстрее — более «мощный».</div>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Мощность электрического тока:</strong></p>
+    <span class="formula">P = U · I</span>
+    <p>Производные формулы (через закон Ома):</p>
+    <span class="formula">P = I² · R</span> <span class="formula">P = U² / R</span>
+    <ul>
+        <li><strong>P</strong> — мощность, Вт (ватт)</li>
+        <li>1 кВт = 1000 Вт</li>
+    </ul>
+    <p>Связь работы и мощности: <span class="formula">A = P · t</span></p>
+    <p><strong>🔺 Треугольник P = UI:</strong> P наверху, U и I внизу. Закрой нужное: P = U·I, U = P/I, I = P/U.</p>
+</div>
+
+<p><strong>Примеры мощностей:</strong> Лампочка — 60–100 Вт. Электрочайник — 1500–2200 Вт. Утюг — 1000–2500 Вт. Фен — 1000–2000 Вт. Компьютер — 300–600 Вт.</p>
+
+<h3>4.3. Закон Джоуля–Ленца</h3>
+
+<p>Когда ток проходит через проводник с сопротивлением, электрическая энергия превращается в тепловую — проводник <strong>нагревается</strong>.</p>
+
+<p><strong>Закон Джоуля–Ленца</strong> (1841–1842 гг., независимо открыт Джеймсом Джоулем и Эмилием Ленцем):</p>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Закон Джоуля–Ленца:</strong></p>
+    <span class="formula">Q = I² · R · t</span>
+    <ul>
+        <li><strong>Q</strong> — количество теплоты, выделяемое проводником, Дж</li>
+        <li><strong>I</strong> — сила тока, А</li>
+        <li><strong>R</strong> — сопротивление проводника, Ом</li>
+        <li><strong>t</strong> — время, с</li>
+    </ul>
+    <p><strong>Обрати внимание:</strong> I стоит в квадрате! Если ток увеличить в 2 раза, тепловыделение вырастет в 4 раза!</p>
+</div>
+
+<h3>4.4. Практическое применение</h3>
+
+<p><strong>Нагревательные приборы:</strong> Спираль электрочайника, утюга, обогревателя сделана из материала с высоким сопротивлением (нихром). Большое R → большое тепловыделение Q = I²Rt.</p>
+
+<p><strong>Предохранители:</strong> Тонкий проводник из легкоплавкого металла. При превышении допустимого тока он быстро нагревается (Q = I²Rt, маленькое сечение → большое R) и плавится, разрывая цепь. Это защищает приборы и проводку от перегрева и пожара.</p>
+
+<p><strong>Провода:</strong> Провода делают из меди или алюминия (низкое удельное сопротивление), чтобы они как можно меньше нагревались при передаче электроэнергии. Все потери на нагрев проводов — это бесполезные потери энергии.</p>
+
+<div class="warning">⚠️ <strong>Внимание!</strong> Короткое замыкание — это ситуация, когда сопротивление цепи стало очень маленьким (провода замкнулись напрямую). По закону Ома ток резко возрастает (I = U/R, R → 0, I → ∞). По закону Джоуля–Ленца нагрев тоже резко возрастает. Это приводит к пожару! Поэтому в каждом доме есть автоматы (предохранители).</div>
+
+<!-- Задачи раздел 4 -->
+<h3>✏️ Решаем задачи</h3>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 1.</strong> Электрическая лампочка имеет мощность 100 Вт и работает 5 часов. Какую работу совершит ток?</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> P = 100 Вт, t = 5 ч = 5·3600 = 18 000 с</p>
+            <p><strong>Найти:</strong> A = ?</p>
+            <p>A = P·t = 100 · 18 000 = 1 800 000 Дж = 1800 кДж</p>
+            <p>Или в кВт·ч: A = 0,1 кВт · 5 ч = 0,5 кВт·ч</p>
+            <p class="answer">Ответ: A = 1 800 000 Дж = 0,5 кВт·ч</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 2.</strong> Напряжение на лампочке 220 В, сила тока 0,5 А. Определите мощность лампочки.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p>P = U · I = 220 · 0,5 = 110 Вт</p>
+            <p class="answer">Ответ: P = 110 Вт</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-medium">🟡 Средняя</span>
+    <p><strong>Задача 3.</strong> Какое количество теплоты выделит проводник сопротивлением 20 Ом за 5 минут, если сила тока в нём 3 А?</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> R = 20 Ом, t = 5 мин = 300 с, I = 3 А</p>
+            <p><strong>Найти:</strong> Q = ?</p>
+            <p>По закону Джоуля–Ленца: Q = I²·R·t = 3²·20·300 = 9·20·300 = 54 000 Дж = 54 кДж</p>
+            <p class="answer">Ответ: Q = 54 000 Дж (54 кДж)</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-hard">🔴 Сложная</span>
+    <p><strong>Задача 4.</strong> Электрический чайник мощностью 2000 Вт содержит 1,5 л воды при 20°C. За какое время вода закипит? КПД чайника 90%. c(воды) = 4200 Дж/(кг·°C).</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> P = 2000 Вт, m = 1,5 кг (1 л воды ≈ 1 кг), t₁ = 20°C, t₂ = 100°C, η = 0,9</p>
+            <p><strong>Найти:</strong> t (время) = ?</p>
+            <p><strong>Решение:</strong></p>
+            <p>Шаг 1. Количество теплоты для нагрева воды:</p>
+            <p>Q = c·m·Δt = 4200·1,5·80 = 504 000 Дж</p>
+            <p>Шаг 2. С учётом КПД чайника, энергия от чайника: A = Q / η = 504 000 / 0,9 = 560 000 Дж</p>
+            <p>Шаг 3. Время: A = P·t → t = A/P = 560 000/2000 = 280 с ≈ 4 мин 40 с</p>
+            <p class="answer">Ответ: t = 280 с (≈ 4 мин 40 с)</p>
+        </div>
+    </details>
+</div>
+
+<!-- Видео раздел 4 -->
+<div class="video-block">
+    <h4>🎬 Видеоматериалы по теме «Работа, мощность, закон Джоуля–Ленца»</h4>
+    <a href="https://www.youtube.com/results?search_query=работа+электрического+тока+8+класс+физика" target="_blank">🔍 Работа электрического тока</a>
+    <a href="https://www.youtube.com/results?search_query=мощность+электрического+тока+8+класс" target="_blank">🔍 Мощность электрического тока</a>
+    <a href="https://www.youtube.com/results?search_query=закон+Джоуля+Ленца+8+класс+физика" target="_blank">🔍 Закон Джоуля–Ленца</a>
+    <a href="https://www.youtube.com/results?search_query=короткое+замыкание+предохранители+физика+8+класс" target="_blank">🔍 Короткое замыкание и предохранители</a>
+</div>
+
+<!-- Тест раздел 4 -->
+<div class="quiz-block" id="quiz4">
+    <h4>🧪 Проверь себя — Работа и мощность тока</h4>
+
+    <div class="quiz-question" id="q4_1">
+        <p>1. По какой формуле вычисляется работа электрического тока?</p>
+        <label><input type="radio" name="q4_1" value="a"> A = U/I·t</label>
+        <label><input type="radio" name="q4_1" value="b"> A = U·I·t</label>
+        <label><input type="radio" name="q4_1" value="c"> A = U·I/t</label>
+        <label><input type="radio" name="q4_1" value="d"> A = U + I + t</label>
+    </div>
+
+    <div class="quiz-question" id="q4_2">
+        <p>2. Мощность лампочки 60 Вт. Что это означает?</p>
+        <label><input type="radio" name="q4_2" value="a"> За всё время работы она потребляет 60 Дж</label>
+        <label><input type="radio" name="q4_2" value="b"> За 1 секунду она потребляет 60 Дж энергии</label>
+        <label><input type="radio" name="q4_2" value="c"> Через неё проходит ток 60 А</label>
+        <label><input type="radio" name="q4_2" value="d"> На ней напряжение 60 В</label>
+    </div>
+
+    <div class="quiz-question" id="q4_3">
+        <p>3. Закон Джоуля–Ленца: Q = I²Rt. Если ток увеличить в 3 раза, количество теплоты...</p>
+        <label><input type="radio" name="q4_3" value="a"> увеличится в 3 раза</label>
+        <label><input type="radio" name="q4_3" value="b"> увеличится в 6 раз</label>
+        <label><input type="radio" name="q4_3" value="c"> увеличится в 9 раз</label>
+        <label><input type="radio" name="q4_3" value="d"> уменьшится в 3 раза</label>
+    </div>
+
+    <div class="quiz-question" id="q4_4">
+        <p>4. В каких единицах измеряется мощность?</p>
+        <label><input type="radio" name="q4_4" value="a"> Джоули</label>
+        <label><input type="radio" name="q4_4" value="b"> Амперы</label>
+        <label><input type="radio" name="q4_4" value="c"> Ватты</label>
+        <label><input type="radio" name="q4_4" value="d"> Кулоны</label>
+    </div>
+
+    <div class="quiz-question" id="q4_5">
+        <p>5. Чему равна мощность, если U = 220 В, I = 2 А?</p>
+        <label><input type="radio" name="q4_5" value="a"> 110 Вт</label>
+        <label><input type="radio" name="q4_5" value="b"> 440 Вт</label>
+        <label><input type="radio" name="q4_5" value="c"> 222 Вт</label>
+        <label><input type="radio" name="q4_5" value="d"> 44 Вт</label>
+    </div>
+
+    <div class="quiz-question" id="q4_6">
+        <p>6. Почему провода делают из меди, а не из нихрома?</p>
+        <label><input type="radio" name="q4_6" value="a"> Медь дешевле</label>
+        <label><input type="radio" name="q4_6" value="b"> У меди низкое сопротивление — меньше потери энергии на нагрев</label>
+        <label><input type="radio" name="q4_6" value="c"> Медь красивее</label>
+        <label><input type="radio" name="q4_6" value="d"> Нихром слишком тяжёлый</label>
+    </div>
+
+    <div class="quiz-question" id="q4_7">
+        <p>7. 1 кВт·ч равен:</p>
+        <label><input type="radio" name="q4_7" value="a"> 1000 Дж</label>
+        <label><input type="radio" name="q4_7" value="b"> 3600 Дж</label>
+        <label><input type="radio" name="q4_7" value="c"> 3 600 000 Дж</label>
+        <label><input type="radio" name="q4_7" value="d"> 360 000 Дж</label>
+    </div>
+
+    <button class="quiz-btn" onclick="checkQuiz('quiz4', {q4_1:'b', q4_2:'b', q4_3:'c', q4_4:'c', q4_5:'b', q4_6:'b', q4_7:'c'})">Проверить ответы</button>
+    <div class="quiz-result" id="quiz4-result"></div>
+</div>
+
+</div>
+
+<!-- ==================== РАЗДЕЛ 5 ==================== -->
+<div class="section" id="section5">
+<h2>🧲 Раздел 5: Электромагнитные явления</h2>
+
+<h3>5.1. Магнитное поле и его свойства</h3>
+
+<p>В 1820 году датский учёный <strong>Ханс Кристиан Эрстед</strong> обнаружил удивительный факт: стрелка компаса отклоняется рядом с проводником, по которому течёт ток. Это означает, что <strong>электрический ток создаёт вокруг себя магнитное поле</strong>.</p>
+
+<p><strong>Магнитное поле</strong> — это особая форма материи, существующая вокруг магнитов и проводников с током. Его нельзя увидеть, но можно обнаружить по действию на магнитную стрелку или железные опилки.</p>
+
+<p><strong>Свойства магнитного поля:</strong></p>
+<ul>
+    <li>Создаётся движущимися заряженными частицами (т.е. электрическим током)</li>
+    <li>Действует на другие магниты и проводники с током</li>
+    <li>Обнаруживается по действию на магнитную стрелку</li>
+    <li>Имеет направление (линии магнитного поля)</li>
+</ul>
+
+<p><strong>Магнитные линии (силовые линии)</strong> — это воображаемые линии, вдоль которых располагаются магнитные стрелки (или железные опилки). Они замкнуты — выходят из северного полюса (N) и входят в южный (S).</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Магнитные линии — как невидимые «дороги» вокруг магнита. Компасная стрелка на каждой такой дороге показывает направление движения.</div>
+
+<h3>5.2. Магнитное поле прямого тока и катушки</h3>
+
+<p><strong>Магнитное поле прямого проводника с током</strong> представляет собой концентрические окружности вокруг провода. Направление определяется <strong>правилом правой руки</strong> (или правилом буравчика).</p>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Правило правой руки (для прямого тока):</strong></p>
+    <p>Обхвати проводник правой рукой так, чтобы большой палец показывал направление тока. Тогда четыре согнутых пальца покажут направление магнитных линий.</p>
+    <p><strong>Правило правой руки (для катушки):</strong></p>
+    <p>Обхвати катушку правой рукой так, чтобы четыре пальца показывали направление тока в витках. Тогда большой палец покажет направление магнитных линий внутри катушки (т.е. где северный полюс).</p>
+</div>
+
+<p><strong>Катушка с током (соленоид)</strong> — это проводник, намотанный в виде спирали. Магнитное поле катушки похоже на поле постоянного магнита — у неё есть северный и южный полюс.</p>
+
+<p><strong>Как усилить магнитное поле катушки:</strong></p>
+<ul>
+    <li>Увеличить силу тока</li>
+    <li>Увеличить число витков</li>
+    <li>Вставить внутрь железный сердечник</li>
+</ul>
+
+<h3>5.3. Электромагниты и их применение</h3>
+
+<p><strong>Электромагнит</strong> — это катушка с железным сердечником внутри. При включении тока сердечник намагничивается и создаёт сильное магнитное поле. При выключении тока магнитное поле исчезает.</p>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Электромагнит — это «управляемый магнит». В отличие от обычного магнита, его можно включать и выключать, а также регулировать силу.</div>
+
+<p><strong>Применение электромагнитов:</strong></p>
+<ul>
+    <li><strong>Электрический звонок</strong> — молоточек притягивается к электромагниту и ударяет по колокольчику</li>
+    <li><strong>Реле</strong> — маленьким током управляет включением большого тока</li>
+    <li><strong>Подъёмные краны</strong> на металлургических заводах — поднимают тяжёлый металлолом</li>
+    <li><strong>Магнитный замок</strong> на двери подъезда</li>
+    <li><strong>МРТ</strong> (магнитно-резонансная томография) в медицине</li>
+    <li><strong>Поезда на магнитной подушке</strong> (маглев)</li>
+</ul>
+
+<h3>5.4. Действие магнитного поля на проводник с током</h3>
+
+<p>Магнитное поле не только создаётся током, но и действует на проводник с током с определённой <strong>силой</strong>. Эта сила называется <strong>силой Ампера</strong>.</p>
+
+<p>Направление силы определяется <strong>правилом левой руки</strong>:</p>
+
+<div class="notebook">
+    <h4>📓 Запиши в тетрадь</h4>
+    <p><strong>Правило левой руки:</strong></p>
+    <p>Расположи левую руку так, чтобы линии магнитного поля входили в ладонь, а четыре вытянутых пальца показывали направление тока в проводнике. Тогда отогнутый большой палец покажет направление силы, действующей на проводник.</p>
+    <p><strong>Мнемоника:</strong> ЛЕВая рука — сиЛЕВая (показывает силу).</p>
+    <p><strong>Ключевые понятия раздела:</strong></p>
+    <ul>
+        <li><strong>Магнитное поле</strong> — создаётся током, действует на ток</li>
+        <li><strong>Электромагнит</strong> = катушка + сердечник</li>
+        <li><strong>Правило правой руки</strong> — определяет направление магнитных линий</li>
+        <li><strong>Правило левой руки</strong> — определяет направление силы на проводник с током</li>
+    </ul>
+</div>
+
+<h3>5.5. Электродвигатель</h3>
+
+<p><strong>Электродвигатель</strong> — это устройство, преобразующее электрическую энергию в механическую (вращение).</p>
+
+<p><strong>Принцип работы:</strong></p>
+<ol>
+    <li>Рамка с током помещается в магнитное поле</li>
+    <li>По правилу левой руки на стороны рамки действуют силы в противоположных направлениях</li>
+    <li>Эти силы создают <strong>вращающий момент</strong> — рамка начинает вращаться</li>
+    <li>Когда рамка поворачивается на 180°, специальное устройство — <strong>коллектор</strong> — меняет направление тока в рамке, и вращение продолжается</li>
+</ol>
+
+<div class="analogy">💡 <strong>Аналогия:</strong> Представь карусель. Ты толкаешь её с одной стороны (сила на одну сторону рамки), а друг толкает с другой стороны в противоположном направлении (сила на другую сторону). Карусель крутится! Коллектор — это как тот, кто каждые пол-оборота переключает, какая сторона толкает.</div>
+
+<p><strong>Где используются электродвигатели:</strong> пылесос, стиральная машина, вентилятор, электромобиль, трамвай, метро, электрическая дрель, лифт, эскалатор и многое другое.</p>
+
+<div class="warning">⚠️ <strong>Важно!</strong> Не путай: генератор преобразует механическую энергию в электрическую (обратный процесс). Электродвигатель — электрическую в механическую. По сути, это одно и то же устройство, работающее «в разные стороны».</div>
+
+<!-- Задачи раздел 5 -->
+<h3>✏️ Решаем задачи</h3>
+
+<p>В этом разделе задачи в основном качественные (на понимание), а не расчётные.</p>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 1.</strong> Как определить полюса электромагнита, имея компас?</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p>Поднеси компас к одному концу электромагнита. Если северный полюс стрелки компаса (обычно окрашен в синий/красный) притягивается к этому концу, значит, этот конец электромагнита — южный полюс (S). Противоположный конец — северный (N).</p>
+            <p><strong>Помни:</strong> Разноимённые полюса притягиваются, одноимённые — отталкиваются.</p>
+            <p class="answer">Ответ: Поднести компас и определить по притяжению/отталкиванию стрелки.</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-easy">🟢 Лёгкая</span>
+    <p><strong>Задача 2.</strong> Как увеличить подъёмную силу электромагнита? Назовите три способа.</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p>1) Увеличить силу тока в катушке</p>
+            <p>2) Увеличить число витков катушки</p>
+            <p>3) Использовать сердечник из магнитомягкого железа (или увеличить его размер)</p>
+            <p class="answer">Ответ: Увеличить ток, число витков или вставить/увеличить железный сердечник.</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-medium">🟡 Средняя</span>
+    <p><strong>Задача 3.</strong> Проводник с током расположен горизонтально в магнитном поле, направленном вертикально вниз. Ток течёт «от нас» (вглубь страницы). Определите направление силы, действующей на проводник (по правилу левой руки).</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p>Применяем правило левой руки:</p>
+            <p>1. Располагаем левую руку так, чтобы линии магнитного поля входили в ладонь (ладонь направлена вверх, т.к. поле — вниз)</p>
+            <p>2. Четыре пальца направлены «от нас» (направление тока)</p>
+            <p>3. Большой палец показывает направление силы — вправо</p>
+            <p class="answer">Ответ: Сила направлена вправо.</p>
+        </div>
+    </details>
+</div>
+
+<div class="task-card">
+    <span class="level level-hard">🔴 Сложная</span>
+    <p><strong>Задача 4.</strong> Электродвигатель подъёмного крана потребляет ток 40 А при напряжении 220 В. Кран поднимает груз массой 1 тонну на высоту 15 м за 50 с. Определите КПД двигателя. (g = 10 м/с²)</p>
+    <details>
+        <summary>Показать решение</summary>
+        <div class="solution">
+            <p><strong>Дано:</strong> I = 40 А, U = 220 В, m = 1000 кг, h = 15 м, t = 50 с</p>
+            <p><strong>Найти:</strong> η (КПД) = ?</p>
+            <p><strong>Решение:</strong></p>
+            <p>Шаг 1. Полезная работа (подъём груза): A<sub>полезн</sub> = mgh = 1000·10·15 = 150 000 Дж</p>
+            <p>Шаг 2. Затраченная электрическая энергия: A<sub>затр</sub> = UIt = 220·40·50 = 440 000 Дж</p>
+            <p>Шаг 3. КПД: η = A<sub>полезн</sub>/A<sub>затр</sub> · 100% = 150 000/440 000 · 100% ≈ 34%</p>
+            <p class="answer">Ответ: КПД ≈ 34%</p>
+        </div>
+    </details>
+</div>
+
+<!-- Видео раздел 5 -->
+<div class="video-block">
+    <h4>🎬 Видеоматериалы по теме «Электромагнитные явления»</h4>
+    <a href="https://www.youtube.com/results?search_query=магнитное+поле+тока+8+класс+физика" target="_blank">🔍 Магнитное поле тока</a>
+    <a href="https://www.youtube.com/results?search_query=электромагниты+применение+8+класс" target="_blank">🔍 Электромагниты и их применение</a>
+    <a href="https://www.youtube.com/results?search_query=правило+левой+руки+физика+8+класс" target="_blank">🔍 Правило левой руки</a>
+    <a href="https://www.youtube.com/results?search_query=электродвигатель+принцип+работы+8+класс" target="_blank">🔍 Электродвигатель — принцип работы</a>
+    <a href="https://www.youtube.com/results?search_query=GetAClass+магнитное+поле+электромагниты" target="_blank">🔍 GetAClass — Магнитное поле</a>
+</div>
+
+<!-- Тест раздел 5 -->
+<div class="quiz-block" id="quiz5">
+    <h4>🧪 Проверь себя — Электромагнитные явления</h4>
+
+    <div class="quiz-question" id="q5_1">
+        <p>1. Кто первым обнаружил связь между электричеством и магнетизмом?</p>
+        <label><input type="radio" name="q5_1" value="a"> Ньютон</label>
+        <label><input type="radio" name="q5_1" value="b"> Эрстед</label>
+        <label><input type="radio" name="q5_1" value="c"> Ом</label>
+        <label><input type="radio" name="q5_1" value="d"> Джоуль</label>
+    </div>
+
+    <div class="quiz-question" id="q5_2">
+        <p>2. Магнитное поле создаётся...</p>
+        <label><input type="radio" name="q5_2" value="a"> неподвижными зарядами</label>
+        <label><input type="radio" name="q5_2" value="b"> движущимися заряженными частицами (электрическим током)</label>
+        <label><input type="radio" name="q5_2" value="c"> любыми телами</label>
+        <label><input type="radio" name="q5_2" value="d"> только постоянными магнитами</label>
+    </div>
+
+    <div class="quiz-question" id="q5_3">
+        <p>3. Как усилить магнитное поле катушки? (выбери лучший ответ)</p>
+        <label><input type="radio" name="q5_3" value="a"> Уменьшить ток</label>
+        <label><input type="radio" name="q5_3" value="b"> Увеличить ток, число витков, добавить сердечник</label>
+        <label><input type="radio" name="q5_3" value="c"> Убрать сердечник</label>
+        <label><input type="radio" name="q5_3" value="d"> Уменьшить число витков</label>
+    </div>
+
+    <div class="quiz-question" id="q5_4">
+        <p>4. Каким правилом определяется направление силы, действующей на проводник с током в магнитном поле?</p>
+        <label><input type="radio" name="q5_4" value="a"> Правилом правой руки</label>
+        <label><input type="radio" name="q5_4" value="b"> Правилом левой руки</label>
+        <label><input type="radio" name="q5_4" value="c"> Правилом буравчика</label>
+        <label><input type="radio" name="q5_4" value="d"> Законом Ома</label>
+    </div>
+
+    <div class="quiz-question" id="q5_5">
+        <p>5. Электродвигатель преобразует...</p>
+        <label><input type="radio" name="q5_5" value="a"> механическую энергию в электрическую</label>
+        <label><input type="radio" name="q5_5" value="b"> электрическую энергию в механическую</label>
+        <label><input type="radio" name="q5_5" value="c"> тепловую энергию в электрическую</label>
+        <label><input type="radio" name="q5_5" value="d"> световую энергию в электрическую</label>
+    </div>
+
+    <div class="quiz-question" id="q5_6">
+        <p>6. Электромагнит отличается от постоянного магнита тем, что...</p>
+        <label><input type="radio" name="q5_6" value="a"> он сильнее</label>
+        <label><input type="radio" name="q5_6" value="b"> его можно включать/выключать и регулировать</label>
+        <label><input type="radio" name="q5_6" value="c"> он работает только в вакууме</label>
+        <label><input type="radio" name="q5_6" value="d"> у него нет полюсов</label>
+    </div>
+
+    <button class="quiz-btn" onclick="checkQuiz('quiz5', {q5_1:'b', q5_2:'b', q5_3:'b', q5_4:'b', q5_5:'b', q5_6:'b'})">Проверить ответы</button>
+    <div class="quiz-result" id="quiz5-result"></div>
+</div>
+
+</div>
+
+<!-- ==================== ШПАРГАЛКА ==================== -->
+<div class="cheat-sheet" id="cheatsheet">
+<h2>📋 Шпаргалка: все формулы физики 8 класса</h2>
+
+<h3>Тепловые явления</h3>
+<table class="formula-table">
+    <tr><th>Формула</th><th>Описание</th><th>Величины</th></tr>
+    <tr><td class="f">Q = cmΔt</td><td>Количество теплоты (нагревание/охлаждение)</td><td>c — уд. теплоёмкость [Дж/(кг·°C)], m — масса [кг], Δt — изменение температуры [°C]</td></tr>
+    <tr><td class="f">Q = λm</td><td>Плавление / кристаллизация</td><td>λ — уд. теплота плавления [Дж/кг]</td></tr>
+    <tr><td class="f">Q = Lm</td><td>Парообразование / конденсация</td><td>L — уд. теплота парообразования [Дж/кг]</td></tr>
+    <tr><td class="f">Q = qm</td><td>Сгорание топлива</td><td>q — уд. теплота сгорания [Дж/кг]</td></tr>
+    <tr><td class="f">Q<sub>отд</sub> = Q<sub>пол</sub></td><td>Уравнение теплового баланса</td><td>—</td></tr>
+</table>
+
+<h3>Электрический ток</h3>
+<table class="formula-table">
+    <tr><th>Формула</th><th>Описание</th><th>Величины</th></tr>
+    <tr><td class="f">I = q/t</td><td>Сила тока</td><td>I [А], q [Кл], t [с]</td></tr>
+    <tr><td class="f">U = A/q</td><td>Напряжение</td><td>U [В], A [Дж], q [Кл]</td></tr>
+    <tr><td class="f">R = ρl/S</td><td>Сопротивление проводника</td><td>R [Ом], ρ [Ом·мм²/м], l [м], S [мм²]</td></tr>
+    <tr><td class="f">I = U/R</td><td>Закон Ома</td><td>I [А], U [В], R [Ом]</td></tr>
+</table>
+
+<h3>Соединения проводников</h3>
+<table class="formula-table">
+    <tr><th>Величина</th><th>Последовательное</th><th>Параллельное</th></tr>
+    <tr><td><strong>Сила тока</strong></td><td class="f">I = I₁ = I₂</td><td class="f">I = I₁ + I₂</td></tr>
+    <tr><td><strong>Напряжение</strong></td><td class="f">U = U₁ + U₂</td><td class="f">U = U₁ = U₂</td></tr>
+    <tr><td><strong>Сопротивление</strong></td><td class="f">R = R₁ + R₂</td><td class="f">1/R = 1/R₁ + 1/R₂</td></tr>
+</table>
+
+<h3>Работа, мощность, закон Джоуля–Ленца</h3>
+<table class="formula-table">
+    <tr><th>Формула</th><th>Описание</th><th>Единицы</th></tr>
+    <tr><td class="f">A = UIt</td><td>Работа тока</td><td>A [Дж], U [В], I [А], t [с]</td></tr>
+    <tr><td class="f">P = UI</td><td>Мощность тока</td><td>P [Вт]</td></tr>
+    <tr><td class="f">P = I²R</td><td>Мощность (через ток и сопротивление)</td><td>P [Вт]</td></tr>
+    <tr><td class="f">P = U²/R</td><td>Мощность (через напряжение и сопротивление)</td><td>P [Вт]</td></tr>
+    <tr><td class="f">Q = I²Rt</td><td>Закон Джоуля–Ленца</td><td>Q [Дж]</td></tr>
+    <tr><td class="f">A = Pt</td><td>Связь работы и мощности</td><td>1 кВт·ч = 3 600 000 Дж</td></tr>
+</table>
+</div>
+
+<!-- ==================== ПЛАН ПОДГОТОВКИ ==================== -->
+<div class="section" id="examplan">
+<h2>📝 План подготовки к контрольной (аттестации) за 8 класс</h2>
+
+<p>Используй этот чек-лист, чтобы проверить свою готовность. Отмечай галочкой то, что уверенно знаешь и умеешь:</p>
+
+<h3>🔥 Тепловые явления</h3>
+<ul class="checklist" style="grid-template-columns: 1fr;">
+    <li><label><input type="checkbox"> Знаю три вида теплопередачи и могу привести примеры на каждый</label></li>
+    <li><label><input type="checkbox"> Могу записать и объяснить формулу Q = cmΔt</label></li>
+    <li><label><input type="checkbox"> Умею решать задачи на уравнение теплового баланса</label></li>
+    <li><label><input type="checkbox"> Знаю формулы Q = λm и Q = Lm, помню что при плавлении/кипении температура постоянна</label></li>
+    <li><label><input type="checkbox"> Могу решить комбинированную задачу (нагрев + плавление + нагрев жидкости)</label></li>
+    <li><label><input type="checkbox"> Знаю формулу Q = qm для сгорания топлива</label></li>
+</ul>
+
+<h3>⚡ Электрический ток</h3>
+<ul class="checklist" style="grid-template-columns: 1fr;">
+    <li><label><input type="checkbox"> Знаю, что такое электрический ток, источники тока, условия существования тока</label></li>
+    <li><label><input type="checkbox"> Знаю определения силы тока, напряжения, сопротивления и их единицы измерения</label></li>
+    <li><label><input type="checkbox"> Знаю, как включаются амперметр (последовательно) и вольтметр (параллельно)</label></li>
+    <li><label><input type="checkbox"> Знаю и умею применять закон Ома I = U/R (могу выражать U и R)</label></li>
+    <li><label><input type="checkbox"> Знаю формулу R = ρl/S и от чего зависит сопротивление</label></li>
+</ul>
+
+<h3>🔗 Соединения проводников</h3>
+<ul class="checklist" style="grid-template-columns: 1fr;">
+    <li><label><input type="checkbox"> Знаю все формулы для последовательного соединения</label></li>
+    <li><label><input type="checkbox"> Знаю все формулы для параллельного соединения</label></li>
+    <li><label><input type="checkbox"> Умею разбирать смешанное соединение (упрощать цепь поэтапно)</label></li>
+    <li><label><input type="checkbox"> Могу найти токи и напряжения на каждом элементе цепи</label></li>
+</ul>
+
+<h3>💡 Работа и мощность тока</h3>
+<ul class="checklist" style="grid-template-columns: 1fr;">
+    <li><label><input type="checkbox"> Знаю формулы A = UIt и P = UI</label></li>
+    <li><label><input type="checkbox"> Могу выразить мощность через I²R и U²/R</label></li>
+    <li><label><input type="checkbox"> Знаю закон Джоуля–Ленца Q = I²Rt</label></li>
+    <li><label><input type="checkbox"> Понимаю, зачем нужны предохранители и как работает короткое замыкание</label></li>
+    <li><label><input type="checkbox"> Могу перевести кВт·ч в Дж</label></li>
+</ul>
+
+<h3>🧲 Электромагнитные явления</h3>
+<ul class="checklist" style="grid-template-columns: 1fr;">
+    <li><label><input type="checkbox"> Знаю, что магнитное поле создаётся электрическим током</label></li>
+    <li><label><input type="checkbox"> Знаю правило правой руки (буравчика) для определения направления магнитных линий</label></li>
+    <li><label><input type="checkbox"> Знаю, что такое электромагнит, и как усилить его поле</label></li>
+    <li><label><input type="checkbox"> Знаю правило левой руки для определения направления силы Ампера</label></li>
+    <li><label><input type="checkbox"> Понимаю принцип работы электродвигателя</label></li>
+</ul>
+
+<h3 style="margin-top: 25px;">💪 Советы по подготовке:</h3>
+<ol>
+    <li><strong>Формулы</strong> — выпиши все на один лист и повесь над столом. Каждый день проговаривай их вслух.</li>
+    <li><strong>Задачи</strong> — реши минимум 3-5 задач на каждую тему. Начинай с лёгких, потом переходи к сложным.</li>
+    <li><strong>Единицы измерения</strong> — всегда переводи в СИ перед подстановкой (г → кг, мин → с, кВт → Вт и т.д.).</li>
+    <li><strong>Проверка</strong> — после решения задачи подставь ответ обратно и проверь, сходится ли.</li>
+    <li><strong>Схемы и рисунки</strong> — рисуй электрические схемы, магнитные линии, графики. Визуализация помогает запомнить.</li>
+    <li><strong>Ошибки</strong> — заведи «тетрадь ошибок». Записывай типичные ошибки и перечитывай перед контрольной.</li>
+</ol>
+
+</div>
+
+</div><!-- .container -->
+
+<!-- Кнопка наверх -->
+<button id="toTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Наверх">↑</button>
+
+<script>
+// Кнопка «Наверх»
+window.addEventListener('scroll', function() {
+    var btn = document.getElementById('toTopBtn');
+    if (window.scrollY > 400) {
+        btn.style.display = 'block';
+    } else {
+        btn.style.display = 'none';
+    }
+});
+
+// Прогресс-бар
+function updateProgress() {
+    var checks = document.querySelectorAll('.prog-check');
+    var total = checks.length;
+    var checked = 0;
+    checks.forEach(function(c) {
+        if (c.checked) checked++;
+    });
+    var pct = Math.round(checked / total * 100);
+    var fill = document.getElementById('progressFill');
+    fill.style.width = pct + '%';
+    fill.textContent = pct + '%';
+
+    // Сохраняем в localStorage
+    var state = {};
+    checks.forEach(function(c) {
+        state[c.dataset.topic] = c.checked;
+    });
+    localStorage.setItem('physics8_progress', JSON.stringify(state));
+}
+
+// Восстановление прогресса
+function restoreProgress() {
+    var saved = localStorage.getItem('physics8_progress');
+    if (saved) {
+        var state = JSON.parse(saved);
+        var checks = document.querySelectorAll('.prog-check');
+        checks.forEach(function(c) {
+            if (state[c.dataset.topic]) {
+                c.checked = true;
+            }
+        });
+        updateProgress();
+    }
+}
+
+document.querySelectorAll('.prog-check').forEach(function(c) {
+    c.addEventListener('change', updateProgress);
+});
+
+restoreProgress();
+
+// Тесты
+function checkQuiz(quizId, answers) {
+    var quizBlock = document.getElementById(quizId);
+    var total = Object.keys(answers).length;
+    var correct = 0;
+
+    for (var qName in answers) {
+        var qDiv = document.getElementById(qName);
+        var selected = quizBlock.querySelector('input[name="' + qName + '"]:checked');
+        
+        // Сброс стилей
+        qDiv.classList.remove('correct-answer', 'wrong-answer');
+
+        if (selected) {
+            if (selected.value === answers[qName]) {
+                correct++;
+                qDiv.classList.add('correct-answer');
+            } else {
+                qDiv.classList.add('wrong-answer');
+            }
+        } else {
+            qDiv.classList.add('wrong-answer');
+        }
+    }
+
+    var resultDiv = document.getElementById(quizId + '-result');
+    resultDiv.style.display = 'block';
+    
+    var pct = Math.round(correct / total * 100);
+    var emoji = '';
+    var color = '';
+    if (pct >= 85) { emoji = '🎉 Отлично!'; color = '#27ae60'; }
+    else if (pct >= 60) { emoji = '👍 Хорошо!'; color = '#f39c12'; }
+    else { emoji = '📖 Нужно повторить!'; color = '#e74c3c'; }
+
+    resultDiv.style.background = (pct >= 85) ? '#d5f5e3' : (pct >= 60 ? '#fdebd0' : '#fadbd8');
+    resultDiv.style.color = color;
+    resultDiv.innerHTML = emoji + ' Правильных ответов: ' + correct + ' из ' + total + ' (' + pct + '%)';
+}
+</script>
+
+</body>
+</html>

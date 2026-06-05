@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информатика - Основы логики</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: #e0e0e0; }
+
+        .header {
+            background: linear-gradient(135deg, #1a0d2e, #2d1b4e, #1a0d2e);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #b44dff;
+        }
+        .header h1 { font-size: 2.5em; color: #b44dff; text-shadow: 0 0 20px #b44dff; }
+        .header p { color: #d4a0ff; margin-top: 10px; font-size: 1.1em; }
+
+        .nav {
+            background: #1a1a2e;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 2px solid #2d1b4e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav a {
+            background: #2d1b4e;
+            color: #b44dff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85em;
+            transition: all 0.3s;
+            border: 1px solid #b44dff33;
+        }
+        .nav a:hover { background: #b44dff; color: #0f0f1a; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+        .section {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #2d1b4e;
+            box-shadow: 0 4px 20px rgba(180,77,255,0.1);
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #b44dff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2d1b4e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* БЛОКИ */
+        .notebook {
+            background: linear-gradient(135deg, #1e3a1e, #0d2b0d);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .notebook::before {
+            content: '📓 В ТЕТРАДЬ';
+            position: absolute;
+            top: -12px; left: 20px;
+            background: #4caf50;
+            color: #000;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .notebook h3 { color: #81c784; margin-bottom: 15px; font-size: 1.1em; }
+        .notebook p, .notebook li { color: #c8e6c9; line-height: 1.9; }
+        .notebook ul, .notebook ol { padding-left: 25px; margin-top: 8px; }
+        .notebook strong { color: #a5d6a7; }
+
+        .practice {
+            background: linear-gradient(135deg, #1a1a3e, #0d0d2b);
+            border: 2px solid #7c4dff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .practice::before {
+            content: '✏️ РЕШАЕМ С ОБЪЯСНЕНИЕМ';
+            position: absolute;
+            top: -12px; left: 20px;
+            background: #7c4dff;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .video-block {
+            background: linear-gradient(135deg, #1a0d0d, #2b1515);
+            border: 2px solid #ff5252;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .video-block::before {
+            content: '🎬 ВИДЕО';
+            position: absolute;
+            top: -12px; left: 20px;
+            background: #ff5252;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #2b1515;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 8px 0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #ff525233;
+        }
+        .video-link:hover { background: #3d1a1a; border-color: #ff5252; transform: translateX(5px); }
+        .video-thumb { font-size: 2.2em; }
+        .video-info { flex: 1; }
+        .video-title { color: #ff8a80; font-weight: bold; font-size: 1em; }
+        .video-desc { color: #ffcdd2; font-size: 0.85em; margin-top: 4px; }
+
+        /* ТАБЛИЦЫ ИСТИННОСТИ */
+        .truth-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .truth-table th {
+            background: #2d1b4e;
+            color: #b44dff;
+            padding: 12px 20px;
+            text-align: center;
+            border: 2px solid #b44dff44;
+            font-size: 1.05em;
+        }
+        .truth-table td {
+            padding: 10px 20px;
+            border: 1px solid #2d1b4e;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .truth-table tr:nth-child(even) { background: #0f0f1e; }
+        .truth-table tr:hover { background: #1a1040; }
+        .val-1 { color: #00ff88; }
+        .val-0 { color: #ff5252; }
+
+        /* КАРТОЧКИ ОПЕРАЦИЙ */
+        .ops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .op-card {
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid;
+            transition: transform 0.3s;
+        }
+        .op-card:hover { transform: translateY(-3px); }
+        .op-and { background: #0d1a0d; border-color: #4caf50; }
+        .op-or  { background: #0d0d1a; border-color: #2196f3; }
+        .op-not { background: #1a0d0d; border-color: #ff5252; }
+        .op-xor { background: #1a0d1a; border-color: #ff9800; }
+        .op-title { font-size: 1.4em; font-weight: bold; margin-bottom: 5px; }
+        .op-and .op-title { color: #4caf50; }
+        .op-or  .op-title { color: #2196f3; }
+        .op-not .op-title { color: #ff5252; }
+        .op-xor .op-title { color: #ff9800; }
+        .op-symbol { font-size: 2em; margin: 8px 0; }
+        .op-desc { color: #c0c0c0; font-size: 0.9em; line-height: 1.7; }
+        .op-rule { 
+            margin-top: 12px; 
+            font-family: monospace; 
+            font-size: 0.85em; 
+            background: #0a0a15; 
+            padding: 10px; 
+            border-radius: 6px;
+            line-height: 1.8;
+        }
+
+        /* СХЕМЫ */
+        .gate-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .gate-box {
+            background: #0a0a15;
+            border: 2px solid #b44dff;
+            border-radius: 10px;
+            padding: 20px 30px;
+            text-align: center;
+            min-width: 150px;
+        }
+        .gate-name { color: #b44dff; font-weight: bold; font-size: 1.1em; }
+        .gate-symbol { font-size: 2.5em; margin: 8px 0; }
+        .gate-notation { color: #a0c4ff; font-family: monospace; font-size: 0.9em; }
+
+        /* ФОРМУЛЫ */
+        .formula {
+            background: #0a0a1a;
+            border: 1px solid #b44dff44;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .step-box {
+            background: #0d0d20;
+            border-left: 4px solid #b44dff;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .step-num { color: #b44dff; font-weight: bold; margin-bottom: 8px; }
+
+        .info-box {
+            background: #0f1020;
+            border-left: 4px solid #b44dff;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 10px 0;
+            color: #d4a0ff;
+            line-height: 1.7;
+        }
+
+        .highlight        { color: #00ff88; font-weight: bold; }
+        .highlight-blue   { color: #64b5f6; font-weight: bold; }
+        .highlight-red    { color: #ff5252; font-weight: bold; }
+        .highlight-yellow { color: #ffeb3b; font-weight: bold; }
+        .highlight-purple { color: #ce93d8; font-weight: bold; }
+        .highlight-orange { color: #ff9800; font-weight: bold; }
+
+        /* ИНТЕРАКТИВНЫЙ СИМУЛЯТОР */
+        .simulator {
+            background: #0d0d20;
+            border: 2px solid #b44dff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .sim-title { color: #b44dff; font-size: 1.4em; margin-bottom: 25px; text-align: center; }
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .sim-card {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2d1b4e;
+        }
+        .sim-card h4 { color: #b44dff; margin-bottom: 15px; font-size: 1.05em; }
+        .toggle-group { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+        .toggle-label { color: #a0c4ff; font-size: 0.9em; min-width: 20px; }
+        .toggle-btn {
+            width: 60px; height: 30px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .toggle-btn.off { background: #ff5252; color: #fff; }
+        .toggle-btn.on  { background: #00ff88; color: #000; }
+        .sim-result {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .result-1 { background: #0d2b0d; color: #00ff88; border: 2px solid #4caf50; }
+        .result-0 { background: #2b0d0d; color: #ff5252; border: 2px solid #ff5252; }
+        .sim-formula { color: #7c7c9c; font-family: monospace; font-size: 0.85em; margin-top: 8px; text-align:center; }
+
+        /* ПОСТРОИТЕЛЬ ТАБЛИЦ */
+        .builder {
+            background: #0d0d20;
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .builder-title { color: #ff9800; font-size: 1.4em; margin-bottom: 20px; text-align: center; }
+        .builder-input {
+            width: 100%;
+            background: #1a1a2e;
+            border: 2px solid #2d1b4e;
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: monospace;
+            margin-bottom: 10px;
+        }
+        .builder-input:focus { outline: none; border-color: #ff9800; }
+        .builder-btn {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 5px;
+        }
+        .builder-btn:hover { transform: scale(1.02); box-shadow: 0 4px 15px rgba(255,152,0,0.4); }
+        .builder-result { margin-top: 20px; overflow-x: auto; }
+        .builder-hint { color: #a0c4ff; font-size: 0.85em; margin: 8px 0; }
+
+        /* ТЕСТ */
+        .test-container {
+            background: #0d0d20;
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .test-title { color: #ff9800; font-size: 1.5em; margin-bottom: 25px; text-align: center; }
+        .question {
+            background: #1a1a2e;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid #2d1b4e;
+        }
+        .question-text { color: #e0e0e0; font-size: 1.05em; margin-bottom: 15px; font-weight: bold; line-height: 1.6; }
+        .question-code {
+            background: #0a0a15;
+            border: 1px solid #2d1b4e;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-family: monospace;
+            color: #ce93d8;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option {
+            background: #0f0f1e;
+            border: 2px solid #1a1a3e;
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            color: #c0c0c0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: monospace;
+        }
+        .option:hover { border-color: #ff9800; background: #1a1505; color: #fff; }
+        .option.correct { border-color: #4caf50; background: #0d2b0d; color: #81c784; }
+        .option.wrong   { border-color: #ff5252; background: #2b0d0d; color: #ff8a80; }
+        .option-letter {
+            background: #2d1b4e;
+            color: #b44dff;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-family: sans-serif;
+        }
+        .explanation {
+            background: #0a1a0a;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 14px;
+            color: #a5d6a7;
+            font-size: 0.9em;
+            display: none;
+            line-height: 1.7;
+            font-family: monospace;
+        }
+        .test-submit {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: #000;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 25px auto 0;
+            transition: all 0.3s;
+        }
+        .test-submit:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(255,152,0,0.4); }
+        .test-result {
+            text-align: center;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+            line-height: 1.8;
+        }
+        .score-excellent { background: #0d2b0d; border: 2px solid #4caf50; color: #81c784; }
+        .score-good      { background: #1a1505; border: 2px solid #ff9800; color: #ffcc80; }
+        .score-bad       { background: #2b0d0d; border: 2px solid #ff5252; color: #ff8a80; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width:650px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #b44dff, transparent);
+            margin: 30px 0;
+        }
+
+        .laws-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .law-card {
+            background: #0d0d20;
+            border: 1px solid #2d1b4e;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .law-name { color: #b44dff; font-weight: bold; margin-bottom: 8px; }
+        .law-formula {
+            font-family: monospace;
+            color: #00ff88;
+            font-size: 1em;
+            background: #0a0a15;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+
+        .example-solved {
+            background: #0a0f1a;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #2d1b4e;
+        }
+        .ex-title { color: #ffeb3b; margin-bottom: 12px; font-weight: bold; font-size: 1.05em; }
+
+        table.big-tt {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 0.95em;
+        }
+        table.big-tt th {
+            background: #2d1b4e;
+            color: #b44dff;
+            padding: 10px 14px;
+            border: 2px solid #b44dff44;
+            text-align: center;
+        }
+        table.big-tt td {
+            padding: 9px 14px;
+            border: 1px solid #2d1b4e;
+            text-align: center;
+        }
+        table.big-tt tr:nth-child(even) { background: #0f0f1e; }
+        table.big-tt tr:hover { background: #16103a; }
+        table.big-tt .col-result { background: #1a0d2e; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🧠 ОСНОВЫ ЛОГИКИ</h1>
+    <p>Тема 2: Логические операции и таблицы истинности</p>
+    <p style="margin-top:8px; color:#00ff88; font-size:0.9em;">И • ИЛИ • НЕ • Таблицы истинности • Логические схемы • Законы алгебры логики</p>
+</div>
+
+<div class="nav">
+    <a href="#intro">📖 Введение</a>
+    <a href="#notebook">📓 В тетрадь</a>
+    <a href="#and">🟢 И (AND)</a>
+    <a href="#or">🔵 ИЛИ (OR)</a>
+    <a href="#not">🔴 НЕ (NOT)</a>
+    <a href="#xor">🟠 Исключ. ИЛИ</a>
+    <a href="#complex">🔗 Сложные выражения</a>
+    <a href="#laws">📐 Законы логики</a>
+    <a href="#simulator">⚡ Симулятор</a>
+    <a href="#builder">🔨 Построитель</a>
+    <a href="#videos">🎬 Видео</a>
+    <a href="#test">✅ Тест</a>
+</div>
+
+<div class="container">
+
+    <!-- ВВЕДЕНИЕ -->
+    <div class="section" id="intro">
+        <div class="section-title">📖 Что такое алгебра логики?</div>
+
+        <p style="color:#c0c0c0; line-height:1.8; margin-bottom:20px;">
+            <strong style="color:#b44dff;">Алгебра логики (булева алгебра)</strong> — раздел математики,
+            изучающий высказывания, которые могут быть либо <span class="highlight">истинными (1)</span>,
+            либо <span class="highlight-red">ложными (0)</span>. Названа в честь математика Джорджа Буля.
+        </p>
+
+        <div class="grid-2">
+            <div class="info-box">
+                <strong style="color:#b44dff;">Логическая переменная</strong><br>
+                Переменная, которая принимает только два значения:<br>
+                <span class="highlight">1 (Истина / True)</span><br>
+                <span class="highlight-red">0 (Ложь / False)</span>
+            </div>
+            <div class="info-box">
+                <strong style="color:#b44dff;">Зачем это нужно?</strong><br>
+                • Проектирование процессоров и схем<br>
+                • Условия в программировании (if/else)<br>
+                • Поисковые запросы<br>
+                • Задачи ЕГЭ/ОГЭ по информатике
+            </div>
+        </div>
+
+        <div class="info-box" style="margin-top:15px;">
+            💡 <strong>Пример логического высказывания:</strong><br>
+            «2 > 1» — <span class="highlight">Истина (1)</span><br>
+            «5 = 3» — <span class="highlight-red">Ложь (0)</span><br>
+            «Сегодня понедельник И идёт снег» — зависит от обоих условий
+        </div>
+    </div>
+
+    <!-- В ТЕТРАДЬ -->
+    <div class="section" id="notebook">
+        <div class="section-title">📓 Что записать в тетрадь</div>
+
+        <div class="notebook">
+            <h3>📌 Основные понятия</h3>
+            <p><strong>Логическое высказывание</strong> — утверждение, которое является истинным (1) или ложным (0).</p>
+            <p><strong>Логическая переменная</strong> — переменная, принимающая значения 0 или 1.</p>
+            <p><strong>Таблица истинности</strong> — таблица, показывающая результат логической операции для всех возможных значений переменных.</p>
+
+            <div class="divider"></div>
+
+            <h3>📌 Основные логические операции</h3>
+            <div style="overflow-x:auto; margin-top:12px;">
+                <table class="truth-table">
+                    <tr>
+                        <th>Операция</th><th>Название</th><th>Обозначение</th><th>В программировании</th><th>Смысл</th>
+                    </tr>
+                    <tr>
+                        <td>Конъюнкция</td><td>И (AND)</td>
+                        <td>A ∧ B, A·B, A&B</td>
+                        <td>and, &&</td>
+                        <td>1, если ОБА = 1</td>
+                    </tr>
+                    <tr>
+                        <td>Дизъюнкция</td><td>ИЛИ (OR)</td>
+                        <td>A ∨ B, A+B, A|B</td>
+                        <td>or, ||</td>
+                        <td>1, если ХОТЯ БЫ ОДИН = 1</td>
+                    </tr>
+                    <tr>
+                        <td>Отрицание</td><td>НЕ (NOT)</td>
+                        <td>¬A, Ā, !A</td>
+                        <td>not, !</td>
+                        <td>Инверсия значения</td>
+                    </tr>
+                    <tr>
+                        <td>Исключающее ИЛИ</td><td>XOR</td>
+                        <td>A ⊕ B</td>
+                        <td>^, xor</td>
+                        <td>1, если значения РАЗНЫЕ</td>
+                    </tr>
+                    <tr>
+                        <td>Импликация</td><td>Следование</td>
+                        <td>A → B</td>
+                        <td>—</td>
+                        <td>0 только если A=1, B=0</td>
+                    </tr>
+                    <tr>
+                        <td>Эквивалентность</td><td>Равнозначность</td>
+                        <td>A ↔ B</td>
+                        <td>==</td>
+                        <td>1, если A = B</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3>📌 Таблицы истинности основных операций</h3>
+            <div class="grid-2" style="margin-top:12px;">
+                <div>
+                    <p style="color:#4caf50; font-weight:bold; margin-bottom:8px;">И (AND): A ∧ B</p>
+                    <table class="truth-table">
+                        <tr><th>A</th><th>B</th><th>A ∧ B</th></tr>
+                        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <p style="color:#2196f3; font-weight:bold; margin-bottom:8px;">ИЛИ (OR): A ∨ B</p>
+                    <table class="truth-table">
+                        <tr><th>A</th><th>B</th><th>A ∨ B</th></tr>
+                        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top:12px;">
+                <div>
+                    <p style="color:#ff5252; font-weight:bold; margin-bottom:8px;">НЕ (NOT): ¬A</p>
+                    <table class="truth-table">
+                        <tr><th>A</th><th>¬A</th></tr>
+                        <tr><td class="val-0">0</td><td class="val-1">1</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <p style="color:#ff9800; font-weight:bold; margin-bottom:8px;">Исключающее ИЛИ: A ⊕ B</p>
+                    <table class="truth-table">
+                        <tr><th>A</th><th>B</th><th>A ⊕ B</th></tr>
+                        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3>📌 Порядок выполнения логических операций</h3>
+            <ol>
+                <li><strong>¬ (НЕ)</strong> — выполняется первым</li>
+                <li><strong>∧ (И)</strong> — выполняется вторым</li>
+                <li><strong>∨ (ИЛИ)</strong> — выполняется третьим</li>
+                <li><strong>→ (Импликация)</strong> — выполняется четвёртым</li>
+                <li><strong>↔ (Эквивалентность)</strong> — выполняется последним</li>
+            </ol>
+            <p style="margin-top:8px;">⚠️ Выражения в скобках выполняются первыми, как в математике!</p>
+
+            <div class="divider"></div>
+
+            <h3>📌 Количество строк в таблице истинности</h3>
+            <p>Для <strong>n</strong> переменных таблица истинности содержит <strong>2ⁿ строк</strong>:</p>
+            <ul>
+                <li>1 переменная → 2¹ = 2 строки</li>
+                <li>2 переменные → 2² = 4 строки</li>
+                <li>3 переменные → 2³ = 8 строк</li>
+                <li>4 переменные → 2⁴ = 16 строк</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- И (AND) -->
+    <div class="section" id="and">
+        <div class="section-title">🟢 Конъюнкция — И (AND)</div>
+
+        <div class="ops-grid">
+            <div class="op-card op-and">
+                <div class="op-title">И (AND / Конъюнкция)</div>
+                <div class="op-symbol">∧</div>
+                <div class="op-desc">
+                    Результат равен <strong style="color:#00ff88;">1</strong> только тогда,
+                    когда <strong>ОБА</strong> операнда равны 1.<br><br>
+                    Аналогия: лампочка горит, если <em>оба</em> выключателя включены.
+                </div>
+                <div class="op-rule">
+                    0 ∧ 0 = <span class="val-0">0</span><br>
+                    0 ∧ 1 = <span class="val-0">0</span><br>
+                    1 ∧ 0 = <span class="val-0">0</span><br>
+                    1 ∧ 1 = <span class="val-1">1</span>  ← только здесь!
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <div class="ex-title">Пример 1: Вычислить (2 > 1) ∧ (3 < 5)</div>
+            <div class="step-box">
+                <div class="step-num">Шаг 1: Вычисляем каждое высказывание</div>
+                <div style="color:#c0c0c0; font-family:monospace; margin-top:8px;">
+                    A = (2 > 1) = <span class="highlight">1</span> (Истина)<br>
+                    B = (3 < 5) = <span class="highlight">1</span> (Истина)
+                </div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">Шаг 2: Применяем операцию И</div>
+                <div style="color:#c0c0c0; font-family:monospace; margin-top:8px;">
+                    A ∧ B = 1 ∧ 1 = <span class="highlight" style="font-size:1.2em;">1 (Истина)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <div class="ex-title">Пример 2: Вычислить (5 > 10) ∧ (2 = 2)</div>
+            <div class="step-box">
+                <div class="step-num">Шаг 1</div>
+                <div style="color:#c0c0c0; font-family:monospace; margin-top:8px;">
+                    A = (5 > 10) = <span class="highlight-red">0</span> (Ложь — 5 не больше 10)<br>
+                    B = (2 = 2)  = <span class="highlight">1</span> (Истина)
+                </div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">Шаг 2</div>
+                <div style="color:#c0c0c0; font-family:monospace; margin-top:8px;">
+                    A ∧ B = 0 ∧ 1 = <span class="highlight-red" style="font-size:1.2em;">0 (Ложь)</span><br>
+                    <span style="color:#888;">Если хотя бы один операнд = 0, результат И всегда = 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ИЛИ (OR) -->
+    <div class="section" id="or">
+        <div class="section-title">🔵 Дизъюнкция — ИЛИ (OR)</div>
+
+        <div class="ops-grid">
+            <div class="op-card op-or">
+                <div class="op-title">ИЛИ (OR / Дизъюнкция)</div>
+                <div class="op-symbol">∨</div>
+                <div class="op-desc">
+                    Результат равен <strong style="color:#00ff88;">1</strong>, если
+                    <strong>хотя бы один</strong> операнд равен 1.<br>
+                    Результат <strong style="color:#ff5252;">0</strong> только когда <em>оба</em> равны 0.<br><br>
+                    Аналогия: лампочка горит, если <em>хотя бы один</em> выключатель включён.
+                </div>
+                <div class="op-rule">
+                    0 ∨ 0 = <span class="val-0">0</span>  ← только здесь 0!<br>
+                    0 ∨ 1 = <span class="val-1">1</span><br>
+                    1 ∨ 0 = <span class="val-1">1</span><br>
+                    1 ∨ 1 = <span class="val-1">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <div class="ex-title">Пример: Вычислить (1 > 5) ∨ (3 = 3)</div>
+            <div class="step-box">
+                <div class="step-num">Вычисляем</div>
+                <div style="color:#c0c0c0; font-family:monospace; margin-top:8px;">
+                    A = (1 > 5) = <span class="highlight-red">0</span> (Ложь)<br>
+                    B = (3 = 3) = <span class="highlight">1</span> (Истина)<br><br>
+                    A ∨ B = 0 ∨ 1 = <span class="highlight" style="font-size:1.2em;">1 (Истина)</span><br>
+                    <span style="color:#888;">Хотя A ложно, B истинно → результат ИЛИ = 1</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- НЕ (NOT) -->
+    <div class="section" id="not">
+        <div class="section-title">🔴 Отрицание — НЕ (NOT)</div>
+
+        <div class="ops-grid">
+            <div class="op-card op-not">
+                <div class="op-title">НЕ (NOT / Инверсия)</div>
+                <div class="op-symbol">¬</div>
+                <div class="op-desc">
+                    Унарная операция — применяется к <strong>одному</strong> операнду.<br>
+                    Переворачивает значение: 0 становится 1, 1 становится 0.<br><br>
+                    Аналогия: переключатель — включён/выключен.
+                </div>
+                <div class="op-rule">
+                    ¬0 = <span class="val-1">1</span><br>
+                    ¬1 = <span class="val-0">0</span><br><br>
+                    ¬¬A = A  (двойное отрицание)
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <div class="ex-title">Примеры с НЕ</div>
+            <div style="font-family:monospace; color:#c0c0c0; line-height:2;">
+                ¬1 = <span class="highlight-red">0</span><br>
+                ¬0 = <span class="highlight">1</span><br>
+                ¬(1 ∧ 0) = ¬0 = <span class="highlight">1</span><br>
+                ¬(1 ∨ 1) = ¬1 = <span class="highlight-red">0</span><br>
+                ¬(¬1) = ¬0 = <span class="highlight">1</span> (двойное отрицание = исходное)
+            </div>
+        </div>
+    </div>
+
+    <!-- XOR -->
+    <div class="section" id="xor">
+        <div class="section-title">🟠 Исключающее ИЛИ (XOR)</div>
+
+        <div class="ops-grid">
+            <div class="op-card op-xor">
+                <div class="op-title">Исключающее ИЛИ (XOR)</div>
+                <div class="op-symbol">⊕</div>
+                <div class="op-desc">
+                    Результат равен <strong style="color:#00ff88;">1</strong>, если операнды
+                    <strong>различаются</strong>.<br>
+                    Результат равен <strong style="color:#ff5252;">0</strong>, если операнды
+                    <strong>одинаковы</strong>.<br><br>
+                    Применяется в шифровании и сложении битов.
+                </div>
+                <div class="op-rule">
+                    0 ⊕ 0 = <span class="val-0">0</span>  (одинаковые)<br>
+                    0 ⊕ 1 = <span class="val-1">1</span>  (разные)<br>
+                    1 ⊕ 0 = <span class="val-1">1</span>  (разные)<br>
+                    1 ⊕ 1 = <span class="val-0">0</span>  (одинаковые)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛОЖНЫЕ ВЫРАЖЕНИЯ -->
+    <div class="section" id="complex">
+        <div class="section-title">🔗 Сложные логические выражения</div>
+
+        <div class="info-box">
+            <strong>Порядок выполнения операций:</strong><br>
+            1️⃣ Скобки → 2️⃣ ¬ (НЕ) → 3️⃣ ∧ (И) → 4️⃣ ∨ (ИЛИ) → 5️⃣ → (импликация) → 6️⃣ ↔ (эквивалентность)
+        </div>
+
+        <div class="practice">
+            <div class="ex-title">Задача 1: Построить таблицу истинности для F = ¬A ∧ B ∨ A</div>
+
+            <div class="step-box">
+                <div class="step-num">Шаг 1: Определяем количество строк</div>
+                <div style="color:#c0c0c0; margin-top:8px;">
+                    2 переменные (A и B) → 2² = <strong style="color:#b44dff;">4 строки</strong>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-num">Шаг 2: Разбиваем на промежуточные столбцы</div>
+                <div style="color:#c0c0c0; margin-top:8px;">
+                    Столбцы: A | B | ¬A | ¬A ∧ B | F = (¬A ∧ B) ∨ A
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-num">Шаг 3: Заполняем таблицу</div>
+                <div style="overflow-x:auto; margin-top:12px;">
+                    <table class="big-tt">
+                        <tr>
+                            <th>A</th><th>B</th><th>¬A</th><th>¬A ∧ B</th><th class="col-result">F = ¬A ∧ B ∨ A</th>
+                        </tr>
+                        <tr>
+                            <td class="val-0">0</td>
+                            <td class="val-0">0</td>
+                            <td class="val-1">1</td>
+                            <td class="val-0">1∧0=<strong>0</strong></td>
+                            <td class="col-result val-0">0∨0=<strong>0</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="val-0">0</td>
+                            <td class="val-1">1</td>
+                            <td class="val-1">1</td>
+                            <td class="val-1">1∧1=<strong>1</strong></td>
+                            <td class="col-result val-1">1∨0=<strong>1</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="val-1">1</td>
+                            <td class="val-0">0</td>
+                            <td class="val-0">0</td>
+                            <td class="val-0">0∧0=<strong>0</strong></td>
+                            <td class="col-result val-1">0∨1=<strong>1</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="val-1">1</td>
+                            <td class="val-1">1</td>
+                            <td class="val-0">0</td>
+                            <td class="val-0">0∧1=<strong>0</strong></td>
+                            <td class="col-result val-1">0∨1=<strong>1</strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <div class="ex-title">Задача 2: Таблица истинности для F = (A ∨ B) ∧ ¬C (3 переменные)</div>
+
+            <div class="step-box">
+                <div class="step-num">3 переменные → 2³ = 8 строк</div>
+                <div style="overflow-x:auto; margin-top:12px;">
+                    <table class="big-tt">
+                        <tr>
+                            <th>A</th><th>B</th><th>C</th><th>A ∨ B</th><th>¬C</th><th class="col-result">F = (A∨B) ∧ ¬C</th>
+                        </tr>
+                        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="col-result val-0">0</td></tr>
+                        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td><td class="col-result val-0">0</td></tr>
+                        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="col-result val-1">1</td></tr>
+                        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="col-result val-0">0</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="col-result val-1">1</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="col-result val-0">0</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="col-result val-1">1</td></tr>
+                        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="col-result val-0">0</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-num">💡 Как заполнять столбцы переменных правильно?</div>
+                <div style="color:#c0c0c0; margin-top:8px; line-height:1.8;">
+                    • Последний столбец (C): чередуем 0 и 1 — 0,1,0,1,0,1,0,1<br>
+                    • Предпоследний (B): чередуем по 2 — 0,0,1,1,0,0,1,1<br>
+                    • Первый (A): чередуем по 4 — 0,0,0,0,1,1,1,1<br>
+                    Это гарантирует все комбинации!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЗАКОНЫ ЛОГИКИ -->
+    <div class="section" id="laws">
+        <div class="section-title">📐 Законы алгебры логики</div>
+
+        <div class="laws-grid">
+            <div class="law-card">
+                <div class="law-name">🔄 Закон двойного отрицания</div>
+                <div class="law-formula">¬(¬A) = A</div>
+                <p style="color:#a0a0c0; font-size:0.85em;">Двойное «НЕ» возвращает исходное значение</p>
+            </div>
+            <div class="law-card">
+                <div class="law-name">📦 Законы идемпотентности</div>
+                <div class="law-formula">A ∧ A = A</div>
+                <div class="law-formula">A ∨ A = A</div>
+            </div>
+            <div class="law-card">
+                <div class="law-name">↔️ Законы коммутативности</div>
+                <div class="law-formula">A ∧ B = B ∧ A</div>
+                <div class="law-formula">A ∨ B = B ∨ A</div>
+                <p style="color:#a0a0c0; font-size:0.85em;">Порядок не важен</p>
+            </div>
+            <div class="law-card">
+                <div class="law-name">🔗 Законы ассоциативности</div>
+                <div class="law-formula">(A∧B)∧C = A∧(B∧C)</div>
+                <div class="law-formula">(A∨B)∨C = A∨(B∨C)</div>
+            </div>
+            <div class="law-card">
+                <div class="law-name">📐 Законы дистрибутивности</div>
+                <div class="law-formula">A∧(B∨C) = (A∧B)∨(A∧C)</div>
+                <div class="law-formula">A∨(B∧C) = (A∨B)∧(A∨C)</div>
+            </div>
+            <div class="law-card">
+                <div class="law-name">⚡ Законы де Моргана</div>
+                <div class="law-formula">¬(A∧B) = ¬A ∨ ¬B</div>
+                <div class="law-formula">¬(A∨B) = ¬A ∧ ¬B</div>
+                <p style="color:#a0a0c0; font-size:0.85em;">Важнейшие законы! Часто в задачах</p>
+            </div>
+            <div class="law-card">
+                <div class="law-name">🔴 Законы с константами</div>
+                <div class="law-formula">A ∧ 0 = 0</div>
+                <div class="law-formula">A ∧ 1 = A</div>
+                <div class="law-formula">A ∨ 0 = A</div>
+                <div class="law-formula">A ∨ 1 = 1</div>
+            </div>
+            <div class="law-card">
+                <div class="law-name">🔀 Законы дополнения</div>
+                <div class="law-formula">A ∧ ¬A = 0</div>
+                <div class="law-formula">A ∨ ¬A = 1</div>
+                <p style="color:#a0a0c0; font-size:0.85em;">A И (НЕ A) всегда ложно<br>A ИЛИ (НЕ A) всегда истинно</p>
+            </div>
+        </div>
+
+        <div class="practice">
+            <div class="ex-title">Применение закона де Моргана: упростить ¬(A ∧ B)</div>
+            <div class="step-box">
+                <div class="step-num">По закону де Моргана:</div>
+                <div style="font-family:monospace; color:#c0c0c0; margin-top:8px; font-size:1.1em;">
+                    ¬(A ∧ B) = <span class="highlight">¬A ∨ ¬B</span><br><br>
+                    Проверим на A=1, B=0:<br>
+                    ¬(1 ∧ 0) = ¬0 = <strong class="highlight">1</strong><br>
+                    ¬1 ∨ ¬0 = 0 ∨ 1 = <strong class="highlight">1</strong> ✓
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СИМУЛЯТОР -->
+    <div class="section" id="simulator">
+        <div class="section-title">⚡ Интерактивный симулятор логических вентилей</div>
+
+        <div class="simulator">
+            <div class="sim-title">🎛️ Переключайте значения переменных и наблюдайте результат</div>
+
+            <div class="sim-grid">
+                <!-- AND -->
+                <div class="sim-card">
+                    <h4>🟢 Конъюнкция (И / AND)</h4>
+                    <div class="toggle-group">
+                        <span class="toggle-label">A:</span>
+                        <button class="toggle-btn off" id="and-a" onclick="toggle('and-a','and')">0</button>
+                        <span class="toggle-label">B:</span>
+                        <button class="toggle-btn off" id="and-b" onclick="toggle('and-b','and')">0</button>
+                    </div>
+                    <div class="sim-result result-0" id="and-result">A ∧ B = 0</div>
+                    <div class="sim-formula" id="and-formula">0 ∧ 0 = 0</div>
+                </div>
+
+                <!-- OR -->
+                <div class="sim-card">
+                    <h4>🔵 Дизъюнкция (ИЛИ / OR)</h4>
+                    <div class="toggle-group">
+                        <span class="toggle-label">A:</span>
+                        <button class="toggle-btn off" id="or-a" onclick="toggle('or-a','or')">0</button>
+                        <span class="toggle-label">B:</span>
+                        <button class="toggle-btn off" id="or-b" onclick="toggle('or-b','or')">0</button>
+                    </div>
+                    <div class="sim-result result-0" id="or-result">A ∨ B = 0</div>
+                    <div class="sim-formula" id="or-formula">0 ∨ 0 = 0</div>
+                </div>
+
+                <!-- NOT -->
+                <div class="sim-card">
+                    <h4>🔴 Инверсия (НЕ / NOT)</h4>
+                    <div class="toggle-group">
+                        <span class="toggle-label">A:</span>
+                        <button class="toggle-btn off" id="not-a" onclick="toggle('not-a','not')">0</button>
+                    </div>
+                    <div class="sim-result result-1" id="not-result">¬A = 1</div>
+                    <div class="sim-formula" id="not-formula">¬0 = 1</div>
+                </div>
+
+                <!-- XOR -->
+                <div class="sim-card">
+                    <h4>🟠 Исключающее ИЛИ (XOR)</h4>
+                    <div class="toggle-group">
+                        <span class="toggle-label">A:</span>
+                        <button class="toggle-btn off" id="xor-a" onclick="toggle('xor-a','xor')">0</button>
+                        <span class="toggle-label">B:</span>
+                        <button class="toggle-btn off" id="xor-b" onclick="toggle('xor-b','xor')">0</button>
+                    </div>
+                    <div class="sim-result result-0" id="xor-result">A ⊕ B = 0</div>
+                    <div class="sim-formula" id="xor-formula">0 ⊕ 0 = 0</div>
+                </div>
+
+                <!-- NAND -->
+                <div class="sim-card">
+                    <h4>⚡ НЕ-И (NAND) = ¬(A∧B)</h4>
+                    <div class="toggle-group">
+                        <span class="toggle-label">A:</span>
+                        <button class="toggle-btn off" id="nand-a" onclick="toggle('nand-a','nand')">0</button>
+                        <span class="toggle-label">B:</span>
+                        <button class="toggle-btn off" id="nand-b" onclick="toggle('nand-b','nand')">0</button>
+                    </div>
+                    <div class="sim-result result-1" id="nand-result">¬(A∧B) = 1</div>
+                    <div class="sim-formula" id="nand-formula">¬(0∧0) = ¬0 = 1</div>
+                </div>
+
+                <!-- Сложное -->
+                <div class="sim-card">
+                    <h4>🔗 Сложное: (A∨B) ∧ ¬A</h4>
+                    <div class="toggle-group">
+                        <span class="toggle-label">A:</span>
+                        <button class="toggle-btn off" id="cmp-a" onclick="toggle('cmp-a','cmp')">0</button>
+                        <span class="toggle-label">B:</span>
+                        <button class="toggle-btn off" id="cmp-b" onclick="toggle('cmp-b','cmp')">0</button>
+                    </div>
+                    <div class="sim-result result-0" id="cmp-result">(A∨B) ∧ ¬A = 0</div>
+                    <div class="sim-formula" id="cmp-formula">(0∨0) ∧ ¬0 = 0∧1 = 0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОСТРОИТЕЛЬ ТАБЛИЦ -->
+    <div class="section" id="builder">
+        <div class="section-title">🔨 Построитель таблиц истинности</div>
+
+        <div class="builder">
+            <div class="builder-title">📊 Введите логическое выражение — получите таблицу</div>
+
+            <p class="builder-hint">
+                Используйте: <strong style="color:#ff9800;">A, B, C</strong> — переменные |
+                <strong style="color:#4caf50;">&amp;</strong> или <strong style="color:#4caf50;">and</strong> — И |
+                <strong style="color:#2196f3;">|</strong> или <strong style="color:#2196f3;">or</strong> — ИЛИ |
+                <strong style="color:#ff5252;">!</strong> или <strong style="color:#ff5252;">not</strong> — НЕ |
+                <strong style="color:#ff9800;">^</strong> — XOR
+            </p>
+
+            <input type="text" class="builder-input" id="logicExpr"
+                   placeholder="Например: (A | B) & !A  или  A & B | !C">
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                <button class="builder-btn" onclick="buildTable()" style="flex:1;">⚡ Построить таблицу</button>
+                <button class="builder-btn" onclick="loadExample()" style="flex:1; background:linear-gradient(135deg,#b44dff,#7c4dff); color:#fff;">📋 Пример</button>
+            </div>
+
+            <div class="builder-result" id="builderResult"></div>
+        </div>
+    </div>
+
+    <!-- ВИДЕО -->
+    <div class="section" id="videos">
+        <div class="section-title">🎬 Видеоматериалы</div>
+
+        <div class="video-block">
+            <a href="https://www.youtube.com/results?search_query=алгебра+логики+информатика+9+класс+основы" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Алгебра логики — полный урок для школьников</div>
+                    <div class="video-desc">Операции И, ИЛИ, НЕ с примерами • 9-11 класс • YouTube</div>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/results?search_query=таблицы+истинности+информатика+как+составить" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Как составлять таблицы истинности — пошагово</div>
+                    <div class="video-desc">Разбор сложных выражений с нуля • YouTube</div>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/results?search_query=закон+де+моргана+информатика+объяснение" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Законы де Моргана — объяснение и примеры</div>
+                    <div class="video-desc">Важнейшие законы алгебры логики • YouTube</div>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/results?search_query=логические+задачи+егэ+информатика+решение" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Задачи по логике — подготовка к ЕГЭ/ОГЭ</div>
+                    <div class="video-desc">Разбор экзаменационных задач • YouTube</div>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/results?search_query=логические+элементы+схемы+информатика" target="_blank" class="video-link">
+                <div class="video-thumb">▶️</div>
+                <div class="video-info">
+                    <div class="video-title">Логические элементы и схемы (вентили)</div>
+                    <div class="video-desc">AND, OR, NOT в электронных схемах • YouTube</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="info-box">
+            💡 <strong>Дополнительные ресурсы:</strong><br>
+            • <strong style="color:#b44dff;">logic.ly</strong> — онлайн-симулятор логических схем<br>
+            • <strong style="color:#b44dff;">Stepik «Введение в информатику»</strong> — бесплатный курс<br>
+            • <strong style="color:#b44dff;">Яндекс.Учебник</strong> — задачи по логике с проверкой
+        </div>
+    </div>
+
+    <!-- ТЕСТ -->
+    <div class="section" id="test">
+        <div class="section-title">✅ Проверь себя — Тест по логике</div>
+
+        <div class="test-container">
+            <div class="test-title">🎯 Основы логики — 10 вопросов</div>
+
+            <!-- Q1 -->
+            <div class="question">
+                <div class="question-text">1. Чему равно выражение: 1 ∧ 0?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,true,1)"><div class="option-letter">А</div>0</div>
+                    <div class="option" onclick="checkAnswer(this,false,1)"><div class="option-letter">Б</div>1</div>
+                    <div class="option" onclick="checkAnswer(this,false,1)"><div class="option-letter">В</div>Зависит от значений</div>
+                    <div class="option" onclick="checkAnswer(this,false,1)"><div class="option-letter">Г</div>Неопределено</div>
+                </div>
+                <div class="explanation" id="exp1">
+                    Операция И (конъюнкция) даёт 1 только если ОБА операнда = 1.<br>
+                    1 ∧ 0 = <strong>0</strong>, так как второй операнд равен 0.
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question">
+                <div class="question-text">2. Чему равно выражение: 0 ∨ 0?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,true,2)"><div class="option-letter">А</div>0</div>
+                    <div class="option" onclick="checkAnswer(this,false,2)"><div class="option-letter">Б</div>1</div>
+                    <div class="option" onclick="checkAnswer(this,false,2)"><div class="option-letter">В</div>0 или 1</div>
+                    <div class="option" onclick="checkAnswer(this,false,2)"><div class="option-letter">Г</div>2</div>
+                </div>
+                <div class="explanation" id="exp2">
+                    Операция ИЛИ (дизъюнкция) даёт 0 только если ОБА операнда = 0.<br>
+                    0 ∨ 0 = <strong>0</strong>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question">
+                <div class="question-text">3. Чему равно: ¬(¬1)?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,false,3)"><div class="option-letter">А</div>0</div>
+                    <div class="option" onclick="checkAnswer(this,true,3)"><div class="option-letter">Б</div>1</div>
+                    <div class="option" onclick="checkAnswer(this,false,3)"><div class="option-letter">В</div>¬1</div>
+                    <div class="option" onclick="checkAnswer(this,false,3)"><div class="option-letter">Г</div>Ошибка</div>
+                </div>
+                <div class="explanation" id="exp3">
+                    Закон двойного отрицания: ¬(¬A) = A<br>
+                    ¬(¬1) = ¬0 = <strong>1</strong>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question">
+                <div class="question-text">4. Сколько строк в таблице истинности для трёх переменных?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,false,4)"><div class="option-letter">А</div>3</div>
+                    <div class="option" onclick="checkAnswer(this,false,4)"><div class="option-letter">Б</div>6</div>
+                    <div class="option" onclick="checkAnswer(this,true,4)"><div class="option-letter">В</div>8</div>
+                    <div class="option" onclick="checkAnswer(this,false,4)"><div class="option-letter">Г</div>16</div>
+                </div>
+                <div class="explanation" id="exp4">
+                    Для n переменных — 2ⁿ строк.<br>
+                    Для 3 переменных: 2³ = <strong>8 строк</strong>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question">
+                <div class="question-text">5. По закону де Моргана: ¬(A ∨ B) = ?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,false,5)"><div class="option-letter">А</div>¬A ∨ ¬B</div>
+                    <div class="option" onclick="checkAnswer(this,false,5)"><div class="option-letter">Б</div>A ∧ B</div>
+                    <div class="option" onclick="checkAnswer(this,true,5)"><div class="option-letter">В</div>¬A ∧ ¬B</div>
+                    <div class="option" onclick="checkAnswer(this,false,5)"><div class="option-letter">Г</div>¬A ∨ B</div>
+                </div>
+                <div class="explanation" id="exp5">
+                    Второй закон де Моргана: ¬(A ∨ B) = <strong>¬A ∧ ¬B</strong><br>
+                    При отрицании суммы: меняем ∨ на ∧ и отрицаем каждый операнд.
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question">
+                <div class="question-text">6. Чему равно выражение: 1 ∨ (0 ∧ 1)?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,false,6)"><div class="option-letter">А</div>0</div>
+                    <div class="option" onclick="checkAnswer(this,true,6)"><div class="option-letter">Б</div>1</div>
+                    <div class="option" onclick="checkAnswer(this,false,6)"><div class="option-letter">В</div>Зависит от скобок</div>
+                    <div class="option" onclick="checkAnswer(this,false,6)"><div class="option-letter">Г</div>0 или 1</div>
+                </div>
+                <div class="explanation" id="exp6">
+                    Сначала скобки: 0 ∧ 1 = 0<br>
+                    Затем: 1 ∨ 0 = <strong>1</strong><br>
+                    Также: A ∨ 1 = 1 всегда (закон с константами)!
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question">
+                <div class="question-text">7. Операция XOR (⊕) возвращает 1 когда:</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,false,7)"><div class="option-letter">А</div>Оба операнда равны 1</div>
+                    <div class="option" onclick="checkAnswer(this,false,7)"><div class="option-letter">Б</div>Хотя бы один равен 1</div>
+                    <div class="option" onclick="checkAnswer(this,true,7)"><div class="option-letter">В</div>Операнды различаются</div>
+                    <div class="option" onclick="checkAnswer(this,false,7)"><div class="option-letter">Г</div>Оба операнда равны 0</div>
+                </div>
+                <div class="explanation" id="exp7">
+                    XOR (исключающее ИЛИ) = 1, если операнды <strong>разные</strong>:<br>
+                    0 ⊕ 1 = 1, 1 ⊕ 0 = 1<br>
+                    0 ⊕ 0 = 0, 1 ⊕ 1 = 0
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question">
+                <div class="question-text">8. В каком порядке выполняются операции (без скобок)?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,false,8)"><div class="option-letter">А</div>∨ → ∧ → ¬</div>
+                    <div class="option" onclick="checkAnswer(this,false,8)"><div class="option-letter">Б</div>∧ → ∨ → ¬</div>
+                    <div class="option" onclick="checkAnswer(this,true,8)"><div class="option-letter">В</div>¬ → ∧ → ∨</div>
+                    <div class="option" onclick="checkAnswer(this,false,8)"><div class="option-letter">Г</div>Слева направо</div>
+                </div>
+                <div class="explanation" id="exp8">
+                    Приоритет операций (как умножение до сложения):<br>
+                    1) <strong>¬ (НЕ)</strong> — наивысший приоритет<br>
+                    2) <strong>∧ (И)</strong><br>
+                    3) <strong>∨ (ИЛИ)</strong> — наименьший приоритет
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question">
+                <div class="question-text">9. Вычислить: ¬A ∨ B, если A = 1, B = 0</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,true,9)"><div class="option-letter">А</div>0</div>
+                    <div class="option" onclick="checkAnswer(this,false,9)"><div class="option-letter">Б</div>1</div>
+                    <div class="option" onclick="checkAnswer(this,false,9)"><div class="option-letter">В</div>Зависит от A</div>
+                    <div class="option" onclick="checkAnswer(this,false,9)"><div class="option-letter">Г</div>Недостаточно данных</div>
+                </div>
+                <div class="explanation" id="exp9">
+                    ¬A = ¬1 = 0<br>
+                    ¬A ∨ B = 0 ∨ 0 = <strong>0</strong>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question">
+                <div class="question-text">10. Чему равно A ∧ ¬A для любого значения A?</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this,true,10)"><div class="option-letter">А</div>Всегда 0</div>
+                    <div class="option" onclick="checkAnswer(this,false,10)"><div class="option-letter">Б</div>Всегда 1</div>
+                    <div class="option" onclick="checkAnswer(this,false,10)"><div class="option-letter">В</div>Равно значению A</div>
+                    <div class="option" onclick="checkAnswer(this,false,10)"><div class="option-letter">Г</div>Зависит от A</div>
+                </div>
+                <div class="explanation" id="exp10">
+                    Закон дополнения: A ∧ ¬A = <strong>0</strong> всегда!<br>
+                    При A=0: 0 ∧ 1 = 0<br>
+                    При A=1: 1 ∧ 0 = 0<br>
+                    Противоречие всегда ложно.
+                </div>
+            </div>
+
+            <button class="test-submit" onclick="submitTest()">📊 Проверить результаты</button>
+            <div class="test-result" id="testResult"></div>
+        </div>
+    </div>
+
+    <div style="text-align:center; padding:20px; color:#555; font-size:0.9em;">
+        📚 Информатика | Тема 2: Основы логики | ← Тема 1: Системы счисления | Тема 3: Программирование →
+    </div>
+
+</div>
+
+<script>
+// ===== СИМУЛЯТОР =====
+const simState = {
+    'and': {a:0, b:0},
+    'or':  {a:0, b:0},
+    'not': {a:0},
+    'xor': {a:0, b:0},
+    'nand':{a:0, b:0},
+    'cmp': {a:0, b:0}
+};
+
+function toggle(btnId, op) {
+    const btn = document.getElementById(btnId);
+    const varName = btnId.split('-')[1]; // 'a' или 'b'
+    const current = simState[op][varName];
+    const newVal = current === 0 ? 1 : 0;
+    simState[op][varName] = newVal;
+    btn.textContent = newVal;
+    btn.className = 'toggle-btn ' + (newVal === 1 ? 'on' : 'off');
+    updateSim(op);
+}
+
+function updateSim(op) {
+    const s = simState[op];
+    let result, resText, formula;
+
+    if (op === 'and') {
+        result = s.a & s.b;
+        resText = `A ∧ B = ${result}`;
+        formula = `${s.a} ∧ ${s.b} = ${result}`;
+    } else if (op === 'or') {
+        result = s.a | s.b;
+        resText = `A ∨ B = ${result}`;
+        formula = `${s.a} ∨ ${s.b} = ${result}`;
+    } else if (op === 'not') {
+        result = s.a === 0 ? 1 : 0;
+        resText = `¬A = ${result}`;
+        formula = `¬${s.a} = ${result}`;
+    } else if (op === 'xor') {
+        result = s.a ^ s.b;
+        resText = `A ⊕ B = ${result}`;
+        formula = `${s.a} ⊕ ${s.b} = ${result}`;
+    } else if (op === 'nand') {
+        result = (s.a & s.b) === 1 ? 0 : 1;
+        resText = `¬(A∧B) = ${result}`;
+        formula = `¬(${s.a}∧${s.b}) = ¬${s.a&s.b} = ${result}`;
+    } else if (op === 'cmp') {
+        const orRes = s.a | s.b;
+        const notA = s.a === 0 ? 1 : 0;
+        result = orRes & notA;
+        resText = `(A∨B) ∧ ¬A = ${result}`;
+        formula = `(${s.a}∨${s.b}) ∧ ¬${s.a} = ${orRes}∧${notA} = ${result}`;
+    }
+
+    const resEl = document.getElementById(op + '-result');
+    resEl.textContent = resText;
+    resEl.className = 'sim-result ' + (result === 1 ? 'result-1' : 'result-0');
+    document.getElementById(op + '-formula').textContent = formula;
+}
+
+// ===== ПОСТРОИТЕЛЬ ТАБЛИЦ =====
+function loadExample() {
+    const examples = [
+        '(A | B) & !A',
+        '!A & B | A & !B',
+        'A & B | !C',
+        '!(A & B)',
+        'A ^ B'
+    ];
+    document.getElementById('logicExpr').value = examples[Math.floor(Math.random() * examples.length)];
+}
+
+function buildTable() {
+    const rawExpr = document.getElementById('logicExpr').value.trim();
+    const resultDiv = document.getElementById('builderResult');
+
+    if (!rawExpr) {
+        resultDiv.innerHTML = '<p style="color:#ff5252; padding:15px;">⚠️ Введите выражение!</p>';
+        return;
+    }
+
+    // Определяем переменные
+    const vars = [...new Set(rawExpr.toUpperCase().match(/[A-Z]/g) || [])].sort().filter(v => !['AND','OR','NOT','XOR'].includes(v));
+
+    if (vars.length === 0) {
+        resultDiv.innerHTML = '<p style="color:#ff5252; padding:15px;">⚠️ Не найдены переменные (A, B, C...)</p>';
+        return;
+    }
+
+    if (vars.length > 4) {
+        resultDiv.innerHTML = '<p style="color:#ff5252; padding:15px;">⚠️ Максимум 4 переменные (иначе таблица слишком большая)!</p>';
+        return;
+    }
+
+    const rows = Math.pow(2, vars.length);
+
+    // Подготавливаем JS-выражение
+    let jsExpr = rawExpr
+        .replace(/\band\b/gi, '&&')
+        .replace(/\bor\b/gi, '||')
+        .replace(/\bnot\b/gi, '!')
+        .replace(/\^/g, '!==')
+        .replace(/\|(?!\|)/g, '||')
+        .replace(/&(?!&)/g, '&&');
+
+    // Нормализуем переменные к нижнему регистру в выражении
+    vars.forEach(v => {
+        jsExpr = jsExpr.replace(new RegExp(v, 'gi'), v.toLowerCase());
+    });
+
+    // Строим таблицу
+    let html = '<div style="overflow-x:auto; margin-top:15px;">';
+    html += '<table class="big-tt"><tr>';
+    vars.forEach(v => { html += `<th>${v}</th>`; });
+    html += `<th class="col-result" style="color:#ff9800;">${rawExpr}</th></tr>`;
+
+    let errorOccurred = false;
+
+    for (let i = 0; i < rows; i++) {
+        const vals = {};
+        vars.forEach((v, idx) => {
+            vals[v.toLowerCase()] = (i >> (vars.length - 1 - idx)) & 1;
+        });
+
+        let result;
+        try {
+            const fn = new Function(...Object.keys(vals), `return !!(${jsExpr});`);
+            result = fn(...Object.values(vals)) ? 1 : 0;
+        } catch(e) {
+            errorOccurred = true;
+            break;
+        }
+
+        html += '<tr>';
+        vars.forEach(v => {
+            const val = vals[v.toLowerCase()];
+            html += `<td class="${val ? 'val-1' : 'val-0'}">${val}</td>`;
+        });
+        html += `<td class="col-result ${result ? 'val-1' : 'val-0'}" style="font-size:1.1em; font-weight:bold;">${result}</td>`;
+        html += '</tr>';
+    }
+
+    html += '</table></div>';
+
+    if (errorOccurred) {
+        resultDiv.innerHTML = '<p style="color:#ff5252; padding:15px;">⚠️ Ошибка в выражении! Проверьте синтаксис.<br>Пример: (A | B) & !C</p>';
+    } else {
+        const ones = document.querySelectorAll ? 0 : 0;
+        resultDiv.innerHTML = html + `
+            <p style="color:#4caf50; margin-top:10px; font-size:0.9em; text-align:center;">
+                ✅ Таблица построена: ${rows} строк для ${vars.length} переменных (${vars.join(', ')})
+            </p>`;
+    }
+}
+
+document.getElementById('logicExpr').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') buildTable();
+});
+
+// ===== ТЕСТ =====
+let answers = {};
+let answered = {};
+
+function checkAnswer(el, isCorrect, qNum) {
+    if (answered[qNum]) return;
+    answered[qNum] = true;
+    answers[qNum] = isCorrect;
+
+    const opts = el.parentElement.querySelectorAll('.option');
+    opts.forEach(o => { o.style.pointerEvents = 'none'; });
+
+    if (isCorrect) {
+        el.classList.add('correct');
+        el.innerHTML += ' ✓';
+    } else {
+        el.classList.add('wrong');
+        el.innerHTML += ' ✗';
+        opts.forEach(o => {
+            if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) {
+                o.classList.add('correct');
+            }
+        });
+    }
+
+    const exp = document.getElementById('exp' + qNum);
+    if (exp) exp.style.display = 'block';
+}
+
+function submitTest() {
+    const total = 10;
+    let correct = 0;
+    for (let i = 1; i <= total; i++) {
+        if (answers[i] === true) correct++;
+    }
+
+    const resultEl = document.getElementById('testResult');
+    resultEl.style.display = 'block';
+    const pct = Math.round(correct / total * 100);
+
+    let emoji, msg, cls;
+    if (pct >= 80)      { emoji='🏆'; msg='Отлично! Логика освоена!';      cls='score-excellent'; }
+    else if (pct >= 50) { emoji='👍'; msg='Хорошо, повтори слабые места!'; cls='score-good'; }
+    else                { emoji='📚'; msg='Нужно повторить тему заново!';   cls='score-bad'; }
+
+    resultEl.className = 'test-result ' + cls;
+    resultEl.innerHTML = `
+        ${emoji} ${msg}<br>
+        <span style="font-size:2.2em;">${correct}/${total}</span><br>
+        Правильных ответов: ${pct}%<br>
+        <span style="font-size:0.8em; opacity:0.8;">Нажми на вопросы выше, чтобы увидеть объяснения</span>
+    `;
+    resultEl.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
